@@ -249,6 +249,8 @@ Archive project…	Arkivér projekt…
 Arms	Arme
 Arrange	Arranger
 Array	Felt
+Arrow at the end	Pil i slutningen
+Arrow at the start	Pil i starten
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som et klik på siden: en afbryder skifter, en trykknap trykkes kortvarigt
 As defined by the check	Som defineret af kontrollen
 As set all year	Som indstillet hele året
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Klik på hjørnerne af en maskine eller bygning, dobbeltklik for at afslutte
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik på grundgrænsens hjørner · klik på det første, dobbeltklik eller Enter: luk · Tilbage: fortryd · Esc: stop
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik på indervæggenes ender; hvert klik starter den næste, ender nær en væg fastgøres til den. Esc, Enter eller dobbeltklik afslutter kæden, Esc igen værktøjet.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik på punkterne, kurven går gennem · dobbeltklik, {} eller højreklik afslutter splinen · Esc afslutter
 Click to add a node of the route network	Klik for at tilføje en knude i føringsnettet
 Click to add to the selected text.	Klik for at føje til den markerede tekst.
 Click to insert · Esc cancel	Klik for at indsætte · Esc annullerer
@@ -515,6 +518,8 @@ Close page tab	Luk sidefane
 Close project	Luk projekt
 Close shared project	Luk delt projekt
 Closed / filled	Lukket / udfyldt
+Closed arrow	Lukket pil
+Closed curve	Lukket kurve
 Closed {} on the project server	{} er lukket på projektserveren
 Closes OpenECraft, installs the downloaded update and starts it again	Lukker OpenECraft, installerer den hentede opdatering og starter det igen
 Closes the project, asking to save unsaved changes, and shows the start page	Lukker projektet, spørger om ikke-gemte ændringer skal gemmes, og viser startsiden
@@ -1014,6 +1019,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Filer �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
 Filled	Udfyldt
+Filled arrow	Udfyldt pil
 Filter connections…	Filtrer forbindelser…
 Filter…	Filtrer…
 Find	Søg
@@ -1681,6 +1687,7 @@ Next wire	Næste ledning
 No PLC cards in the project.	Ingen PLC-kort i projektet.
 No PLC inputs / outputs placed.	Ingen PLC-indgange / -udgange placeret.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Intet tilbehør: forskruninger, stikforbindere, skærmklemmer … indgår i styklisten og kontrolleres mod kablet.
+No arrow	Ingen pil
 No blind	Ingen solafskærmning
 No blinds	Ingen solafskærmning
 No bus systems.	Ingen bussystemer.
@@ -1818,6 +1825,7 @@ Only when filled	Kun hvis udfyldt
 Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
 Open archive…	Åbn arkiv…
+Open arrow	Åben pil
 Open as project	Åbn som projekt
 Open cable ducts	Åbn kabelkanaler
 Open demo project	Åbn demoprojekt
@@ -2387,6 +2395,7 @@ Run the simulation first	Start simuleringen først
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Start simuleringen for at betjene trykknapperne og afbryderne på siden og se, hvilke ledninger der er spændingsførende.
 Run the simulation to record its timing diagram.	Start simuleringen for at registrere dens tidsdiagram.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Start simuleringen for at iagttage PLC'ens indgange, udgange og variabler og sætte dem manuelt.
+Runs through {} points	Går gennem {} punkter
 SVG drawing	SVG-tegning
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Sikkerhedsfunktioner efter ISO 13849-1: hvert delsystem (indgang, logik, udgang) med enhederne i en kanal, dets kategori, diagnostisk dækning og antal koblinger pr. år. Enheder tæller med PL / PFHd, MTTFd eller B10d for deres artikler.
 Save a selection under this name with another variant to add one.	Gem en markering under dette navn med en anden variant for at tilføje en.
@@ -2643,6 +2652,7 @@ Smallest	Mindste
 Smallest cross-section of control circuits	Mindste tværsnit for styrekredse
 Smallest cross-section of power circuits	Mindste tværsnit for kraftkredse
 Smallest room	Mindste rum
+Smooth curve through the clicked points	Blød kurve gennem de klikkede punkter
 Socket outlets, data and antenna outlets	Stikkontakter, data- og antennestik
 Solid	Fuldt optrukket
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Nogle af dine ændringer blev ikke overtaget af projektserveren. Din version bliver i ruden Projektserver, også efter kassering.
@@ -2661,6 +2671,7 @@ Spare terminals	Reserveklemmer
 Special text	Specialtekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtekst: projekt- og sideegenskaber som {page} eller {prop:Name} udfyldes, når siden tegnes
 Speed: {} %	Hastighed: {} %
+Spline	Spline
 Split down	Del nedad
 Split project	Opdelt projekt
 Split right	Del til højre

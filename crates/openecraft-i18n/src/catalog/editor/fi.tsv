@@ -249,6 +249,8 @@ Archive project…	Arkistoi projekti…
 Arms	Haarat
 Arrange	Järjestä
 Array	Kenttä
+Arrow at the end	Nuoli lopussa
+Arrow at the start	Nuoli alussa
 As a click on the page: a switch changes over, a push button is pressed for a moment	Kuten napsautus sivulla: kytkin vaihtaa tilaa, painiketta painetaan hetken
 As defined by the check	Tarkistuksen määrittämä
 As set all year	Kuten asetettu koko vuoden
@@ -480,6 +482,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Napsauta koneen tai rakennuksen kulmia, lopeta kaksoisnapsauttamalla
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Napsauta tontin rajan kulmia · napsauta ensimmäistä, kaksoisnapsauta tai Enter: sulje · Askelpalautin: takaisin · Esc: lopeta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Napsauta väliseinien päitä; jokainen napsautus aloittaa seuraavan, seinän lähellä olevat päät tarttuvat siihen. Esc, Enter tai kaksoisnapsautus päättää ketjun, toinen Esc työkalun.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Napsauta pisteet, joiden kautta käyrä kulkee · kaksoisnapsautus, {} tai oikea napsautus päättää splinin · Esc lopettaa
 Click to add a node of the route network	Lisää reittiverkon solmu napsauttamalla
 Click to add to the selected text.	Napsauta lisätäksesi valittuun tekstiin.
 Click to insert · Esc cancel	Napsauta lisätäksesi · Esc peruuttaa
@@ -519,6 +522,8 @@ Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
+Closed arrow	Suljettu nuoli
+Closed curve	Suljettu käyrä
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
@@ -1025,6 +1030,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Tiedosto
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
+Filled arrow	Täytetty nuoli
 Filter connections…	Suodata yhteyksiä…
 Filter…	Suodatin…
 Find	Etsi
@@ -1694,6 +1700,7 @@ Next wire	Seuraava johto
 No PLC cards in the project.	Projektissa ei ole PLC-kortteja.
 No PLC inputs / outputs placed.	PLC-tuloja / -lähtöjä ei ole sijoitettu.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Ei tarvikkeita: läpiviennit, liittimet, suojavaippapuristimet … menevät osaluetteloon ja tarkistetaan kaapelia vasten.
+No arrow	Ei nuolta
 No blind	Ei kaihdinta
 No blinds	Ei kaihtimia
 No bus systems.	Ei väyläjärjestelmiä.
@@ -1835,6 +1842,7 @@ Only when filled	Vain kun täytetty
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
+Open arrow	Avoin nuoli
 Open as project	Avaa projektina
 Open cable ducts	Avaa johtokanavat
 Open demo project	Avaa esittelyprojekti
@@ -2410,6 +2418,7 @@ Run the simulation first	Käynnistä ensin simulaatio
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Käynnistä simulaatio, niin voit käyttää sivun painikkeita ja kytkimiä ja nähdä, mitkä johdot ovat jännitteisiä.
 Run the simulation to record its timing diagram.	Käynnistä simulaatio tallentaaksesi sen ajoituskaavion.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Käynnistä simulaatio seurataksesi PLC:n tuloja, lähtöjä ja muuttujia ja asettaaksesi niitä käsin.
+Runs through {} points	Kulkee {} pisteen kautta
 SVG drawing	SVG-piirustus
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1:n turvatoiminnot: jokainen osajärjestelmä (tulo, logiikka, lähtö) kanavan laitteineen, luokkineen, diagnostiikan kattavuuksineen ja vuotuisine kytkentäkertoineen. Laitteet lasketaan niiden osien PL / PFHd-, MTTFd- tai B10d-arvoilla.
 Save a selection under this name with another variant to add one.	Lisää muunnelma tallentamalla valinta tällä nimellä toisena muunnelmana.
@@ -2672,6 +2681,7 @@ Smallest	Pienin
 Smallest cross-section of control circuits	Ohjauspiirien pienin poikkipinta-ala
 Smallest cross-section of power circuits	Tehopiirien pienin poikkipinta-ala
 Smallest room	Pienin tila
+Smooth curve through the clicked points	Pehmeä käyrä napsautettujen pisteiden kautta
 Socket outlets, data and antenna outlets	Pistorasiat, data- ja antennirasiat
 Solid	Yhtenäinen
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Projektipalvelin ei ottanut kaikkia muutoksiasi. Versiosi säilyy Projektipalvelin-ruudussa myös hylkäämisen jälkeen.
@@ -2690,6 +2700,7 @@ Spare terminals	Varariviliittimet
 Special text	Erikoisteksti
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Erikoisteksti: projektin ja sivun ominaisuudet, kuten {page} tai {prop:Name}, täytetään, kun sivu piirretään
 Speed: {} %	Pyörimisnopeus: {} %
+Spline	Splini
 Split down	Jaa alas
 Split project	Jaettu projekti
 Split right	Jaa oikealle

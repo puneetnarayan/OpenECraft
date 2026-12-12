@@ -1,9 +1,9 @@
 use openecraft_core::ops::{self, ClipExt};
 use openecraft_ui::icons::{self, Icon};
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::Tool;
-use openecraft_core::graphics::{self, DefaultLayers, LineType};
+use openecraft_core::graphics::{self, DefaultLayers};
 use crate::io::Loaded;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{junctions, pin_designation};
@@ -161,6 +161,7 @@ impl App {
             return true;
         }
         let names = graphics::layer_names(&self.session.prj);
+        let line_types = self.session.prj.line_types.clone();
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
         let ctx = ui.ctx().clone();
@@ -184,9 +185,9 @@ impl App {
                     }
                 });
                 ui.end_row();
-                ui.label(tr("Dashed"));
-                ui.checkbox(&mut s.dashed, "");
-                ui.end_row();
+                line_type_rows(ui, s, &line_types);
+                spline_closed_row(ui, s);
+                arrow_rows(ui, s);
                 if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
@@ -204,7 +205,7 @@ impl App {
             });
             color_field(ui, &mut s.color);
             if matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
-                ui.weak(tr_fmt!("{} corner points", s.pts.len()));
+                ui.weak(if s.spline { tr_fmt!("Runs through {} points", s.pts.len()) } else { tr_fmt!("{} corner points", s.pts.len()) });
             }
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
@@ -838,6 +839,9 @@ impl App {
         let mut refused: Option<&'static str> = None;
         let mut remove: Option<String> = None;
         let mut moved: Option<(usize, bool)> = None;
+        let table = self.session.prj.line_types.clone();
+        let type_names = graphics::line_type_names(&table);
+        let mut type_edit = (None, Vec::new());
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             egui::Grid::new("layers").num_columns(6).striped(true).show(ui, |ui| {
                 ui.label("");
@@ -909,16 +913,16 @@ impl App {
                     ui.end_row();
                     ui.label("");
                     ui.horizontal_wrapped(|ui| {
-                        let type_name = |t: LineType| match t {
-                            LineType::Solid => tr_const!("Solid"),
-                            LineType::Dashed => tr_const!("Dashed"),
-                            LineType::DashDot => tr_const!("Dash-dot"),
-                        };
-                        egui::ComboBox::from_id_salt(("layer_line_type", i)).selected_text(tr(type_name(l.line_type))).width(80.0).show_ui(ui, |ui| {
-                            for t in LineType::ALL {
-                                ui.selectable_value(&mut l.line_type, t, tr(type_name(t)));
+                        let key = l.line_type_key().to_string();
+                        let mut chosen = key.clone();
+                        egui::ComboBox::from_id_salt(("layer_line_type", i)).selected_text(line_type_title(&key)).width(80.0).show_ui(ui, |ui| {
+                            for name in &type_names {
+                                ui.selectable_value(&mut chosen, name.clone(), line_type_title(name));
                             }
                         }).response.on_hover_text(tr("Line type of the shapes and dimensions that are not dashed themselves"));
+                        if chosen != key {
+                            l.set_line_type(&chosen, &table);
+                        }
                         ui.add(egui::DragValue::new(&mut l.weight).range(0.0..=2.0).clamp_existing_to_range(false).speed(0.05).suffix(" mm")).on_hover_text(tr("Line weight of the shapes without their own; 0 = the normal one"));
                         ui.add(egui::DragValue::new(&mut l.text_size).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm")).on_hover_text(tr("Height of the texts of the layer; 0 = the height of the text"));
                         ui.toggle_value(&mut l.text_bold, tr("Bold"));
@@ -929,6 +933,8 @@ impl App {
                     ui.end_row();
                 }
             });
+            ui.separator();
+            type_edit = line_type_table(ui, &table);
         });
         ui.separator();
         let defaults = default_layers(ui, &self.session.prj.default_layers, &names);
@@ -938,6 +944,7 @@ impl App {
         if !same(&rows, &shown) {
             steps.push(Step::OpenLayers(rows));
         }
+        steps.extend(type_edit.0);
         steps.extend(defaults);
         steps.extend(clicks);
         self.drawing_steps(&ctx, steps);
@@ -955,6 +962,7 @@ impl App {
                 _ => {}
             }
         }
+        let _ = type_edit.1.into_iter().try_for_each(|(name, args)| self.named_step(&ctx, name, args).map(|_| ()));
         // Selected items on hidden or locked layers are deselected.
         let page = &self.session.prj.pages[self.session.page];
         let prj = &self.session.prj;
@@ -1289,6 +1297,135 @@ fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<
         .enumerate()
         .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
         .collect()
+}
+
+/// The row that closes a spline (a polygon) or opens it (a polyline); a closed curve
+/// needs three points.
+fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::is_spline(s) {
+        return;
+    }
+    ui.label(tr("Closed curve"));
+    let mut closed = s.kind == ShapeKind::Polygon;
+    if ui.add_enabled(closed || s.pts.len() > 2, egui::Checkbox::without_text(&mut closed)).changed() {
+        s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
+    }
+    ui.end_row();
+}
+
+/// The line-type table of the project: the edit of its rows as a step, and the commands of
+/// its buttons (a new line type, one removed).
+fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Option<Step>, Vec<(&'static str, serde_json::Value)>) {
+    let mut out = Vec::new();
+    let mut rows = table.to_vec();
+    ui.horizontal(|ui| {
+        ui.label(RichText::new(tr("Line types")).strong());
+        if icons::text_button(ui, Icon::Plus, tr("Line type")).on_hover_text(tr("Adds a line type to the line-type table of the project")).clicked() {
+            let names = graphics::line_type_names(table);
+            let name = (1..).map(|n| tr_fmt!("Line type {}", n)).find(|n| !names.contains(n)).unwrap_or_default();
+            out.push(("set_line_type", serde_json::json!({ "name": name, "pattern": "3 -1.5" })));
+        }
+    });
+    if rows.is_empty() {
+        ui.weak(tr("Solid, dashed, dash-dot, dotted and dash-dot-dot are built in"));
+        return (None, out);
+    }
+    egui::Grid::new("line_types").num_columns(6).striped(true).show(ui, |ui| {
+        for h in [tr("Name"), tr("Pattern"), tr("Pattern length"), tr("Colour index"), tr("Projection"), ""] {
+            ui.label(RichText::new(h).strong());
+        }
+        ui.end_row();
+        for (i, t) in rows.iter_mut().enumerate() {
+            ui.label(&t.name);
+            // The pattern is edited as text and taken while it reads as numbers.
+            let buffer = ui.make_persistent_id(("line_type_pattern", i));
+            let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
+            let parsed = graphics::parse_pattern(&text);
+            let mut edit = egui::TextEdit::singleline(&mut text).desired_width(110.0);
+            if parsed.is_none() {
+                edit = edit.text_color(ui.visuals().error_fg_color);
+            }
+            let r = ui.add(edit).on_hover_text(tr("One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot"));
+            if r.changed() {
+                if let Some(p) = graphics::parse_pattern(&text) {
+                    t.pattern = p;
+                }
+            }
+            if r.has_focus() {
+                ui.data_mut(|d| d.insert_temp(buffer, text));
+            } else {
+                ui.data_mut(|d| d.remove::<String>(buffer));
+            }
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut t.length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
+                if t.length == 0.0 {
+                    ui.weak(tr_fmt!("{} mm", t.own_length()));
+                }
+            });
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut t.color_index).range(0..=255).clamp_existing_to_range(false)).on_hover_text(tr("AutoCAD colour index of the lines without a colour of their own; 0 = none"));
+                if t.color_index > 0 {
+                    let [r, g, b] = graphics::aci_rgb(t.color_index);
+                    let (rect, _) = ui.allocate_exact_size(egui::vec2(12.0, 12.0), egui::Sense::hover());
+                    ui.painter().rect_filled(rect, 2.0, egui::Color32::from_rgb(r, g, b));
+                }
+            });
+            egui::ComboBox::from_id_salt(("line_type_projection", i)).selected_text(projection_title(t.projection)).show_ui(ui, |ui| {
+                for p in graphics::Projection::ALL {
+                    ui.selectable_value(&mut t.projection, p, projection_title(p));
+                }
+            });
+            if icons::button(ui, Icon::Delete, tr("Delete the line type; its shapes and layers keep the look older versions draw")).clicked() {
+                out.push(("remove_line_type", serde_json::json!({ "name": t.name })));
+            }
+            ui.end_row();
+        }
+    });
+    let edited = !same(&rows.as_slice(), &table);
+    (edited.then_some(Step::OpenLineTypes(rows)), out)
+}
+
+/// The line type of a shape (or the one of its layer) and the length of its pattern.
+fn line_type_rows(ui: &mut egui::Ui, s: &mut Shape, table: &[graphics::LineTypeDef]) {
+    ui.label(tr("Line type"));
+    let key = graphics::shape_line_type_key(s).to_string();
+    let title = |name: &str| if name.is_empty() { tr("From the layer").to_string() } else { line_type_title(name) };
+    let mut chosen = key.clone();
+    egui::ComboBox::from_id_salt("sline_type").selected_text(title(&key)).show_ui(ui, |ui| {
+        for name in std::iter::once(String::new()).chain(graphics::line_type_names(table)) {
+            let label = title(&name);
+            ui.selectable_value(&mut chosen, name, label);
+        }
+    });
+    if chosen != key {
+        graphics::set_shape_line_type(s, &chosen, table);
+    }
+    ui.end_row();
+    ui.label(tr("Pattern length"));
+    ui.horizontal(|ui| {
+        ui.add(egui::DragValue::new(&mut s.pattern_length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
+        if s.pattern_length == 0.0 {
+            ui.weak(tr("of the line type"));
+        }
+    });
+    ui.end_row();
+}
+
+/// The arrow heads at the start and the end of a line, an arc, a polyline or an open
+/// spline.
+fn arrow_rows(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::takes_arrows(s) {
+        return;
+    }
+    for (label, salt, end) in [(tr("Arrow at the start"), "sarrow_start", &mut s.start_arrow), (tr("Arrow at the end"), "sarrow_end", &mut s.end_arrow)] {
+        ui.label(label);
+        egui::ComboBox::from_id_salt(salt).selected_text(arrow_title(*end)).show_ui(ui, |ui| {
+            for e in LineEnd::KNOWN {
+                ui.selectable_value(end, e, arrow_title(e));
+            }
+        });
+        ui.end_row();
+    }
 }
 
 #[cfg(test)]

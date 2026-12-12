@@ -246,3 +246,25 @@ fn turned_frames_change_their_size_in_grid_steps() {
     drag_on_grid(&mut prj, 0, &g, p(30.9, 17.1), 4.0).unwrap();
     assert_eq!(shape_of(&prj, r).b, p(32.0, 16.0));
 }
+
+#[test]
+fn a_spline_has_a_grip_at_every_point_it_runs_through() {
+    let mut prj = Project::default();
+    let id = shape(&mut prj, ShapeKind::Polyline, p(0.0, 0.0), p(0.0, 0.0));
+    let s = prj.pages[0].shapes.last_mut().unwrap();
+    (s.pts, s.spline) = (vec![p(0.0, 0.0), p(10.0, 5.0), p(20.0, 0.0)], true);
+    let at: Vec<P> = grips(&prj, 0, id).into_iter().map(|(_, q)| q).collect();
+    assert_eq!(at, vec![p(0.0, 0.0), p(10.0, 5.0), p(20.0, 0.0)]);
+    pull(&mut prj, id, Grip::Point(1), p(10.0, -5.0)).unwrap();
+    assert_eq!(shape_of(&prj, id).pts[1], p(10.0, -5.0));
+    assert!(shape_of(&prj, id).spline, "still a spline");
+    let (curve, _) = crate::graphics::outline(shape_of(&prj, id));
+    assert!(curve.iter().any(|q| close(*q, p(10.0, -5.0))), "the curve follows the grip");
+}
+
+#[test]
+fn a_shape_of_a_later_version_has_no_grips() {
+    let mut prj = Project::default();
+    let id = shape(&mut prj, ShapeKind::named("Hatch"), p(0.0, 0.0), p(10.0, 0.0));
+    assert!(grips(&prj, 0, id).is_empty());
+}

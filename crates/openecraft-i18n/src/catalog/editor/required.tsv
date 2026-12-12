@@ -222,6 +222,7 @@ Additional power loss	Zusätzliche Verlustleistung	Puissance dissipée suppléme
 Address scheme	Adressschema	Schéma d'adressage	Esquema de direcciones
 Addresses and sign-in of the servers are set in their panes:	Adressen und Anmeldung der Server werden in ihren Fenstern eingestellt:	Les adresses et la connexion des serveurs se règlent dans leurs panneaux :	Las direcciones y el inicio de sesión de los servidores se ajustan en sus paneles:
 Adds / replaces all parts of the local database on the server	Fügt alle Artikel der lokalen Datenbank auf dem Server hinzu / ersetzt sie	Ajoute / remplace tous les articles de la base locale sur le serveur	Añade / reemplaza en el servidor todos los artículos de la base de datos local
+Adds a line type to the line-type table of the project	Fügt der Linientyptabelle des Projekts einen Linientyp hinzu	Ajoute un type de trait à la table des types de trait du projet	Añade un tipo de línea a la tabla de tipos de línea del proyecto
 Adds a point one metre beyond the exit: the new exit	Fügt einen Punkt einen Meter hinter dem Ausgang hinzu: den neuen Ausgang	Ajoute un point un mètre au-delà de la sortie : la nouvelle sortie	Añade un punto un metro más allá de la salida: la nueva salida
 Adds a task area on its top, as large as it; it moves with it	Legt einen Bereich der Sehaufgabe auf seine Oberseite, so groß wie es; er wandert mit	Ajoute une zone de travail sur son dessus, de la même taille ; elle se déplace avec lui	Añade un área de tarea sobre su parte superior, del mismo tamaño; se mueve con él
 Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use	Fügt dem in der Beleuchtungsansicht gewählten Raum einen Bereich der Sehaufgabe hinzu, auf dem gewählten Möbelstück: ein Rechteck, auf dem das Licht eigens berechnet wird und die Werte seiner Nutzung erreichen muss	Ajoute une zone de travail à la salle choisie dans la vue d'éclairage, sur le meuble choisi : un rectangle où la lumière est calculée à part et doit atteindre les valeurs de son usage	Añade un área de tarea a la sala elegida en la vista de iluminación, sobre el mueble elegido: un rectángulo donde la luz se calcula por separado y debe alcanzar los valores de su uso
@@ -299,6 +300,7 @@ An interruption point can have its own in its property Cross reference text	Ein 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Eine alte Zeichnung als Grafik auf einer neuen Schaltplanseite (Linien, Bögen, Texte, Blöcke)	Un ancien dessin comme graphique sur une nouvelle page de schéma (lignes, arcs, textes, blocs)	Un dibujo antiguo como gráfico en una nueva página de esquema (líneas, arcos, textos, bloques)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Ein offener Elektro-CAE-Editor im Sinne von EPLAN Electric P8.	Un éditeur CAO électrique ouvert dans l'esprit d'EPLAN Electric P8.	Un editor CAE eléctrico abierto al estilo de EPLAN Electric P8.
 Analysing the project	Das Projekt wird analysiert	Analyse du projet	Analizando el proyecto
+Anew at every corner	An jeder Ecke neu	À nouveau à chaque coin	De nuevo en cada esquina
 Another gesture for the same function	Eine weitere Geste für dieselbe Funktion	Un autre geste pour la même fonction	Otro gesto para la misma función
 Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them	Ein anderes Programm hat inzwischen Dateien des Projekts geändert ({}): sie blieben erhalten, Ihre Änderungen daran werden nicht geschrieben; öffnen Sie das Projekt erneut, um sie zu sehen	Un autre programme a entre-temps modifié des fichiers du projet ({}) : ils ont été conservés et vos modifications à leur sujet ne sont pas écrites ; rouvrez le projet pour les voir	Otro programa cambió entretanto archivos del proyecto ({}): se conservaron y sus cambios en ellos no se escriben; abra el proyecto de nuevo para verlos
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Weitere Variante eines vorhandenen Makros mit diesem Namen (z. B. B), beim Einfügen wählbar	Autre variante d'une macro existante de ce nom (p. ex. B), choisie à l'insertion	Otra variante de una macro existente con este nombre (p. ej. B), elegida al insertar
@@ -326,6 +328,8 @@ Arms	Arme	Bras	Brazos
 Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
+Arrow at the end	Pfeil am Ende	Flèche à la fin	Flecha al final
+Arrow at the start	Pfeil am Anfang	Flèche au début	Flecha al inicio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
@@ -370,6 +374,7 @@ Author	Autor	Auteur	Autor
 Auto-connect	Autoverbinden	Connexion auto	Autoconexión
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autoverbinden hat keinen freien Anschlusspunkt gegenüber seinen Armen gefunden: die fehlenden Verbindungslinien dorthin zeichnen oder es in einer Linie mit freien Anschlusspunkten setzen	La connexion auto n'a trouvé aucun point de connexion libre face à ses bras : tracez les fils manquants jusqu'à lui, ou placez-le dans l'alignement de points de connexion libres	La autoconexión no encontró ningún punto de conexión libre frente a sus brazos: dibuje los cables que faltan hasta él, o colóquelo alineado con puntos de conexión libres
 Auto-connect selection	Auswahl autoverbinden	Connecter automatiquement la sélection	Autoconectar la selección
+AutoCAD colour index of the lines without a colour of their own; 0 = none	AutoCAD-Farbindex der Linien ohne eigene Farbe; 0 = keiner	Indice de couleur AutoCAD des traits sans couleur propre ; 0 = aucun	Índice de color de AutoCAD de las líneas sin color propio; 0 = ninguno
 Autodesk Vault	Autodesk Vault	Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatisch (aus der Potenzialdefinition)	Automatique (selon la définition du potentiel)	Automático (de la definición del potencial)
 Automatic ({})	Automatisch ({})	Automatique ({})	Automática ({})
@@ -621,6 +626,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the corners of the walls; click the first corner again, double-click or press Enter to close the room. Backspace removes the last corner, Esc cancels.	Ecken der Wände anklicken; die erste Ecke erneut anklicken, doppelklicken oder Eingabe drücken, um den Raum zu schließen. Rücktaste entfernt die letzte Ecke, Esc bricht ab.	Cliquez sur les coins des murs ; cliquez de nouveau sur le premier coin, double-cliquez ou appuyez sur Entrée pour fermer la salle. Retour arrière supprime le dernier coin, Échap annule.	Haga clic en las esquinas de las paredes; vuelva a hacer clic en la primera esquina, haga doble clic o pulse Intro para cerrar la sala. Retroceso elimina la última esquina, Esc cancela.
 Click the ends of the inner walls in the floor plan	Im Grundriss die Enden der Innenwände anklicken	Cliquez sur les extrémités des murs intérieurs dans le plan	Haga clic en los extremos de las paredes interiores en el plano
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Die Enden der Innenwände anklicken; jeder Klick beginnt die nächste, Enden nahe einer Wand rasten auf ihr ein. Esc, Enter oder Doppelklick beenden die Kette, Esc noch einmal das Werkzeug.	Cliquez sur les extrémités des murs intérieurs ; chaque clic commence le suivant, les extrémités proches d'un mur s'y accrochent. Échap, Entrée ou un double-clic terminent la chaîne, Échap encore une fois l'outil.	Haga clic en los extremos de las paredes interiores; cada clic empieza la siguiente, los extremos cerca de una pared se ajustan a ella. Esc, Intro o un doble clic terminan la cadena, Esc de nuevo la herramienta.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Punkte klicken, durch die die Kurve läuft · Doppelklick, {} oder Rechtsklick schließt den Spline ab · Esc beendet	Cliquer les points par lesquels passe la courbe · double-clic, {} ou clic droit achève la spline · Échap pour terminer	Haga clic en los puntos por los que pasa la curva · doble clic, {} o clic derecho completa la spline · Esc para terminar
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Die beiden zu bemaßenden Punkte klicken, dann die Lage der Maßlinie · Esc oder Rechtsklick beendet	Cliquer les deux points à coter, puis la position de la ligne de cote · Échap ou clic droit pour terminer	Haga clic en los dos puntos a acotar y luego en la posición de la línea de cota · Esc o clic derecho para terminar
 Click to add a node of the route network	Klicken, um einen Knoten des Trassennetzes hinzuzufügen	Cliquer pour ajouter un nœud au réseau de cheminement	Haga clic para añadir un nodo a la red de recorridos
 Click to add to the selected text.	Klicken Sie, um zum gewählten Text hinzuzufügen.	Cliquez pour ajouter au texte sélectionné.	Haz clic para añadir al texto seleccionado.
@@ -671,6 +677,8 @@ Close page tab	Seitenregisterkarte schließen	Fermer l'onglet de page	Cerrar la 
 Close project	Projekt schließen	Fermer le projet	Cerrar el proyecto
 Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Cerrar el proyecto compartido
 Closed / filled	Geschlossen / gefüllt	Fermé / rempli	Cerrado / relleno
+Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
+Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
 Closed {} on the project server	{} auf dem Projektserver geschlossen	{} fermé sur le serveur de projets	{} cerrado en el servidor de proyectos
 Closes OpenECraft, installs the downloaded update and starts it again	Schließt OpenECraft, installiert das heruntergeladene Update und startet es neu	Ferme OpenECraft, installe la mise à jour téléchargée et le redémarre	Cierra OpenECraft, instala la actualización descargada y lo vuelve a iniciar
 Closes the project, asking to save unsaved changes, and shows the start page	Schließt das Projekt, fragt bei ungespeicherten Änderungen nach dem Speichern und zeigt die Startseite	Ferme le projet, propose d'enregistrer les modifications non enregistrées et affiche la page d'accueil	Cierra el proyecto, pregunta si guardar los cambios sin guardar y muestra la página de inicio
@@ -684,6 +692,7 @@ Collect texts from the project	Texte aus dem Projekt sammeln	Collecter les texte
 Collision classes	Kollisionsklassen	Classes de collision	Clases de colisión
 Colour / cross-section	Farbe / Querschnitt	Couleur / section	Color / sección
 Colour codes	Farbcodes	Codes de couleur	Códigos de color
+Colour index	Farbindex	Indice de couleur	Índice de color
 Colour codes of the project	Farbcodes des Projekts	Codes de couleur du projet	Códigos de color del proyecto
 Colour of the items without their own	Farbe der Objekte ohne eigene Farbe	Couleur des éléments sans couleur propre	Color de los elementos sin color propio
 Colour the cable ducts by their fill level	Kabelkanäle nach Füllgrad einfärben	Colorer les goulottes selon leur taux de remplissage	Colorear las canaletas según su grado de llenado
@@ -758,6 +767,7 @@ Contacts with connection points	Kontakte mit Anschlusspunkten	Contacts avec poin
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhalt einer inaktiven Option ist ausgeblendet: Er wird nicht gezeichnet, ausgewertet, berichtet oder exportiert.	Le contenu d'une option inactive est masqué : il n'est ni dessiné, ni évalué, ni listé dans les rapports, ni exporté.	El contenido de una opción inactiva está oculto: no se dibuja, evalúa, informa ni exporta.
 Context	Kontext	Contexte	Contexto
 Continue on following pages	Auf Folgeseiten fortsetzen	Continuer sur les pages suivantes	Continuar en las páginas siguientes
+Continuous	Durchlaufend	En continu	Seguido
 Control point {} added to {}: routing again…	Stützpunkt {} zu {} hinzugefügt: wird neu verlegt…	Point de passage {} ajouté à {} : nouveau routage…	Punto de paso {} añadido a {}: tendiendo de nuevo…
 Control point {} of {} moved: routing again…	Stützpunkt {} von {} verschoben: wird neu verlegt…	Point de passage {} de {} déplacé : nouveau routage…	Punto de paso {} de {} movido: tendiendo de nuevo…
 Control points: {}	Stützpunkte: {}	Points de passage : {}	Puntos de paso: {}
@@ -857,6 +867,7 @@ DXF import failed: {}	DXF-Import fehlgeschlagen: {}	Échec de l'import DXF : {}	
 DXF imported as page {}: {} drawing elements, {} texts	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte	DXF importé comme page {} : {} éléments de dessin, {} textes	DXF importado como página {}: {} elementos de dibujo, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte (nicht importiert: {})	DXF importé comme page {} : {} éléments de dessin, {} textes (non importé : {})	DXF importado como página {}: {} elementos de dibujo, {} textos (no importado: {})
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
+Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
 Date format	Datumsformat	Format de date	Formato de fecha
 Day	Tag	Jour	Día
@@ -919,6 +930,7 @@ Delete template	Vorlage löschen	Supprimer le modèle	Borrar plantilla
 Delete the group	Gruppe löschen	Supprimer le groupe	Eliminar el grupo
 Delete the group {}?	Gruppe {} löschen?	Supprimer le groupe {} ?	¿Eliminar el grupo {}?
 Delete the layer; its items move to the default layer	Ebene löschen; ihre Objekte kommen auf die Standardebene	Supprimer le calque ; ses éléments passent sur le calque par défaut	Eliminar la capa; sus elementos pasan a la capa predeterminada
+Delete the line type; its shapes and layers keep the look older versions draw	Linientyp löschen; seine Formen und Ebenen behalten das Aussehen, das ältere Versionen zeichnen	Supprimer le type de trait ; ses formes et calques gardent l'aspect que dessinent les versions antérieures	Eliminar el tipo de línea; sus formas y capas conservan el aspecto que dibujan las versiones anteriores
 Delete the property and all its values	Eigenschaft mit allen Werten löschen	Supprimer la propriété et toutes ses valeurs	Eliminar la propiedad y todos sus valores
 Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de travail {} ?	¿Eliminar el espacio de trabajo {}?
 Delete this workspace	Diesen Arbeitsbereich löschen	Supprimer cet espace de travail	Eliminar este espacio de trabajo
@@ -1040,6 +1052,7 @@ Door: {} devices, {} cutouts	Tür: {} Betriebsmittel, {} Ausschnitte	Porte : {} 
 Doors closed	Türen geschlossen	Portes fermées	Puertas cerradas
 Doors without an emergency luminaire within {} m: {}	Türen ohne Notleuchte innerhalb von {} m: {}	Portes sans bloc de secours à moins de {} m : {}	Puertas sin luminaria de emergencia a menos de {} m: {}
 Dot	Punkt	Point	Punto
+Dotted	Punktiert	Pointé	Punteado
 Double door	Zweiflügelig	Porte double	Puerta doble
 Double-click	Doppelklick	Double-clic	Doble clic
 Double-click on a device, a cable or a wire	Doppelklick auf ein Betriebsmittel, ein Kabel oder eine Leitung	Double-clic sur un appareil, un câble ou un fil	Doble clic en un dispositivo, un cable o un hilo
@@ -1268,6 +1281,7 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Dateien anderer Systeme (CSV,
 File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
 Filled	Gefüllt	Rempli	Relleno
+Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -1364,6 +1378,7 @@ From row to row; 0: free of shade in winter	Von Reihe zu Reihe; 0: im Winter ver
 From the 3D routing	Aus der 3D-Verlegung	Du tracé 3D	Del trazado 3D
 From the arrow	Nach dem Pfeil	Selon la flèche	Según la flecha
 From the function definition	Aus der Funktionsdefinition	De la définition de fonction	De la definición de función
+From the layer	Von der Ebene	Du calque	De la capa
 From the left end	Vom linken Ende	Depuis l'extrémité gauche	Desde el extremo izquierdo
 From the light the surfaces of the room reflect to the eyes	Aus dem Licht, das die Flächen des Raums zu den Augen reflektieren	D'après la lumière que les surfaces de la salle réfléchissent vers les yeux	A partir de la luz que las superficies de la sala reflejan hacia los ojos
 From the lowest level up to the next one; move it to its place in the building's floor plan	Von der untersten Ebene hinauf zur nächsten; an ihren Platz im Grundriss des Gebäudes verschieben	Du niveau le plus bas au suivant ; déplacez-le à sa place dans le plan du bâtiment	Desde el nivel más bajo hasta el siguiente; muévala a su lugar en la planta del edificio
@@ -1776,7 +1791,9 @@ Like two fingers	Wie zwei Finger	Comme deux doigts	Como dos dedos
 Limits in effect	Geltende Grenzwerte	Limites en vigueur	Límites vigentes
 Line spacing	Zeilenabstand	Interligne	Interlineado
 Line to PE at the supply point; 0 = from the highest short-circuit current	Außenleiter gegen PE am Einspeisepunkt; 0 = aus dem größten Kurzschlussstrom	Phase-PE au point d'alimentation ; 0 = à partir du courant de court-circuit maximal	Fase-PE en el punto de alimentación; 0 = a partir de la corriente de cortocircuito máxima
+Line type	Linientyp	Type de trait	Tipo de línea
 Line type of the shapes and dimensions that are not dashed themselves	Linienart der Formen und Bemaßungen, die nicht selbst gestrichelt sind	Type de trait des formes et des cotes qui ne sont pas elles-mêmes en pointillés	Tipo de línea de las formas y cotas que no son discontinuas por sí mismas
+Line type {}	Linientyp {}	Type de trait {}	Tipo de línea {}
 Line up on the rail	Auf der Schiene aufreihen	Aligner sur le rail	Alinear en el carril
 Line weight of the shapes without their own; 0 = the normal one	Linienstärke der Formen ohne eigene; 0 = die normale	Épaisseur de trait des formes sans épaisseur propre ; 0 = la normale	Grosor de línea de las formas sin el suyo; 0 = el normal
 Line width	Linienstärke	Épaisseur de ligne	Grosor de línea
@@ -2068,6 +2085,7 @@ Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Kein Zubehör: Verschraubungen, Steckverbinder, Schirmklemmen … gehen in die Stückliste ein und werden gegen das Kabel geprüft.	Aucun accessoire : presse-étoupes, connecteurs, colliers de blindage … entrent dans la nomenclature et sont vérifiés par rapport au câble.	Sin accesorios: prensaestopas, conectores, abrazaderas de pantalla … entran en la lista de materiales y se comprueban frente al cable.
+No arrow	Kein Pfeil	Pas de flèche	Sin flecha
 No blind	Ohne Sonnenschutz	Sans store	Sin persiana
 No blinds	Kein Sonnenschutz	Aucun store	Sin persianas
 No building yet: create one with New building, then put rooms on its levels.	Noch kein Gebäude: mit Neues Gebäude anlegen, dann Räume auf seine Ebenen stellen.	Aucun bâtiment : créez-en un avec Nouveau bâtiment, puis placez des pièces sur ses niveaux.	Aún no hay edificios: cree uno con Nuevo edificio y coloque salas en sus niveles.
@@ -2226,6 +2244,7 @@ One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fi
 One leaf	Ein Flügel	Un vantail	Una hoja
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
 One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
+One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Ein Muster in mm: über 0 ein Strich, unter 0 eine Lücke, 0 ein Punkt	Un motif en mm : au-dessus de 0 un trait, en dessous de 0 un espace, 0 un point	Un patrón en mm: por encima de 0 un trazo, por debajo de 0 un hueco, 0 un punto
 One row per label	Eine Zeile je Schild	Une ligne par repère	Una fila por etiqueta
 Only a join has separators	Nur ein join hat Trenntexte	Seul un join a des séparateurs	Solo un join tiene separadores
 Only a project folder (.oecproj) has a project ID	Nur ein Projektordner (.oecproj) hat eine Projekt-ID	Seul un dossier de projet (.oecproj) a un ID de projet	Solo una carpeta de proyecto (.oecproj) tiene un ID de proyecto
@@ -2241,6 +2260,7 @@ Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir 
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
+Open arrow	Offener Pfeil	Flèche ouverte	Flecha abierta
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
 Open demo project	Demoprojekt öffnen	Ouvrir le projet de démonstration	Abrir proyecto de demostración
@@ -2448,6 +2468,7 @@ Path for cables, tubes or wires over the plate: click the corners, double-click 
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
 Pattern	Muster	Motif	Patrón
+Pattern length	Musterlänge	Longueur du motif	Longitud del patrón
 Pattern…	Muster…	Motif…	Patrón…
 Pause	Pause	Pause	Pausa
 Peak power	Spitzenleistung	Puissance crête	Potencia pico
@@ -2613,6 +2634,7 @@ Project server: {} / Project: {} – reconnecting	Projektserver: {} / Projekt: {
 Project server: {} / Project: {} – sign-in required	Projektserver: {} / Projekt: {} – Anmeldung erforderlich	Serveur de projets : {} / Projet : {} – connexion requise	Servidor de proyectos: {} / Proyecto: {} – inicio de sesión necesario
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projekttexte (Funktionstexte, Seitenbeschreibungen, freie Texte, Beschreibungen) werden in der Quellsprache geschrieben; das Wörterbuch übersetzt sie zeilenweise. Auswertungen und Schriftfelder folgen der Ausgabesprache.	Les textes du projet (textes de fonction, descriptions de pages, textes libres, descriptions) sont écrits dans la langue source ; le dictionnaire les traduit ligne par ligne. Les rapports et cartouches suivent la langue de sortie.	Los textos del proyecto (textos de función, descripciones de páginas, textos libres, descripciones) se escriben en el idioma de origen; el diccionario los traduce línea por línea. Los informes y cajetines siguen el idioma de salida.
 Project: {}	Projekt: {}	Projet : {}	Proyecto: {}
+Projection	Projektion	Projection	Proyección
 Projects from a first circuit to a whole plant, each showing more of the features	Projekte vom ersten Stromkreis bis zur ganzen Anlage, jedes zeigt mehr der Funktionen	Des projets du premier circuit à une installation complète, chacun montrant davantage de fonctions	Proyectos desde un primer circuito hasta una instalación completa, cada uno muestra más funciones
 Projects on the project server {}	Projekte auf dem Projektserver {}	Projets sur le serveur de projets {}	Proyectos en el servidor de proyectos {}
 Projects on the server	Projekte auf dem Server	Projets sur le serveur	Proyectos en el servidor
@@ -2917,6 +2939,7 @@ Run the simulation first	Zuerst die Simulation starten	Lancez d'abord la simulat
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Starten Sie die Simulation, um die Taster und Schalter auf der Seite zu betätigen und zu sehen, welche Leitungen Spannung führen.	Lancez la simulation pour actionner les boutons-poussoirs et les interrupteurs sur la page et voir quels fils sont sous tension.	Inicie la simulación para accionar los pulsadores e interruptores en la página y ver qué hilos tienen tensión.
 Run the simulation to record its timing diagram.	Die Simulation starten, um ihr Zeitdiagramm aufzuzeichnen.	Lancez la simulation pour enregistrer son chronogramme.	Inicie la simulación para registrar su cronograma.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Simulation ausführen, um die Ein- und Ausgänge und Variablen der SPS zu beobachten und von Hand zu setzen.	Lancez la simulation pour observer les entrées, sorties et variables de l'automate et les régler à la main.	Ejecute la simulación para observar las entradas, salidas y variables del PLC y fijarlas a mano.
+Runs through {} points	Läuft durch {} Punkte	Passe par {} points	Pasa por {} puntos
 SVG drawing	SVG-Zeichnung	Dessin SVG	Dibujo SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Sicherheitsfunktionen nach ISO 13849-1: jedes Teilsystem (Eingang, Logik, Ausgang) mit den Betriebsmitteln eines Kanals, seiner Kategorie, dem Diagnosedeckungsgrad und den Schaltspielen pro Jahr. Betriebsmittel zählen mit PL / PFHd, MTTFd oder B10d ihrer Artikel.	Fonctions de sécurité de l'ISO 13849-1 : chaque sous-système (entrée, logique, sortie) avec les appareils d'un canal, sa catégorie, sa couverture de diagnostic et ses manœuvres par an. Les appareils comptent avec le PL / PFHd, le MTTFd ou le B10d de leurs articles.	Funciones de seguridad de ISO 13849-1: cada subsistema (entrada, lógica, salida) con los equipos de un canal, su categoría, cobertura de diagnóstico y maniobras por año. Los equipos cuentan con el PL / PFHd, MTTFd o B10d de sus artículos.
 Save a selection under this name with another variant to add one.	Eine Auswahl unter diesem Namen mit einer anderen Variante speichern, um eine hinzuzufügen.	Enregistrer une sélection sous ce nom avec une autre variante pour en ajouter une.	Guardar una selección con este nombre y otra variante para añadir una.
@@ -3220,6 +3243,7 @@ Smallest and largest value as min..max, either side may be left out; a quantity 
 Smallest cross-section of control circuits	Kleinster Querschnitt von Steuerstromkreisen	Section minimale des circuits de commande	Sección mínima de los circuitos de mando
 Smallest cross-section of power circuits	Kleinster Querschnitt von Hauptstromkreisen	Section minimale des circuits de puissance	Sección mínima de los circuitos de potencia
 Smallest room	Kleinster Raum	Plus petite pièce	Sala más pequeña
+Smooth curve through the clicked points	Glatte Kurve durch die angeklickten Punkte	Courbe lisse passant par les points cliqués	Curva suave que pasa por los puntos pulsados
 Snap to the centre of circles, arcs and ellipses	Fängt am Zentrum von Kreisen, Bögen und Ellipsen	S'accroche au centre des cercles, arcs et ellipses	Se ajusta al centro de círculos, arcos y elipses
 Snap to the ends of wires, lines and arcs and to connection points	Fängt an den Enden von Leitungen, Linien und Bögen und an Anschlusspunkten	S'accroche aux extrémités des fils, lignes et arcs et aux points de connexion	Se ajusta a los extremos de cables, líneas y arcos y a los puntos de conexión
 Snap to the middle of wires, lines and arcs	Fängt am Mittelpunkt von Leitungen, Linien und Bögen	S'accroche au milieu des fils, lignes et arcs	Se ajusta al punto medio de cables, líneas y arcos
@@ -3231,6 +3255,7 @@ Socket outlets, data and antenna outlets, switches, push buttons and room thermo
 Socket outlets, switches, lights and heating elements of a level and their circuits	Steckdosen, Schalter, Leuchten und Heizelemente einer Ebene und ihre Stromkreise	Prises, interrupteurs, luminaires et éléments chauffants d'un niveau et leurs circuits	Tomas de corriente, interruptores, luminarias y elementos calefactores de un nivel y sus circuitos
 Socket outlets, switches, lights and heating elements placed go into the schematic: on the installation page of this protective device, with a cable from the device before it	Platzierte Steckdosen, Schalter, Leuchten und Heizelemente kommen in den Schaltplan: auf die Installationsseite dieses Schutzorgans, mit einem Kabel vom Betriebsmittel davor	Les prises, interrupteurs, luminaires et éléments chauffants placés vont dans le schéma : sur la page d'installation de cet appareil de protection, avec un câble depuis l'appareil précédent	Las tomas de corriente, interruptores, luminarias y elementos calefactores colocados van al esquema: en la página de instalación de este dispositivo de protección, con un cable desde el dispositivo anterior
 Solid	Durchgezogen	Continu	Continuo
+Solid, dashed, dash-dot, dotted and dash-dot-dot are built in	Durchgezogen, gestrichelt, Strichpunkt, punktiert und Strich-Punkt-Punkt sind eingebaut	Continu, pointillé, trait mixte, pointé et trait double point sont intégrés	Continuo, discontinuo, trazo y punto, punteado y trazo y dos puntos vienen incluidos
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Einige Ihrer Änderungen wurden vom Projektserver nicht übernommen. Ihre Fassung bleibt im Bereich Projektserver erhalten, auch nach dem Verwerfen.	Certaines de vos modifications n'ont pas été reprises par le serveur de projets. Votre version reste dans le volet Serveur de projets, même après abandon.	Algunos de sus cambios no fueron aceptados por el servidor de proyectos. Su versión permanece en el panel Servidor de proyectos, también después de descartar.
 Some wires have no length: place their devices in the panel layout or set the field length.	Einige Leitungen haben keine Länge: Platzieren Sie ihre Betriebsmittel im Schaltschrank-Layout oder setzen Sie die Feldlänge.	Certains fils n'ont pas de longueur : placez leurs appareils dans l'implantation de l'armoire ou définissez la longueur sur site.	Algunos hilos no tienen longitud: coloca sus dispositivos en la distribución del armario o define la longitud en campo.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Jemand an einem Platz, der in eine Richtung blickt: Die Blendung der Leuchten wird dort bewertet und nicht mehr an angenommenen Sitzplätzen	Quelqu'un à un emplacement qui regarde dans une direction : l'éblouissement des luminaires y est évalué, et non plus à des places supposées	Alguien en una posición que mira en una dirección: el deslumbramiento de las luminarias se evalúa allí, y ya no en asientos supuestos
@@ -3247,6 +3272,7 @@ Spare terminals	Reserveklemmen	Bornes de réserve	Bornes de reserva
 Special text	Sondertext	Texte spécial	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Sondertext: Projekt- und Seiteneigenschaften wie {page} oder {prop:Name} werden beim Zeichnen der Seite eingesetzt	Texte spécial : les propriétés du projet et de la page telles que {page} ou {prop:Name} sont remplies au dessin de la page	Texto especial: las propiedades del proyecto y de la página como {page} o {prop:Name} se rellenan al dibujar la página
 Speed: {} %	Drehzahl: {} %	Vitesse : {} %	Velocidad: {} %
+Spline	Spline	Spline	Spline
 Split down	Unten teilen	Scinder en bas	Dividir hacia abajo
 Split project	Geteiltes Projekt	Projet fractionné	Proyecto dividido
 Split right	Rechts teilen	Scinder à droite	Dividir a la derecha
@@ -4097,6 +4123,7 @@ not in the library	nicht in der Bibliothek	absente de la bibliothèque	no está 
 not in the schematic	nicht im Schaltplan	absent du schéma	no está en el esquema
 not numbered	nicht nummeriert	non numéroté	sin numerar
 not translated into {}	nicht übersetzt in {}	non traduit en {}	sin traducir al {}
+of the line type	des Linientyps	du type de trait	del tipo de línea
 of {}	von {}	sur {}	de {}
 only here: taking over removes it	nur hier: Übernehmen entfernt es	seulement ici : la reprise le supprime	solo aquí: adoptar lo elimina
 only there: taking over adds it	nur dort: Übernehmen fügt es hinzu	seulement là-bas : la reprise l'ajoute	solo allí: adoptar lo añade

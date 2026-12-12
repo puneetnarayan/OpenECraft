@@ -249,6 +249,8 @@ Archive project…	Arquivar projeto…
 Arms	Braços
 Arrange	Organizar
 Array	Arranjo
+Arrow at the end	Seta no fim
+Arrow at the start	Seta no início
 As a click on the page: a switch changes over, a push button is pressed for a moment	Como um clique na página: uma chave comuta, um botão é pressionado por um instante
 As defined by the check	Conforme definido pela verificação
 As set all year	Como definido o ano todo
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Clique nos cantos de uma máquina ou edifício e clique duas vezes para concluir
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clique nos vértices do limite do terreno · clique no primeiro, clique duplo ou Enter: fechar · Backspace: voltar · Esc: parar
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Clique nas extremidades das paredes internas; cada clique inicia a próxima, extremidades perto de uma parede se encaixam nela. Esc, Enter ou um clique duplo terminam a cadeia, Esc de novo a ferramenta.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Clique nos pontos por onde a curva passa · clique duplo, {} ou clique direito conclui a spline · Esc para terminar
 Click to add a node of the route network	Clique para adicionar um nó da rede de rotas
 Click to add to the selected text.	Clique para adicionar ao texto selecionado.
 Click to insert · Esc cancel	Clique para inserir · Esc cancela
@@ -515,6 +518,8 @@ Close page tab	Fechar guia de página
 Close project	Fechar projeto
 Close shared project	Fechar projeto compartilhado
 Closed / filled	Fechado / preenchido
+Closed arrow	Seta fechada
+Closed curve	Curva fechada
 Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
 Closes the project, asking to save unsaved changes, and shows the start page	Fecha o projeto, perguntando se deseja salvar as alterações não salvas, e mostra a página inicial
@@ -1014,6 +1019,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Arquivo 
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Arquivos de outros sistemas (CSV, JSON, KiCad, FreeCAD)
 Fill	Preencher
 Filled	Preenchido
+Filled arrow	Seta preenchida
 Filter connections…	Filtrar conexões…
 Filter…	Filtrar…
 Find	Localizar
@@ -1681,6 +1687,7 @@ Next wire	Próximo fio
 No PLC cards in the project.	Nenhum cartão de CLP no projeto.
 No PLC inputs / outputs placed.	Nenhuma entrada / saída de CLP posicionada.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nenhum acessório: prensa-cabos, conectores, braçadeiras de blindagem … entram na lista de materiais e são verificados em relação ao cabo.
+No arrow	Sem seta
 No blind	Sem persiana
 No blinds	Sem persianas
 No bus systems.	Nenhum sistema de barramento.
@@ -1818,6 +1825,7 @@ Only when filled	Somente se preenchido
 Open a specific project	Abrir um projeto específico
 Open and save shared projects, lock pages	Abrir e salvar projetos compartilhados, bloquear páginas
 Open archive…	Abrir arquivo compactado…
+Open arrow	Seta aberta
 Open as project	Abrir como projeto
 Open cable ducts	Abrir canaletas
 Open demo project	Abrir projeto de demonstração
@@ -2387,6 +2395,7 @@ Run the simulation first	Inicie a simulação primeiro
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Inicie a simulação para acionar os botões e as chaves na página e ver quais fios estão energizados.
 Run the simulation to record its timing diagram.	Inicie a simulação para registrar seu diagrama de tempo.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Inicie a simulação para observar as entradas, saídas e variáveis do CLP e defini-las manualmente.
+Runs through {} points	Passa por {} pontos
 SVG drawing	Desenho SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funções de segurança da ISO 13849-1: cada subsistema (entrada, lógica, saída) com os dispositivos de um canal, sua categoria, cobertura de diagnóstico e manobras por ano. Os dispositivos contam com PL / PFHd, MTTFd ou B10d de suas peças.
 Save a selection under this name with another variant to add one.	Salve uma seleção com este nome e outra variante para adicionar uma.
@@ -2643,6 +2652,7 @@ Smallest	Menor
 Smallest cross-section of control circuits	Menor seção transversal dos circuitos de comando
 Smallest cross-section of power circuits	Menor seção transversal dos circuitos de potência
 Smallest room	Menor sala
+Smooth curve through the clicked points	Curva suave pelos pontos clicados
 Socket outlets, data and antenna outlets	Tomadas de energia, de dados e de antena
 Solid	Contínuo
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Algumas das suas alterações não foram aceitas pelo servidor de projetos. Sua versão fica no painel Servidor de projetos, mesmo após descartar.
@@ -2661,6 +2671,7 @@ Spare terminals	Bornes de reserva
 Special text	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Texto especial: propriedades do projeto e da página, como {page} ou {prop:Name}, são preenchidas quando a página é desenhada
 Speed: {} %	Velocidade: {} %
+Spline	Spline
 Split down	Dividir para baixo
 Split project	Projeto dividido
 Split right	Dividir à direita

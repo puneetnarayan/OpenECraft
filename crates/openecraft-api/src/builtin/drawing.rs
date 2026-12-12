@@ -329,6 +329,68 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| update_text(p, a)),
     },
     CtxSpec {
+        name: "set_shape_arrows",
+        help: tr_const!("Sets the arrow heads at the start and the end of a line, arc, polyline or open spline (only the given ends)"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional("start", Kind::Str, tr_const!("Arrow at the start: none, open, closed or filled")),
+            optional("end", Kind::Str, tr_const!("Arrow at the end: none, open, closed or filled")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_arrows),
+    },
+    CtxSpec {
+        name: "set_shape_line_type",
+        help: tr_const!("Sets the line type of a shape and the length of its pattern (only the given values)"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional("line_type", Kind::Str, tr_const!("Name of the line type as list_line_types shows it; empty: the line type of the layer")),
+            optional("pattern_length", Kind::Num, tr_const!("Length of one pattern in mm; 0: the length of the line type")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_line_type),
+    },
+    CtxSpec {
+        name: "list_line_types",
+        help: tr_const!("Lists the line types of the project: the built-in ones and those of its line-type table"),
+        params: &[],
+        run: |c, _| Ok(line_types_json(c.project())),
+    },
+    CtxSpec {
+        name: "set_line_type",
+        help: tr_const!("Adds a line type to the line-type table of the project, or changes the one of the name"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the line type")),
+            optional("pattern", Kind::Str, tr_const!("One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot, e.g. 6 -1.2 0.4 -1.2")),
+            optional("length", Kind::Num, tr_const!("Length in mm one pattern is drawn at; 0: the sum of the pattern")),
+            optional("color_index", Kind::Int, tr_const!("AutoCAD colour index (1 to 255) of the lines without a colour of their own; 0: none")),
+            optional("projection", Kind::Str, tr_const!("How the pattern lies on an outline: segment (anew at every corner) or continuous")),
+        ],
+        run: |c, a| c.edit(|p| set_line_type(p, a)),
+    },
+    CtxSpec {
+        name: "remove_line_type",
+        help: tr_const!("Removes a line type from the line-type table; its shapes and layers keep the look older versions draw"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the line type"))],
+        run: |c, a| {
+            c.edit(|p| {
+                let users = graphics::remove_line_type(p, a.req("name"))?;
+                let mut out = line_types_json(p);
+                out["users"] = json!(users);
+                Ok(out)
+            })
+        },
+    },
+    CtxSpec {
+        name: "set_layer_line_type",
+        help: tr_const!("Sets the line type of a layer"),
+        params: &[
+            param("layer", Kind::Str, tr_const!("Layer name")),
+            param("line_type", Kind::Str, tr_const!("Name of the line type as list_line_types shows it")),
+        ],
+        run: |c, a| c.edit(|p| set_layer_line_type(p, a)),
+    },
+    CtxSpec {
         name: "add_shape",
         help: tr_const!("Draws a shape on a page: a line, rectangle, circle, ellipse, arc, sector, polyline or polygon; returns the shape with its id"),
         params: &[
@@ -1482,6 +1544,111 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(text_json(t))
 }
 
+fn set_shape_arrows(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let end = |key: &str| -> Result<Option<LineEnd>, String> {
+        let Some(v) = a.str(key) else { return Ok(None) };
+        let v = v.trim().to_ascii_lowercase();
+        LineEnd::KNOWN.into_iter().find(|e| e.name() == v).map(Some).ok_or_else(|| tr_fmt!("Unknown arrow: {} (none, open, closed or filled)", v))
+    };
+    let (start, end) = (end("start")?, end("end")?);
+    let s = prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))?;
+    if !graphics::takes_arrows(s) {
+        return Err(tr("Only lines, arcs, polylines and open splines take arrows").to_string());
+    }
+    if let Some(e) = start {
+        s.start_arrow = e;
+    }
+    if let Some(e) = end {
+        s.end_arrow = e;
+    }
+    Ok(json!({ "id": s.id, "start": s.start_arrow.name(), "end": s.end_arrow.name() }))
+}
+
+fn line_type_json(t: &graphics::LineTypeDef, builtin: bool) -> Value {
+    json!({
+        "name": t.name,
+        "builtin": builtin,
+        "pattern": graphics::pattern_text(&t.pattern),
+        "length": t.drawn_length(0.0),
+        "color_index": t.color_index,
+        "projection": t.projection.name(),
+        "solid": t.is_solid(),
+    })
+}
+
+fn line_types_json(prj: &Project) -> Value {
+    let builtin = graphics::builtin_line_types().iter().map(|t| line_type_json(t, true));
+    let own = prj.line_types.iter().filter(|t| !graphics::is_builtin_line_type(&t.name)).map(|t| line_type_json(t, false));
+    json!({ "line_types": builtin.chain(own).collect::<Vec<_>>() })
+}
+
+fn known_line_type(prj: &Project, name: &str) -> Result<(), String> {
+    match graphics::find_line_type(&prj.line_types, name) {
+        Some(_) => Ok(()),
+        None => Err(tr_fmt!("No line type {}", name)),
+    }
+}
+
+fn set_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    let mut def = prj.line_types.iter().find(|t| t.name == name).cloned().unwrap_or_else(|| graphics::LineTypeDef { name: name.into(), ..Default::default() });
+    if let Some(p) = a.str("pattern") {
+        def.pattern = graphics::parse_pattern(p).ok_or_else(|| tr_fmt!("Not a pattern: {}", p))?;
+    }
+    if let Some(l) = a.num("length") {
+        def.length = l;
+    }
+    if let Some(c) = a.int("color_index") {
+        def.color_index = u8::try_from(c).map_err(|_| tr_fmt!("Colour index {} is not from 0 to 255", c))?;
+    }
+    if let Some(p) = a.str("projection") {
+        let p = p.trim().to_ascii_lowercase();
+        def.projection = graphics::Projection::ALL.into_iter().find(|x| x.name() == p).ok_or_else(|| tr_fmt!("Unknown projection: {} (segment or continuous)", p))?;
+    }
+    graphics::define_line_type(prj, def)?;
+    let t = prj.line_types.iter().find(|t| t.name == name).ok_or_else(|| tr_fmt!("No line type {}", name))?;
+    Ok(line_type_json(t, false))
+}
+
+fn set_layer_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (layer, name) = (a.req("layer"), a.req("line_type").trim());
+    known_line_type(prj, name)?;
+    if !prj.layers.iter().any(|l| l.name == layer) {
+        if !graphics::layer_names(prj).iter().any(|l| l == layer) {
+            return Err(tr_fmt!("No layer {}", layer));
+        }
+        prj.layers.push(graphics::Layer::new(layer));
+    }
+    let table = prj.line_types.clone();
+    let l = prj.layers.iter_mut().find(|l| l.name == layer).ok_or_else(|| tr_fmt!("No layer {}", layer))?;
+    l.set_line_type(name, &table);
+    Ok(json!({ "layer": l.name, "line_type": l.line_type_key() }))
+}
+
+fn set_shape_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let name = a.str("line_type").map(str::trim);
+    if let Some(n) = name.filter(|n| !n.is_empty()) {
+        known_line_type(prj, n)?;
+    }
+    let length = match a.num("pattern_length") {
+        Some(l) if !(0.0..=graphics::MAX_PATTERN).contains(&l) => return Err(tr("The pattern length must be from 0 to 1000 mm").to_string()),
+        l => l,
+    };
+    let table = prj.line_types.clone();
+    let s = prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))?;
+    if let Some(n) = name {
+        graphics::set_shape_line_type(s, n, &table);
+    }
+    if let Some(l) = length {
+        s.pattern_length = l;
+    }
+    Ok(json!({ "id": s.id, "line_type": graphics::shape_line_type_key(s), "pattern_length": s.pattern_length }))
+}
+
 /// The kinds of shapes by their names in the commands.
 const SHAPE_KINDS: [(&str, ShapeKind); 9] = [
     ("line", ShapeKind::Line),
@@ -1579,6 +1746,8 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
                 }
             }
         }
+        // A kind of a later version keeps its points, as it has no grips.
+        ShapeKind::Other(_) => {}
     }
     if let Some(v) = sweep {
         s.sweep = v;

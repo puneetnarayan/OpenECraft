@@ -251,3 +251,87 @@ fn a_filled_sector_is_a_fan_of_solids() {
     // One triangle from the centre per piece of the arc (90° in 5° steps).
     assert_eq!(filled - count(&prj), 18);
 }
+
+#[test]
+fn a_spline_is_a_polyline_along_its_curve_in_dxf() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let pts = vec![P { x: 20.0, y: 20.0 }, P { x: 40.0, y: 30.0 }, P { x: 60.0, y: 20.0 }];
+    prj.pages[0].shapes.push(crate::model::Shape { id, kind: crate::model::ShapeKind::Polyline, pts, spline: true, ..Default::default() });
+    let vertices = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "VERTEX")).count()
+    };
+    let curve = vertices(&prj);
+    prj.pages[0].shapes[0].spline = false;
+    let corners = vertices(&prj);
+    // R12 has no SPLINE: the curve is the line through many points along it.
+    assert!(curve >= corners + 2 * 8 - 1, "{curve} {corners}");
+}
+
+#[test]
+fn a_filled_arrow_head_is_a_solid_in_dxf() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let line = crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, ..Default::default() };
+    prj.pages[0].shapes.push(line);
+    let solids = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
+    };
+    assert_eq!(solids(&prj), 0);
+    prj.pages[0].shapes[0].end_arrow = crate::model::LineEnd::Filled;
+    assert_eq!(solids(&prj), 1);
+}
+
+#[test]
+fn a_line_type_of_the_table_is_written_as_its_strokes_on_a_continuous_layer() {
+    let mut prj = crate::model::Project::default();
+    prj.line_types.push(crate::graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let mut layer = crate::graphics::Layer::new("Long lines");
+    layer.set_line_type("Long", &prj.line_types);
+    prj.layers.push(layer);
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, layer: "Long lines".into(), ..Default::default() });
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let pairs = pairs(&dxf);
+    // Ten strokes of 3 mm, none of them dashed again by the layer.
+    let at = pairs.iter().position(|x| x.0 == 2 && x.1.starts_with("USER_LONG")).unwrap();
+    assert_eq!(pairs[at..].iter().take(8).find(|x| x.0 == 6).map(|x| x.1), Some("CONTINUOUS"), "{dxf}");
+    let strokes = pairs.windows(2).filter(|w| w[0] == (0, "POLYLINE") && w[1].0 == 8 && w[1].1.starts_with("USER_LONG")).count();
+    assert_eq!(strokes, 10, "{dxf}");
+}
+
+/// #768 review: a shape whose own line type is solid or of the table, on a layer of the DASHED type, is not dashed
+/// again by its layer; a shape of the layer's line type stays dashed.
+#[test]
+fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
+    let mut prj = crate::model::Project::default();
+    prj.line_types.push(crate::graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let mut layer = crate::graphics::Layer::new("Hidden");
+    layer.line_type = crate::graphics::LineType::Dashed;
+    prj.layers.push(layer);
+    for (y, line_type) in [(20.0, "solid"), (40.0, "Long"), (60.0, "")] {
+        let id = prj.new_id();
+        let mut s = crate::model::Shape { id, a: P { x: 20.0, y }, b: P { x: 60.0, y }, layer: "Hidden".into(), ..Default::default() };
+        crate::graphics::set_shape_line_type(&mut s, line_type, &prj.line_types);
+        prj.pages[0].shapes.push(s);
+    }
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let pairs = pairs(&dxf);
+    // The line type of each LINE and POLYLINE on the layer (None: by layer).
+    let mut types: Vec<(&str, Option<&str>)> = Vec::new();
+    for (i, w) in pairs.windows(2).enumerate() {
+        if w[0].0 == 0 && matches!(w[0].1, "LINE" | "POLYLINE") && w[1] == (8, "USER_HIDDEN") {
+            let own = pairs[i + 2..].iter().take_while(|x| x.0 != 0).find(|x| x.0 == 6).map(|x| x.1);
+            types.push((w[0].1, own));
+        }
+    }
+    assert_eq!(types.iter().filter(|t| **t == ("LINE", Some("CONTINUOUS"))).count(), 1, "{types:?}");
+    assert_eq!(types.iter().filter(|t| **t == ("POLYLINE", Some("CONTINUOUS"))).count(), 10, "{types:?}");
+    assert_eq!(types.iter().filter(|t| **t == ("LINE", Some("DASHED"))).count(), 1, "{types:?}");
+    assert!(types.iter().all(|t| t.1.is_some()), "{types:?}");
+    // The layer keeps its line type.
+    let table = &dxf[dxf.find("USER_HIDDEN").unwrap()..];
+    assert!(table[..table.find("\n0\nENDTAB").unwrap()].contains("6\nDASHED"), "{dxf}");
+}
