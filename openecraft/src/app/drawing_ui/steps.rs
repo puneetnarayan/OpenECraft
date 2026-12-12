@@ -25,6 +25,8 @@ pub(in crate::app) enum Step {
     OpenCables(Vec<Cable>),
     /// The layers (the ones only items name defined) after the edit.
     OpenLayers(Vec<Layer>),
+    /// The line-type table after the edit.
+    OpenLineTypes(Vec<graphics::LineTypeDef>),
     /// The layers new items go onto.
     OpenDefaultLayers(DefaultLayers),
     /// An object replaced by a click, under the name of the click.
@@ -141,6 +143,17 @@ fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &C
     open(session, ops)
 }
 
+/// The line-type table `after` as an open edit: each changed row is defined as by `set_line_type`, checked, and the
+/// shapes and layers that use it take the look of older versions anew.
+fn open_line_types(session: &mut Session, after: Vec<graphics::LineTypeDef>) -> Result<(), String> {
+    let mut next = session.prj.clone();
+    for def in after.into_iter().filter(|t| !session.prj.line_types.contains(t)) {
+        graphics::define_line_type(&mut next, def)?;
+    }
+    let ops = engine::diff(&session.prj, &next);
+    open(session, ops)
+}
+
 /// What the cable definition `id` assigned: the plan after, as the text to show and whether wires stay without a core.
 fn assignment(prj: &Project, page: usize, id: u64) -> Done {
     let Some(def) = prj.pages[page].cable_defs.iter().find(|c| c.id == id) else { return Done::Nothing };
@@ -198,6 +211,7 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             }
             Ok(Done::Nothing)
         }
+        Step::OpenLineTypes(after) => open_line_types(session, after).map(|_| Done::Nothing),
         Step::OpenDefaultLayers(after) => {
             if !same(&session.prj.default_layers, &after) {
                 let op = TypedOp::set_field(FieldValue::default_layers(session.prj.default_layers.clone()), FieldValue::default_layers(after));

@@ -249,6 +249,8 @@ Archive project…	Archivovat projekt…
 Arms	Ramena
 Arrange	Uspořádat
 Array	Pole
+Arrow at the end	Šipka na konci
+Arrow at the start	Šipka na začátku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jako kliknutí na stránce: spínač se přepne, tlačítko se krátce stiskne
 As defined by the check	Podle definice kontroly
 As set all year	Celoročně podle nastavení
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Klikněte na rohy stroje nebo budovy, poklikáním dokončete
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klikněte na rohy hranice pozemku · klik na první, dvojklik nebo Enter: uzavřít · Backspace: zpět · Esc: ukončit
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
@@ -515,6 +518,8 @@ Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
 Closed / filled	Uzavřené / vyplněné
+Closed arrow	Uzavřená šipka
+Closed curve	Uzavřená křivka
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
@@ -591,6 +596,7 @@ Control points: {}	Průchozí body: {}
 Cooling estimate (IEC 60890)	Odhad chlazení (IEC 60890)
 Coordinate reference system	Souřadnicový referenční systém
 Coordinates	Souřadnice
+Coordinates from the base point of the page	Souřadnice od základního bodu stránky
 Coordinates in grid units	Souřadnice v jednotkách mřížky
 Copied project folder	Zkopírovaná složka projektu
 Copied the project to {}	Projekt zkopírován do {}
@@ -617,6 +623,7 @@ Copy…	Kopírovat…
 Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
+Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
 Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
@@ -935,7 +942,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Skř�
 Enclosures and rooms	Rozvaděčové skříně a místnosti
 Enclosures, devices to place and placed devices	Skříně, přístroje k umístění a umístěné přístroje
 End	Konec
+End angle	Koncový úhel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Koncové příchytky a koncové kryty z technických údajů artiklů svorek (End bracket, End plate)
+End of the arc	Konec oblouku
+End point	Koncový bod
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
 Enter coordinates	Zadat souřadnice
 Enter coordinates…	Zadat souřadnice…
@@ -1014,6 +1024,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Soubor �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Filled	Vyplněné
+Filled arrow	Vyplněná šipka
 Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
@@ -1298,6 +1309,7 @@ Insert page	Vložit stránku
 Insert placeholder…	Vložit zástupný symbol…
 Insert with	Vložit s
 Inserted {}	Vloženo {}
+Inserts a point in the middle of the segment	Vloží bod doprostřed segmentu
 Inside temperature	Vnitřní teplota
 Inside without cooling	Uvnitř bez chlazení
 Install OpenECraft {}	Nainstalovat OpenECraft {}
@@ -1681,6 +1693,7 @@ Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Žádné příslušenství: vývodky, konektory, stínicí svorky … se zahrnou do kusovníku a zkontrolují vůči kabelu.
+No arrow	Bez šipky
 No blind	Bez stínění
 No blinds	Žádné stínění
 No bus systems.	Žádné sběrnicové systémy.
@@ -1818,6 +1831,7 @@ Only when filled	Jen když je vyplněno
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
+Open arrow	Otevřená šipka
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
@@ -2067,6 +2081,8 @@ Plug in card	Zasunout kartu
 Plugin commands	Příkazy pluginů
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Pluginy přidávají příkazy, kontroly, výkazy a exporty. Externí pluginy se načítají ze složek v proměnné prostředí {} (jedna podsložka se souborem plugin.json pro každý plugin).
 Plus and minus leads from the modules to the inverter	Kladný a záporný vodič od modulů ke střídači
+Point	Bod
+Point {}	Bod {}
 Points	Body
 Points of the centre line	Body osy
 Polygon	Mnohoúhelník
@@ -2250,6 +2266,7 @@ Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
+Removes the point	Odebere bod
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
 Rename devices	Přejmenovat přístroje
@@ -2387,6 +2404,7 @@ Run the simulation first	Nejprve spusťte simulaci
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Spusťte simulaci, abyste mohli ovládat tlačítka a spínače na stránce a viděli, které vodiče jsou pod napětím.
 Run the simulation to record its timing diagram.	Spusťte simulaci, aby se zaznamenal její časový diagram.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Spusťte simulaci, abyste mohli sledovat vstupy, výstupy a proměnné PLC a nastavovat je ručně.
+Runs through {} points	Body křivky: {}
 SVG drawing	Výkres SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Bezpečnostní funkce podle ISO 13849-1: každý subsystém (vstup, logika, výstup) s přístroji jednoho kanálu, jeho kategorií, diagnostickým pokrytím a počtem operací za rok. Přístroje se započítávají s PL / PFHd, MTTFd nebo B10d svých artiklů.
 Save a selection under this name with another variant to add one.	Chcete-li přidat variantu, uložte výběr pod tímto názvem s jinou variantou.
@@ -2479,6 +2497,7 @@ Section, exploded view and dimensions below belong to view 1.	Řez, rozložený 
 Sector	Výseč
 See-through PV modules	Průhledné FV moduly
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Pohled na čelní strany konektorů; barvy jsou barvy vodičů a žil kabelů na pinech.
+Segment table	Tabulka segmentů
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} má stejné ID jako jiný segment a zde jej nelze změnit
 Segments	Úseky
@@ -2643,6 +2662,7 @@ Smallest	Nejmenší
 Smallest cross-section of control circuits	Nejmenší průřez řídicích obvodů
 Smallest cross-section of power circuits	Nejmenší průřez silových obvodů
 Smallest room	Nejmenší místnost
+Smooth curve through the clicked points	Hladká křivka procházející kliknutými body
 Socket outlets, data and antenna outlets	Zásuvky, datové a anténní zásuvky
 Solid	Plná
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Některé vaše změny projektový server nepřevzal. Vaše verze zůstane v podokně Projektový server i po zahození.
@@ -2661,6 +2681,7 @@ Spare terminals	Rezervní svorky
 Special text	Speciální text
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciální text: vlastnosti projektu a stránky jako {page} nebo {prop:Name} se doplní při vykreslení stránky
 Speed: {} %	Otáčky: {} %
+Spline	Spline
 Split down	Rozdělit dolů
 Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
@@ -2674,9 +2695,12 @@ Standoff height	Výška distančních sloupků
 Star a command in Plugin commands to pin it here	Označte příkaz hvězdičkou v Příkazy pluginů a připněte ho sem
 Star: the first point refers to all, the others to it	Hvězda: první bod odkazuje na všechny, ostatní na něj
 Start again when the page structure changes	Začít znovu, když se změní struktura stránky
+Start angle	Počáteční úhel
 Start at	Začít od
 Start byte	Počáteční bajt
 Start of a move: Keep connections the other way round	Začátek přesunu: Zachovat propojení obráceně
+Start of the arc	Začátek oblouku
+Start point	Počáteční bod
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Spustí simulaci projektu v klidu, opětovným použitím ji ukončí; dokud běží, nelze stránky upravovat
 Station	Stanice
 Stations and racks	Stanice a nosné rámy

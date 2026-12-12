@@ -2457,3 +2457,22 @@ fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
     assert!(!ed.busy() && ed.selection.is_empty());
     assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
 }
+
+#[test]
+fn the_spline_tool_draws_a_curve_through_the_clicked_points() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Spline);
+    let pts = [p(40.0, 40.0), p(60.0, 60.0), p(80.0, 40.0), p(100.0, 60.0)];
+    for q in pts {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    assert!(prj.pages[0].shapes.is_empty(), "open ended until it is finished");
+    let enter = Event::Key { key: Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![enter]);
+    let s = &prj.pages[0].shapes[0];
+    assert_eq!((s.kind, s.spline, s.pts.as_slice()), (ShapeKind::Polyline, true, pts.as_slice()));
+    assert_eq!(ed.tool, Tool::Spline, "the tool stays for the next spline");
+}

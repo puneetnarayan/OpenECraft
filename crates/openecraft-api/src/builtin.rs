@@ -294,7 +294,7 @@ pub const TYPED: &[&str] = &[
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "add_shape", "update_shape", "move_layer", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
+    "add_text", "update_text", "set_shape_arrows", "set_shape_line_type", "get_shape_segments", "set_shape_point", "set_shape_segment", "set_arc_angles", "insert_shape_point", "remove_shape_point", "list_line_types", "set_line_type", "remove_line_type", "set_layer_line_type", "add_shape", "update_shape", "move_layer", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle

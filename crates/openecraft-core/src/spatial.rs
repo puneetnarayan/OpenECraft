@@ -331,7 +331,7 @@ impl PageIndex {
             item(Kind::Dimension, i, graphics::dim_bounds(d).expand(2.5));
         }
         for (i, s) in page.graphics().shapes().iter().enumerate() {
-            item(Kind::Shape, i, graphics::shape_bounds(s));
+            item(Kind::Shape, i, graphics::drawn_bounds(s, render::shape_width(s, graphics::Look::of(prj, &s.layer))));
             if graphics::shown(prj, &s.layer, false) {
                 shape_prims(s, &mut geo);
             }
@@ -424,6 +424,7 @@ fn shape_prims(s: &crate::model::Shape, geo: &mut Vec<Prim>) {
             }
         }
         ShapeKind::Ellipse => geo.push(Prim::Centre(R::from_points(s.a, s.b).center())),
+        _ if graphics::is_spline(s) => geo.extend(s.pts.iter().map(|q| Prim::Point(*q))),
         _ => {
             let (pts, closed) = graphics::outline(s);
             let edges = if closed { pts.len() } else { pts.len().saturating_sub(1) };

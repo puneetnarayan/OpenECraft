@@ -249,6 +249,8 @@ Archive project…	Archiwizuj projekt…
 Arms	Ramiona
 Arrange	Rozmieść
 Array	Pole
+Arrow at the end	Strzałka na końcu
+Arrow at the start	Strzałka na początku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jak kliknięcie na stronie: łącznik przełącza się, przycisk jest na chwilę wciskany
 As defined by the check	Zgodnie z definicją kontroli
 As set all year	Jak ustawiono przez cały rok
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Kliknij narożniki maszyny lub budynku, kliknij dwukrotnie, aby zakończyć
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kliknij narożniki granicy działki · kliknij pierwszy, kliknij dwukrotnie lub Enter: zamknij · Backspace: cofnij · Esc: zakończ
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
@@ -515,6 +518,8 @@ Close page tab	Zamknij kartę strony
 Close project	Zamknij projekt
 Close shared project	Zamknij projekt współdzielony
 Closed / filled	Zamknięty / wypełniony
+Closed arrow	Strzałka zamknięta
+Closed curve	Krzywa zamknięta
 Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
 Closes the project, asking to save unsaved changes, and shows the start page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
@@ -591,6 +596,7 @@ Control points: {}	Punkty pośrednie: {}
 Cooling estimate (IEC 60890)	Szacowanie chłodzenia (IEC 60890)
 Coordinate reference system	Układ odniesienia współrzędnych
 Coordinates	Współrzędne
+Coordinates from the base point of the page	Współrzędne od punktu bazowego strony
 Coordinates in grid units	Współrzędne w jednostkach siatki
 Copied project folder	Skopiowany folder projektu
 Copied the project to {}	Skopiowano projekt do {}
@@ -617,6 +623,7 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
 Counter-clockwise, e.g. 90 for texts running upwards	Przeciwnie do ruchu wskazówek zegara, np. 90 dla tekstów biegnących w górę
@@ -935,7 +942,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Obudo
 Enclosures and rooms	Obudowy i pomieszczenia
 Enclosures, devices to place and placed devices	Obudowy, urządzenia do umieszczenia i umieszczone
 End	Koniec
+End angle	Kąt końcowy
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Uchwyty końcowe i pokrywy końcowe z danych technicznych artykułów zacisków (End bracket, End plate)
+End of the arc	Koniec łuku
+End point	Punkt końcowy
 Enter a user name: other users see it on your locks.	Wprowadź nazwę użytkownika: inni użytkownicy widzą ją przy Twoich blokadach.
 Enter coordinates	Wprowadź współrzędne
 Enter coordinates…	Wprowadź współrzędne…
@@ -1014,6 +1024,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Plik ›
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Pliki innych systemów (CSV, JSON, KiCad, FreeCAD)
 Fill	Wypełnij
 Filled	Wypełniony
+Filled arrow	Strzałka wypełniona
 Filter connections…	Filtruj połączenia…
 Filter…	Filtr…
 Find	Znajdź
@@ -1299,6 +1310,7 @@ Insert page	Wstaw stronę
 Insert placeholder…	Wstaw symbol zastępczy…
 Insert with	Wstaw z
 Inserted {}	Wstawiono {}
+Inserts a point in the middle of the segment	Wstawia punkt w środku segmentu
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
 Install OpenECraft {}	Zainstaluj OpenECraft {}
@@ -1682,6 +1694,7 @@ Next wire	Następny przewód
 No PLC cards in the project.	Brak kart PLC w projekcie.
 No PLC inputs / outputs placed.	Nie umieszczono wejść / wyjść PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Brak akcesoriów: dławiki, złącza, zaciski ekranu … trafiają do zestawienia materiałów i są sprawdzane względem kabla.
+No arrow	Bez strzałki
 No blind	Bez osłony
 No blinds	Brak osłon
 No bus systems.	Brak systemów magistral.
@@ -1819,6 +1832,7 @@ Only when filled	Tylko gdy wypełnione
 Open a specific project	Otwórz określony projekt
 Open and save shared projects, lock pages	Otwieraj i zapisuj projekty współdzielone, blokuj strony
 Open archive…	Otwórz archiwum…
+Open arrow	Strzałka otwarta
 Open as project	Otwórz jako projekt
 Open cable ducts	Otwórz korytka kablowe
 Open demo project	Otwórz projekt demonstracyjny
@@ -2068,6 +2082,8 @@ Plug in card	Wstaw kartę
 Plugin commands	Polecenia wtyczek
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Wtyczki dodają polecenia, kontrole, raporty i eksporty. Wtyczki zewnętrzne są ładowane z folderów podanych w zmiennej środowiskowej {} (jeden podfolder z plikiem plugin.json na wtyczkę).
 Plus and minus leads from the modules to the inverter	Przewody plus i minus od modułów do falownika
+Point	Punkt
+Point {}	Punkt {}
 Points	Punkty
 Points of the centre line	Punkty osi
 Polygon	Wielokąt
@@ -2251,6 +2267,7 @@ Remove {} old marks	Usuń stare znaczniki ({})
 Removes the definitions no page or device uses	Usuwa definicje, których nie używa żadna strona ani urządzenie
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
+Removes the point	Usuwa punkt
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń
@@ -2388,6 +2405,7 @@ Run the simulation first	Najpierw uruchom symulację
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Uruchom symulację, aby przełączać przyciski i łączniki na stronie i zobaczyć, które przewody są pod napięciem.
 Run the simulation to record its timing diagram.	Uruchom symulację, aby zarejestrować jej wykres czasowy.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Uruchom symulację, aby obserwować wejścia, wyjścia i zmienne PLC oraz ustawiać je ręcznie.
+Runs through {} points	Punkty krzywej: {}
 SVG drawing	Rysunek SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funkcje bezpieczeństwa wg ISO 13849-1: każdy podsystem (wejście, logika, wyjście) z urządzeniami kanału, jego kategorią, pokryciem diagnostycznym i liczbą cykli łączeniowych na rok. Urządzenia są uwzględniane z PL / PFHd, MTTFd lub B10d ich artykułów.
 Save a selection under this name with another variant to add one.	Zapisz zaznaczenie pod tą nazwą z innym wariantem, aby go dodać.
@@ -2480,6 +2498,7 @@ Section, exploded view and dimensions below belong to view 1.	Przekrój, widok r
 Sector	Wycinek
 See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
+Segment table	Tabela segmentów
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} ma ten sam identyfikator co inny segment i nie można go tu zmienić
 Segments	Odcinki
@@ -2644,6 +2663,7 @@ Smallest	Najmniejsza
 Smallest cross-section of control circuits	Najmniejszy przekrój obwodów sterowania
 Smallest cross-section of power circuits	Najmniejszy przekrój obwodów mocy
 Smallest room	Najmniejsze pomieszczenie
+Smooth curve through the clicked points	Gładka krzywa przez kliknięte punkty
 Socket outlets, data and antenna outlets	Gniazda wtyczkowe, gniazda danych i antenowe
 Solid	Ciągła
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Serwer projektów nie przyjął części Twoich zmian. Twoja wersja pozostaje w panelu Serwer projektów, także po odrzuceniu.
@@ -2662,6 +2682,7 @@ Spare terminals	Zaciski rezerwowe
 Special text	Tekst specjalny
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Tekst specjalny: właściwości projektu i strony, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania strony
 Speed: {} %	Prędkość obrotowa: {} %
+Spline	Splajn
 Split down	Podziel w dół
 Split project	Projekt podzielony
 Split right	Podziel w prawo
@@ -2675,9 +2696,12 @@ Standoff height	Wysokość dystansu
 Star a command in Plugin commands to pin it here	Oznacz polecenie gwiazdką w Polecenia wtyczek, aby przypiąć je tutaj
 Star: the first point refers to all, the others to it	Gwiazda: pierwszy punkt odsyła do wszystkich, pozostałe do niego
 Start again when the page structure changes	Zacznij od nowa, gdy zmienia się struktura strony
+Start angle	Kąt początkowy
 Start at	Rozpocznij od
 Start byte	Bajt początkowy
 Start of a move: Keep connections the other way round	Początek przesuwania: Zachowaj połączenia odwrotnie
+Start of the arc	Początek łuku
+Start point	Punkt początkowy
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Uruchamia symulację projektu w stanie spoczynku, a użyte ponownie kończy ją; dopóki działa, nie można edytować stron
 Station	Stacja
 Stations and racks	Stacje i kasety

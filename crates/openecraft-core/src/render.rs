@@ -204,13 +204,14 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
         d.layer(Some(&s.layer));
         d.item(Some(s.id));
         let look = graphics::Look::of(prj, &s.layer);
-        draw_shape_on_layer(d, s, item_ink(s.id, s.color, &s.layer, Ink::Line), look);
+        let own = s.color.or_else(|| line_type_color(look.shape_line_type(s)));
+        draw_shape_on_layer(d, s, item_ink(s.id, own, &s.layer, Ink::Line), look);
     }
     for dm in page.graphics().dimensions().iter().filter(|x| shown(&x.layer)) {
         d.layer(Some(&dm.layer));
         d.item(Some(dm.id));
         let look = graphics::Look::of(prj, &dm.layer);
-        draw_dimension_on_layer(d, dm, item_ink(dm.id, None, &dm.layer, Ink::Line), look);
+        draw_dimension_on_layer(d, dm, item_ink(dm.id, line_type_color(look.line_type()), &dm.layer, Ink::Line), look);
     }
     d.layer(None);
     for b in &page.structure_boxes {
@@ -336,30 +337,83 @@ fn draw_revision_marks(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: u
     }
 }
 
+/// The colour of the colour index of a line type, for the lines without a colour of their
+/// own; before the colour of the layer.
+pub fn line_type_color(lt: &graphics::LineTypeDef) -> Option<[u8; 3]> {
+    (lt.color_index > 0).then(|| graphics::aci_rgb(lt.color_index))
+}
+
 pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
     draw_shape_on_layer(d, s, ink, graphics::Look::NONE);
 }
 
 /// A shape with the line weight and line type of its layer where it has none of its own.
-fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
-    let width = match look.weight(s.width) {
+/// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
+pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
+    match look.weight(s.width) {
         w if w > 0.0 => w,
         _ => SYMBOL_W,
-    };
+    }
+}
+
+fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
+    let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
     if pts.len() < 2 {
         return;
     }
+    // Closed and filled arrow heads: the line stops at their base (a spline then runs
+    // along its points).
+    let (pts, pieces) = match graphics::arrow_cut(s, width) {
+        Some(cut) => (cut, Vec::new()),
+        None => (pts, graphics::spline_pieces(s)),
+    };
+    for h in graphics::arrows(s, width) {
+        let corners = h.points();
+        match h.end {
+            LineEnd::Open => d.poly(&corners, false, width, ink, false),
+            _ => {
+                if h.end == LineEnd::Filled && ink != Ink::Ghost {
+                    d.poly(&corners, true, 0.0, ink, true);
+                }
+                d.poly(&corners, true, width, ink, false);
+            }
+        }
+    }
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
+        } else if !pieces.is_empty() {
+            d.curve(&pieces, true, 0.0, ink, true);
         } else {
             d.poly(&pts, true, 0.0, ink, true);
         }
     }
-    let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
-    let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;
-    if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {
+    let lt = look.shape_line_type(s);
+    // The two patterns of the layers before the line-type table keep their drawing: the
+    // dashes of the back ends and the strokes of [`dash_dot`].
+    let legacy = s.pattern_length == 0.0 && matches!(lt.name.as_str(), "dashed" | "dash_dot");
+    let dotted = legacy && lt.name == "dash_dot";
+    let dashed = legacy && lt.name == "dashed";
+    let pattern = if legacy { None } else { lt.dashes(s.pattern_length, width) };
+    if let Some(pattern) = pattern {
+        // Curves and outlines of the projection "continuous" run the pattern on across
+        // their points; the corners of other outlines start it anew.
+        let curve = graphics::is_spline(s) || matches!(s.kind, ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Arc);
+        if curve || lt.projection == graphics::Projection::Continuous {
+            patterned(d, &pts, closed, width, ink, pattern.period, &pattern.marks);
+        } else {
+            let n = if closed { pts.len() } else { pts.len() - 1 };
+            for i in 0..n {
+                patterned(d, &[pts[i], pts[(i + 1) % pts.len()]], false, width, ink, pattern.period, &pattern.marks);
+            }
+        }
+    } else if (dashed || dotted) && graphics::is_spline(s) {
+        // The points of a curve lie close together: the pattern runs on along the whole
+        // curve instead of starting again at each of them (also when it stops at a head).
+        let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
+        patterned(d, &pts, closed, width, ink, if dotted { 8.8 } else { 2.5 }, marks);
+    } else if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {
         let n = if closed { pts.len() } else { pts.len() - 1 };
         for i in 0..n {
             let (a, b) = (pts[i], pts[(i + 1) % pts.len()]);
@@ -369,6 +423,8 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
                 d.line(a, b, width, ink, dashed);
             }
         }
+    } else if !pieces.is_empty() {
+        d.curve(&pieces, closed, width, ink, false);
     } else {
         d.poly(&pts, closed, width, ink, false);
     }
@@ -449,6 +505,54 @@ fn dash_dot(d: &mut dyn Draw, a: P, b: P, width: f32, ink: Ink) {
     }
 }
 
+/// The line through `pts` drawn in a pattern of `period` mm with strokes at `marks`
+/// (start, length), counted along the whole line; beyond the most patterns it is solid.
+fn patterned(d: &mut dyn Draw, pts: &[P], closed: bool, width: f32, ink: Ink, period: f64, marks: &[(f64, f64)]) {
+    const MAX_PATTERNS: f64 = 20_000.0;
+    let mut path = pts.to_vec();
+    if closed {
+        path.push(pts[0]);
+    }
+    let mut at = vec![0.0f64];
+    for w in path.windows(2) {
+        at.push(at[at.len() - 1] + w[0].dist(w[1]) as f64);
+    }
+    let len = at[at.len() - 1];
+    if !len.is_finite() || len <= 0.0 {
+        return;
+    }
+    if len / period > MAX_PATTERNS {
+        d.poly(pts, closed, width, ink, false);
+        return;
+    }
+    let point = |i: usize, t: f64| {
+        let span = at[i + 1] - at[i];
+        let f = if span > 0.0 { ((t - at[i]) / span) as f32 } else { 0.0 };
+        path[i] + (path[i + 1] - path[i]) * f
+    };
+    let mut i = 0;
+    for k in 0..(len / period).ceil() as u32 {
+        for &(start, l) in marks {
+            let s = k as f64 * period + start;
+            if s >= len {
+                break;
+            }
+            let e = (s + l).min(len);
+            while i + 2 < at.len() && at[i + 1] <= s {
+                i += 1;
+            }
+            let mut stroke = vec![point(i, s)];
+            let mut j = i;
+            while j + 2 < at.len() && at[j + 1] < e {
+                j += 1;
+                stroke.push(path[j]);
+            }
+            stroke.push(point(j, e));
+            d.poly(&stroke, false, width, ink, false);
+        }
+    }
+}
+
 /// Dimension line with arrows, extension lines and the measured value.
 pub fn draw_dimension(d: &mut dyn Draw, dm: &Dimension, ink: Ink) {
     draw_dimension_on_layer(d, dm, ink, graphics::Look::NONE);
@@ -461,10 +565,13 @@ fn draw_dimension_on_layer(d: &mut dyn Draw, dm: &Dimension, ink: Ink, look: gra
         w if w > 0.0 => w,
         _ => SYMBOL_W * 0.7,
     };
-    let line = |d: &mut dyn Draw, a: P, b: P| match look.line_type() {
-        graphics::LineType::Solid => d.line(a, b, w, ink, false),
-        graphics::LineType::Dashed => d.line(a, b, w, ink, true),
-        graphics::LineType::DashDot => dash_dot(d, a, b, w, ink),
+    let lt = look.line_type();
+    let pattern = lt.dashes(0.0, w);
+    let line = |d: &mut dyn Draw, a: P, b: P| match (lt.name.as_str(), &pattern) {
+        ("dashed", _) => d.line(a, b, w, ink, true),
+        ("dash_dot", _) => dash_dot(d, a, b, w, ink),
+        (_, Some(pt)) => patterned(d, &[a, b], false, w, ink, pt.period, &pt.marks),
+        (_, None) => d.line(a, b, w, ink, false),
     };
     line(d, g.line.0, g.line.1);
     for (a, b) in g.ext {

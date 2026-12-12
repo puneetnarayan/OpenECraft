@@ -216,6 +216,7 @@ project_fields!(
     structures: structure::Structures,
     page_templates: Vec<page_templates::PageTemplate>,
     layers: Vec<graphics::Layer>,
+    line_types: Vec<graphics::LineTypeDef>,
     plot_table: Option<graphics::PlotTable>,
     default_layers: graphics::DefaultLayers,
     workflow: revision::Workflow,

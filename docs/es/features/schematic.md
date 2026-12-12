@@ -401,8 +401,11 @@ MCP: `add_text`, `update_text`.
 ## Gráficos del esquema
 
 Líneas, rectángulos, círculos, elipses, arcos, sectores (*Insertar › Gráficos › Sector*:
-centro, punto inicial y punto final, cerrado por los dos radios), polilíneas y
-polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
+centro, punto inicial y punto final, cerrado por los dos radios), polilíneas,
+polígonos, splines (*Insertar › Gráficos › Spline*: una curva suave que pasa por los puntos
+pulsados, una curva de Catmull-Rom centrípeta, abierta o cerrada con *Curva cerrada* en sus
+propiedades; curvas de Bézier en la exportación PDF y SVG, una polilínea a lo largo de la
+curva en la exportación DXF y DWG) (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
 **Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
@@ -411,11 +414,42 @@ predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* ca
 mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
+**Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta
+de flecha al inicio y al final (*Flecha al inicio* y *Flecha al final* en sus propiedades:
+sin flecha, flecha abierta, cerrada o rellena; línea de comandos / MCP: `set_shape_arrows`).
+La punta crece con el grosor de la línea (2,5 mm de largo, diez veces el grosor de las
+líneas más anchas), sigue una curva y se dibuja igual en pantalla y en la exportación PDF,
+SVG y DXF / DWG; la línea termina en la base de una punta cerrada o rellena.
+
+**Tipos de línea:** además de las líneas incluidas continua, discontinua, de trazo y punto,
+punteada y de trazo y dos puntos, un proyecto tiene una **tabla de tipos de línea** (panel
+Capas, *Tipos de línea*; línea de comandos / MCP: `list_line_types`, `set_line_type`,
+`remove_line_type`). Una entrada tiene un patrón en mm (por encima de 0 un trazo, por debajo
+de 0 un hueco, 0 un punto, p. ej. `6 -1.2 0.4 -1.2`), una longitud de patrón que lo estira,
+un índice de color (color de AutoCAD de 1 a 255) para las líneas sin color propio y una
+proyección: de nuevo en cada esquina o seguido a lo largo de todo el contorno (las curvas
+siempre siguen). Una forma toma un tipo de línea y su propia longitud de patrón en sus
+propiedades (*Tipo de línea*, *Longitud del patrón*; `set_shape_line_type`), una capa en el
+panel Capas (`set_layer_line_type`). Los patrones se dibujan como trazos, igual en pantalla y
+en la exportación PDF, SVG y DXF / DWG. Los proyectos sin la tabla se escriben como antes;
+las versiones anteriores dibujan una línea así discontinua.
+
+**Tabla de segmentos:** las propiedades de una línea, polilínea, polígono, spline,
+rectángulo, círculo, elipse, arco o sector listan sus puntos con sus coordenadas (desde el
+punto base de la página si hay uno) y los tramos rectos entre ellos con su longitud y su
+ángulo, todos editables: una longitud o un ángulo escrito mueve el punto final de su tramo,
+el centro mueve toda la forma, una esquina de un rectángulo conserva la esquina opuesta. Los
+puntos de polilíneas, polígonos y splines se insertan en el centro de un tramo y se eliminan
+allí. Los arcos y los sectores toman un *Ángulo inicial* y un *Ángulo final* escritos; los
+ángulos cuentan en sentido antihorario desde 0 hacia la derecha. Línea de comandos / MCP:
+`get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
+`insert_shape_point` y `remove_shape_point`.
+
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
 mantiene la relación de aspecto), los extremos y vértices de líneas, polilíneas, polígonos
-y cotas, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
+y cotas, los puntos por los que pasa una spline, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
 **tirador de giro** redondo sobre una forma, imagen o texto seleccionado lo gira
 alrededor de su centro, en pasos de 15° (1° con Alt pulsada), con el ángulo junto al
 puntero; los rectángulos, elipses e imágenes guardan el ángulo (*Rotación* en sus

@@ -249,6 +249,8 @@ Archive project…	Projekt archiválása…
 Arms	Karok
 Arrange	Elrendezés
 Array	Mező
+Arrow at the end	Nyíl a végén
+Arrow at the start	Nyíl az elején
 As a click on the page: a switch changes over, a push button is pressed for a moment	Mint egy kattintás az oldalon: a kapcsoló átvált, a nyomógomb rövid időre lenyomódik
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As set all year	Egész évben a beállítás szerint
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Kattintson egy gép vagy épület sarkaira, a befejezéshez kattintson duplán
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
@@ -515,6 +518,8 @@ Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
 Closed / filled	Zárt / kitöltött
+Closed arrow	Zárt nyíl
+Closed curve	Zárt görbe
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
@@ -591,6 +596,7 @@ Control points: {}	Támpontok: {}
 Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
 Coordinates	Koordináták
+Coordinates from the base point of the page	Koordináták a lap bázispontjától
 Coordinates in grid units	Koordináták rácsegységben
 Copied project folder	Másolt projektmappa
 Copied the project to {}	A projekt átmásolva ide: {}
@@ -617,6 +623,7 @@ Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
+Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
@@ -935,7 +942,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Szekr
 Enclosures and rooms	Szekrények és helyiségek
 Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és elhelyezett készülékek
 End	Vég
+End angle	Végszög
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Végbakok és zárófedelek a sorkapocs-alkatrészek műszaki adataiból (End bracket, End plate)
+End of the arc	Az ív vége
+End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
 Enter coordinates	Koordináták megadása
 Enter coordinates…	Koordináták megadása…
@@ -1014,6 +1024,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Fájl �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV, JSON, KiCad, FreeCAD)
 Fill	Kitöltés
 Filled	Kitöltött
+Filled arrow	Kitöltött nyíl
 Filter connections…	Összeköttetések szűrése…
 Filter…	Szűrés…
 Find	Keresés
@@ -1298,6 +1309,7 @@ Insert page	Oldal beszúrása
 Insert placeholder…	Helyőrző beszúrása…
 Insert with	Beszúrás ezzel
 Inserted {}	Beillesztve: {}
+Inserts a point in the middle of the segment	Pontot szúr be a szakasz közepére
 Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
 Install OpenECraft {}	OpenECraft {} telepítése
@@ -1681,6 +1693,7 @@ Next wire	Következő vezeték
 No PLC cards in the project.	Nincsenek PLC-kártyák a projektben.
 No PLC inputs / outputs placed.	Nincsenek elhelyezett PLC-bemenetek / -kimenetek.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nincsenek tartozékok: a tömszelencék, csatlakozók, árnyékolásbilincsek … bekerülnek az anyagjegyzékbe, és a kábelhez képest ellenőrzésre kerülnek.
+No arrow	Nincs nyíl
 No blind	Árnyékoló nélkül
 No blinds	Nincs árnyékoló
 No bus systems.	Nincsenek buszrendszerek.
@@ -1818,6 +1831,7 @@ Only when filled	Csak ha ki van töltve
 Open a specific project	Adott projekt megnyitása
 Open and save shared projects, lock pages	Megosztott projektek megnyitása és mentése, oldalak zárolása
 Open archive…	Archívum megnyitása…
+Open arrow	Nyitott nyíl
 Open as project	Megnyitás projektként
 Open cable ducts	Kábelcsatornák megnyitása
 Open demo project	Bemutatóprojekt megnyitása
@@ -2067,6 +2081,8 @@ Plug in card	Kártya behelyezése
 Plugin commands	Bővítményparancsok
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	A bővítmények parancsokat, ellenőrzéseket, kimutatásokat és exportokat adnak hozzá. A külső bővítmények betöltése a(z) {} környezeti változóban megadott mappákból történik (bővítményenként egy almappa egy plugin.json fájllal).
 Plus and minus leads from the modules to the inverter	Plusz és mínusz vezeték a moduloktól az inverterig
+Point	Pont
+Point {}	{}. pont
 Points	Pontok
 Points of the centre line	A középvonal pontjai
 Polygon	Sokszög
@@ -2250,6 +2266,7 @@ Remove {} old marks	{} régi jelölés eltávolítása
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
+Removes the point	Eltávolítja a pontot
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2387,6 +2404,7 @@ Run the simulation first	Előbb indítsa el a szimulációt
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Indítsa el a szimulációt, hogy működtethesse az oldalon lévő nyomógombokat és kapcsolókat, és lássa, mely vezetékek vannak feszültség alatt.
 Run the simulation to record its timing diagram.	Indítsa el a szimulációt az idődiagram rögzítéséhez.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Indítsa el a szimulációt a PLC bemeneteinek, kimeneteinek és változóinak megfigyeléséhez és kézi beállításához.
+Runs through {} points	{} ponton halad át
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
 Save a selection under this name with another variant to add one.	Változat hozzáadásához mentsen egy kijelölést ezen a néven egy másik változattal.
@@ -2479,6 +2497,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
+Segment table	Szakasztáblázat
 Segment {}	{} szegmens
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
@@ -2643,6 +2662,7 @@ Smallest	Legkisebb
 Smallest cross-section of control circuits	Vezérlőáramkörök legkisebb keresztmetszete
 Smallest cross-section of power circuits	Erősáramú áramkörök legkisebb keresztmetszete
 Smallest room	Legkisebb helyiség
+Smooth curve through the clicked points	Sima görbe a kattintott pontokon át
 Socket outlets, data and antenna outlets	Dugaszolóaljzatok, adat- és antennaaljzatok
 Solid	Folytonos
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	A projektszerver nem vette át néhány módosítását. Az Ön változata a Projektszerver panelen marad, elvetés után is.
@@ -2661,6 +2681,7 @@ Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
 Speed: {} %	Fordulatszám: {} %
+Spline	Spline
 Split down	Felosztás lefelé
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
@@ -2674,9 +2695,12 @@ Standoff height	Távtartó magassága
 Star a command in Plugin commands to pin it here	Jelöljön meg egy parancsot csillaggal a Bővítményparancsok ablakban, hogy ide kerüljön
 Star: the first point refers to all, the others to it	Csillag: az első pont mindegyikre hivatkozik, a többi rá
 Start again when the page structure changes	Újrakezdés, ha az oldalstruktúra megváltozik
+Start angle	Kezdőszög
 Start at	Kezdőérték
 Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
+Start of the arc	Az ív kezdete
+Start point	Kezdőpont
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Station	Állomás
 Stations and racks	Állomások és modultartók

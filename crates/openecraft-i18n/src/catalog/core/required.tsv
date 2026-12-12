@@ -51,6 +51,7 @@ A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	
 A let line is a variable, not an element	Eine let-Zeile ist eine Variable, kein Element	Une ligne let est une variable, pas un élément	Una línea let es una variable, no un elemento
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
+A line type needs a name	Ein Linientyp braucht einen Namen	Un type de trait doit avoir un nom	Un tipo de línea necesita un nombre
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ein Grenzwert der Blendungsbewertung liegt zwischen 10 und 40; 0 nimmt den der Nutzung	Une limite de l'indice d'éblouissement se situe entre 10 et 40 ; 0 prend celle de l'usage	Un límite del índice de deslumbramiento está entre 10 y 40; 0 toma el del uso
 A link joins building entries of two different rooms	Eine Verbindung verbindet Gebäudeeinführungen zweier verschiedener Räume	Une liaison relie les entrées de bâtiment de deux pièces différentes	Un enlace une entradas de edificio de dos salas distintas
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
@@ -1746,6 +1747,7 @@ Passing NO contact, both directions	Wischkontakt Schließer, in beiden Richtunge
 Passing NO contact, on actuation	Wischkontakt Schließer, beim Betätigen	Contact NO de passage, à l'actionnement	Contacto NA de paso, al accionar
 Passing NO contact, on release	Wischkontakt Schließer, beim Rückfall	Contact NO de passage, au relâchement	Contacto NA de paso, al soltar
 Passive components	Passive Bauteile	Composants passifs	Componentes pasivos
+Pattern and length must be numbers, the length from 0 to 1000 mm	Muster und Länge müssen Zahlen sein, die Länge von 0 bis 1000 mm	Le motif et la longueur doivent être des nombres, la longueur de 0 à 1000 mm	El patrón y la longitud deben ser números, la longitud de 0 a 1000 mm
 Performance level (PL)	Performance Level (PL)	Niveau de performance (PL)	Nivel de prestaciones (PL)
 Permissible (W)	Zulässig (W)	Admissible (W)	Admisible (W)
 Permissible power loss (10.10.4.2)	Zulässige Verlustleistung (10.10.4.2)	Puissance dissipée admissible (10.10.4.2)	Pérdida de potencia admisible (10.10.4.2)
@@ -2524,6 +2526,7 @@ The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de 
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
 The library holds {} macros; name one	Die Bibliothek enthält {} Makros; nennen Sie eines	La bibliothèque contient {} macros ; nommez-en une	La biblioteca contiene {} macros; indique una
+The line type {} is built in	Der Linientyp {} ist eingebaut	Le type de trait {} est intégré	El tipo de línea {} viene incluido
 The light transmittance of a glass is above 0 and at most 1	Der Lichttransmissionsgrad eines Glases liegt über 0 und bei höchstens 1	La transmission lumineuse d'un vitrage est supérieure à 0 et d'au plus 1	La transmitancia luminosa de un vidrio es superior a 0 y como máximo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Die Beleuchtung einer Büroetage: ein Großraumbüro, ein Korridor und ein Besprechungsraum mit ihren Nutzungen, LED-Panels mit eigener Lichtverteilung und Downlights als die Felder, die der Bereich Beleuchtung für die Beleuchtungsstärke anordnet, die jede Nutzung fordert; die Lux-Karte der Etage, der Bericht der Räume mit dem, was sie fordern und erreichen, die Leuchten auf dem Installationsplan.	L'éclairage d'un étage de bureaux : un bureau paysager, un couloir et une salle de réunion avec leurs usages, des panneaux LED avec leur propre distribution lumineuse et des downlights comme les champs que l'espace Éclairage dispose pour l'éclairement que chaque usage demande ; la carte des lux du niveau, le rapport des salles avec ce qu'elles demandent et atteignent, les luminaires sur le plan d'installation.	La iluminación de una planta de oficinas: una oficina diáfana, un pasillo y una sala de reuniones con sus usos, paneles LED con su propia distribución luminosa y downlights como los campos que el área Iluminación distribuye para la iluminancia que pide cada uso; el mapa de lux del nivel, el informe de las salas con lo que piden y alcanzan, las luminarias en el plano de instalación.
 The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
@@ -2900,9 +2903,7 @@ Workshop, rough work	Werkstatt, grobe Arbeiten	Atelier, travaux grossiers	Taller
 Workstation	Arbeitsplatz	Poste de travail	Puesto de trabajo
 Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Jedes Paar von Anschlusspunkten, durch die der Strom fließt, als 1:2 schreiben, die Paare durch Leerzeichen getrennt	Écrivez chaque paire de points de connexion que le courant traverse sous la forme 1:2, les paires séparées par des espaces	Escriba cada par de puntos de conexión por los que pasa la corriente como 1:2, los pares separados por espacios
 Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de valeurs pour {}	Número de valores incorrecto para {}
-X (mm)	X (mm)	X (mm)	X (mm)
 XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
-Y (mm)	Y (mm)	Y (mm)	Y (mm)
 Year of construction	Baujahr	Année de construction	Año de fabricación
 Yes / no	Ja / nein	Oui / non	Sí / no
 Zener diode	Z-Diode	Diode Zener	Diodo Zener

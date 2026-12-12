@@ -13,7 +13,7 @@ use crate::render::ref_drawing::Affine;
 use crate::render::{draw_page, Draw, Ink, Opts, TextStyle, VAnchor};
 use crate::analysis::Analysis;
 use crate::symbols::{Anchor, SymbolDef};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 
 /// Layers: name and AutoCAD colour index.
@@ -115,6 +115,9 @@ pub struct DxfDraw {
     user_layer: Option<String>,
     /// DXF layer of each project layer (unique, see [`user_layers`]).
     user_layers: HashMap<String, String>,
+    /// DXF layers with a dashing line type: the lines drawn solid on them are written
+    /// CONTINUOUS, since the page draws its dashes itself.
+    dashed_layers: HashSet<String>,
     /// Placed symbols as block references; otherwise exploded.
     blocks: bool,
     /// Block definitions in the order of their first use: name and entities.
@@ -175,16 +178,28 @@ fn lineweight(mm: f32) -> i32 {
     *STANDARD.iter().min_by_key(|s| (**s - w).abs()).unwrap()
 }
 
-/// Line type, true colour, line weight and transparency of a layer as DXF group codes
-/// (the plot style has no place in R12 files).
-fn layer_attributes(l: &crate::graphics::Layer) -> String {
+/// The DXF line type of a layer. A line type of the table is drawn as its strokes, which
+/// the layer must not dash again.
+fn layer_line_type(l: &crate::graphics::Layer) -> &'static str {
     use crate::graphics::LineType;
-    let mut out = String::new();
-    let _ = write!(out, "6\n{}\n", match l.line_type {
+    match l.line_type {
+        _ if !l.line_type_name.is_empty() => "CONTINUOUS",
         LineType::Solid => "CONTINUOUS",
         LineType::Dashed => "DASHED",
         LineType::DashDot => "DASHDOT",
-    });
+    }
+}
+
+/// The DXF layers of `user_layers` whose line type dashes (see [`layer_line_type`]).
+fn dashed_layers(prj: &Project, user_layers: &HashMap<String, String>) -> HashSet<String> {
+    user_layers.iter().filter(|(name, _)| crate::graphics::layer(prj, name).is_some_and(|l| layer_line_type(l) != "CONTINUOUS")).map(|(_, dxf)| dxf.clone()).collect()
+}
+
+/// Line type, true colour, line weight and transparency of a layer as DXF group codes
+/// (the plot style has no place in R12 files).
+fn layer_attributes(l: &crate::graphics::Layer) -> String {
+    let mut out = String::new();
+    let _ = write!(out, "6\n{}\n", layer_line_type(l));
     if let Some([r, g, b]) = l.color {
         let _ = write!(out, "420\n{}\n", (r as u32) << 16 | (g as u32) << 8 | b as u32);
     }
@@ -209,7 +224,7 @@ pub fn exported_layers(prj: &Project) -> HashMap<String, String> {
 
 impl DxfDraw {
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
-        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None }
+        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None }
     }
 
     fn target(&mut self) -> &mut String {
@@ -250,10 +265,13 @@ impl DxfDraw {
 
     fn entity(&mut self, kind: &str, ink: Ink, dashed: bool) {
         let name = self.layer_name(ink);
+        let solid_on_dashed = !dashed && matches!(kind, "LINE" | "POLYLINE" | "CIRCLE") && self.dashed_layers.contains(&name);
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n");
         if dashed {
             out.push_str("6\nDASHED\n");
+        } else if solid_on_dashed {
+            out.push_str("6\nCONTINUOUS\n");
         }
     }
 
@@ -465,7 +483,9 @@ pub fn pages_dxf_with(prj: &Project, an: &Analysis, pages: &[usize], blocks: boo
     let mut layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
     let mut attrs = HashMap::new();
     let user_layers = user_layers(prj, &mut layers, &mut attrs);
+    let dashed = dashed_layers(prj, &user_layers);
     let mut d = DxfDraw::new(user_layers, 0.0, blocks);
+    d.dashed_layers = dashed;
     for &i in pages {
         let (w, h) = crate::frame::of_page(prj, i).size();
         d.h = h;
@@ -485,7 +505,9 @@ pub fn page_dxf_in_reference(prj: &Project, an: &Analysis, page: usize, id: u64,
     let mut layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
     let mut attrs = HashMap::new();
     let user_layers = user_layers(prj, &mut layers, &mut attrs);
+    let dashed = dashed_layers(prj, &user_layers);
     let mut d = DxfDraw::new(user_layers, 0.0, blocks);
+    d.dashed_layers = dashed;
     d.place = Some(back);
     let opts = Opts { hide_frame: true, hide_ref_drawings: !with_reference, ..Default::default() };
     draw_page(&mut d, prj, &an.index, an, page, &opts);

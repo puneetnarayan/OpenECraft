@@ -249,6 +249,8 @@ Archive project…	Архівувати проєкт…
 Arms	Плечі
 Arrange	Розташувати
 Array	Поле
+Arrow at the end	Стрілка в кінці
+Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
 As set all year	Як задано протягом усього року
@@ -476,6 +478,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Клацайте кути машини або будівлі, двічі клацніть для завершення
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Клацайте по кутах межі ділянки · по першому, подвійне клацання або Enter: замкнути · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
 Click to insert · Esc cancel	Клацніть, щоб вставити · Esc – скасувати
@@ -515,6 +518,8 @@ Close page tab	Закрити вкладку сторінки
 Close project	Закрити проєкт
 Close shared project	Закрити спільний проєкт
 Closed / filled	Замкнений / заповнений
+Closed arrow	Закрита стрілка
+Closed curve	Замкнена крива
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the start page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
@@ -590,6 +595,7 @@ Control points: {}	Опорні точки: {}
 Cooling estimate (IEC 60890)	Оцінка охолодження (IEC 60890)
 Coordinate reference system	Система координат
 Coordinates	Координати
+Coordinates from the base point of the page	Координати від базової точки сторінки
 Coordinates in grid units	Координати в одиницях сітки
 Copied project folder	Скопійована папка проєкту
 Copied the project to {}	Проєкт скопійовано до {}
@@ -616,6 +622,7 @@ Copy…	Копіювати…
 Core designations separated by blanks	Позначення жил, розділені пробілами
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
+Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
 Correct the element in its field, or switch to the Text tab to drop it.	Виправте елемент у його полі або перейдіть на вкладку «Текст», щоб відкинути його.
 Counter-clockwise, e.g. 90 for texts running upwards	Проти годинникової стрілки, наприклад 90 для текстів, що йдуть угору
@@ -934,7 +941,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Ша�
 Enclosures and rooms	Шафи та приміщення
 Enclosures, devices to place and placed devices	Шафи, пристрої для розміщення та розміщені пристрої
 End	Кінець
+End angle	Кінцевий кут
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Кінцеві фіксатори та кінцеві кришки з технічних даних виробів клем (End bracket, End plate)
+End of the arc	Кінець дуги
+End point	Кінцева точка
 Enter a user name: other users see it on your locks.	Введіть ім’я користувача: інші користувачі бачать його на ваших блокуваннях.
 Enter coordinates	Ввести координати
 Enter coordinates…	Ввести координати…
@@ -1013,6 +1023,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Файл
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заповнити
 Filled	Заповнений
+Filled arrow	Залита стрілка
 Filter connections…	Фільтрувати з’єднання…
 Filter…	Фільтр…
 Find	Знайти
@@ -1297,6 +1308,7 @@ Insert page	Вставити сторінку
 Insert placeholder…	Вставити заповнювач…
 Insert with	Вставити з
 Inserted {}	Вставлено {}
+Inserts a point in the middle of the segment	Вставляє точку в середину сегмента
 Inside temperature	Внутрішня температура
 Inside without cooling	Усередині без охолодження
 Install OpenECraft {}	Встановити OpenECraft {}
@@ -1680,6 +1692,7 @@ Next wire	Наступний провід
 No PLC cards in the project.	У проєкті немає плат ПЛК.
 No PLC inputs / outputs placed.	Входи / виходи ПЛК не розміщено.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Немає аксесуарів: вводи, роз’єми, затискачі екрана … потрапляють до специфікації та перевіряються щодо кабелю.
+No arrow	Без стрілки
 No blind	Без сонцезахисту
 No blinds	Без сонцезахисту
 No bus systems.	Немає шинних систем.
@@ -1817,6 +1830,7 @@ Only when filled	Лише якщо заповнено
 Open a specific project	Відкрити певний проєкт
 Open and save shared projects, lock pages	Відкривати та зберігати спільні проєкти, блокувати сторінки
 Open archive…	Відкрити архів…
+Open arrow	Відкрита стрілка
 Open as project	Відкрити як проєкт
 Open cable ducts	Відкрити кабельні канали
 Open demo project	Відкрити демонстраційний проєкт
@@ -2066,6 +2080,8 @@ Plug in card	Встановити плату
 Plugin commands	Команди плагінів
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Плагіни додають команди, перевірки, звіти та експорти. Зовнішні плагіни завантажуються з папок у змінній середовища {} (одна вкладена папка з plugin.json для кожного плагіна).
 Plus and minus leads from the modules to the inverter	Плюсовий і мінусовий кабелі від модулів до інвертора
+Point	Точка
+Point {}	Точка {}
 Points	Точки
 Points of the centre line	Точки осьової лінії
 Polygon	Багатокутник
@@ -2249,6 +2265,7 @@ Remove {} old marks	Вилучити старі позначки ({})
 Removes the definitions no page or device uses	Вилучає визначення, які не використовує жодна сторінка чи пристрій
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
+Removes the point	Видаляє точку
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -2386,6 +2403,7 @@ Run the simulation first	Спочатку запустіть симуляцію
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Запустіть симуляцію, щоб приводити в дію кнопки й вимикачі на сторінці та бачити, які проводи під напругою.
 Run the simulation to record its timing diagram.	Запустіть симуляцію, щоб записати її часову діаграму.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Запустіть симуляцію, щоб спостерігати за входами, виходами та змінними ПЛК і задавати їх вручну.
+Runs through {} points	Точок кривої: {}
 SVG drawing	Креслення SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Функції безпеки за ISO 13849-1: кожна підсистема (вхід, логіка, вихід) з пристроями каналу, її категорією, охопленням діагностикою та кількістю циклів комутації на рік. Пристрої враховуються з PL / PFHd, MTTFd або B10d їхніх виробів.
 Save a selection under this name with another variant to add one.	Щоб додати варіант, збережіть виділене під цією назвою з іншим варіантом.
@@ -2478,6 +2496,7 @@ Section, exploded view and dimensions below belong to view 1.	Розріз, ро
 Sector	Сектор
 See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
+Segment table	Таблиця сегментів
 Segment {}	Сегмент {}
 Segment {} shares its id with another segment and cannot be changed here	Сегмент {} має той самий ID, що й інший сегмент, і його не можна змінити тут
 Segments	Ділянки
@@ -2642,6 +2661,7 @@ Smallest	Найменше
 Smallest cross-section of control circuits	Найменший переріз кіл керування
 Smallest cross-section of power circuits	Найменший переріз силових кіл
 Smallest room	Найменше приміщення
+Smooth curve through the clicked points	Гладка крива через вказані точки
 Socket outlets, data and antenna outlets	Розетки, інформаційні та антенні розетки
 Solid	Суцільна
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Сервер проєктів прийняв не всі ваші зміни. Ваша версія залишається на панелі «Сервер проєктів», навіть після відкидання.
@@ -2660,6 +2680,7 @@ Spare terminals	Резервні клеми
 Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки
 Speed: {} %	Швидкість обертання: {} %
+Spline	Сплайн
 Split down	Розділити донизу
 Split project	Розділений проєкт
 Split right	Розділити праворуч
@@ -2673,9 +2694,12 @@ Standoff height	Висота дистанційних стійок
 Star a command in Plugin commands to pin it here	Позначте команду зірочкою у вікні «Команди плагінів», щоб закріпити її тут
 Star: the first point refers to all, the others to it	Зірка: перша точка посилається на всі, інші – на неї
 Start again when the page structure changes	Починати знову, коли змінюється структура сторінки
+Start angle	Початковий кут
 Start at	Почати з
 Start byte	Початковий байт
 Start of a move: Keep connections the other way round	Початок переміщення: «Зберігати з'єднання» навпаки
+Start of the arc	Початок дуги
+Start point	Початкова точка
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Запускає симуляцію проєкту зі стану спокою, повторний виклик завершує її; поки вона триває, сторінки не можна редагувати
 Station	Станція
 Stations and racks	Станції та монтажні каркаси
