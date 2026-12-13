@@ -441,6 +441,16 @@ pub struct Prompt {
     pub run: Arc<PromptFn>,
 }
 
+/// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RibbonButton {
+    /// The command the button starts, one of the plugin's own.
+    pub command: String,
+    pub title: Text,
+    /// The group the button is in; empty: the group named after the plugin.
+    pub group: Text,
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -457,6 +467,8 @@ pub struct Registry {
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// Buttons in the ribbon that start commands of the plugin.
+    pub ribbon: Vec<RibbonButton>,
 }
 
 impl Registry {
@@ -639,6 +651,12 @@ impl Registry {
     /// model registered last is asked first.
     pub fn device_model(&mut self, model: Model) -> &mut Self {
         self.device_models.push(model);
+        self
+    }
+
+    /// A button in the ribbon that starts the plugin's command `command`, in the group `group` (empty: the plugin's).
+    pub fn ribbon_button(&mut self, command: impl Into<String>, title: impl Into<Text>, group: impl Into<Text>) -> &mut Self {
+        self.ribbon.push(RibbonButton { command: command.into(), title: title.into(), group: group.into() });
         self
     }
 

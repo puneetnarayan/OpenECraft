@@ -984,6 +984,7 @@ Plugin {} is loaded twice	Plugin {} är inläst två gånger
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} kräver en nyare OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Insticksprogram {}: kommandot {} behöver inget projekt men kan ändra det; bara ett kommando med effekten read kan köras utan projekt
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: namnet '{}' är ogiltigt eller används redan
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: menyfliksknappen {} startar kommandot {}, som pluginet inte har
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift
 Points in between: [[x, y], …]	Mellanliggande punkter: [[x, y], …]

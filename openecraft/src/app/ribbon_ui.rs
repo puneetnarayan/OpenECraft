@@ -414,6 +414,24 @@ impl App {
         self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), l.registry.commands.clone())).collect()
     }
 
+    /// The ribbon buttons of the enabled plugins by group, in the order they were added: the title of each button and
+    /// the command it starts. A button without a group is in the one named after its plugin.
+    fn ribbon_button_groups(&self) -> Vec<(String, Vec<(String, openecraft_api::Command)>)> {
+        let mut groups: Vec<(String, Vec<(String, openecraft_api::Command)>)> = Vec::new();
+        for l in self.plugins.list().iter().filter(|l| l.enabled) {
+            for b in &l.registry.ribbon {
+                let Some(c) = l.registry.commands.iter().find(|c| c.name == b.command) else { continue };
+                let group = if text(&b.group).is_empty() { text(&l.info.name) } else { text(&b.group) }.to_string();
+                let at = groups.iter().position(|(g, _)| *g == group).unwrap_or_else(|| {
+                    groups.push((group, Vec::new()));
+                    groups.len() - 1
+                });
+                groups[at].1.push((text(&b.title).to_string(), c.clone()));
+            }
+        }
+        groups
+    }
+
     /// The external plugins with commands; the built-in ones are in the Plugin commands pane.
     fn external_plugin_groups(&self) -> Vec<(String, Vec<openecraft_api::Command>)> {
         self.plugins
@@ -431,10 +449,12 @@ impl App {
         let mut start = None;
         let favorites = plugin_commands::pick(&self.plugin_cmds.favorites, &all, |c| &c.name);
         let recent = plugin_commands::pick(&self.plugin_cmds.recent_only(), &all, |c| &c.name);
-        let mut groups = vec![(tr("Favorites"), favorites)];
+        let named = |cmds: Vec<&openecraft_api::Command>| cmds.into_iter().map(|c| (humanize(&c.name), c.clone())).collect::<Vec<_>>();
+        let mut groups = vec![(tr("Favorites").to_string(), named(favorites))];
         if !recent.is_empty() {
-            groups.push((tr("Recently used"), recent));
+            groups.push((tr("Recently used").to_string(), named(recent)));
         }
+        groups.extend(self.ribbon_button_groups());
         for (title, cmds) in groups {
             ui.vertical(|ui| {
                 let row = ui.horizontal_top(|ui| {
@@ -447,16 +467,16 @@ impl App {
                     for chunk in cmds.chunks(3) {
                         ui.vertical(|ui| {
                             ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
-                            for c in chunk {
-                                let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, &humanize(&c.name))).inner;
+                            for (label, c) in chunk {
+                                let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, label)).inner;
                                 if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
-                                    start = Some((*c).clone());
+                                    start = Some(c.clone());
                                 }
                             }
                         });
                     }
                 });
-                group_title(ui, title, row.response.rect.width());
+                group_title(ui, &title, row.response.rect.width());
             });
             ui.separator();
         }

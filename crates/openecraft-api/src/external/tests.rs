@@ -656,6 +656,23 @@ fn a_command_of_an_external_plugin_is_one_step_with_exact_undo_also_where_page_i
 }
 
 #[test]
+fn ribbon_buttons_are_read_from_describe() {
+    let info = Info { id: "ribbon".into(), name: Text::Owned("Ribbon".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let describe = |ribbon: Value| {
+        External::new(info.clone(), Arc::new(move |_: &Value| Ok(json!({ "commands": [{ "name": "count_pages" }], "ribbon": ribbon }))))
+    };
+    let mut p = Plugins::default();
+    p.add(&describe(json!([{ "command": "count_pages", "title": "Count", "group": "Pages" }, { "command": "count_pages" }])), Origin::External("ribbon".into())).unwrap();
+    let ribbon = &p.list()[0].registry.ribbon;
+    assert_eq!(ribbon.len(), 2);
+    assert_eq!((crate::params::text(&ribbon[0].title), crate::params::text(&ribbon[0].group)), ("Count", "Pages"));
+    assert_eq!((crate::params::text(&ribbon[1].title), crate::params::text(&ribbon[1].group)), ("count_pages", ""), "the title defaults to the command");
+    // A button for a command the plugin does not describe is refused with the plugin.
+    let mut p = Plugins::default();
+    assert!(p.add(&describe(json!([{ "command": "other" }])), Origin::External("ribbon".into())).is_err());
+}
+
+#[test]
 fn hosts_advertise_cross_section_wire_labels() {
     assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
 }

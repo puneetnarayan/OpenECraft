@@ -101,6 +101,9 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        if let Some(b) = registry.ribbon.iter().find(|b| !registry.commands.iter().any(|c| c.name == b.command)) {
+            return Err(tr_fmt!("Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have", info.id, crate::params::text(&b.title), b.command));
+        }
         let params = registry.commands.iter().flat_map(|c| &c.params).chain(registry.prompts.iter().flat_map(|p| &p.params));
         for p in params {
             if !is_snake_case(&p.name) {

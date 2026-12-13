@@ -984,6 +984,7 @@ Plugin {} is loaded twice	O plug-in {} foi carregado duas vezes
 Plugin {} needs a newer OpenECraft (API {})	O plug-in {} precisa de um OpenECraft mais recente (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: o comando {} não precisa de projeto, mas pode alterá-lo; apenas um comando com o efeito read pode ser executado sem projeto
 Plugin {}: the name '{}' is invalid or already taken	Plug-in {}: o nome '{}' é inválido ou já está em uso
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: o botão da faixa de opções {} inicia o comando {}, que o plugin não tem
 Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos
 Points in between: [[x, y], …]	Pontos intermediários: [[x, y], …]

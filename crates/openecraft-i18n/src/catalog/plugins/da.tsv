@@ -984,6 +984,7 @@ Plugin {} is loaded twice	Plugin {} er indlæst to gange
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} kræver en nyere OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: kommandoen {} kræver intet projekt, men kan ændre det; kun en kommando med effekten read kan køre uden projekt
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: navnet '{}' er ugyldigt eller allerede i brug
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: båndknappen {} starter kommandoen {}, som pluginet ikke har
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]

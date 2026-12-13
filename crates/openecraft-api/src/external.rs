@@ -61,6 +61,17 @@ struct Description {
     prompts: Vec<PromptDesc>,
     /// Data only: what symbols are in the simulation, no requests.
     device_models: Vec<crate::DeclaredDeviceModel>,
+    /// Data only: buttons in the ribbon for commands of the plugin.
+    ribbon: Vec<RibbonDesc>,
+}
+
+#[derive(Deserialize)]
+struct RibbonDesc {
+    command: String,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    group: String,
 }
 
 #[derive(Deserialize)]
@@ -532,6 +543,10 @@ impl Plugin for External {
         }
         for m in desc.device_models {
             reg.device_model(m.model()?);
+        }
+        for b in desc.ribbon {
+            let title = text(b.title, &b.command);
+            reg.ribbon_button(b.command, title, Text::Owned(b.group));
         }
         for p in desc.prompts {
             let (t, name) = (self.transport.clone(), p.name.clone());
