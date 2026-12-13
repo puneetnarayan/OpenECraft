@@ -19,6 +19,7 @@ use openecraft_core::geom::P;
 use openecraft_core::history::History;
 use openecraft_core::model::prop_value::PropValue;
 use openecraft_core::model::Project;
+use openecraft_core::phases;
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
 use openecraft_jobs::Runner;
@@ -118,6 +119,7 @@ fn folder_budgets(pages: usize, size: usize, runs: usize, prj: &Project) -> bool
         }));
         assert!(cached(), "an open of the files writes the open cache");
         ok &= report(pages, size, &FOLDER_HIT, median_ms(runs, open));
+        open_phases(pages, &manifest);
         ok &= report(pages, size, &FOLDER_SAVE, median_ms(runs, || {
             let _ = std::fs::remove_dir_all(dir.join(cache::DIR));
             ProjectFolderStore::open(&manifest).expect("open").save(prj).expect("save");
@@ -127,6 +129,18 @@ fn folder_budgets(pages: usize, size: usize, runs: usize, prj: &Project) -> bool
     });
     let _ = std::fs::remove_dir_all(&dir);
     ok
+}
+
+/// Prints the phases of an open of the project folder of `manifest` from its cache as the editor opens it
+/// (`openecraft_core::phases`): the store, the session (which normalises again) and the analysis.
+fn open_phases(pages: usize, manifest: &std::path::Path) {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let ((), phases) = phases::measure(|| {
+        let loaded = phases::time("store", || ProjectFolderStore::open(manifest).expect("open").load().expect("load"));
+        let mut session = phases::time("session", || Session::new(loaded.project, None));
+        phases::time("analysis", || session.wait_opened(&plugins));
+    });
+    println!("{pages:>5} pages  open folder from its cache, in phases: {phases}");
 }
 
 /// Moves one symbol and refreshes the session the way a frame of the editor does after an edit (typed ops, known

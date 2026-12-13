@@ -4,6 +4,7 @@ use crate::fsys::{Entry, Fs, MemoryFs, Stat};
 use crate::model::{Page, PageKind, Shape};
 use crate::sample::{demo_project, EXAMPLES};
 use crate::store::layout::{with_open_cache, CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT, OPENED_BUILD};
+use crate::store::Loaded;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -151,7 +152,7 @@ fn same_as_files(folder: &ProjectFolder) {
     let files = with_cache(folder, None).peek();
     match folder.open_project(true) {
         Ok((loaded, opened)) => {
-            assert_ne!(opened, Opened::Cache);
+            assert!(matches!(opened, Opened::Files | Opened::Written), "{opened:?}");
             assert!(loaded.project == files.unwrap().project);
         }
         Err(e) => assert_eq!(Err(e), files.map(|_| ())),
@@ -215,7 +216,7 @@ fn a_saved_project_opens_from_the_cache_as_from_its_files() {
 }
 
 #[test]
-fn a_changed_file_reads_the_files_and_writes_the_cache_anew() {
+fn a_changed_file_patches_the_cache_and_writes_it_anew() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     folder.load().unwrap();
@@ -223,7 +224,7 @@ fn a_changed_file_reads_the_files_and_writes_the_cache_anew() {
     let text = String::from_utf8(fs.read(&page).unwrap()).unwrap().replacen("\"name\": \"", "\"name\": \"Renamed ", 1);
     fs.write(&page, text.as_bytes()).unwrap();
     let (loaded, opened) = folder.open_project(true).unwrap();
-    assert_eq!(opened, Opened::Written);
+    assert_eq!(opened, Opened::Patched);
     assert!(loaded.project.pages[0].name.starts_with("Renamed "));
     let (cached, opened) = folder.open_project(true).unwrap();
     assert_eq!(opened, Opened::Cache);
@@ -401,7 +402,7 @@ fn a_section_that_does_not_decode_is_a_miss() {
 }
 
 #[test]
-fn a_drawing_changed_or_an_embedded_file_gone_is_a_miss() {
+fn a_drawing_changed_patches_the_cache_and_an_embedded_file_gone_is_a_miss() {
     let fs: Fs = MemoryFs::shared();
     let prj = with_document();
     let folder = folder_at(&fs, MANIFEST, &prj);
@@ -411,7 +412,9 @@ fn a_drawing_changed_or_an_embedded_file_gone_is_a_miss() {
     let mut content = fs.read(&drawing).unwrap();
     content.push(b' ');
     fs.write(&drawing, &content).unwrap();
-    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert!(loaded.project == from_files(&folder));
     let document = fs.list(&dir().join("documents")).unwrap().remove(0);
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
     fs.remove_file(&document.path).unwrap();
@@ -533,7 +536,7 @@ fn an_open_after_a_change_lists_the_folder_and_takes_the_time_once() {
     watched.lists.lock().unwrap().clear();
     *watched.clocks.lock().unwrap() = 0;
     let (loaded, opened) = folder.open_project(true).unwrap();
-    assert_eq!(opened, Opened::Written);
+    assert_eq!(opened, Opened::Patched);
     assert!(loaded.project.pages[0].name.starts_with("Renamed "));
     assert_eq!(*watched.clocks.lock().unwrap(), 1, "one time taken");
     let pages = watched.lists.lock().unwrap().iter().filter(|dir| dir.ends_with("pages")).count();
@@ -592,7 +595,7 @@ fn a_file_another_program_wrote_in_the_time_step_of_a_save_is_hashed_again() {
     assert!(watched.before_clock.lock().unwrap().is_none(), "the save took the time");
     watched.inner.advance(std::time::Duration::from_secs(5));
     let (loaded, opened) = folder.open_project(true).unwrap();
-    assert_eq!(opened, Opened::Written, "the stamp of the save is never taken for the file another program wrote");
+    assert_eq!(opened, Opened::Patched, "the stamp of the save is never taken for the file another program wrote");
     assert_eq!(loaded.project.pages[0].name, "Other");
 }
 
@@ -778,4 +781,440 @@ fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
     assert_eq!(opened, Ok(Opened::Written));
     assert!(std::fs::read_dir(dir.join("plant").join(DIR)).unwrap().any(|e| e.unwrap().file_name().to_string_lossy().starts_with("open-")));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Writes `prj` into the files of `folder` as another program does (a checkout, a merge):
+/// the cache stays as it was.
+fn checkout(folder: &ProjectFolder, prj: &Project) {
+    with_cache(folder, None).save(prj).unwrap();
+}
+
+/// Takes the stamps of the files of `folder` anew past the resolution of the times, so
+/// that the next open hashes only the files changed since (as a person's next open).
+fn clean(folder: &ProjectFolder, fs: &Fs) {
+    tick(fs);
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+}
+
+/// The engineering files of pages `watched` read since it was cleared, without repeats.
+fn page_files_read(watched: &Watched) -> BTreeSet<String> {
+    let reads = watched.reads.lock().unwrap();
+    reads.iter().map(|path| path.strip_prefix(dir()).unwrap_or(path).to_string_lossy().replace('\\', "/")).filter(|rel| sections::page_id(rel).is_some()).collect()
+}
+
+/// The open of `folder` takes the cache with the changed files (`Opened::Patched`), gives
+/// the project of the files, and the next open takes the cache written so.
+fn patched(folder: &ProjectFolder) -> Project {
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    let files = from_files(folder);
+    assert!(loaded.project == files, "the project of the patched cache differs from that of the files");
+    let (again, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert!(again.project == files);
+    loaded.project
+}
+
+#[test]
+fn a_checkout_that_changes_three_pages_reads_three_page_files() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    clean(&folder, &fs);
+    assert!(prj.pages.len() > 4);
+    for pg in &mut prj.pages[1..4] {
+        pg.name.push_str(" (checked out)");
+    }
+    checkout(&folder, &prj);
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    let three: BTreeSet<String> = prj.pages[1..4].iter().map(|pg| sections::page_section(pg.id)).collect();
+    assert_eq!(page_files_read(&watched), three);
+    assert!(loaded.project.pages[1..4].iter().all(|pg| pg.name.ends_with(" (checked out)")));
+    assert!(loaded.project == from_files(&folder));
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+}
+
+#[test]
+fn a_page_added_and_one_removed_patch_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &with_document());
+    let mut prj = folder.load().unwrap().project;
+    let gone = prj.pages.remove(1);
+    let id = prj.new_id();
+    prj.pages.insert(2, Page::new(id, "99", "Added", PageKind::Schematic));
+    checkout(&folder, &prj);
+    let opened = patched(&folder);
+    assert!(opened.pages.iter().all(|pg| pg.id != gone.id));
+    assert_eq!(opened.pages[2].id, id);
+}
+
+#[test]
+fn the_order_of_the_pages_changed_in_the_index_reads_no_page_file() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    clean(&folder, &fs);
+    prj.pages.swap(0, 2);
+    checkout(&folder, &prj);
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert_eq!(page_files_read(&watched), BTreeSet::new(), "only the index changed");
+    let ids = |prj: &Project| prj.pages.iter().map(|pg| pg.id).collect::<Vec<_>>();
+    assert_eq!(ids(&loaded.project), ids(&prj));
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn a_group_file_changed_by_a_merge_patches_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    assert!(!folder.load().unwrap().project.cables.is_empty());
+    let group = fs.list(&dir().join("data/cables")).unwrap().into_iter().find(|e| e.name.ends_with(".json") && e.name != "order.json").unwrap();
+    let mut records: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&fs.read(&group.path).unwrap()).unwrap();
+    for record in records.values_mut() {
+        record["description"] = "merged".into();
+    }
+    fs.write(&group.path, serde_json::to_string_pretty(&records).unwrap().as_bytes()).unwrap();
+    let opened = patched(&folder);
+    assert!(opened.cables.iter().any(|c| c.description == "merged"));
+}
+
+#[test]
+fn a_structure_row_renamed_in_its_file_renames_it_on_every_page() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let mut prj = demo_project();
+    for pg in &mut prj.pages {
+        pg.function = "FX".into();
+    }
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    folder.load().unwrap();
+    clean(&folder, &fs);
+    let rows = dir().join("data/structures.json");
+    let text = String::from_utf8(fs.read(&rows).unwrap()).unwrap();
+    assert!(text.contains("\"FX\""));
+    for pg in fs.list(&dir().join("pages")).unwrap() {
+        assert!(!String::from_utf8(fs.read(&pg.path).unwrap()).unwrap().contains("\"FX\""), "the pages name the row by its id");
+    }
+    fs.write(&rows, text.replace("\"FX\"", "\"FY\"").as_bytes()).unwrap();
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert_eq!(page_files_read(&watched), BTreeSet::new(), "no page file changed");
+    assert!(loaded.project.pages.iter().all(|pg| pg.function == "FY"));
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn a_file_that_cannot_be_taken_alone_reads_every_file() {
+    // A page file that holds its graphics, as one of a layout before graphics files.
+    let fs: Fs = MemoryFs::shared();
+    let prj = with_document();
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    folder.load().unwrap();
+    let id = prj.pages.last().unwrap().id;
+    let (page, drawing) = (dir().join(sections::page_section(id)), dir().join(graphics::path(id)));
+    let mut fields: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&fs.read(&page).unwrap()).unwrap();
+    let drawn: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&fs.read(&drawing).unwrap()).unwrap();
+    fields.extend(drawn);
+    fs.write(&page, serde_json::to_string_pretty(&fields).unwrap().as_bytes()).unwrap();
+    fs.remove_file(&drawing).unwrap();
+    same_as_files(&folder);
+    assert!(from_files(&folder).pages.last().unwrap().document.is_some(), "the drawing is read from the page file");
+    // An index of an older layout.
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    folder.load().unwrap();
+    let index = dir().join("project.json");
+    let mut value: serde_json::Value = serde_json::from_slice(&fs.read(&index).unwrap()).unwrap();
+    value["layout"] = (storage::LAYOUT - 1).into();
+    fs.write(&index, serde_json::to_string_pretty(&value).unwrap().as_bytes()).unwrap();
+    same_as_files(&folder);
+}
+
+#[test]
+fn a_changed_file_with_merge_markers_is_refused_as_without_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    folder.load().unwrap();
+    let page = dir().join(sections::page_section(demo_project().pages[0].id));
+    let text = String::from_utf8(fs.read(&page).unwrap()).unwrap();
+    let merged = format!("<<<<<<< ours\n{text}=======\n{text}>>>>>>> theirs\n");
+    fs.write(&page, merged.as_bytes()).unwrap();
+    assert!(with_cache(&folder, None).peek().is_err());
+    same_as_files(&folder);
+}
+
+#[test]
+fn a_read_only_open_patches_the_cache_without_writing_it() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    let before = fs.read(&cache_path()).unwrap();
+    prj.pages[0].name.push_str(" (checked out)");
+    checkout(&folder, &prj);
+    let (loaded, opened) = folder.open_project(false).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert!(loaded.project == from_files(&folder));
+    assert_eq!(fs.read(&cache_path()).unwrap(), before, "a read-only open writes no cache");
+}
+
+#[test]
+fn files_left_by_the_system_or_a_merge_tool_do_not_turn_off_the_patched_open() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    clean(&folder, &fs);
+    prj.pages[0].name.push_str(" (checked out)");
+    checkout(&folder, &prj);
+    let page = sections::page_section(prj.pages[0].id);
+    fs.write(&dir().join("pages/.DS_Store"), b"\0\0\0\x01Bud1").unwrap();
+    fs.write(&dir().join(format!("{page}.orig")), b"<<<<<<< ours\n").unwrap();
+    fs.write(&dir().join("data/x.json.orig"), b"<<<<<<< ours\n").unwrap();
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert_eq!(page_files_read(&watched), BTreeSet::from([page]));
+    assert!(loaded.project.pages[0].name.ends_with(" (checked out)"));
+    assert!(loaded.project == from_files(&folder));
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    // Only such files changed: the cache is taken with their stamps.
+    fs.write(&dir().join("data/x.json.orig"), b"changed").unwrap();
+    patched(&folder);
+}
+
+#[test]
+fn page_files_the_index_does_not_list_take_the_same_place_as_in_a_full_open() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    folder.load().unwrap();
+    let index = dir().join("project.json");
+    let mut value: serde_json::Value = serde_json::from_slice(&fs.read(&index).unwrap()).unwrap();
+    let pages = value["pages"].as_array_mut().unwrap();
+    assert!(pages.len() > 3);
+    // Two pages a merge left out of the order, as files of their own still there.
+    let (first, third) = (pages[0].clone(), pages[2].clone());
+    pages.retain(|stem| *stem != first && *stem != third);
+    fs.write(&index, serde_json::to_string_pretty(&value).unwrap().as_bytes()).unwrap();
+    let opened = patched(&folder);
+    let ids = |prj: &Project| prj.pages.iter().map(|pg| pg.id).collect::<Vec<_>>();
+    assert_eq!(ids(&opened), ids(&from_files(&folder)));
+    let last: BTreeSet<String> = opened.pages[opened.pages.len() - 2..].iter().map(|pg| pg.id.to_string()).collect();
+    assert_eq!(last, BTreeSet::from([first.as_str().unwrap().to_string(), third.as_str().unwrap().to_string()]), "the unlisted pages come last");
+}
+
+/// The open-time indexes in the cache of the folder.
+fn cached_indexes(fs: &Fs) -> Vec<(String, Vec<u8>)> {
+    let cached = read(&**fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap();
+    cached.indexes().map(|(name, bytes)| (name.to_string(), bytes.to_vec())).collect()
+}
+
+/// The open of `folder` and its phases (`crate::phases`).
+fn open_measured(folder: &ProjectFolder) -> (Loaded, Opened, crate::phases::Phases) {
+    let ((loaded, opened), phases) = crate::phases::measure(|| folder.open_project(true).unwrap());
+    (loaded, opened, phases)
+}
+
+/// The project `opened` is bound to its devices and cables as `files`, that read from the
+/// files: references take no part in `==`.
+fn bound_alike(opened: &Project, files: &Project, what: &str) {
+    let (mut opened, mut files) = (opened.clone(), files.clone());
+    assert_eq!(opened.refs_agree(), (true, true, true, true), "{what}: the references agree with their texts");
+    assert_eq!(opened.bound_ids(), files.bound_ids(), "{what}: bound as from the files");
+    // Nor do the ids the rows of the device tables are kept under.
+    assert!(files.device_tables_agree(), "{what}: the files keep the rows under the ids of their devices");
+    assert!(opened.device_tables_agree(), "{what}: the rows of the device tables are kept under the ids of their devices");
+}
+
+#[test]
+fn the_open_is_measured_in_phases() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let (_, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Written);
+    for phase in ["list", "read", "join", "convert", "convert/parse", "convert/resolve", "convert/normalise", "indexes"] {
+        assert!(phases.get(phase).is_some(), "{phase} in {phases}");
+    }
+    let (_, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    for phase in ["cache", "list", "check", "decode", "resolve", "indexes/normalised"] {
+        assert!(phases.get(phase).is_some(), "{phase} in {phases}");
+    }
+    assert!(phases.get("read").is_none() && phases.get("normalise").is_none(), "an open from the cache reads no file and takes the normalised index: {phases}");
+}
+
+#[test]
+fn the_indexes_of_the_cache_equal_those_of_the_files() {
+    let projects = [demo_project(), with_document(), with_standards()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        let fs: Fs = MemoryFs::shared();
+        let folder = folder_at(&fs, MANIFEST, &prj);
+        let files = from_files(&folder);
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Written, "{}", prj.info.name);
+        let built = indexes::build(&files);
+        assert_eq!(built.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(), [indexes::NORMALISED.part()], "{}: normalising the files changes nothing", prj.info.name);
+        assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
+        let (cached, opened, phases) = open_measured(&folder);
+        assert_eq!(opened, Opened::Cache, "{}", prj.info.name);
+        assert!(phases.get("normalise").is_none(), "{}: {phases}", prj.info.name);
+        assert!(cached.project == files, "{}: the project with the indexes of the cache differs from that of the files", prj.info.name);
+        assert_eq!(cached.project.next_id, files.next_id, "{}", prj.info.name);
+        bound_alike(&cached.project, &files, &prj.info.name);
+        // A save writes them again, equal to those of the files.
+        folder.save(&cached.project).unwrap();
+        assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
+    }
+}
+
+#[test]
+fn a_changed_file_rebuilds_the_indexes_it_feeds() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    assert_eq!(cached_indexes(&fs).len(), indexes::INDEXES.len());
+    clean(&folder, &fs);
+    // A checkout changes a page: the open normalises the project, and the cache it writes
+    // keeps no index the page feeds.
+    prj.pages[1].name.push_str(" (checked out)");
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "99", "Added", PageKind::Schematic));
+    checkout(&folder, &prj);
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Patched);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    let files = from_files(&folder);
+    assert!(loaded.project == files);
+    assert!(cached_indexes(&fs).iter().all(|(name, _)| indexes::INDEXES.iter().any(|index| index.part() == *name && !index.feeds.fed_by("pages/1.json"))));
+    // Until the cache is written whole, each open derives them again.
+    let (again, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    assert!(again.project == files);
+    assert_eq!(again.project.next_id, files.next_id);
+    // A save writes the cache whole, with indexes equal to those of the files.
+    folder.save(&again.project).unwrap();
+    assert_eq!(cached_indexes(&fs), indexes::build(&files));
+    let (saved, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_none(), "{phases}");
+    assert!(saved.project == files);
+    bound_alike(&saved.project, &files, "saved");
+}
+
+/// Indexes of the pages and of the rest, added to those of the build (`indexes::with_indexes`).
+static ADDED: [indexes::Index; 2] = [
+    indexes::Index { name: "of_pages", version: 1, feeds: indexes::Feeds::Pages, build: |prj| Some(prj.pages.iter().map(|pg| pg.function.as_str()).collect::<Vec<_>>().join(",").into_bytes()) },
+    indexes::Index { name: "of_rest", version: 1, feeds: indexes::Feeds::Rest, build: |prj| Some(prj.info.name.clone().into_bytes()) },
+];
+
+/// The names of the open-time indexes in the cache of the folder.
+fn cached_names(fs: &Fs) -> Vec<String> {
+    cached_indexes(fs).into_iter().map(|(name, _)| name).collect()
+}
+
+#[test]
+fn an_open_with_changed_files_keeps_the_indexes_they_do_not_feed() {
+    indexes::with_indexes(&ADDED, || {
+        let fs: Fs = MemoryFs::shared();
+        let mut prj = demo_project();
+        for pg in &mut prj.pages {
+            pg.function = "FX".into();
+        }
+        let folder = folder_at(&fs, MANIFEST, &prj);
+        let mut prj = folder.load().unwrap().project;
+        let all = cached_indexes(&fs);
+        assert_eq!(cached_names(&fs), [indexes::NORMALISED.part(), ADDED[0].part(), ADDED[1].part()]);
+        clean(&folder, &fs);
+        // A page changed: the index of the rest is written again after the sections, and the
+        // next open finds it there.
+        prj.pages[1].name.push_str(" (checked out)");
+        checkout(&folder, &prj);
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Patched);
+        assert_eq!(cached_indexes(&fs), [all[2].clone()]);
+        let (again, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, Opened::Cache);
+        assert!(again.project == from_files(&folder));
+        assert_eq!(cached_indexes(&fs), [all[2].clone()]);
+        // A row of the structure renamed in its file alone: the pages name it by id, so it
+        // feeds the index of the pages as well as that of the rest.
+        folder.save(&again.project).unwrap();
+        assert_eq!(cached_names(&fs).len(), 3);
+        clean(&folder, &fs);
+        let rows = dir().join("data/structures.json");
+        let text = String::from_utf8(fs.read(&rows).unwrap()).unwrap();
+        fs.write(&rows, text.replace("\"FX\"", "\"FY\"").as_bytes()).unwrap();
+        let (loaded, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, Opened::Patched);
+        assert!(loaded.project.pages.iter().all(|pg| pg.function == "FY"));
+        assert_eq!(cached_names(&fs), Vec::<String>::new(), "no index holds: {:?}", cached_names(&fs));
+    });
+}
+
+#[test]
+fn a_saved_project_normalising_changes_opens_normalised() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    let sym = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| !s.pins.is_empty()).unwrap();
+    sym.pins.clear();
+    folder.save(&prj).unwrap();
+    assert_eq!(cached_indexes(&fs), Vec::new(), "the sections are not of a normalised project");
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn an_index_of_another_version_or_that_does_not_fit_is_rebuilt() {
+    let changes: [Change<(String, Vec<u8>)>; 3] = [
+        ("another version", |(name, _)| *name = name.replace("/1", "/0")),
+        ("unknown", |(name, _)| *name = "index/unknown/1".into()),
+        ("not the sections'", |(_, bytes)| *bytes = String::from_utf8(bytes.clone()).unwrap().replacen("\"pages\":", "\"pages\":1", 1).into_bytes()),
+    ];
+    for (what, change) in changes {
+        let fs: Fs = MemoryFs::shared();
+        let folder = folder_at(&fs, MANIFEST, &demo_project());
+        folder.load().unwrap();
+        let cached = read(&*fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap();
+        let mut parts = vec![(FILES_PART.to_string(), cached.codec().encode(&cached.files).unwrap())];
+        parts.extend(cached.sections().map(|(n, b)| (n.to_string(), b.to_vec())));
+        for (name, bytes) in cached.indexes() {
+            let mut part = (name.to_string(), bytes.to_vec());
+            change(&mut part);
+            parts.push(part);
+        }
+        let header = Header { parts: parts.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect(), ..header_of(&*fs, dir(), &ctx(), FOLDER_LAYOUT) };
+        rewrite(&fs, &body(&header, &parts));
+        let (loaded, opened, phases) = open_measured(&folder);
+        assert_eq!(opened, Opened::Cache, "{what}");
+        assert!(phases.get("normalise").is_some(), "{what}: {phases}");
+        assert!(loaded.project == from_files(&folder), "{what}");
+    }
+}
+
+#[test]
+fn a_saved_working_copy_opens_with_the_index_as_from_its_files() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    // A working copy keeps the counter of its client out of the files.
+    prj.use_client(3);
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "9", "Added", PageKind::Schematic));
+    folder.save(&prj).unwrap();
+    let files = from_files(&folder);
+    assert_eq!(cached_indexes(&fs), indexes::build(&files));
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_none(), "{phases}");
+    assert!(loaded.project == files);
+    assert_eq!(loaded.project.next_id, files.next_id);
+    bound_alike(&loaded.project, &files, "working copy");
 }

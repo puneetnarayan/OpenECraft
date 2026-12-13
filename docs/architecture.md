@@ -161,7 +161,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the project store modules call no `std::fs`, a convention test),
    `ttf` (TrueType reader and
    subsetter for PDF fonts), `params` (typed parameters and
-   `Text`), `table` (report tables), `parallel` (work spread over the threads), `sort_key` (keys of a
+   `Text`), `table` (report tables), `parallel` (work spread over the threads), `phases` (the time an open takes in each of its
+   phases, measured only when a caller asks: plan 3.27 PR 5), `sort_key` (keys of a
    manual order: base-62 texts, a key between two others), `item_number` (structured item numbers of
    library items: segments, compared segment by segment, numerically where both are digits), `format_lang`
    (the format language of block properties: lexer, parser, printer, values with units,
@@ -268,8 +269,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user, `.cache/` ignoring itself): a header
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
-   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp and
-   written anew otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
+   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp, with
+   the changed files read alone into their sections when they can be (`ProjectFolder::patched`), and written anew
+   otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/layout` is the project folder `Name.oecproj`:
