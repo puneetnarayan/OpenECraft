@@ -102,84 +102,10 @@ pub(crate) fn engineering_file(pg: &Page) -> Result<Vec<u8>, String> {
     crate::model::graphics_apart(|| super::canonical(pg))
 }
 
-/// Whether the engineering of two pages is the same. Every field is named, so a new field
-/// of [`Page`] does not compile until it has a side.
+/// Whether the engineering of two pages is the same ([`Page::same_engineering`], which names
+/// every field, so a new field of [`Page`] does not compile until it has a side).
 pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
-    let Page {
-        id,
-        name,
-        description,
-        section,
-        assignment,
-        function,
-        installation,
-        location,
-        other,
-        product,
-        designation,
-        locked,
-        generated,
-        condition,
-        title_block,
-        frame,
-        scale,
-        grid,
-        document: _,
-        kind,
-        plan,
-        model,
-        report,
-        symbols,
-        wires,
-        texts,
-        shapes: _,
-        dimensions: _,
-        images: _,
-        ref_drawings: _,
-        conn_defs,
-        cable_defs,
-        junctions,
-        values,
-        macro_boxes,
-        structure_boxes,
-        regions,
-        moved_lines,
-        extra,
-    } = a;
-    *id == b.id
-        && *name == b.name
-        && *description == b.description
-        && *section == b.section
-        && *assignment == b.assignment
-        && *function == b.function
-        && *installation == b.installation
-        && *location == b.location
-        && *other == b.other
-        && *product == b.product
-        && *designation == b.designation
-        && *locked == b.locked
-        && *generated == b.generated
-        && *condition == b.condition
-        && *title_block == b.title_block
-        && *frame == b.frame
-        && *scale == b.scale
-        && *grid == b.grid
-        && *kind == b.kind
-        && *plan == b.plan
-        && *model == b.model
-        && *report == b.report
-        && *symbols == b.symbols
-        && *wires == b.wires
-        && *texts == b.texts
-        && *conn_defs == b.conn_defs
-        && *cable_defs == b.cable_defs
-        && *junctions == b.junctions
-        && *values == b.values
-        && *macro_boxes == b.macro_boxes
-        && *structure_boxes == b.structure_boxes
-        && *regions == b.regions
-        && *moved_lines == b.moved_lines
-        && *extra == b.extra
+    a.same_engineering(b)
 }
 
 /// The page of `own` (its engineering) with the graphics of `drawn`.

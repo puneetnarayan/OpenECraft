@@ -1002,7 +1002,7 @@ pub struct Page {
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
-    pub document: Option<document::Document>,
+    document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
     /// What an installation plan page shows.
@@ -1022,14 +1022,14 @@ pub struct Page {
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
     #[serde(skip_serializing_if = "graphics_left_out")]
-    pub shapes: Vec<Shape>,
+    shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub dimensions: Vec<Dimension>,
+    dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub images: Vec<ImageItem>,
+    images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
     #[serde(skip_serializing_if = "graphics_without")]
-    pub ref_drawings: Vec<RefDrawing>,
+    ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]

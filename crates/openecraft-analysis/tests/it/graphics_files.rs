@@ -41,13 +41,13 @@ fn with_drawing(mut prj: Project) -> Project {
     for i in 0..prj.pages.len() {
         let ids = [prj.new_id(), prj.new_id(), prj.new_id()];
         let pg = &mut prj.pages[i];
-        pg.shapes.push(Shape { id: ids[0], ..Default::default() });
-        pg.dimensions.push(Dimension { id: ids[1], ..Default::default() });
-        pg.images.push(ImageItem { id: ids[2], file: Document::new("photo.png", b"png bytes"), ..Default::default() });
+        pg.graphics_mut().shapes_mut().push(Shape { id: ids[0], ..Default::default() });
+        pg.graphics_mut().dimensions_mut().push(Dimension { id: ids[1], ..Default::default() });
+        pg.graphics_mut().images_mut().push(ImageItem { id: ids[2], file: Document::new("photo.png", b"png bytes"), ..Default::default() });
     }
     let id = prj.new_id();
     let mut doc = Page::new(id, "D1", "Data sheet", PageKind::Document);
-    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj
 }

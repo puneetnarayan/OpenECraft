@@ -1,11 +1,11 @@
 //! What is only drawn of a page behind accessors (plan 3.27 / 3.3, section 6): the document,
 //! shapes, dimensions, images and reference drawings. Readers go through [`Page::graphics`]
 //! and the other accessors, so that the drawn fields can later stay on disk until a page is
-//! shown. Until the last part of PR 7 they stay public fields of [`Page`], always loaded, and
-//! the accessors borrow them; the calls (`pg.graphics().shapes()`,
-//! `pg.graphics_mut().shapes_mut()`) stay the same when they move into `PageGraphics`. Direct
-//! uses of the fields are counted by `graphics_fields.txt` of the conventions tests; the reader
-//! list is in `docs/architecture/storage.md`.
+//! shown. They are private fields of [`Page`], always loaded, and the accessors borrow them;
+//! the calls (`pg.graphics().shapes()`, `pg.graphics_mut().shapes_mut()`) stay the same when
+//! they move into `PageGraphics` (PR 8). Only this module and `model` itself name the fields
+//! (`graphics_fields.txt` of the conventions tests counts them); the reader list is in
+//! `docs/architecture/storage.md`.
 
 use super::document::Document;
 use super::{Dimension, ImageItem, Page, RefDrawing, Shape};
@@ -143,6 +143,88 @@ impl Page {
     /// (whole-project readers: exports, archives, comparisons).
     pub fn with_graphics<R>(&self, f: impl FnOnce(PageGraphics<'_>) -> R) -> R {
         f(self.graphics())
+    }
+
+    /// Whether everything but the drawn fields is the same: the engineering of two pages (the
+    /// engineering file of the split files, `storage::graphics`). Every field is named, so a
+    /// new field of [`Page`] does not compile here until it has a side: drawn (one of
+    /// [`PageGraphics::FIELDS`], left out) or engineering (compared).
+    pub fn same_engineering(&self, other: &Page) -> bool {
+        let Page {
+            id,
+            name,
+            description,
+            section,
+            assignment,
+            function,
+            installation,
+            location,
+            other: other_aspect,
+            product,
+            designation,
+            locked,
+            generated,
+            condition,
+            title_block,
+            frame,
+            scale,
+            grid,
+            document: _,
+            kind,
+            plan,
+            model,
+            report,
+            symbols,
+            wires,
+            texts,
+            shapes: _,
+            dimensions: _,
+            images: _,
+            ref_drawings: _,
+            conn_defs,
+            cable_defs,
+            junctions,
+            values,
+            macro_boxes,
+            structure_boxes,
+            regions,
+            moved_lines,
+            extra,
+        } = self;
+        *id == other.id
+            && *name == other.name
+            && *description == other.description
+            && *section == other.section
+            && *assignment == other.assignment
+            && *function == other.function
+            && *installation == other.installation
+            && *location == other.location
+            && *other_aspect == other.other
+            && *product == other.product
+            && *designation == other.designation
+            && *locked == other.locked
+            && *generated == other.generated
+            && *condition == other.condition
+            && *title_block == other.title_block
+            && *frame == other.frame
+            && *scale == other.scale
+            && *grid == other.grid
+            && *kind == other.kind
+            && *plan == other.plan
+            && *model == other.model
+            && *report == other.report
+            && *symbols == other.symbols
+            && *wires == other.wires
+            && *texts == other.texts
+            && *conn_defs == other.conn_defs
+            && *cable_defs == other.cable_defs
+            && *junctions == other.junctions
+            && *values == other.values
+            && *macro_boxes == other.macro_boxes
+            && *structure_boxes == other.structure_boxes
+            && *regions == other.regions
+            && *moved_lines == other.moved_lines
+            && *extra == other.extra
     }
 }
 

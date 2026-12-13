@@ -92,3 +92,85 @@ fn the_parts_follow_the_names_of_the_fields() {
     assert!(at.windows(2).all(|w| w[0] < w[1]), "{shown}");
     assert!(shown.contains("a.pdf"));
 }
+
+#[test]
+fn the_same_engineering_leaves_the_drawn_fields_out() {
+    let (drawn, plain) = (drawn(), Page::default());
+    assert!(drawn.same_engineering(&plain) && plain.same_engineering(&drawn) && drawn != plain);
+    let mut other = plain.clone();
+    other.texts.push(Default::default());
+    assert!(!drawn.same_engineering(&other));
+    other = plain.clone();
+    other.other = "#A".into();
+    assert!(!plain.same_engineering(&other), "the other aspect is compared too");
+}
+
+/// Every field of `Page` has a side, and the drawn side is the one list of them. A new field
+/// does not compile here until it is listed: as drawn it has to be one of
+/// `PageGraphics::FIELDS` (and so of `Graphics` and the graphics file, whose test in
+/// openecraft-core, storage/graphics, compares them); `same_engineering` leaves out exactly
+/// the drawn fields and compares every other one.
+#[test]
+fn every_page_field_has_a_side() {
+    macro_rules! sides {
+        ($($field:ident: $side:literal),* $(,)?) => {{
+            let Page { $($field: _),* } = Page::default();
+            vec![$((stringify!($field), $side)),*]
+        }};
+    }
+    let sides = sides!(
+        id: "engineering",
+        name: "engineering",
+        description: "engineering",
+        section: "engineering",
+        assignment: "engineering",
+        function: "engineering",
+        installation: "engineering",
+        location: "engineering",
+        other: "engineering",
+        product: "engineering",
+        designation: "engineering",
+        locked: "engineering",
+        generated: "engineering",
+        condition: "engineering",
+        title_block: "engineering",
+        frame: "engineering",
+        scale: "engineering",
+        grid: "engineering",
+        document: "graphics",
+        kind: "engineering",
+        plan: "engineering",
+        model: "engineering",
+        report: "engineering",
+        symbols: "engineering",
+        wires: "engineering",
+        texts: "engineering",
+        shapes: "graphics",
+        dimensions: "graphics",
+        images: "graphics",
+        ref_drawings: "graphics",
+        conn_defs: "engineering",
+        cable_defs: "engineering",
+        junctions: "engineering",
+        values: "engineering",
+        macro_boxes: "engineering",
+        structure_boxes: "engineering",
+        regions: "engineering",
+        moved_lines: "engineering",
+        extra: "engineering",
+    );
+    assert!(sides.iter().all(|(_, side)| ["engineering", "graphics"].contains(side)), "{sides:?}");
+    let side = |name: &str| sides.iter().filter(|(_, s)| *s == name).map(|(f, _)| *f).collect::<Vec<_>>();
+    let (engineering, drawn) = (side("engineering"), side("graphics"));
+    assert_eq!(drawn, PageGraphics::FIELDS, "a drawn field without an accessor of `PageGraphics`");
+    // `same_engineering` names every field (it does not compile otherwise): the ones it binds
+    // to `_` are the drawn ones, and it compares each of the others with the other page's.
+    let text = include_str!("../page_graphics.rs");
+    let body: Vec<&str> = text[text.find("pub fn same_engineering(").unwrap()..].lines().map(str::trim_end).take_while(|l| *l != "    }").collect();
+    let left_out: Vec<&str> = body.iter().filter_map(|l| l.trim().strip_suffix(": _,")).collect();
+    assert_eq!(left_out, drawn, "`same_engineering` leaves out a field that is not drawn, or compares a drawn one");
+    for field in engineering {
+        let compared = body.iter().any(|l| l.ends_with(&format!("== other.{field}")));
+        assert!(compared, "`same_engineering` does not compare {field}");
+    }
+}

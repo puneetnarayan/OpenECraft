@@ -159,7 +159,7 @@ fn all_page_content_counts_as_a_change() {
     create(&mut prj, "A", "", "", "", false);
     let old = prj.pages.clone();
     let pg = &mut prj.pages[1];
-    pg.dimensions.push(crate::model::Dimension { id: 900_001, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(crate::model::Dimension { id: 900_001, ..Default::default() });
     pg.cable_defs.push(crate::model::CableDef { id: 900_002, cable: "-W9".into(), ..Default::default() });
     pg.conn_defs.push(crate::model::ConnDef { id: 900_003, ..Default::default() });
     pg.values.insert("page.drawing_number".into(), "D-17".into());
@@ -194,7 +194,7 @@ fn changes_after_the_approval_need_a_new_submission() {
     create(&mut prj, "B", "", "", "", false);
     submit(&mut prj, 1).unwrap();
     decide(&mut prj, 1, "Anna", "", true, "").unwrap();
-    prj.pages[1].dimensions.push(crate::model::Dimension { id: 900_001, ..Default::default() });
+    prj.pages[1].graphics_mut().dimensions_mut().push(crate::model::Dimension { id: 900_001, ..Default::default() });
     assert!(release(&mut prj, 1, false).is_err());
     submit(&mut prj, 1).unwrap();
     decide(&mut prj, 1, "Anna", "", true, "").unwrap();

@@ -344,9 +344,9 @@ fn take(prj: &mut Project, ids: &BTreeSet<u64>) -> Vec<Parked> {
     for pg in &mut prj.pages {
         let page = pg.id;
         macro_rules! take_list {
-            ($list:ident, $variant:ident, $wrap:expr) => {
+            ($list:expr, $variant:ident, $wrap:expr) => {
                 let mut i = 0;
-                pg.$list.retain(|x| {
+                $list.retain(|x| {
                     let keep = !ids.contains(&x.id);
                     if !keep {
                         out.push(Parked { page, index: i, item: Item::$variant($wrap(x.clone())), order: Vec::new() });
@@ -356,15 +356,15 @@ fn take(prj: &mut Project, ids: &BTreeSet<u64>) -> Vec<Parked> {
                 });
             };
         }
-        take_list!(symbols, Symbol, Box::new);
-        take_list!(wires, Wire, Box::new);
-        take_list!(texts, Text, std::convert::identity);
-        take_list!(shapes, Shape, std::convert::identity);
-        take_list!(dimensions, Dimension, std::convert::identity);
-        take_list!(images, Image, std::convert::identity);
-        take_list!(conn_defs, ConnDef, std::convert::identity);
-        take_list!(cable_defs, CableDef, std::convert::identity);
-        take_list!(junctions, Junction, std::convert::identity);
+        take_list!(pg.symbols, Symbol, Box::new);
+        take_list!(pg.wires, Wire, Box::new);
+        take_list!(pg.texts, Text, std::convert::identity);
+        take_list!(pg.graphics_mut().shapes_mut(), Shape, std::convert::identity);
+        take_list!(pg.graphics_mut().dimensions_mut(), Dimension, std::convert::identity);
+        take_list!(pg.graphics_mut().images_mut(), Image, std::convert::identity);
+        take_list!(pg.conn_defs, ConnDef, std::convert::identity);
+        take_list!(pg.cable_defs, CableDef, std::convert::identity);
+        take_list!(pg.junctions, Junction, std::convert::identity);
     }
     out
 }
@@ -390,9 +390,9 @@ fn put_back(prj: &mut Project, parked: Vec<Parked>) {
             Item::Symbol(x) => put(&mut pg.symbols, p.index, *x),
             Item::Wire(x) => put(&mut pg.wires, p.index, *x),
             Item::Text(x) => put(&mut pg.texts, p.index, x),
-            Item::Shape(x) => put(&mut pg.shapes, p.index, x),
-            Item::Dimension(x) => put(&mut pg.dimensions, p.index, x),
-            Item::Image(x) => put(&mut pg.images, p.index, x),
+            Item::Shape(x) => put(pg.graphics_mut().shapes_mut(), p.index, x),
+            Item::Dimension(x) => put(pg.graphics_mut().dimensions_mut(), p.index, x),
+            Item::Image(x) => put(pg.graphics_mut().images_mut(), p.index, x),
             Item::ConnDef(x) => put(&mut pg.conn_defs, p.index, x),
             Item::CableDef(x) => put(&mut pg.cable_defs, p.index, x),
             Item::Junction(x) => put(&mut pg.junctions, p.index, x),

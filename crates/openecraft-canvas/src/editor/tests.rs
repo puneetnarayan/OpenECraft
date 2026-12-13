@@ -484,9 +484,9 @@ fn dimension_tool_takes_three_clicks() {
     ed.set_tool(Tool::Dimension(DimKind::Horizontal));
     click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 48.0));
-    assert!(prj.pages[0].dimensions.is_empty());
+    assert!(prj.pages[0].graphics().dimensions().is_empty());
     click(&mut ed, &ctx, &mut prj, 0, p(60.0, 28.0));
-    let d = &prj.pages[0].dimensions[0];
+    let d = &prj.pages[0].graphics().dimensions()[0];
     assert_eq!((d.a, d.b), (p(40.0, 40.0), p(80.0, 48.0)));
     assert!((d.offset - 12.0).abs() < 1e-4);
     assert_eq!(openecraft_core::graphics::dim_text(d), "40");
@@ -559,7 +559,7 @@ fn polygon_ends_with_enter() {
     }
     let enter = Event::Key { key: Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::default() };
     frame(&mut ed, &ctx, &mut prj, 0, vec![enter]);
-    let s = &prj.pages[0].shapes[0];
+    let s = &prj.pages[0].graphics().shapes()[0];
     assert_eq!((s.kind, s.pts.len()), (ShapeKind::Polygon, 3));
 }
 
@@ -573,7 +573,7 @@ fn the_sector_tool_draws_a_pie_from_its_centre_start_and_end() {
     for q in [p(60.0, 60.0), p(80.0, 60.0), p(60.0, 40.0)] {
         click(&mut ed, &ctx, &mut prj, 0, q);
     }
-    let s = &prj.pages[0].shapes[0];
+    let s = &prj.pages[0].graphics().shapes()[0];
     assert_eq!((s.kind, s.pie, s.a, s.b), (ShapeKind::Arc, true, p(60.0, 60.0), p(80.0, 60.0)));
     assert!((s.sweep - 90.0).abs() < 0.01, "{}", s.sweep);
 }
@@ -1082,7 +1082,7 @@ fn new_items_never_go_onto_a_hidden_or_locked_layer() {
     ed.set_tool(Tool::Line);
     click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
-    assert_eq!(prj.pages[0].shapes[0].layer, "");
+    assert_eq!(prj.pages[0].graphics().shapes()[0].layer, "");
 }
 
 #[test]
@@ -2295,13 +2295,13 @@ fn a_picked_base_point_belongs_to_its_page_and_no_tool_sees_the_click() {
     assert!(!ed.coords.picking_base);
     // The line tool did not take the click as its start point.
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
-    assert!(prj.pages[0].shapes.is_empty());
+    assert!(prj.pages[0].graphics().shapes().is_empty());
     // A typed base point is one too, measured from the base point shown before.
     ed.coords.picking_base = true;
     ed.typed = ed.coords.parse(first, "10 0", None);
     frame(&mut ed, &ctx, &mut prj, 0, vec![]);
     assert_eq!(ed.coords.base_on(first), Some(p(50.0, 40.0)));
-    assert!(prj.pages[0].shapes.is_empty());
+    assert!(prj.pages[0].graphics().shapes().is_empty());
     // Select tool: the click is no click for the application (simulation, review).
     ed.set_tool(Tool::Select);
     ed.coords.picking_base = true;
@@ -2326,7 +2326,7 @@ fn enter_on_the_empty_coordinate_field_ends_the_polyline() {
     ed.coords.finish = true;
     frame(&mut ed, &ctx, &mut prj, 0, vec![]);
     assert!(!ed.coords.finish);
-    assert_eq!(prj.pages[0].shapes.len(), 1);
+    assert_eq!(prj.pages[0].graphics().shapes().len(), 1);
 }
 
 #[test]

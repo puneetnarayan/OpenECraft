@@ -188,7 +188,7 @@ fn a_page_has_the_sheet_of_its_form_and_scale() {
     // A page with no form and little content has the smallest sheet from A3 up.
     assert_eq!(project.pages[5].frame, "A3 landscape");
     // The content of the scaled page lies on it: y 340 of a 356.4 mm high sheet.
-    let line = &project.pages[1].shapes[0];
+    let line = &project.pages[1].graphics().shapes()[0];
     assert!((line.a.y - 16.4).abs() < 0.01 && line.b.x == 480.0, "{line:?}");
 }
 

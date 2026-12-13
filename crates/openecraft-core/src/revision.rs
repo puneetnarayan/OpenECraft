@@ -528,7 +528,11 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
         _ => return Err(tr("The revision is not approved").into()),
     }
     // Any change of the pages counts (only releasing locks them).
-    let unlocked = |pages: &[Page]| pages.iter().map(|p| Page { locked: false, ..p.clone() }).collect::<Vec<_>>();
+    let unlocked = |pages: &[Page]| pages.iter().map(|p| {
+        let mut p = p.clone();
+        p.locked = false;
+        p
+    }).collect::<Vec<_>>();
     if prj.revisions[i].state == State::InReview && unlocked(&prj.revisions[i].pages.0) != unlocked(&crate::properties::pages_with_rows(prj)) {
         return Err(tr("The pages were changed after the submission; submit the revision again").into());
     }

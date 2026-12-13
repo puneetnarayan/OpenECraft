@@ -22,8 +22,10 @@ pub struct Place {
     pub index: usize,
 }
 
+// Each kind with the paths of its list on a page, to read and to write: the drawn ones through
+// the accessors of `Page` (`page_graphics`).
 macro_rules! page_objects {
-    ($($V:ident($T:ty) => $f:ident),* $(,)?) => {
+    ($($V:ident($T:ty) => ($($get:tt)+) ($($put:tt)+)),* $(,)?) => {
         /// An object with its data, as `Create` brings it and `Delete` takes it away.
         // Boxed, so that an op stays small whatever it carries.
         #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -56,8 +58,8 @@ macro_rules! page_objects {
                 return Some((Place { parent: PROJECT, index: i }, Object::Page(Box::new(p.pages[i].clone()))));
             }
             for pg in &p.pages {
-                $(if let Some(i) = pg.$f.iter().position(|x| x.id == id) {
-                    return Some((Place { parent: pg.id, index: i }, Object::$V(Box::new(pg.$f[i].clone()))));
+                $(if let Some(i) = pg.$($get)+.iter().position(|x| x.id == id) {
+                    return Some((Place { parent: pg.id, index: i }, Object::$V(Box::new(pg.$($get)+[i].clone()))));
                 })*
             }
             None
@@ -65,11 +67,11 @@ macro_rules! page_objects {
 
         /// How many objects (pages included) hold the id.
         pub fn id_count(p: &Project, id: u64) -> usize {
-            p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ pg.$f.iter().filter(|x| x.id == id).count())*).sum()
+            p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ pg.$($get)+.iter().filter(|x| x.id == id).count())*).sum()
         }
 
         fn exists(p: &Project, id: u64) -> bool {
-            p.pages.iter().any(|pg| pg.id == id $(|| pg.$f.iter().any(|x| x.id == id))*)
+            p.pages.iter().any(|pg| pg.id == id $(|| pg.$($get)+.iter().any(|x| x.id == id))*)
         }
 
         fn page_mut(p: &mut Project, id: u64) -> Result<&mut Page, EngineError> {
@@ -88,17 +90,17 @@ macro_rules! page_objects {
                         return Err(bad());
                     }
                     // The objects inside the page need new ids too.
-                    if let Some(id) = [$(x.$f.iter().map(|y| y.id).collect::<Vec<_>>()),*].concat().into_iter().find(|&id| exists(p, id)) {
+                    if let Some(id) = [$(x.$($get)+.iter().map(|y| y.id).collect::<Vec<_>>()),*].concat().into_iter().find(|&id| exists(p, id)) {
                         return Err(EngineError::Invalid(format!("object {id} exists already")));
                     }
                     p.pages.insert(at.index, (**x).clone());
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
-                    if at.index > pg.$f.len() {
+                    if at.index > pg.$($get)+.len() {
                         return Err(bad());
                     }
-                    pg.$f.insert(at.index, (**x).clone());
+                    pg.$($put)+.insert(at.index, (**x).clone());
                 })*
             }
             Ok(())
@@ -116,10 +118,10 @@ macro_rules! page_objects {
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
-                    if pg.$f.get(at.index) != Some(&**x) {
+                    if pg.$($get)+.get(at.index) != Some(&**x) {
                         return Err(stale());
                     }
-                    pg.$f.remove(at.index);
+                    pg.$($put)+.remove(at.index);
                 })*
             }
             Ok(())
@@ -142,7 +144,8 @@ macro_rules! page_objects {
 
         /// Gives `to` the objects of `from` (all that page_ops looks at).
         pub fn copy_objects(from: &Page, to: &mut Page) {
-            $(to.$f.clone_from(&from.$f);)*
+            $(to.$($put)+.clear();
+            to.$($put)+.extend_from_slice(&from.$($get)+);)*
         }
 
         /// The ops that turn the objects of page `before` into those of `after` (the fields of
@@ -152,7 +155,7 @@ macro_rules! page_objects {
             let parent = before.id;
             let mut out = Vec::new();
             let mut changed = Vec::new();
-            $(diff_list(parent, &before.$f, &after.$f, |x| x.id, |x| Object::$V(Box::new(x.clone())), &mut out, &mut changed)?;)*
+            $(diff_list(parent, &before.$($get)+[..], &after.$($get)+[..], |x| x.id, |x| Object::$V(Box::new(x.clone())), &mut out, &mut changed)?;)*
             for (a, b) in changed {
                 out.extend(changed_ops(parent, a, b));
             }
@@ -227,19 +230,19 @@ fn changed_ops(page: u64, a: Object, b: Object) -> Vec<TypedOp> {
 }
 
 page_objects!(
-    Symbol(SymbolInst) => symbols,
-    Wire(Wire) => wires,
-    Text(TextItem) => texts,
-    Shape(Shape) => shapes,
-    Dimension(Dimension) => dimensions,
-    Image(ImageItem) => images,
-    RefDrawing(RefDrawing) => ref_drawings,
-    ConnDef(ConnDef) => conn_defs,
-    CableDef(CableDef) => cable_defs,
-    Junction(Junction) => junctions,
-    StructureBox(structure::StructureBox) => structure_boxes,
-    MacroBox(macro_box::MacroBox) => macro_boxes,
-    Region(region::Region) => regions,
+    Symbol(SymbolInst) => (symbols) (symbols),
+    Wire(Wire) => (wires) (wires),
+    Text(TextItem) => (texts) (texts),
+    Shape(Shape) => (graphics().shapes()) (graphics_mut().shapes_mut()),
+    Dimension(Dimension) => (graphics().dimensions()) (graphics_mut().dimensions_mut()),
+    Image(ImageItem) => (graphics().images()) (graphics_mut().images_mut()),
+    RefDrawing(RefDrawing) => (graphics().ref_drawings()) (graphics_mut().ref_drawings_mut()),
+    ConnDef(ConnDef) => (conn_defs) (conn_defs),
+    CableDef(CableDef) => (cable_defs) (cable_defs),
+    Junction(Junction) => (junctions) (junctions),
+    StructureBox(structure::StructureBox) => (structure_boxes) (structure_boxes),
+    MacroBox(macro_box::MacroBox) => (macro_boxes) (macro_boxes),
+    Region(region::Region) => (regions) (regions),
 );
 
 /// A known field of a kind of object. Until the property paths of roadmap 2.6 exist, this
@@ -636,10 +639,10 @@ fn count(pg: &Page, kind: ObjectKind) -> usize {
         ObjectKind::Symbol => pg.symbols.len(),
         ObjectKind::Wire => pg.wires.len(),
         ObjectKind::Text => pg.texts.len(),
-        ObjectKind::Shape => pg.shapes.len(),
-        ObjectKind::Dimension => pg.dimensions.len(),
-        ObjectKind::Image => pg.images.len(),
-        ObjectKind::RefDrawing => pg.ref_drawings.len(),
+        ObjectKind::Shape => pg.graphics().shapes().len(),
+        ObjectKind::Dimension => pg.graphics().dimensions().len(),
+        ObjectKind::Image => pg.graphics().images().len(),
+        ObjectKind::RefDrawing => pg.graphics().ref_drawings().len(),
         ObjectKind::ConnDef => pg.conn_defs.len(),
         ObjectKind::CableDef => pg.cable_defs.len(),
         ObjectKind::Junction => pg.junctions.len(),

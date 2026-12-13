@@ -295,6 +295,29 @@ part makes the fields private. Everything stays loaded. Tests: the `.oec` and sp
 for byte unchanged, an edit of a shape copies one `Arc`, a `.oecp` save writes no graphics file for an unchanged
 page, the ratchet fails a new direct use.
 
+As built (#615, #666, #730, #736, #761 and the last part): the readers moved crate by crate; the last part moved
+those of `openecraft-model` (`engine/object`: the lists of `page_objects!` are given as a read and a write path, the
+drawn ones `graphics().shapes()` / `graphics_mut().shapes_mut()`; `graphics`: layers of drawn items; `options`:
+`take_list!` and `put` of parked content) and the editor's `app/pages_ui` (a page's document saved), then made the
+five fields private. They stay fields of `Page`, not yet a `Drawn` (PR 8 brings it with the on-disk state), so serde,
+the store form and equality are unchanged: the `.oec` and split files of the demo and every example were compared
+byte for byte before and after (by hand); `storage::graphics`'s `the_drawn_fields_keep_their_file_forms` pins the
+`.oec`, engineering and graphics forms of a page with every drawn field (it passes on the commit before as well), while
+`every_example_writes_the_same_files_through_the_accessors` only shows that the accessors write what the fields hold,
+in one build. Only `model/page_graphics` names them; `graphics_fields.txt` lists it alone. A struct literal of
+`Page` with `..` outside `model` no longer compiles (private fields), so the few that remained (tests, the page
+properties' `PageFields::page`, `routing3d::queries::view`, the check of enclosure models, `revision`) build the page
+with `Page::new` or `Page::default()` and set fields. The engineering comparison of the split files
+(`storage::graphics::engineering_eq`), which names every field of `Page` so that a new one does not compile until it
+has a side, moved into the model as `Page::same_engineering`, where the private fields can be named. The side of
+every field is listed in the model's `page_graphics` test `every_page_field_has_a_side`, which destructures `Page`
+whole (a new field does not compile there until listed), compares the drawn ones with `PageGraphics::FIELDS` and reads
+`same_engineering` to see that it leaves out exactly those and compares every other field. The whole-project writers
+of the model (`graphics::for_each_layer_field`, `options::take`) take `graphics_mut()` of every page, and
+`page_objects!` and the layer lists read `graphics()` of every page; free today, PR 8 has them look before they load
+or copy (a read before the write, or `has_graphics()`), so that a rename of a layer or a parked option does not load
+and rewrite the graphics of every page.
+
 **PR 8 (M). Graphics loaded on demand.** The on-disk and loading states, `GraphicsSource` with its counter, the folder
 open without graphics files, missing and damaged files, foreign changes at load, the LRU, saves that never write
 unloaded graphics and load before removing, the IDs, and the revision marks by hash. Tests: done-when 3 (5,000 pages,
