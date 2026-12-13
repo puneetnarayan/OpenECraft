@@ -4,6 +4,7 @@ use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
 use crate::symbols::{Anchor, Prim};
 use openecraft_parts::xml::{self, Element};
+use openecraft_parts::PartRef;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 pub mod connections;
@@ -80,6 +81,9 @@ pub struct Device {
     pub tag: String,
     pub position: P,
     pub symbol: UserSymbol,
+    /// The parts the device's functions name ([`part_refs`]), each part once.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<PartRef>,
 }
 
 impl Variant {
@@ -90,6 +94,27 @@ impl Variant {
 
 fn device_tag(el: &Element) -> Option<&str> {
     el.child("P11")?.attribute("P20006").filter(|tag| !tag.is_empty())
+}
+
+/// The parts a function names: the part numbers `P20100_1`, `P20100_2` … of its `P11`
+/// and their counts `P20101_n` (1 when missing), in the order of their numbers.
+pub fn part_refs(el: &Element) -> Vec<PartRef> {
+    let Some(props) = el.child("P11") else { return Vec::new() };
+    let mut refs: Vec<(u32, PartRef)> = props
+        .attributes
+        .iter()
+        .filter_map(|(name, number)| {
+            let n = name.strip_prefix("P20100_")?.parse::<u32>().ok()?;
+            let number = number.trim();
+            if number.is_empty() {
+                return None;
+            }
+            let count = props.attribute(&format!("P20101_{n}")).and_then(|c| c.trim().parse::<u32>().ok()).filter(|c| *c > 0).unwrap_or(1);
+            Some((n, PartRef { number: number.to_string(), count, total: false }))
+        })
+        .collect();
+    refs.sort_by_key(|(n, _)| *n);
+    refs.into_iter().map(|(_, r)| r).collect()
 }
 
 /// The designation of the device a function of a project page belongs to, as a device
@@ -494,9 +519,14 @@ impl Reader<'_> {
                             library: "EPLAN".into(),
                             ..Default::default()
                         };
-                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol }
+                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, parts: Vec::new() }
                     }
                 };
+                for part in part_refs(el) {
+                    if !member.parts.iter().any(|p| p.number == part.number) {
+                        member.parts.push(part);
+                    }
+                }
                 std::mem::swap(&mut self.result.symbol, &mut member.symbol);
                 let result = self.object(el, frame, depth);
                 std::mem::swap(&mut self.result.symbol, &mut member.symbol);

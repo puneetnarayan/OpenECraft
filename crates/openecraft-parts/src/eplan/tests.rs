@@ -297,6 +297,30 @@ fn clearance_holes_of_large_screws_stay_holes() {
 }
 
 #[test]
+fn the_properties_of_a_project_export_record_give_a_part() {
+    let props = BTreeMap::from([
+        ("P22001".to_string(), "ACME.RELAY-1".to_string()),
+        ("P22002".to_string(), "RELAY".to_string()),
+        ("P22003".to_string(), "REL-1-24DC".to_string()),
+        ("P22004".to_string(), "en_US@Relay 24 V DC;de_DE@Relais 24 V DC;".to_string()),
+        ("P22007".to_string(), "ACME".to_string()),
+        ("P22012".to_string(), "80".to_string()),
+        ("P22013".to_string(), "16".to_string()),
+        ("P22014".to_string(), "70".to_string()),
+        ("P22145".to_string(), "$(MD_MACROS)\\ACME\\relay.ema".to_string()),
+    ]);
+    let part = from_project_properties(&props).unwrap();
+    assert_eq!((part.number.as_str(), part.type_number.as_str(), part.order_number.as_str()), ("ACME.RELAY-1", "RELAY", "REL-1-24DC"));
+    assert_eq!((part.manufacturer.as_str(), part.description.as_str()), ("ACME", "Relay 24 V DC"));
+    assert_eq!((part.width, part.height, part.depth), (16.0, 80.0, 70.0));
+    assert_eq!(part.eplan_macro, "$(MD_MACROS)\\ACME\\relay.ema");
+    // A record without a part number gives no part.
+    let mut no_number = props;
+    no_number.remove("P22001");
+    assert!(from_project_properties(&no_number).is_none());
+}
+
+#[test]
 fn eplan_numbers_that_are_not_finite_are_read_as_zero() {
     assert_eq!(num(Some("45,5")), 45.5);
     assert_eq!([num(Some("NaN")), num(Some("inf")), num(Some("-infinity")), num(None)], [0.0; 4]);
