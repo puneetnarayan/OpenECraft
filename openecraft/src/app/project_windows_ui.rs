@@ -143,6 +143,33 @@ impl App {
         }
     }
 
+    /// Answers the other programs on this computer that joined the project folder of a
+    /// session (a command line run, an agent): the main project's and those of the projects
+    /// in windows of their own. From `logic`, which runs also while the window is minimized
+    /// (`ui` does not), woken by a request; there nobody edits, and the input is that of the
+    /// last frame shown.
+    pub(super) fn serve_other_programs(&mut self, ctx: &egui::Context) {
+        let hidden = ctx.input(|i| i.viewport().minimized == Some(true));
+        let can_commit = hidden || !self.input_busy(ctx);
+        let plugins = &self.plugins;
+        let sessions = std::iter::once((&mut self.session, &mut self.editor)).chain(self.parked.iter_mut().map(|p| (&mut p.session, &mut p.editor)));
+        for (session, editor) in sessions {
+            if !session.has_wake() {
+                let ctx = ctx.clone();
+                session.set_wake(std::sync::Arc::new(move || ctx.request_repaint()));
+            }
+            if session.serve_clients(can_commit) {
+                editor.cancel();
+                session.refresh_analysis(plugins);
+                ctx.request_repaint();
+            }
+            // Kept for the end of an edit: asked again soon, also when no input comes.
+            if session.has_requests() {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100));
+            }
+        }
+    }
+
     /// A pane of the project `want` while another is the one in `session`: its state is
     /// swapped in, analysed, drawn and committed, then the project in front comes back.
     pub(super) fn pane_ui(&mut self, ui: &mut egui::Ui, pane: Pane, idx: &Index) {

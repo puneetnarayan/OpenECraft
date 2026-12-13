@@ -354,6 +354,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   ```
 
+- **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der
+  Host des Ordners: Ein Lauf der Kommandozeile oder des MCP-Servers, der den Ordner
+  öffnet, tritt ihm bei, statt die Dateien zu schreiben. Der Editor schreibt zuerst, was
+  sein Operationsjournal enthält, in die Dateien, dann liest der Lauf sie; jeder Schritt
+  des Laufs geht an den Editor, der ihn sofort zeigt, in seinen Rückgängig-Verlauf
+  aufnimmt und in sein Journal schreibt, sodass der Ordner ein Journal hat. Lehnt der
+  Editor einen Schritt ab (er hat denselben Wert inzwischen geändert), schlägt der Befehl
+  fehl und der Lauf liest das Projekt erneut vom Editor. Antwortet der Editor nicht, liest
+  der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
+  öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. `fold_journal` ist für den
+  Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,
+  und schlägt fehl, solange Änderungen des Journals nicht in den Dateien sind, sodass der
+  Commit abgelehnt wird; ein Hook aus einer Zeile ruft es auf:
+
+  ```bash
+  openecraft-cli fold_journal --path plant
+  ```
+
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,
   sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben

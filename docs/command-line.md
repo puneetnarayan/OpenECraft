@@ -318,6 +318,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   ```
 
+- **A run beside the editor.** When the editor has a project folder open, it is the
+  folder's host: a run of the command line or of the MCP server that opens the folder
+  joins it instead of writing the files. The editor first writes what its operation
+  journal holds into the files, then the run reads them; every step of the run goes to
+  the editor, which shows it at once, puts it in its undo history and writes it to its
+  journal, so the folder has one journal. When the editor refuses a step (it changed the
+  same value meanwhile), the command fails and the run reads the project again from the
+  editor. When the editor does not answer, the run reads the files as they are and
+  writes nothing. When the editor closes, the run writes the files alone from then on; when
+  it opens the folder again, the run joins it. `fold_journal` is for the pre-commit hook of git: it asks the editor to
+  write its journal into the files and fails while changes of the journal are not in the
+  files, so the commit is refused; a hook of one line calls it:
+
+  ```bash
+  openecraft-cli fold_journal --path plant
+  ```
+
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects
   on their branches do not give them the same ids. The number is picked at random among

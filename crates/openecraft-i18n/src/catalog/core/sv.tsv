@@ -50,6 +50,7 @@ A room needs at least four walls	Ett rum behöver minst fyra väggar
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
 A section number consists of letters and digits and does not start with 0	Ett avsnittsnummer består av bokstäver och siffror och börjar inte med 0
 A section number must not be empty or contain a dot	Ett avsnittsnummer får inte vara tomt eller innehålla en punkt
+A segment of the operation journal cannot be read and stays: {}	Ett segment av operationsjournalen kan inte läsas och behålls: {}
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasmotor i båda rotationsriktningarna med förreglade kontaktorer: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfria rapportsidor
@@ -110,6 +111,7 @@ An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 Analog input module	Analog ingångsmodul
 Analog output module	Analog utgångsmodul
 Analysis	Analys
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Ett annat program som har projektet öppet har ändringar i operationsjournalen som ännu inte finns i filerna: de lämnas åt det
 Another section here has this number	Ett annat avsnitt här har redan detta nummer
 Antenna outlet	Antennuttag
 Anticlockwise	Moturs
@@ -2591,6 +2593,10 @@ yellow	gul
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
 {} cannot be renamed	{} kan inte byta namn
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ändringar i operationsjournalen står i konflikt med ändringar som gjorts i filerna under tiden: filerna behåller sina värden
+{} changes of the operation journal were not in the files yet: they were replayed	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen på filerna som ett annat program har ändrat sedan dess
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ändringar av hela fält i operationsjournalen kan inte tillämpas igen: journalen innehåller inte deras värden
 {} differences taken over	{} skillnader överförda
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}

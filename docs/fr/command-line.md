@@ -349,6 +349,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   ```
 
+- **Une exécution à côté de l'éditeur.** Quand l'éditeur a ouvert un dossier de projet,
+  il en est l'hôte : une exécution de la ligne de commande ou du serveur MCP qui ouvre le
+  dossier le rejoint au lieu d'écrire les fichiers. L'éditeur écrit d'abord ce que
+  contient son journal des transactions dans les fichiers, puis l'exécution les lit ;
+  chaque étape de l'exécution va à l'éditeur, qui l'affiche aussitôt, la met dans son
+  historique d'annulation et l'écrit dans son journal, de sorte que le dossier a un seul
+  journal. Quand l'éditeur refuse une étape (il a modifié la même valeur entre-temps), la
+  commande échoue et l'exécution relit le projet depuis l'éditeur. Quand l'éditeur ne
+  répond pas, l'exécution lit les fichiers tels qu'ils sont et n'écrit rien.
+  Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
+  le dossier, l'exécution le rejoint.
+  `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son
+  journal dans les fichiers et échoue tant que des modifications du journal ne sont pas
+  dans les fichiers, de sorte que le commit est refusé ; un hook d'une ligne l'appelle :
+
+  ```bash
+  openecraft-cli fold_journal --path plant
+  ```
+
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
   sorte que deux personnes qui ajoutent des objets sur leurs branches ne leur donnent pas
