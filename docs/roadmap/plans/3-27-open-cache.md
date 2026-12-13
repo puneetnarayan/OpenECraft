@@ -158,7 +158,11 @@ Plant A/
 3. Unchanged files: their sections. Changed, added or removed files: read and parsed alone into their section (a
    page into a `Page`, a group file into its records, an area into its field, the index into page order and the
    small fields) and checked for merge markers (`integrity::check_markers`), as today only for changed files.
-   `Loaded::changed` names them as today.
+   `Loaded::changed` names them as today. *As built (PR 3):* PR 2 keeps everything but the pages in one section
+   (`sections::REST`), so a changed file other than a page or graphics file reads all files but the pages into that
+   section (`storage::join_rest`); a changed page file is its section as it stands (the files and the sections share
+   the store form in JSON), and the index always gives the page order. A section per record, area or library file
+   is left for later.
 4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
 5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others
    rebuilt (first version: all of them when any file changed); the save's tracking is filled from the stamps.
@@ -270,7 +274,9 @@ with a flipped bit are rebuilt without an error, a folder with the `.gitignore` 
 **PR 3 (M). Changed files patch the cache.** Section 3 steps 3 and 4. Tests: a checkout that changes three pages
 reads three files, a page added and one removed, the page order changed through the index, a group file changed by a
 merge, a structure row renamed in its file only changes the identifiers on every page, a file of an older layout
-reads every file, a file with merge markers is refused as today.
+reads every file, a file with merge markers is refused as today. As built: "reads three files" counts the page files
+(the index is read for the order at every patched open); a changed file outside `pages/` reads all files outside
+`pages/` (step 3).
 
 **PR 4 (M). Written in the background.** Section 5: the saved state, the job, the times, the writing program only,
 cancellation; the editor's open of a folder moves to a job too. Tests: the UI thread never waits on a slow file
