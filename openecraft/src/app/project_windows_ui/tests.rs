@@ -260,3 +260,69 @@ fn the_locks_of_the_shared_project_stay_off_the_pages_of_another_project() {
     app.activate(n);
     assert!(!app.page_held_by_other(0) && app.page_locked_by().is_none(), "its page stays editable");
 }
+
+#[test]
+fn a_project_folder_parked_behind_another_window_answers_the_other_programs_without_a_frame() {
+    use openecraft_core::engine::object::{PropRef, Value};
+    use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp, PROJECT};
+    use openecraft_core::store::local::{Client, Join};
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-serve-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    let loaded = ProjectFolder::open(&manifest).unwrap().load().unwrap();
+    app.session.replace(loaded.project, Some(manifest.display().to_string()), None);
+    assert!(app.session.is_host());
+    // Another window in front: the main project's session, the host, is parked.
+    let n = second(&mut app, "Second");
+    app.bring_to_front(n);
+    assert!(app.session_of(MAIN).is_some_and(Session::is_host) && !app.session.is_host());
+    let prj = &app.session_of(MAIN).unwrap().prj;
+    let op = TypedOp::SetProp { object: prj.pages[0].id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(prj.pages[0].name.clone()), after: Value::Text("From the command line".into()) };
+    let txn = Txn::new(ClientId(u64::from(prj.client)), Origin::Cli, "rename_page", 0, vec![Op::Typed(op)]);
+    let folder = manifest.parent().unwrap().to_path_buf();
+    let asking = std::thread::spawn(move || {
+        let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &folder) else { panic!("joins the host") };
+        client.apply(&txn)
+    });
+    // As `logic` does while the main window is minimized and `ui` does not run.
+    while !asking.is_finished() {
+        app.serve_other_programs(&ctx);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(asking.join().unwrap().is_ok());
+    assert_eq!(app.session_of(MAIN).unwrap().prj.pages[0].name, "From the command line");
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-twice-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let load = |purpose| Loaded { purpose, name: manifest.display().to_string(), bytes: std::fs::read(&manifest).unwrap(), folder: None, handle: None };
+    let (mut app, ctx) = app();
+    let other = second(&mut app, "Second");
+    app.bring_to_front(MAIN);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.session.is_host());
+    let windows = app.projects.ids().len();
+    // In a new window, and in the place of the project of another window: the window that has it comes to the front instead.
+    app.file_loaded(&ctx, load(Purpose::ProjectInWindow));
+    assert_eq!(app.projects.ids().len(), windows, "no second session follows the first in this program");
+    app.bring_to_front(other);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert_eq!(app.current, MAIN);
+    assert!(app.session_of(other).is_some_and(|s| !s.follows_host() && !s.is_host()));
+    assert!(app.messages.last().unwrap().text.contains("is open in another window already"));
+    // Opened again in its own window, it is read again there.
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.session.is_host());
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}

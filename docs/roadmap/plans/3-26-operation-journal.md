@@ -89,6 +89,13 @@ fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journ
   writer folds: the transactions since the last fold
   name the objects they touched, the store maps objects to files (plan [3.25](3-25-readable-files.md)), and only
   those files are written, through the save journal. `Changeset::between` is no longer needed for saves.
+  Amended with PR 2: the session folds on its own thread, as the commits before it wrote (a writer thread for the
+  fold stays for when a fold is seen to stop the window); the objects touched are the history's change sets of
+  the transactions (`ChangeSet`, the same ops the lines hold, with the pages a rename of a structure level
+  reaches), which name the pages: only those pages are compared and split (`Changeset::touched_in`), the fields
+  beside the pages are still compared, and a change of the structure rows compares every page. The first fold
+  after the folder is attached compares the whole project, since a restored project and a client number
+  registered on opening have no lines.
 - Before writing, the writer checks that each file still has the hash it had when read; a file changed by someone
   else is merged first ([decision 4](#decisions-2026-12-03)).
 - The same atomic save writes `journal/folded.json` with the BLAKE3 hashes of the files, and `journal/seq.json`
@@ -103,7 +110,10 @@ fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journ
   journal.
 - **Write errors:** when a line cannot be written (disk full, a lost share or USB drive), the writer keeps the
   transactions in memory and retries; the editor turns read-only with a banner that says why until they are
-  written. A failed fold leaves the journal as it was and is retried with backoff.
+  written. A failed fold leaves the journal as it was and is retried with backoff. Amended with PR 2: while the
+  journal cannot write (or cannot be opened), every commit folds at once instead, so the changes reach the files
+  as before the journal and the editor stays writable; a fold that fails shows its error and is retried after
+  1 s, doubled up to 30 s, and at once after the next commit.
 - **Suspended apps:** when the browser hides the page (`visibilitychange`, `pagehide`) or a tablet or phone app is
   sent to the background, the writer flushes the journal and folds, as on close, since the system may end the app
   without notice.
@@ -116,6 +126,16 @@ fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journ
    `old` value no longer matches is `Stale`. Stale ops that touch different properties are merged; the rest are shown
    per object and property and the user decides.
 3. A branch switch while the project is open is the same case: the editor folds first, then follows the files.
+
+Amended with PR 3: both cases take the same path (`store::replay`, `engine::replay`): every op is checked by the
+rule of the final values, applied one by one, and a stale op is merged where it sets an object, a device row or a
+setting whole (a three-way merge of the values as JSON, by key at any depth); the hash check
+(`ProjectFolder::changed_since_fold`) only tells whether the files changed since the last fold, for the note shown.
+A conflict keeps the files' value and the op that takes the journal's (`Session::replay_conflicts`,
+`Session::take_replayed`); the dialog per property is not built yet. The replay is no undo step: the session's
+history starts with the replayed project, the first fold writes it at once and then drops the replayed segments. A
+run of the command line replays in memory too and, having no journal, writes the folded number and drops the
+segments after its next write. A project restored with unsaved changes (`attach_store_to`) does not replay.
 
 ### History
 
@@ -134,6 +154,21 @@ fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journ
 - Privacy: author names and deleted content are in the history; exports without history and a clean-up command (3.15)
   remove them where a project is handed on.
 
+Amended with PR 4: a segment is `history/<client>/<date>-<session>.jsonl` of the client, session and day of each
+line (`store::history::keep`), so a host that folds the lines of several clients writes each to its client's
+segment, and a replay that drops the segments of a killed session appends their lines to that session's segments.
+The header (the first line) names each followed segment with the length of its whole lines then and their BLAKE3
+hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
+segment of the day, a session's segment that a second program's segment followed), and its later lines count as
+concurrent with the follower. A new segment follows the segments of its client with lines no other segment
+follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
+it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
+has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
+from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
+the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
+are left to 3.15 (`history::check` and `history::read` are there for it).
+
 ### Other front ends
 
 - **Shared session:** only the host journals ([ADR 0008](../../adr/0008-network-share-collaboration.md)), and each
@@ -144,7 +179,11 @@ fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journ
 - **Two programs on one computer:** the first program that opens the folder is the host and holds `.lock` with an
   exclusive lock of the operating system; a second program (an agent through the command line or MCP, another
   editor) joins it as a client through `.session` and never journals, and takes over when the host closes
-  ([collaboration.md](../../architecture/collaboration.md#several-programs-on-one-computer)).
+  ([collaboration.md](../../architecture/collaboration.md#several-programs-on-one-computer)). Amended with PR 5a:
+  the editor hosts and a command line or MCP run joins it. Amended with PR 5b: a second editor joins as a guest
+  and takes over when the host closes or is killed; a long-lived MCP server or command line run that hosts is
+  left for later. Amended with PR 5c: an MCP server that opens a folder no program hosts is its host, with a
+  journal of its own, and answers the other programs between its tool calls; a one-shot command line run does not host.
 - **Git:** the pre-commit hook asks a running editor, through `.session`, to fold before the commit; if no editor
   answers and `journal/` holds unfolded transactions, the commit is refused with a message. A `git pull` or branch
   switch is a replay over changed files.
@@ -165,16 +204,23 @@ only its field names, a full disk turns the editor read-only and loses nothing.
 the durable order and the retried renames, the fold times of decision 2, the check for foreign changes of decision
 4. Tests: a fold writes only touched files, equal files to a full save, a kill in the middle of a fold, continuous
 editing folds within 10 s, a file changed by another program is merged, not overwritten, a rename refused twice
-succeeds on retry.
+succeeds on retry. Amended with PR 2: the save journal of a project folder is `.save/fold.json` (`store::fold`),
+and every commit of a project folder goes through it; a replacement folds and then opens a journal of a new
+editing session (not a new segment of the same one); the fold times are `FoldTimes` of the session, not yet
+settings of the editor; the folds of a branch switch, a git command and the pre-commit hook come with 3.29 and PR 5.
 
 **PR 3 (M). Replay.** Open with replay, the hash check, the rule for ops already applied, the merge of stale ops and
 the dialog per property. Tests: kill after an op, replay over files changed by git, the same line replayed twice
-gives the same project, a create, delete and reorder replayed twice.
+gives the same project, a create, delete and reorder replayed twice. Amended with PR 3: a kill also before the fold of
+a replay (the same project again), a replay by a command line run; the dialog per property moves to a later pull
+request (the conflicts and the ops to take the journal's values are there for it).
 
 **PR 4 (M). History.** Segments per client, session and day (UTC), one per day for command line runs, hash chain,
 library revisions as entries; 3.15 builds its queries, undo across sessions and the clean-up command on it. Tests:
 two branches merge their history without a conflict, a changed segment fails the chain, a checkout with
-`core.autocrlf=true` keeps the chain, the order of two clients' operations is rebuilt.
+`core.autocrlf=true` keeps the chain, the order of two clients' operations is rebuilt. Amended with PR 4: also a fold and a replay
+that keep their lines in the history before the journal segments go, and the runs of the command line in one
+segment per day and branch; library revisions as entries move to 3.15 with the queries.
 
 **PR 5 (M). Browser, shares, local clients and git.** OPFS through a worker; the host tab and client tabs; the
 host-only journal of a shared session flushed to the share per transaction, the takeover by sequence numbers; a
@@ -182,7 +228,86 @@ second program on the same computer joining as a client; the flush and fold when
 requested by the pre-commit hook. Tests in the web build, a second tab that joins and takes over, the editor and a
 command line run on one folder (the run's edits appear in the editor, one journal), a takeover after the host lost
 power before a flush (the guests' transactions are kept), a commit refused while unfolded transactions wait; the
-takeover test of 5.11 uses it.
+takeover test of 5.11 uses it. Amended with PR 5: split in two. **PR 5a** (this one) builds what runs natively:
+the editor's session hosts its project folder (`store::local`: `.lock` held with `FileSystem::try_hold`, a listener on
+127.0.0.1 named with a key in `.session/local.json`); a command line or MCP run that opens the folder asks it to fold,
+reads the files and sends each step, which the editor applies as a step of its history from the run's origin and
+journals, flushed before it answers (one journal); a step the editor refuses (a value it changed meanwhile) makes the
+run read the project again, and a host that does not answer leaves the run without writes. `fold_journal` of the
+command line is what the pre-commit hook calls (`local::fold_before_commit`): the commit is refused while lines wait
+unfolded. The editor flushes and folds when its window loses the focus (`Session::window_focused`, which in the browser
+also covers a hidden page). Tests: the editor and a command line run on one folder, a refused step, a host that does
+not answer, a commit refused with unfolded transactions, the fold when the window goes to the background. **PR 5b**:
+only the editor hosts so far (a second editor still journals beside the first, and an MCP server does not take over
+when the editor closes: the takeover by a client); the hook is not installed in `.git/hooks` (with 3.29, git in the
+editor); the browser (OPFS through a worker, host and client tabs through a channel of the browser, the takeover, tests
+in the web build); the share (the host-only journal flushed per transaction, the takeover by sequence numbers, the
+test of a host that lost power before a flush).
+Amended with PR 5b (this one): **other hosts and the takeover.** A second editor that opens a folder another
+editor hosts follows it as a guest instead of journaling beside it (`store::local::guest`): it sends its
+transactions on a thread of its own, and the host publishes every line it journaled (`Host::publish`, flushed
+first while a guest follows, decision 1), which the listener gives to the guests without the host's thread
+(`Request::Since`, a long poll of a second); the guest applies them by the rule of the final values as changes
+no undo takes back. A gap (another epoch: a change of whole fields, a line the journal refused; a guest more than
+4,096 lines behind) and a refused transaction make the guest read the files after a fold. When the host goes the
+guest takes over (`Session::take_over_host`): it holds `.lock`, replays what the old host's journal holds,
+continues the numbers after every number it saw (`Journal::go_on_after`: the takeover by sequence numbers; the
+new host keeps whichever is further, the old journal or what it received) and journals the transactions the old
+host never confirmed; when another program took over first it follows that one and sends them there. A command
+line run whose host was killed replays the host's lines before it writes alone. **Shares:** `store::lease` holds
+the lease of ADR 0008 (`.session/<n>.json` by exclusive create, heartbeat, takeover after the lease, the fences
+`.save/<n>/` moved to `.save/stale/`, the check before a write), tested on the file system in memory; nothing uses
+it yet. The command-line docs show the one-line pre-commit hook. Tests: a second editor follows the host (one
+journal, the host's change no undo of the guest's), the guest takes over when the host closes, a takeover after
+the host lost power before a flush keeps the guests' transactions (the lines the share lost, numbers after the
+ones the guest saw), a run whose host was killed replays its lines, the lease (takeover after it, two at once,
+hand-over, fencing). Left for later: a long-lived MCP server or command line run as the host (it needs a journal
+of its own and to answer between tool calls); the guests on a network share (the connection over the network, its
+certificate and the host-only journal flushed to the share per transaction through the lease; 5.11 tests it on
+the servers and NAS of ADR 0008); the saves staged in `.save/<n>/`; the hook installed by the editor (3.29); the
+browser (OPFS through a worker, host and client tabs through a channel of the browser, tests in the web build);
+the dialog per property for a refused or conflicting transaction.
+
+Amended with PR 5c: **an MCP server as the host.** An MCP server (`openecraft-cli mcp`) that opens a project folder
+no program hosts holds it as the editor does (`cli/src/session/hosting.rs`): a journal of its own (`Journal::open`)
+takes every step of its history at once (undo and redo as such), published to the guests and flushed first while
+one follows; the files follow in a fold of what the run's project and the files differ in (the run has no change
+sets of the editor's history yet), with the folded number, the folded segments to the history and the replayed
+ones dropped, after the fold times of decision 2, on a request, on `save_project`, when the server opens another
+project or saves elsewhere and when it ends; a failed fold is tried again after 1 s, doubled up to 30 s. Its
+input is read on a thread of its own, so that the loop of the server answers the requests of the other programs
+(`Session::serve_clients`: a fold, a transaction applied as a step of its history from the sender's origin)
+between the messages, woken by the listener; one that arrives during a tool call waits for its end (the
+listener's 60 s before a request not taken is withdrawn). A command line run or a second MCP server joins it as
+before, an editor follows it as a guest (PR 5b), and a second MCP server that joined it hosts the folder when it
+ends (`rejoin`: the steps the host never took are its first lines). When the server ends it answers the guests of
+this program, folds and lets go of the journal and then the lock; killed, its journal is replayed by the guest
+that takes over. `fold_journal` of the server itself folds directly instead of asking its own listener. A one-shot
+command line run does not host: it writes the folder before it ends, and a host for the length of one command
+would only make the next program wait for it. Tests: the MCP server hosts and a one-shot run does not, an MCP
+host and an editor guest (each edit once, in order, the undo of each side), the guest takes over when the host
+ends and when it is killed (nothing lost), a second MCP server joins and hosts after the first ended, a request
+during a tool call is answered after it, the fold of the pre-commit hook through the loop of a server waiting for
+its agent. Still left for later: a joined MCP server does not follow the host's changes between its tool calls
+(it reads them again when a step is refused); the folds compare the whole project. (An edit a guest made before
+its first read of the files after the host's fold was no undo step of it; PR 5b now keeps it.)
+Amended with PR 5c after review: a fold that kept files another program changed (`Saved::foreign`; the fold
+itself succeeds and records its number) reads the project again from the files, with a warning, as a save does,
+instead of taking the run's project for written; the tools that read or write the files of the hosted folder from
+the disk (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`, `reorganize_project`)
+fold it first (`Session::files_current`); a step the journal refused or holds without its values counts as unsaved
+until a fold, and a transaction of a guest whose line did not reach the disk is folded before the answer; a run
+that takes the folder over from a host that went without an answer (`rejoin`) writes the folder alone once, then
+hosts, so a step the old host journaled is not journaled twice; a manifest named without its folder is hosted in
+the current one. Kept as decided: a request waits for the end of a tool call, and one not taken within the
+listener's 60 s is withdrawn (a one-shot run then does not write its changes, the pre-commit hook refuses the
+commit), as for an editor busy in a long frame.
+Amended with PR 5c after a second review: the server lets go of the folder it hosts for `open_project` only when
+that folder is opened again (another project is read first) and hosts it again, or joins the program that took it,
+when an open or a save elsewhere fails, so that it never writes the files beside a host; every step is flushed to
+the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
+edit). Kept as decided: a fold that keeps foreign files drops the run's changes to them, guests' steps included
+(their lines go to the history), as the editor host does; tools name a project folder, not a folder above it.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.

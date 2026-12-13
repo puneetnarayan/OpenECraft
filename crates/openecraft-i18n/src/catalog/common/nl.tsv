@@ -941,6 +941,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} heeft al een montagevlak {}
 {} cannot be operated by hand	{} kan niet handmatig worden bediend
+{} changes of the operation journal were not in the files yet: they were replayed	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al

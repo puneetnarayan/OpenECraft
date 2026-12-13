@@ -764,3 +764,34 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
+
+#[test]
+fn save_as_onto_the_project_folder_of_another_window_is_refused() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-save-as-taken-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.file_loaded(&ctx, load(&manifest, Purpose::Project));
+    assert!(app.session.is_host());
+    let before = std::fs::read(&manifest).unwrap();
+    let mut other = Project::new_default();
+    other.info.name = "Other".into();
+    app.open_project_window(other, None);
+    let second = *app.projects.ids().last().unwrap();
+    app.bring_to_front(second);
+    assert_ne!(app.current, crate::projects::MAIN);
+    let result = app.write_project_as(manifest.display().to_string());
+    assert!(result.as_ref().is_err_and(|e| e.contains("is open in another window")), "{result:?}");
+    app.saved(&ctx, result.map(Some));
+    assert!(errors(&app).last().is_some_and(|e| e.contains("is open in another window")));
+    assert!(!app.session.follows_host() && !app.session.is_host() && app.session.file_name.is_none(), "the second window has no session of the folder");
+    assert_eq!(std::fs::read(&manifest).unwrap(), before, "the files of the first window are not written over");
+    // Its own folder it may save again.
+    app.bring_to_front(crate::projects::MAIN);
+    assert!(app.write_project_as(manifest.display().to_string()).is_ok());
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}

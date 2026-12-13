@@ -182,6 +182,12 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
     )
 }
 
+/// The fields with a rule that differ between the projects (their files differ).
+pub fn other_fields(a: &Project, b: &Project) -> Vec<&'static str> {
+    let same = same_fields(a, b);
+    RULES.iter().map(|(field, _)| *field).filter(|field| !same.contains(field)).collect()
+}
+
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Index {
@@ -383,7 +389,7 @@ pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
 /// The files of the fields `only` of the project and of the index, without the pages and the
 /// other records: what [`split`] writes for them (`storage::library::items`).
 pub fn split_only(prj: &Project, only: &[&str]) -> Result<Files, String> {
-    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only))).map(|(files, _)| files)
+    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), None)).map(|(files, _)| files)
 }
 
 /// The project cannot be written as files (nothing is written then: an empty set
@@ -409,7 +415,22 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
 /// [`split_since_as`] for the store whose files `present` names.
 pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, present: Present) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
-    crate::model::split_form(|| split_files(prj, last, present, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+    crate::model::split_form(|| split_files(prj, last, present, None, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+}
+
+/// [`split_since_in`] of a project whose pages differ from those of `last` only where `pages`
+/// names them (the pages the operations since `last` touched, plan 3.26 PR 2): the other
+/// pages are left out without a comparison, so the cost follows the pages touched. The
+/// rows of the structures must be those of `last` (otherwise every page may name others).
+pub fn split_touched_in(prj: &Project, last: &Project, pages: &BTreeSet<u64>, present: Present) -> Result<(Files, Kept), String> {
+    crate::model::split_form(|| split_files(prj, Some(last), present, None, Some(pages)))
+}
+
+/// The files of the pages `pages` and of the fields `only` of the project and the index, as
+/// [`split`] writes them: what a store held of them, to find the files the changes of those
+/// remove ([`split_touched_in`]).
+pub fn split_scope(prj: &Project, pages: &BTreeSet<u64>, only: &[&str], present: Present) -> Result<Files, String> {
+    crate::model::split_form(|| split_files(prj, None, present, Some(only), Some(pages))).map(|(files, _)| files)
 }
 
 /// The files of the project as layout 2 wrote them: one line each, the values at their
@@ -419,7 +440,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
         format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
     }
-    let (mut spelled, _) = split_files(prj, None, &nothing_present, None).unwrap();
+    let (mut spelled, _) = split_files(prj, None, &nothing_present, None, None).unwrap();
     ungroup(&mut spelled);
     let rows = Rows::of_project(&prj.complete());
     let mut old = Files::new();
@@ -545,7 +566,7 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
 }
 
 /// With `only` the pages and the records of the fields not in `only` are left out.
-fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>) -> Result<(Files, Kept), String> {
+fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&BTreeSet<u64>>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
@@ -574,11 +595,12 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
-            if own_pages && only.is_none() {
+            if own_pages && (only.is_none() || scope.is_some()) {
                 for pg in &prj.pages {
                     let (name, drawn) = (format!("{PAGES}/{}.json", pg.id), graphics::path(pg.id));
                     let was = before.get(&pg.id);
-                    if was.is_some_and(|was| unchanged(pg, was)) {
+                    // A page the operations did not touch is as the store has it.
+                    if scope.is_some_and(|scope| !scope.contains(&pg.id)) || was.is_some_and(|was| unchanged(pg, was)) {
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.

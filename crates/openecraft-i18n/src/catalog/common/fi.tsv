@@ -943,6 +943,7 @@ yes	kyllä
 {} ({})	{} ({})
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} cannot be operated by hand	Laitetta {} ei voi käyttää käsin
+{} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa

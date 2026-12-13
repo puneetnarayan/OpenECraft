@@ -212,6 +212,8 @@ fn run_entry(session: &mut Session, entry: Entry, values: &Map<String, Value>) -
         session.take_back(state, prj);
     }
     session.commit();
+    // The steps the host of the project folder refused.
+    session.host_refused()?;
     // A change of a project folder that may not be written yet is no silent loss, nor is a change that could not be
     // recorded after a file was written or report pages that could not follow.
     let warnings: Vec<String> = session.take_warnings().into_iter().chain(session.unwritten()).collect();

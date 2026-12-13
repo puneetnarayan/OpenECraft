@@ -12,7 +12,15 @@ fn project_folder(tag: &str) -> (std::path::PathBuf, std::path::PathBuf) {
     (dir, manifest)
 }
 
+/// The project of a folder, folded at every commit as before the journal (no wait).
 fn open_folder(manifest: &std::path::Path) -> Session {
+    let mut s = open_folder_timed(manifest);
+    s.set_fold_times(FoldTimes { idle: std::time::Duration::ZERO, longest: std::time::Duration::ZERO });
+    s
+}
+
+/// The project of a folder with the fold times of the editor.
+fn open_folder_timed(manifest: &std::path::Path) -> Session {
     let mut s = Session::new(Project::default(), None);
     let loaded = ProjectFolder::open(manifest).unwrap().load().unwrap();
     s.replace(loaded.project, Some(manifest.display().to_string()), None);
@@ -2922,6 +2930,107 @@ fn a_review_value_changed_and_back_in_one_gesture_is_no_step_with_a_position_tha
     assert!(!s.dirty());
 }
 
+/// A clock the test moves: milliseconds since 1970.
+fn test_clock(s: &mut Session) -> Arc<std::sync::atomic::AtomicU64> {
+    let now = Arc::new(std::sync::atomic::AtomicU64::new(1_796_306_709_120));
+    let read = now.clone();
+    s.set_clock(move || read.load(std::sync::atomic::Ordering::Relaxed));
+    now
+}
+
+fn advance(clock: &std::sync::atomic::AtomicU64, ms: u64) {
+    clock.fetch_add(ms, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// The commands of the lines in the journal of the folder, in the order of their numbers.
+fn journaled(manifest: &std::path::Path) -> Vec<String> {
+    let segments = openecraft_core::store::journal::segments(&openecraft_core::fsys::Native, manifest.parent().unwrap()).unwrap();
+    let mut lines: Vec<_> = segments.segments.into_iter().flat_map(|s| s.lines).collect();
+    lines.sort_by_key(|l| l.seq);
+    lines.into_iter().map(|l| l.command).collect()
+}
+
+#[test]
+fn a_commit_goes_to_the_journal_at_once_and_to_the_files_after_the_idle_time() {
+    let (_dir, manifest) = project_folder("idle");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.info.name.clone();
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Changed".into());
+    assert_eq!(stored_name(&manifest), before, "the files wait");
+    assert!(s.dirty());
+    assert_eq!(s.fold_due_in(), Some(std::time::Duration::from_secs(2)));
+    s.undo();
+    s.commit(true);
+    s.redo();
+    s.commit(true);
+    s.journal.as_mut().unwrap().flush().unwrap();
+    assert_eq!(journaled(&manifest), ["rename", "undo", "redo"], "every transaction is a line, on the disk");
+    advance(&clock, 1_999);
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), before);
+    advance(&clock, 1);
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), "Changed", "folded after 2 s without an edit");
+    assert!(!s.dirty() && s.fold_due_in().is_none());
+    assert!(journaled(&manifest).is_empty(), "the folded lines are dropped");
+    let dir = manifest.parent().unwrap();
+    assert_eq!(openecraft_core::store::journal::last_seq(&openecraft_core::fsys::Native, dir).unwrap(), 3, "with their number kept");
+    // … and kept in the history, in the segment of this session.
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, dir);
+    let session = s.journal.as_ref().unwrap().session().to_string();
+    assert!(history.len() == 1 && history[0].name.ends_with(&format!("-{session}.jsonl")), "{history:?}");
+    assert_eq!(history[0].lines.iter().map(|l| l.command.as_str()).collect::<Vec<_>>(), ["rename", "undo", "redo"]);
+    assert!(openecraft_core::store::history::check(&openecraft_core::fsys::Native, dir).is_empty());
+}
+
+#[test]
+fn continuous_editing_folds_within_the_longest_time() {
+    let (_dir, manifest) = project_folder("longest");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let mut folded_at = None;
+    for second in 1..=12u64 {
+        s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = format!("Edit {second}"));
+        if folded_at.is_none() && stored_name(&manifest).starts_with("Edit") {
+            folded_at = Some(second - 1);
+        }
+        advance(&clock, 1_000);
+    }
+    let at = folded_at.expect("folded while the edits kept coming");
+    assert!(at <= 10, "folded after {at} s");
+}
+
+#[test]
+fn closing_or_replacing_the_project_folds_what_waits() {
+    let (_dir, manifest) = project_folder("close");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Closed".into());
+    assert_ne!(stored_name(&manifest), "Closed");
+    drop(s);
+    assert_eq!(stored_name(&manifest), "Closed");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Replaced".into());
+    s.replace(Project::default(), None, None);
+    assert_eq!(stored_name(&manifest), "Replaced");
+    assert!(journaled(&manifest).is_empty());
+}
+
+#[test]
+fn a_journal_that_cannot_be_opened_folds_every_commit() {
+    let (_dir, manifest) = project_folder("no-journal");
+    // The folded number cannot be read: the journal would give numbers twice.
+    let journal = manifest.parent().unwrap().join("journal");
+    std::fs::create_dir_all(&journal).unwrap();
+    std::fs::write(journal.join("seq.json"), "not a number").unwrap();
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "At once".into());
+    assert_eq!(stored_name(&manifest), "At once");
+}
+
 #[test]
 fn an_edit_of_a_protected_page_is_taken_back_with_its_reason() {
     use openecraft_core::model::protection::Source;
@@ -2986,6 +3095,129 @@ fn the_first_job_of_a_project_opened_says_so_once() {
     s.replace(demo_project(), None, None);
     assert!(s.checks_of_another_project(), "the worker stops the job of the project before at once");
     assert!(!s.checks_of_another_project());
+}
+
+/// Ends the session as a kill would: its journal has its lines on the disk, the files wait
+/// for a fold that never comes (no fold on close), and it no longer hosts the folder: a
+/// program that ends closes its socket and its lock.
+fn kill(mut s: Session) {
+    let journal = s.journal.as_mut().unwrap();
+    journal.flush().unwrap();
+    journal.release_live();
+    s.host = None;
+    std::mem::forget(s);
+}
+
+/// Renames page `index` of the session as one typed step.
+fn rename_page(s: &mut Session, index: usize, name: &str) {
+    let op = TypedOp::set(&s.prj, s.prj.pages[index].id, openecraft_core::engine::PropRef::PageName, openecraft_core::engine::Value::Text(name.into())).unwrap();
+    s.edit_ops(openecraft_core::engine::Origin::Editor, "rename_page", vec![Op::Typed(op)]).unwrap();
+}
+
+fn stored_page_name(manifest: &std::path::Path, index: usize) -> String {
+    ProjectFolder::open(manifest).unwrap().load().unwrap().project.pages[index].name.clone()
+}
+
+#[test]
+fn a_kill_after_an_operation_loses_nothing_on_reopening() {
+    let (_dir, manifest) = project_folder("kill");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let before = stored_name(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Killed".into());
+    rename_page(&mut s, 0, "Killed page");
+    kill(s);
+    assert_eq!(stored_name(&manifest), before, "the files never got the changes");
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].name.as_str()), ("Killed", "Killed page"), "replayed from the journal");
+    assert!(s.replay_conflicts().is_empty());
+    assert_eq!(s.take_notes().len(), 1, "the replay is told");
+    assert!(!s.can_undo(), "the replay is no step to undo");
+    // The next fold writes them and drops the replayed segments.
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), "Killed");
+    assert_eq!(stored_page_name(&manifest, 0), "Killed page");
+    assert!(journaled(&manifest).is_empty());
+    drop(s);
+    // Opened again: nothing to replay.
+    let mut s = open_folder_timed(&manifest);
+    assert!(s.take_notes().is_empty());
+    assert_eq!(s.prj.info.name, "Killed");
+}
+
+#[test]
+fn a_kill_before_the_fold_of_a_replay_replays_the_same_again() {
+    let (_dir, manifest) = project_folder("kill-twice");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Once");
+    kill(s);
+    let mut s = open_folder_timed(&manifest);
+    let first = s.prj.clone();
+    // Ended again before the fold of the replay.
+    s.host = None;
+    std::mem::forget(s);
+    let s = open_folder_timed(&manifest);
+    assert!(s.prj.pages == first.pages && s.prj.pages[0].name == "Once");
+}
+
+#[test]
+fn a_replay_over_files_git_changed_merges_other_properties_and_keeps_the_files_values_of_the_same() {
+    let (_dir, manifest) = project_folder("git");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Ours 0");
+    rename_page(&mut s, 1, "Ours 1");
+    kill(s);
+    // A pull brings page 1 renamed otherwise and a new description of page 2.
+    let dir = manifest.parent().unwrap();
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    theirs.pages[1].name = "Theirs 1".into();
+    theirs.pages[2].description = "Theirs".into();
+    let files = openecraft_core::storage::split(&theirs).unwrap();
+    for index in [1, 2] {
+        let name = format!("pages/{}.json", theirs.pages[index].id);
+        std::fs::write(dir.join(&name), &files[&name]).unwrap();
+    }
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "Ours 0", "a page git did not change");
+    assert_eq!(s.prj.pages[1].name, "Theirs 1", "the files' value of the same property stays");
+    assert_eq!(s.prj.pages[2].description, "Theirs", "git's change of another page stays");
+    assert_eq!(s.replay_conflicts().len(), 1);
+    assert_eq!(s.replay_conflicts()[0].property, "PageName");
+    let notes = s.take_notes();
+    assert_eq!(notes.len(), 2, "{notes:?}");
+    // The user takes the journal's value: one step to undo.
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.prj.pages[1].name, "Ours 1");
+    assert!(s.replay_conflicts().is_empty() && s.can_undo());
+    s.commit(true);
+    drop(s);
+    assert_eq!(stored_page_name(&manifest, 1), "Ours 1");
+    assert_eq!(stored_page_name(&manifest, 0), "Ours 0");
+    assert!(journaled(&manifest).is_empty());
+}
+
+#[test]
+fn a_second_session_leaves_the_lines_of_a_running_one_to_it() {
+    let (_dir, manifest) = project_folder("live");
+    let mut first = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut first);
+    let before = stored_page_name(&manifest, 0);
+    rename_page(&mut first, 0, "Running");
+    first.journal.as_mut().unwrap().flush().unwrap();
+    // Another editor opens the folder while the first waits for its fold.
+    let mut second = open_folder_timed(&manifest);
+    assert_eq!(second.prj.pages[0].name, before, "not replayed: the first folds it");
+    assert_eq!(second.take_notes().len(), 1, "told that another program has changes not in the files");
+    second.commit(true);
+    assert_eq!(stored_page_name(&manifest, 0), before, "not written by the second");
+    assert_eq!(journaled(&manifest), ["rename_page"], "the segment of the running session stays");
+    drop(second);
+    // Killed: its lines are replayed at the next opening.
+    kill(first);
+    let s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "Running");
 }
 
 #[test]
