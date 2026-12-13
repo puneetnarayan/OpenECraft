@@ -103,8 +103,12 @@ lado.
 
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
-y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; en
-los informes, el número de borna sigue siendo la designación (#796).
+y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los
+informes y las listas nombran un punto de conexión con designación tras el número de borna
+(`-X1:3:a`), y uno sin ella como antes (`-X1:3`). Las propiedades de una borna editan a la
+vez esa borna y las siguientes de la regleta: *Número de borne* `1 ¶ 2 ¶ 3 ¶ PE`, *Puntos de
+conexión* `a/b ¶ a/b ¶ ¶`, las bornas separadas por `¶` (o `|`) y los puntos de una borna por `/`;
+Intro aplica (#796).
 
 ## Conectores
 

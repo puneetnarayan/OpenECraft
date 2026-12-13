@@ -1215,9 +1215,9 @@ pub fn treatment(cross_section: &str, kind: Termination, code: FerruleCode) -> O
     })
 }
 
-/// The device of a connection point designation (`-K1:13` → `-K1`).
+/// The device of a connection point designation (`-K1:13` → `-K1`, `-X1:3:a` → `-X1`).
 fn device_of(at: &str) -> &str {
-    at.rsplit_once(':').map(|(d, _)| d).unwrap_or(at)
+    at.split_once(':').map(|(d, _)| d).unwrap_or(at)
 }
 
 /// The termination chosen for the end `at` of the wire from `at` to `to`: for that

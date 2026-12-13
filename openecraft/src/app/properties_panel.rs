@@ -609,6 +609,16 @@ impl App {
                 out.opens.push(Open::TerminalKey { page: PageRef::of(&self.session.prj, i), symbol: id, tag, key: text });
             }
         }
+        // A text typed into a strip field of another terminal that went away before Enter.
+        for slot in [StripSlot::Keys, StripSlot::Pins] {
+            let typed: Option<(u64, String)> = ui.data(|d| d.get_temp(slot.id()));
+            let Some((owner, text)) = typed.filter(|(owner, _)| *owner != s.id) else { continue };
+            ui.data_mut(|d| d.remove::<(u64, String)>(slot.id()));
+            let prj = &self.session.prj;
+            if let Some(sym) = prj.pages.iter().flat_map(|pg| pg.symbols.iter()).find(|x| x.id == owner) {
+                out.opens.extend(strip_opens(prj, &sym.tag, &strip_after(prj, sym), slot, &text));
+            }
+        }
         // The structure in effect where the symbol is: the page's or a structure box's.
         let page = &self.session.prj.pages[pi];
         let here = openecraft_core::structure::scope(page, s.pos);
@@ -631,6 +641,10 @@ impl App {
             })
             .collect();
         let mut tag_note: Option<(String, bool)> = None;
+        // A terminal of a strip: it and the terminals after it, their keys and connection
+        // points each edited in one field (`1 ¶ 2 ¶ 3 ¶ PE`, `a/b ¶ a/b ¶ ¶`).
+        let strip_rest = if def.func == Func::Terminal { strip_after(&self.session.prj, &s) } else { Vec::new() };
+        let (mut keys_typed, mut pins_typed): (Option<String>, Option<String>) = (None, None);
         if tab == PropTab::Device {
         egui::Grid::new("sprops").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
             if def.func.has_tag() {
@@ -715,7 +729,11 @@ impl App {
             };
             if let Some(name) = label_name {
                 ui.label(name);
-                if def.func == Func::Terminal {
+                if def.func == Func::Terminal && !strip_rest.is_empty() {
+                    let now = strip_rest.iter().map(|t| t.key.as_str()).collect::<Vec<_>>().join(" ¶ ");
+                    let hint = tr("This terminal and the ones after it in the strip, separated by ¶ or |. Enter applies, Esc restores.");
+                    keys_typed = strip_field(ui, StripSlot::Keys, s.id, &now, hint);
+                } else if def.func == Func::Terminal {
                     // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
                     typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &s.terminal_key(), 120.0);
                 } else {
@@ -733,7 +751,13 @@ impl App {
                 ui.add(egui::TextEdit::multiline(&mut edited.function_text).desired_rows(2).desired_width(160.0));
                 ui.end_row();
             }
-            if def.show_pin_labels {
+            if def.show_pin_labels && !strip_rest.is_empty() {
+                ui.label(tr("Connection points"));
+                let now = strip_pins_text(strip_rest.iter().map(|t| t.pins.as_slice()));
+                let hint = tr("This terminal and the ones after it in the strip: the terminals separated by ¶ or |, the points of a terminal by /. Enter applies, Esc restores.");
+                pins_typed = strip_field(ui, StripSlot::Pins, s.id, &now, hint);
+                ui.end_row();
+            } else if def.show_pin_labels {
                 ui.label(tr("Connection points"));
                 // Fixed rows of four: a wrapping row in a grid cell would overlap the
                 // row below it. The fields grow with their designations, the same width
@@ -789,6 +813,12 @@ impl App {
             ui.label(tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos)));
             ui.end_row();
         });
+        if let Some(text) = keys_typed {
+            out.opens.extend(strip_opens(&self.session.prj, &s.tag, &strip_rest, StripSlot::Keys, &text));
+        }
+        if let Some(text) = pins_typed {
+            out.opens.extend(strip_opens(&self.session.prj, &s.tag, &strip_rest, StripSlot::Pins, &text));
+        }
         if let Func::Aux(_) = def.func {
             if def.auto_number && ui.button(tr("Renumber contact")).on_hover_text(tr("Next free contact numbers on this device")).clicked() {
                 out.steps.push(Step::RenumberContact { page: page_id, symbol: s.id });
@@ -1058,6 +1088,105 @@ impl App {
             }
         }
     }
+}
+
+/// A terminal of a strip as the pane edits it with the terminals after it.
+struct StripTerminal {
+    page: usize,
+    id: u64,
+    key: String,
+    pins: Vec<String>,
+}
+
+/// Terminal `s` and the terminals after it in its strip, in strip order; none for a
+/// terminal outside the schematic.
+fn strip_after(prj: &Project, s: &SymbolInst) -> Vec<StripTerminal> {
+    let list = openecraft_core::strips::terminals(prj, &s.tag);
+    let Some(at) = list.iter().position(|t| t.id == s.id) else { return Vec::new() };
+    list[at..].iter().map(|t| StripTerminal { page: t.page, id: t.id, key: t.key.clone(), pins: prj.pages[t.page].symbols[t.sym].pins.clone() }).collect()
+}
+
+/// The two fields of the terminals of a strip. What is typed into one is kept with the
+/// terminal it was typed for, under an ID without the scope of a parent, so that it is
+/// handed over when the field goes away before Enter (as [`super::engineering::number_field`]).
+#[derive(Clone, Copy)]
+enum StripSlot {
+    Keys,
+    Pins,
+}
+
+impl StripSlot {
+    fn id(self) -> egui::Id {
+        match self {
+            StripSlot::Keys => egui::Id::unique("strip_keys"),
+            StripSlot::Pins => egui::Id::unique("strip_pins"),
+        }
+    }
+}
+
+/// A field of the terminals of a strip, typed for terminal `owner`: the text once Enter
+/// or leaving the field applies it, `None` while typing, unchanged or after Esc.
+fn strip_field(ui: &mut egui::Ui, slot: StripSlot, owner: u64, now: &str, hint: &str) -> Option<String> {
+    let kept: Option<(u64, String)> = ui.data(|d| d.get_temp(slot.id()));
+    let mine = kept.as_ref().is_some_and(|(o, _)| *o == owner);
+    let mut typed = kept.filter(|(o, _)| *o == owner).map_or_else(|| now.to_string(), |(_, t)| t);
+    let r = ui.add(egui::TextEdit::singleline(&mut typed).desired_width(240.0).font(egui::TextStyle::Monospace)).on_hover_text(hint);
+    if r.lost_focus() || !r.has_focus() {
+        if mine {
+            ui.data_mut(|d| d.remove::<(u64, String)>(slot.id()));
+        }
+        let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        return (r.lost_focus() && !escape && typed != now).then_some(typed);
+    }
+    if r.changed() {
+        ui.data_mut(|d| d.insert_temp(slot.id(), (owner, typed)));
+    }
+    None
+}
+
+/// The edits for `text` typed into a strip field for `rest` (the terminal it was typed
+/// for and the ones after it): keys through the checked step, one per terminal, a part
+/// left empty keeping its key; connection points as the fields of each symbol.
+fn strip_opens(prj: &Project, tag: &str, rest: &[StripTerminal], slot: StripSlot, text: &str) -> Vec<Open> {
+    let mut opens = Vec::new();
+    match slot {
+        StripSlot::Keys => {
+            for (t, new) in rest.iter().zip(text.split(['¶', '|']).map(str::trim)) {
+                if !new.is_empty() && new != t.key {
+                    opens.push(Open::TerminalKey { page: PageRef::of(prj, t.page), symbol: t.id, tag: tag.to_string(), key: new.to_string() });
+                }
+            }
+        }
+        StripSlot::Pins => {
+            for (t, wanted) in rest.iter().zip(parse_strip_pins(text, rest.len())) {
+                let pins: Vec<String> = (0..t.pins.len()).map(|i| wanted.get(i).cloned().unwrap_or_default()).collect();
+                let Some(sym) = prj.pages[t.page].symbols.iter().find(|x| x.id == t.id) else { continue };
+                if pins != t.pins {
+                    let before = SymbolFields::of(sym);
+                    let after = SymbolFields { pins, ..before.clone() };
+                    opens.push(Open::Symbol { page: PageRef::of(prj, t.page), symbol: t.id, before: Box::new(before), after: Box::new(after) });
+                }
+            }
+        }
+    }
+    opens
+}
+
+/// The designations of terminals as one text: the terminals separated by ` ¶ `, the
+/// points of a terminal by `/` (`a/b ¶ a/b ¶ ` for three terminals, the last without).
+fn strip_pins_text<'a>(terminals: impl Iterator<Item = &'a [String]>) -> String {
+    terminals.map(|pins| if pins.iter().all(String::is_empty) { String::new() } else { pins.join("/") }).collect::<Vec<_>>().join(" ¶ ")
+}
+
+/// The designations of `count` terminals read from [`strip_pins_text`]: `|` separates
+/// terminals as `¶` does; a terminal left out gets none.
+fn parse_strip_pins(text: &str, count: usize) -> Vec<Vec<String>> {
+    let mut parts: Vec<Vec<String>> = text
+        .split(['¶', '|'])
+        .map(|t| if t.trim().is_empty() { Vec::new() } else { t.split('/').map(|p| p.trim().to_string()).collect() })
+        .collect();
+    parts.resize(count, Vec::new());
+    parts
 }
 
 /// The open edits for what the user did in a property grid.

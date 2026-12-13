@@ -161,3 +161,56 @@ fn the_pane_with_the_devices_and_properties_plugins_off_writes_nothing_and_draws
     assert!(!app.session.has_open_ops() && !app.session.can_undo());
     assert_eq!(Project::clone(&app.session.prj), before);
 }
+
+/// Terminal 1 shows itself and the terminals after it in the strip in its number and connection
+/// point fields (#796); showing them, with designations set on the others, writes nothing.
+#[test]
+fn the_connection_points_of_the_following_terminals_are_shown_without_writing() {
+    let (mut app, ctx) = app();
+    let list = openecraft_core::strips::terminals(&app.session.prj, "-X1");
+    assert!(list.len() > 2);
+    let mut prj = Project::clone(&app.session.prj);
+    for t in &list[1..] {
+        prj.pages[t.page].symbols[t.sym].pins = vec!["a".into(), "b".into()];
+    }
+    app.session = crate::session::Session::new(prj, None);
+    let before = Project::clone(&app.session.prj);
+    app.session.page = list[0].page;
+    select(&mut app, &[list[0].id]);
+    app.props_tab = PropTab::Device;
+    draw(&mut app, &ctx);
+    draw(&mut app, &ctx);
+    assert!(!app.session.has_open_ops());
+    assert_eq!(Project::clone(&app.session.prj), before);
+    assert!(!app.session.can_undo());
+}
+
+#[test]
+fn the_designations_of_a_strip_are_one_text_with_a_mark_between_terminals() {
+    let pins = |v: &[&str]| v.iter().map(|p| p.to_string()).collect::<Vec<_>>();
+    let strip = [pins(&["a", "b"]), pins(&["a", ""]), pins(&["", ""])];
+    let text = strip_pins_text(strip.iter().map(Vec::as_slice));
+    assert_eq!(text, "a/b ¶ a/ ¶ ");
+    assert_eq!(parse_strip_pins(&text, 3), [pins(&["a", "b"]), pins(&["a", ""]), pins(&[])]);
+    // `|` separates terminals too; a terminal left out gets none, one too many is dropped.
+    assert_eq!(parse_strip_pins("a / b | c/d", 3), [pins(&["a", "b"]), pins(&["c", "d"]), pins(&[])]);
+    assert_eq!(parse_strip_pins("a/b¶c/d¶e/f", 2), [pins(&["a", "b"]), pins(&["c", "d"])]);
+}
+
+/// What was typed into the strip fields of terminal 1 and not applied by Enter (the
+/// selection went to another symbol) is applied once when the pane shows that symbol.
+#[test]
+fn a_strip_text_typed_without_enter_is_applied_when_the_selection_changes() {
+    let (mut app, ctx) = app();
+    let list = openecraft_core::strips::terminals(&app.session.prj, "-X1");
+    let (first, other) = (&list[0], &list[list.len() - 1]);
+    ctx.data_mut(|d| d.insert_temp(StripSlot::Pins.id(), (first.id, "a/b ¶ c/d".to_string())));
+    app.session.page = other.page;
+    select(&mut app, &[other.id]);
+    app.props_tab = PropTab::Device;
+    draw(&mut app, &ctx);
+    let pins = |t: &openecraft_core::strips::Terminal| app.session.prj.pages[t.page].symbols[t.sym].pins.clone();
+    assert_eq!((pins(&list[0]), pins(&list[1])), (vec!["a".to_string(), "b".to_string()], vec!["c".to_string(), "d".to_string()]));
+    assert!(ctx.data(|d| d.get_temp::<(u64, String)>(StripSlot::Pins.id())).is_none(), "handed over once");
+    assert!(app.session.can_undo());
+}

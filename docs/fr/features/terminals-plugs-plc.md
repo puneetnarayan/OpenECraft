@@ -105,7 +105,11 @@ le plan de bornes nomme les deux conducteurs d'un côté.
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
 et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres
-symboles ; dans les rapports, le numéro de borne reste la désignation (#796).
+symboles ; les rapports et les listes nomment un point de connexion désigné après le numéro
+de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`). Les propriétés d'une borne éditent
+ensemble la borne et les suivantes du bornier : *Numéro de borne* `1 ¶ 2 ¶ 3 ¶ PE`, *Points de
+connexion* `a/b ¶ a/b ¶ ¶`, les bornes séparées par `¶` (ou `|`), les points d'une borne par `/` ;
+Entrée applique (#796).
 
 ## Connecteurs
 
