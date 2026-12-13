@@ -653,6 +653,7 @@ Create baseline	Створити базову версію
 Create bus cables	Створити шинні кабелі
 Create draft	Створити чернетку
 Create revision	Створити ревізію
+Created	Створено
 Created on the server	Створено на сервері
 Created {}	Створено {}
 Created {} as a copy of {} and opened it	{} створено як копію {} і відкрито
@@ -747,6 +748,7 @@ Delete the property and all its values	Видалити властивість �
 Delete this workspace	Видалити цей робочий простір
 Delete variant	Видалити варіант
 Delete zone	Видалити зону
+Deleted	Видалено
 Deleted completely: {} items of the layout, {} functions on the pages	Видалено повністю: {} елементів компонування, {} функцій на сторінках
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Видалено повністю: {} елементів компонування, {} функцій на сторінках; {} функцій залишаються на сторінках, які не можна редагувати
 Deletes the report blocks at and below this level with the pages they generated	Видаляє блоки звітів на цьому рівні та нижче разом зі створеними ними сторінками
@@ -2242,6 +2244,7 @@ Reference point	Опорна точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорну точку розміщено в x {} м, z {} м; введіть її координати на панелі Будівлі
 Reflectance	Коефіцієнт відбиття
 Refresh example catalog parts (GEN.*)	Оновити вироби прикладу каталогу (GEN.*)
+Region	Область
 Rejected and closed ones too	Також відхилені та закриті
 Relative column width	Відносна ширина стовпця
 Relative to the project folder where the file lies in it or beside it	Відносно теки проєкту, якщо файл лежить у ній або поруч

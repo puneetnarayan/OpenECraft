@@ -945,6 +945,7 @@ yes	igen
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel
+{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
@@ -956,6 +957,7 @@ yes	igen
 {} lx, uniformity {}	{} lx, egyenletesség {}
 {} mm	{} mm
 {} must not be negative	A(z) {} nem lehet negatív
+{} on page {}	{}, a(z) {}. oldalon
 {} parts	{} alkatrész
 {} symbols	Szimbólumok: {}
 {} users	{} felhasználó

@@ -340,7 +340,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
   Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
   sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. La vérification des fichiers par
-  rapport à leurs schémas et un hook de pré-commit viendront plus tard.
+  rapport à leurs schémas viendra plus tard ; le hook pre-commit de git appelle
+  `fold_journal` (ci-dessous).
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -348,6 +349,61 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   ```
+
+- **Une exécution à côté de l'éditeur.** Quand l'éditeur a ouvert un dossier de projet,
+  il en est l'hôte : une exécution de la ligne de commande ou du serveur MCP qui ouvre le
+  dossier le rejoint au lieu d'écrire les fichiers. L'éditeur écrit d'abord ce que
+  contient son journal des transactions dans les fichiers, puis l'exécution les lit ;
+  chaque étape de l'exécution va à l'éditeur, qui l'affiche aussitôt, la met dans son
+  historique d'annulation et l'écrit dans son journal, de sorte que le dossier a un seul
+  journal. Quand l'éditeur refuse une étape (il a modifié la même valeur entre-temps), la
+  commande échoue et l'exécution relit le projet depuis l'éditeur. Quand l'éditeur ne
+  répond pas, l'exécution lit les fichiers tels qu'ils sont et n'écrit rien.
+  Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
+  le dossier, l'exécution le rejoint. Quand l'éditeur s'est arrêté avant d'écrire son
+  journal dans les fichiers (un plantage, une coupure de courant), l'exécution rejoue
+  d'abord ce que contient le journal. Quand les fichiers ont changé entre-temps (un git pull) et
+  ont une autre valeur d'une propriété que le journal a aussi changée, le projet garde la
+  valeur des fichiers : `open_project` compte ces conflits dans `replay_conflicts`, l'outil
+  `replay_conflicts` les liste par objet et propriété avec les deux valeurs, et
+  `take_replayed --take 0,2` reprend les valeurs du journal de ceux nommés en une étape (sans
+  `--take`, tous gardent la valeur des fichiers) ; l'éditeur demande la même chose dans
+  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits n'attendent
+  que tant que le projet est ouvert : une fois les fichiers écrits (l'éditeur les écrit peu après
+  l'ouverture), les valeurs des fichiers restent. Un second éditeur qui ouvre le dossier rejoint le
+  premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
+  second reprend le dossier et son journal.
+  `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son
+  journal dans les fichiers et échoue tant que des modifications du journal ne sont pas
+  dans les fichiers, de sorte que le commit est refusé. L'éditeur n'installe pas encore le
+  hook ; enregistré comme `.git/hooks/pre-commit`, il tient en une ligne :
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
+  ```
+
+- **Un serveur MCP comme hôte.** Un serveur MCP (`openecraft-cli mcp`) qui ouvre un
+  dossier de projet qu'aucun autre programme n'a ouvert en est l'hôte, comme l'éditeur :
+  chaque étape d'un outil est aussitôt une ligne de son propre journal des transactions,
+  sur le disque avant que l'outil ne réponde, et les fichiers suivent après 2 s sans étape, après au plus 10 s d'étapes continues,
+  quand un autre programme le demande, à `save_project` et quand le serveur s'arrête.
+  Pendant que l'agent réfléchit, le serveur répond aux autres programmes : une exécution
+  de la ligne de commande ou un second serveur MCP qui ouvre le dossier le rejoint, un
+  éditeur qui l'ouvre le suit et affiche aussitôt les modifications de l'agent, et le
+  `fold_journal` du hook pre-commit l'atteint. Une demande qui arrive pendant l'appel d'un
+  outil reçoit sa réponse après lui. Quand le serveur s'arrête, il écrit les fichiers, et
+  un éditeur qui le suit reprend le dossier ; quand il est tué, l'éditeur ou le programme
+  suivant rejoue son journal, de sorte que rien n'est perdu. Une exécution unique de la
+  ligne de commande n'est jamais hôte : elle écrit les fichiers avant de se terminer.
+  Un `open_project` ou un `save_project` ailleurs qui échoue le laisse hôte du dossier. Les outils qui lisent ou écrivent les fichiers du dossier dont il est l'hôte (`show_file`,
+  `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
+  `reorganize_project`) les écrivent d'abord. Les fichiers qu'un autre programme a modifiés
+  entre-temps (une modification à la main, un checkout de git) sont conservés : le serveur
+  relit le projet avec eux et le signale dans la réponse de l'outil ou sur stderr. Une
+  demande qui attend plus de 60 s la fin de l'appel d'un outil est retirée : l'exécution de
+  la ligne de commande qui l'a envoyée n'écrit pas ses modifications et le hook pre-commit
+  refuse le commit ; relancez-les après l'appel.
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de

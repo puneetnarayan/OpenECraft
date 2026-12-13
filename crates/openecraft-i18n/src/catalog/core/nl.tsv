@@ -50,6 +50,7 @@ A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
 A section number consists of letters and digits and does not start with 0	Een sectienummer bestaat uit letters en cijfers en begint niet met 0
 A section number must not be empty or contain a dot	Een sectienummer mag niet leeg zijn of een punt bevatten
+A segment of the operation journal cannot be read and stays: {}	Een segment van het bewerkingsjournaal kan niet worden gelezen en blijft bewaard: {}
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
@@ -110,6 +111,7 @@ An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
 Analysis	Analyse
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Een ander programma dat het project geopend heeft, heeft wijzigingen in het bewerkingsjournaal die nog niet in de bestanden staan: die worden aan dat programma overgelaten
 Another section here has this number	Een andere sectie hier heeft dit nummer al
 Antenna outlet	Antennecontactdoos
 Anticlockwise	Linksom
@@ -1700,7 +1702,6 @@ Redundancy	Redundantie
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referentietekening (naam of id): de pagina die hem in haar coördinaten heeft, zodat het andere vakgebied hem als externe referentie overneemt
 Reference to another page	Verwijzing naar een andere pagina
 Reflected light in the average	Weerkaatst licht in het gemiddelde
-Region	Gebied
 Region {} and structure box {} on page {} overlap without one lying inside the other	Gebied {} en structuurkader {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Region {} on page {} encloses no area	Gebied {} op pagina {} omsluit geen oppervlak
 Region {} on page {} has a corner more than {} mm from the origin	Gebied {} op pagina {} heeft een hoek meer dan {} mm van de oorsprong
@@ -2592,6 +2593,9 @@ yellow	geel
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} wijzigingen van het bewerkingsjournaal zijn in strijd met wijzigingen die intussen in de bestanden zijn gemaakt: de bestanden behouden hun waarden
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast op de bestanden die een ander programma intussen heeft gewijzigd
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} wijzigingen van hele velden in het bewerkingsjournaal kunnen niet opnieuw worden toegepast: het journaal bevat hun waarden niet
 {} differences taken over	{} verschillen overgenomen
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet

@@ -942,6 +942,7 @@ yes	sì
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano
+{} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già
@@ -953,6 +954,7 @@ yes	sì
 {} lx, uniformity {}	{} lx, uniformità {}
 {} mm	{} mm
 {} must not be negative	{} non deve essere negativo
+{} on page {}	{} nella pagina {}
 {} parts	{} articoli
 {} symbols	{} simboli
 {} users	{} utenti

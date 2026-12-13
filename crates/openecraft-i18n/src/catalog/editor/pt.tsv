@@ -654,6 +654,7 @@ Create baseline	Criar linha de base
 Create bus cables	Criar cabos de barramento
 Create draft	Criar rascunho
 Create revision	Criar revisão
+Created	Criado
 Created on the server	Criado no servidor
 Created {}	Criado em {}
 Created {} as a copy of {} and opened it	{} criado como cópia de {} e aberto
@@ -748,6 +749,7 @@ Delete the property and all its values	Excluir a propriedade e todos os seus val
 Delete this workspace	Excluir este espaço de trabalho
 Delete variant	Excluir variante
 Delete zone	Excluir zona
+Deleted	Excluído
 Deleted completely: {} items of the layout, {} functions on the pages	Excluído por completo: {} itens do layout, {} funções nas páginas
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Excluído por completo: {} itens do layout, {} funções nas páginas; {} funções ficam em páginas que não podem ser editadas
 Deletes the report blocks at and below this level with the pages they generated	Exclui os blocos de relatório deste nível e dos níveis abaixo com as páginas que geraram
@@ -2243,6 +2245,7 @@ Reference point	Ponto de referência
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Ponto de referência colocado em x {} m, z {} m; insira suas coordenadas no painel Edifícios
 Reflectance	Refletância
 Refresh example catalog parts (GEN.*)	Atualizar peças do catálogo de exemplo (GEN.*)
+Region	Região
 Rejected and closed ones too	Também as rejeitadas e fechadas
 Relative column width	Largura relativa da coluna
 Relative to the project folder where the file lies in it or beside it	Relativo à pasta do projeto quando o arquivo está dentro dela ou ao lado

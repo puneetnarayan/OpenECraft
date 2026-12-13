@@ -941,6 +941,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} cannot be operated by hand	{} kan ikke betjenes manuelt
+{} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede
@@ -952,6 +953,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jævnhed {}
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
+{} on page {}	{} på side {}
 {} parts	{} artikler
 {} symbols	{} symboler
 {} users	{} brugere

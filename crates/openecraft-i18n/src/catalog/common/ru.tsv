@@ -942,6 +942,7 @@ yes	да
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
+{} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
@@ -953,6 +954,7 @@ yes	да
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
+{} on page {}	{} на листе {}
 {} parts	Изделий: {}
 {} symbols	Символов: {}
 {} users	Пользователей: {}

@@ -50,6 +50,7 @@ A room needs at least four walls	Помещению нужны минимум ч
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Сохранение этого проекта было прервано до завершения. Откройте проект один раз в настольной программе, которая завершит сохранение, а затем снова откройте его здесь.
 A section number consists of letters and digits and does not start with 0	Номер раздела состоит из букв и цифр и не начинается с 0
 A section number must not be empty or contain a dot	Номер раздела не может быть пустым или содержать точку
+A segment of the operation journal cannot be read and stays: {}	Сегмент журнала операций не удаётся прочитать, он сохраняется: {}
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
@@ -110,6 +111,7 @@ An option cannot hide all pages	Опция не может скрыть все �
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
 Analysis	Анализ
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Другая программа, в которой открыт проект, имеет в журнале операций изменения, которых ещё нет в файлах: они оставлены ей
 Another section here has this number	Другой раздел здесь уже имеет этот номер
 Antenna outlet	Антенная розетка
 Anticlockwise	Вращение влево
@@ -1699,7 +1701,6 @@ Redundancy	Резервирование
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорный чертёж (имя или id): страница, которая содержит его в своих координатах, чтобы другая специальность приняла его как внешнюю ссылку
 Reference to another page	Ссылка на другой лист
 Reflected light in the average	Отражённый свет в среднем
-Region	Область
 Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на листе {} перекрываются, но ни одна не лежит внутри другой
 Region {} on page {} encloses no area	Область {} на листе {} не охватывает никакой площади
 Region {} on page {} has a corner more than {} mm from the origin	У области {} на листе {} есть угол дальше {} мм от начала координат
@@ -2591,6 +2592,9 @@ yellow	жёлтый
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
 {} cannot be renamed	{} нельзя переименовать
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Изменения журнала операций, противоречащие изменениям, внесённым тем временем в файлы: {}; файлы сохраняют свои значения
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Изменения журнала операций, которых ещё не было в файлах, применены повторно к файлам, которые тем временем изменила другая программа: {}
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Изменения целых полей в журнале операций нельзя применить повторно, журнал не содержит их значений: {}
 {} differences taken over	Перенесено различий: {}
 {} does not take these values	{} не принимает такие значения
 {} does not take {} and {}	{} не принимает {} и {}

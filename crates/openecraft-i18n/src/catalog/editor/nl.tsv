@@ -654,6 +654,7 @@ Create baseline	Baseline maken
 Create bus cables	Buskabels maken
 Create draft	Concept maken
 Create revision	Revisie maken
+Created	Gemaakt
 Created on the server	Aangemaakt op de server
 Created {}	Gemaakt op {}
 Created {} as a copy of {} and opened it	{} aangemaakt als kopie van {} en geopend
@@ -748,6 +749,7 @@ Delete the property and all its values	Eigenschap met alle waarden verwijderen
 Delete this workspace	Deze werkruimte verwijderen
 Delete variant	Variant verwijderen
 Delete zone	Zone verwijderen
+Deleted	Verwijderd
 Deleted completely: {} items of the layout, {} functions on the pages	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's; {} functies blijven op pagina's die niet bewerkt kunnen worden
 Deletes the report blocks at and below this level with the pages they generated	Verwijdert de rapportblokken op en onder dit niveau met de pagina's die ze hebben gegenereerd
@@ -2243,6 +2245,7 @@ Reference point	Referentiepunt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referentiepunt geplaatst op x {} m, z {} m; voer de coördinaten in het venster Gebouwen in
 Reflectance	Reflectiefactor
 Refresh example catalog parts (GEN.*)	Artikelen van de voorbeeldcatalogus (GEN.*) vernieuwen
+Region	Gebied
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
 Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat

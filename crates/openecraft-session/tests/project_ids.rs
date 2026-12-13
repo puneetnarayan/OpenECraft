@@ -97,8 +97,9 @@ fn a_copy_made_by_hand_is_told_and_gets_an_id_of_its_own() {
     assert_ne!(s.prj.client, first.prj.client, "a number registered with the new ID");
     assert_eq!(s.prj.pages.len(), pages, "the project stays as it is");
     assert!(!s.dirty());
-    // The number is written with the first change, the folder opens as itself.
+    // The number is written with the first change (by its fold), the folder opens as itself.
     add_page(&mut s);
+    s.fold_now();
     assert!(dir.join("copy/data/clients").join(format!("{}.json", s.prj.client)).is_file());
     assert_eq!(open(&copy).copy_of(), None);
     assert_eq!(open(&original).copy_of(), None);

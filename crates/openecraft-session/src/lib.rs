@@ -6,6 +6,7 @@
 //! page are in [`worker`]. No UI code; the editor adds its windows, the website its
 //! demos.
 
+pub mod conflicts;
 pub mod copies;
 pub mod lighting;
 pub mod session;

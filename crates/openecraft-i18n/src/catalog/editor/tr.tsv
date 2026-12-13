@@ -654,6 +654,7 @@ Create baseline	Referans sürüm oluştur
 Create bus cables	Bus kabloları oluştur
 Create draft	Taslak oluştur
 Create revision	Revizyon oluştur
+Created	Oluşturuldu
 Created on the server	Sunucuda oluşturuldu
 Created {}	Oluşturulma: {}
 Created {} as a copy of {} and opened it	{}, {} projesinin kopyası olarak oluşturuldu ve açıldı
@@ -748,6 +749,7 @@ Delete the property and all its values	Özelliği ve tüm değerlerini sil
 Delete this workspace	Bu çalışma alanını sil
 Delete variant	Varyantı sil
 Delete zone	Bölgeyi sil
+Deleted	Silindi
 Deleted completely: {} items of the layout, {} functions on the pages	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon; {} fonksiyon düzenlenemeyen sayfalarda kalır
 Deletes the report blocks at and below this level with the pages they generated	Bu seviyedeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler
@@ -2243,6 +2245,7 @@ Reference point	Referans noktası
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referans noktası x {} m, z {} m konumuna yerleştirildi; koordinatlarını Binalar panelinde girin
 Reflectance	Yansıtma oranı
 Refresh example catalog parts (GEN.*)	Örnek katalog parçalarını yenile (GEN.*)
+Region	Bölge
 Rejected and closed ones too	Reddedilenler ve kapatılanlar da
 Relative column width	Göreli sütun genişliği
 Relative to the project folder where the file lies in it or beside it	Dosya proje klasöründeyse veya yanındaysa proje klasörüne göre göreli

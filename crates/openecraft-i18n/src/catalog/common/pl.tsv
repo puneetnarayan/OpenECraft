@@ -946,6 +946,7 @@ yes	tak
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} cannot be operated by hand	{} nie można przełączyć ręcznie
+{} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje
@@ -957,6 +958,7 @@ yes	tak
 {} lx, uniformity {}	{} lx, równomierność {}
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
+{} on page {}	{} na stronie {}
 {} parts	Artykuły: {}
 {} symbols	Symbole: {}
 {} users	Użytkownicy: {}
