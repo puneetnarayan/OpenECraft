@@ -522,3 +522,30 @@ fn check_files_leaves_a_stopped_save_of_a_split_project_as_it_is_and_names_it() 
     assert_eq!(std::fs::read(&journal).unwrap(), content);
     assert_eq!(std::fs::read(dir.join("pages").join("3.json")).unwrap(), page);
 }
+
+#[test]
+fn fold_journal_refuses_a_commit_while_changes_of_the_journal_wait() {
+    use openecraft_core::engine::{journal::Line, ClientId, Origin, Txn};
+    use openecraft_core::store::journal;
+    let dir = demo_folder("fold-journal");
+    let mut s = session();
+    let path = dir.to_str().unwrap();
+    assert_eq!(run(&mut s, "fold_journal", json!({ "path": path })).unwrap(), json!({ "folded": 0 }));
+    // A program that ended before its fold left a line.
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, Vec::new());
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    std::fs::write(dir.join(journal::DIR).join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+    let refused = run(&mut s, "fold_journal", json!({ "path": path })).unwrap_err();
+    assert!(refused.contains("commit"), "{refused}");
+    // A run that opens the folder replays it and writes it with its next change: the commit may go on.
+    run(&mut s, "open_project", json!({ "path": dir.join("demo.oecproj").to_str().unwrap() })).unwrap();
+    s.edit_typed("rename", |prj| {
+        let mut next = prj.clone();
+        next.info.name = "Renamed".into();
+        Ok((next, ()))
+    })
+    .unwrap();
+    s.commit();
+    s.host_refused().unwrap();
+    assert!(run(&mut s, "fold_journal", json!({ "path": path })).is_ok());
+}

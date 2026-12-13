@@ -10,6 +10,7 @@ pub mod journal;
 pub mod log;
 pub mod object;
 pub mod op;
+pub mod replay;
 pub mod stats;
 pub mod tables;
 pub mod txn;

@@ -50,6 +50,7 @@ A room needs at least four walls	O încăpere are nevoie de cel puțin patru per
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	O salvare a acestui proiect a fost întreruptă înainte de a se termina. Deschideți proiectul o dată în programul desktop, care finalizează salvarea, apoi deschideți-l din nou aici.
 A section number consists of letters and digits and does not start with 0	Un număr de secțiune constă din litere și cifre și nu începe cu 0
 A section number must not be empty or contain a dot	Un număr de secțiune nu poate fi gol și nu poate conține un punct
+A segment of the operation journal cannot be read and stays: {}	Un segment al jurnalului operațiilor nu poate fi citit și se păstrează: {}
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motor trifazat în ambele sensuri de rotație cu contactoare interblocate: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
@@ -110,6 +111,7 @@ An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
 Analysis	Analiză
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Un alt program care are proiectul deschis are modificări în jurnalul operațiilor care nu sunt încă în fișiere: îi sunt lăsate lui
 Another section here has this number	O altă secțiune de aici are deja acest număr
 Antenna outlet	Priză de antenă
 Anticlockwise	Sens antiorar
@@ -2591,6 +2593,9 @@ yellow	galben
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modificări din jurnalul operațiilor sunt în conflict cu modificări făcute între timp în fișiere: fișierele își păstrează valorile
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou peste fișierele pe care un alt program le-a modificat între timp
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modificări ale unor câmpuri întregi din jurnalul operațiilor nu pot fi aplicate din nou: jurnalul nu conține valorile lor
 {} differences taken over	{} diferențe preluate
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}

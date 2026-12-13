@@ -819,6 +819,8 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     app.parts_db = db;
     app.replace_project(prj, Some(index.display().to_string()));
     app.session.commit(true);
+    // The operation journal's transactions reach the files with a fold.
+    app.session.fold_now();
     let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
     assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
     let _ = std::fs::remove_dir_all(&dir);

@@ -345,13 +345,38 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
   Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
   alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
-  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
+  Dateien gegen ihre Schemas folgt später; der Pre-commit-Hook von git ruft `fold_journal`
+  auf (unten).
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  ```
+
+- **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der
+  Host des Ordners: Ein Lauf der Kommandozeile oder des MCP-Servers, der den Ordner
+  öffnet, tritt ihm bei, statt die Dateien zu schreiben. Der Editor schreibt zuerst, was
+  sein Operationsjournal enthält, in die Dateien, dann liest der Lauf sie; jeder Schritt
+  des Laufs geht an den Editor, der ihn sofort zeigt, in seinen Rückgängig-Verlauf
+  aufnimmt und in sein Journal schreibt, sodass der Ordner ein Journal hat. Lehnt der
+  Editor einen Schritt ab (er hat denselben Wert inzwischen geändert), schlägt der Befehl
+  fehl und der Lauf liest das Projekt erneut vom Editor. Antwortet der Editor nicht, liest
+  der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
+  öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
+  bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
+  Lauf zuerst ab, was das Journal enthält. Ein zweiter Editor, der den Ordner öffnet,
+  tritt dem ersten auf dieselbe Weise bei und zeigt dessen Änderungen; schließt der erste,
+  übernimmt der zweite den Ordner und sein Journal. `fold_journal` ist für den
+  Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,
+  und schlägt fehl, solange Änderungen des Journals nicht in den Dateien sind, sodass der
+  Commit abgelehnt wird. Der Editor richtet den Hook noch nicht ein; als
+  `.git/hooks/pre-commit` gespeichert, ist er eine Zeile:
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
