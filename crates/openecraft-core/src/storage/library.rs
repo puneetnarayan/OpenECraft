@@ -102,7 +102,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 17] = [
+const KINDS: [Kind; 18] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -120,6 +120,7 @@ const KINDS: [Kind; 17] = [
     Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE }, read: None, traced: false },
     Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE }, read: None, traced: false },
     Kind { name: "labeling_scheme", source: Source::Whole { file: INDEX, field: "marking/schemes", key: "name" }, read: Some(read::<crate::model::marking::Scheme> as Read), traced: true },
+    Kind { name: "page_type", source: Source::Whole { file: INDEX, field: "page_types", key: "key" }, read: Some(read::<crate::model::page_types::PageType> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).

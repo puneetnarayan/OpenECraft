@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Тип
 A copper bar needs at least one segment	Мідній шині потрібна щонайменше одна ділянка
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
+A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
+A page type key is lower case letters, digits and _: {}	Ключ типу сторінки складається з малих літер, цифр і _: {}
+A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
 A segment cannot be moved below itself	Сегмент не можна перемістити під самого себе
 A segment needs two different nodes	Ділянці потрібні два різні вузли
 A standard cannot hold {} yet: only {}	Стандарт поки не може містити {}: лише {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Додає сторінку плану інсталяції для кожного рівня з приміщеннями, який її ще не має; сторінки малюються за приміщеннями, а те, що на них перетягують, переміщується в монтажному просторі
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Додає або змінює схему маркування проєкту, вилучає її або вибирає схему для експорту маркування
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Додає або змінює тип сторінки проєкту на основі вбудованого; тип із ключем вбудованого займає його місце
 Adds the devices of a template to a segment	Додає пристрої шаблону до сегмента
 Adds the outline of a machine, building or area to the plant layout	Додає контур машини, будівлі або зони до плану установки
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Додає символи бібліотеки символів KiCad до символів проєкту; раніше зчитані символи замінюються
@@ -390,6 +394,7 @@ First row with the column names	Перший рядок із назвами ст
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Встановлює пластикові кришки всіх полів сітки полів шафи або кожної шафи чи знімає їх усі
 Fix the errors	Виправити помилки
 Fixes the errors of the project check one after the other	Виправляє помилки перевірки проєкту одну за одною
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Ознаки через кому: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Пласкі дахи й наземні поля: напрямок, куди звернені модулі, у градусах, проти годинникової стрілки, якщо дивитися згори (0: до +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Забуває ручний порядок контактів штекера: вони йдуть за своїми позначеннями
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Формат назви пристрою: {letter}, {n} (лічильник), {page}, {column}, {row}; за замовчуванням {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Вкажіть x і y або символ
 Give x and z together	Вкажіть x і z разом
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Вкажіть x і z з номером однієї точки: точки, яку переміщують, або точки, після якої додають нову
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Дає будівлі блискавкозахист або змінює його: клас, кількість струмовідводів і виріб провідників; блискавкоприймальні провідники на гребенях і ребрах (сітка на плоских дахах), струмовідводи з контрольними з'єднаннями до заземлювачів; або видаляє його
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Надає сторінці тип на основі вбудованого типу її виду; графічний тип для сторінки з функціями відхиляється
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з тексту файлу EULUMDAT (.ldt) або IES (.ies) або забирає його; розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Задає вікну в стіні або вікну в даху – або кожному вікну приміщення – сонцезахист для денного світла в момент часу або змінює наявний: тканину з часткою світла, яку вона пропускає, і часткою, що є отворами, або ламелі з їхньою шириною, відстанню, нахилом і коефіцієнтом відбиття, і наскільки він опущений. Новий сонцезахист повністю опущений. Частина вікна, яку закриває його сонцезахист, пропускає сонце та небо лише так, як це робить сонцезахист, і розсіює в приміщення решту того, що пропускає сонцезахист; коефіцієнт денного світла розраховується без сонцезахисту
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Задає ділянці рік погоди для денного світла приміщень протягом року (calculate_daylight_year): текст файлу погоди (EPW) з випромінюванням сонця та неба в кожну з 8760 годин року або, коли файлу місця немає під рукою, рік із ясних, частково хмарних і похмурих днів на заданій широті та довготі, який не є погодою жодного місця. Освітленість, яку досягає половина світлових годин року, стає освітленістю ділянки (set_daylight). Виводить денне світло ділянки з місцем року, її годинами сонячного сяйва та тим, що воно посилає на поверхню на землі
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
 Key figures of the project and a list of its device tags	Ключові показники проєкту та список позначень його пристроїв
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключові показники проєкту: сторінки, символи, проводи, пристрої, вироби, кабелі та результати перевірок
+Key of the built-in type whose pages may take it (list_page_types)	Ключ вбудованого типу, сторінки якого можуть його прийняти (list_page_types)
 Key of the item: its name; project for the plot style table	Ключ елемента: його назва; project для таблиці стилів друку
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ прокладеного елемента: позначення кабелю, hose:від|до для трубки, від|до для проводу
+Key of the type	Ключ типу
+Key of the type (list_page_types)	Ключ типу (list_page_types)
 Key, e.g. user.coupling_relay	Ключ, напр. user.coupling_relay
 Key, e.g. user.customer_code	Ключ, напр. user.customer_code
 Keys of the routes, comma separated (all if missing)	Ключі трас через кому (усі, якщо не вказано)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перелічує монтажні площини шаф з їхніми поверхнями, листами та стійками
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Перелічує схеми нумерації елементів бібліотеки: вид, сегменти й рівні дерева
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
+Lists the page types: the built-in ones and those of the project, with their flags	Виводить типи сторінок: вбудовані та типи проєкту, з їхніми ознаками
 Lists the pages of the project	Перелічує сторінки проєкту
 Lists the placement schemes with their properties and the number of symbols using them	Перелічує схеми розміщення з їхніми властивостями та кількістю символів, що їх використовують
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Перелічує рамки аркушів (формат паперу, орієнтація, стовпці та рядки) і стандарт проєкту
@@ -775,6 +785,7 @@ New value	Нове значення
 No PCT loop {}	Немає контуру КВПіА {}
 No air-termination rod {} on building {}	Немає блискавкоприймального стрижня {} на будівлі {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Вбудованої перевірки з назвою {} немає: налаштування стосується перевірки плагіна з цією назвою (list_checks)
+No built-in page type {}	Немає вбудованого типу сторінки {}
 No bus system {}	Немає шинної системи {}
 No connection class {}	Немає класу з’єднання {}
 No connection point {} on this page	На цій сторінці немає точки підключення {}
@@ -795,6 +806,7 @@ No motion named {}	Немає руху з назвою {}
 No page belongs to the structure node {}	Жодна сторінка не належить до вузла структури {}
 No page item with id {}	Немає елемента сторінки з ідентифікатором {}
 No page template named {}	Немає шаблону сторінки з назвою {}
+No page type {}	Немає типу сторінки {}
 No panel item with id {}	Немає елемента компонування з ідентифікатором {}
 No plot frame named {}	Немає рамки аркуша з назвою {}
 No potential definition {}	Немає визначення потенціалу {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Назва сторінки (типово: усі
 Page name (default: next number)	Назва сторінки (за замовчуванням: наступний номер)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Сторінка цілі: full (за замовчуванням) або local (номер у розділі, якщо обидві сторінки в одному розділі)
 Page template (list_page_templates) instead of kind	Шаблон сторінки (list_page_templates) замість kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
+Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
 Page {} is generated and cannot be edited	Сторінка {} генерується, її не можна редагувати
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)
 Panel layout checks	Перевірки компонування шафи
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Вилучити запис для u
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Remove the profile	Вилучити профіль
 Remove the scheme from the project	Вилучити схему з проєкту
+Remove the type: its pages take the built-in type of their kind	Вилучити тип: його сторінки отримають вбудований тип свого виду
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Видаляє клас з’єднання; його проводи й точки визначення з’єднання втрачають клас і знову беруть значення від потенціалу або значення проєкту за замовчуванням
 Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
@@ -1472,6 +1487,7 @@ Unknown method {}	Невідомий метод {}
 Unknown numbering scheme: {}	Невідома схема нумерації: {}
 Unknown object class: {}	Невідомий клас об’єкта: {}
 Unknown order: {}	Невідомий порядок: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Невідома ознака типу сторінки {} (використовуйте analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Невідомий тип сторінки: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Невідомий тип сторінки: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan або звіт із list_reports)
 Unknown paper format: {}	Невідомий формат паперу: {}

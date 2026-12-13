@@ -981,6 +981,10 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
 
+### Page types
+
+Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. The netlist takes only the pages of an `analysed` type. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 ### Source and target of connections
 
 Hosts advertising `connection_source_target` give each connection of `list_connections` its

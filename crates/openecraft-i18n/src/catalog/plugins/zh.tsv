@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	常见
 A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
+A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
+A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
+A page type that connects automatically must be analysed	自动连接的页类型必须被分析
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -48,6 +51,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	为每个有房间且还没有页的楼层添加安装平面图页；页由房间绘制，在页上拖动的内容会在布局空间中移动
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	添加、更改或删除项目的标记方案，或选择用于标记导出的方案
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	添加或更改项目的机器（替换相同 ID 的内置机器）或将其删除
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	添加或更改项目中基于内置类型的页类型；键与内置类型相同的类型取代它
 Adds the devices of a template to a segment	将模板中的设备添加到规划段
 Adds the outline of a machine, building or area to the plant layout	向工厂布局添加机器、建筑物或区域的轮廓
 Adds, replaces or removes a profile: a connector with the column names the other system uses	添加、替换或删除配置文件：使用其他系统列名的接口
@@ -387,6 +391,7 @@ First row with the column names	包含列名的第一行
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	安装一个机柜或每个机柜的区域网格中所有面板的塑料盖板，或将其全部拆下
 Fix the errors	修复错误
 Fixes the errors of the project check one after the other	逐个修复项目检查的错误
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	以逗号分隔的标志：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	设备名称格式：{letter}、{n}（计数器）、{page}、{column}、{row}；默认 {letter}{n}
@@ -438,6 +443,7 @@ Give x and y or a symbol	请给出 x 和 y 或一个符号
 Give x and z together	请同时给出 x 和 z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	请给出 x 和 z 以及某个点的编号：被移动的点，或在其后添加新点的点
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	为场地指定一年的气象，用于房间全年日光（calculate_daylight_year）：气象文件 (EPW) 的文本，含一年 8760 小时中每小时的太阳和天空辐射；若没有当地文件，则用某一纬度和经度下由晴天、多云和阴天组成的一年，它不代表任何地点的气象。一年中日光小时的一半所达到的照度成为场地的照度 (set_daylight)。给出场地的日光，含该地一年的位置、日照小时数以及它照到地面平面上的光线
@@ -530,8 +536,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
+Key of the built-in type whose pages may take it (list_page_types)	其页可以使用该类型的内置类型的键 (list_page_types)
 Key of the item: its name; project for the plot style table	项的键：其名称；打印样式表用 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	已布线项目的键：电缆标识，管子为 hose:起点|终点，导线为 起点|终点
+Key of the type	类型的键
+Key of the type (list_page_types)	类型的键 (list_page_types)
 Key, e.g. user.coupling_relay	键，例如 user.coupling_relay
 Key, e.g. user.customer_code	键，例如 user.customer_code
 Keys of the routes, comma separated (all if missing)	布线的键，以逗号分隔（未指定时为全部）
@@ -614,6 +623,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	列出库条目的编号方案：类型、分段和树的层级
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
+Lists the page types: the built-in ones and those of the project, with their flags	列出页类型：内置的和项目的，以及它们的标志
 Lists the pages of the project	列出项目的页
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	列出图框（纸张格式、方向、列和行）以及项目默认值
@@ -767,6 +777,7 @@ New value	新值
 No PCT loop {}	没有 PCT 回路 {}
 No air-termination rod {} on building {}	建筑物 {1} 上没有接闪杆 {0}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	没有名为 {} 的内置检查：该设置适用于同名插件的检查 (list_checks)
+No built-in page type {}	没有内置页类型 {}
 No bus system {}	没有总线系统 {}
 No connection class {}	没有连接类别 {}
 No connection point {} on this page	此页上没有连接点 {}
@@ -787,6 +798,7 @@ No motion named {}	没有名为 {} 的运动
 No page belongs to the structure node {}	没有页属于结构节点 {}
 No page item with id {}	没有 ID 为 {} 的页元素
 No page template named {}	没有名为 {} 的页模板
+No page type {}	没有页类型 {}
 No panel item with id {}	不存在 ID 为 {} 的布局元件
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
@@ -905,6 +917,8 @@ Page macro that generates its schematic	生成其原理图的页宏
 Page name (default: all pages)	页面名称（默认：所有页面）
 Page name (default: next number)	页名（默认：下一个编号）
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
+Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is generated and cannot be edited	页 {} 是生成的页，无法编辑
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	带后缀的页 (3.a) 保持为前一页的子页（默认 true）
 Panel layout checks	安装板布局检查
@@ -1051,6 +1065,7 @@ Remove the entry of upstream and downstream	删除 upstream 和 downstream 的�
 Remove the parts assigned so far	移除迄今已分配的部件
 Remove the profile	删除配置文件
 Remove the scheme from the project	从项目中删除该方案
+Remove the type: its pages take the built-in type of their kind	删除类型：其页使用其类型的内置类型
 Remove unused definitions (default: false)	移除未使用的定义（默认：false）
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	删除连接类别；其导线和连接定义点失去该类别，并重新从电位或项目默认值中获取其值
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
@@ -1457,6 +1472,7 @@ Unknown method {}	未知方法 {}
 Unknown numbering scheme: {}	未知编号方案：{}
 Unknown object class: {}	未知对象类别：{}
 Unknown order: {}	未知顺序：{}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	未知的页类型标志 {}（请使用 analysed, autoconnect, report, graphic, planning, topology）
 Unknown page type: {}	未知的页类型：{}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	未知页面类型：{}（schematic、overview、graphic、cover、installation_plan 或 list_reports 中的报表）
 Unknown paper format: {}	未知纸张格式：{}

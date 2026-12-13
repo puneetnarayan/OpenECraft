@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Een ga
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
 A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
+A new page type needs the built-in type it is based on: {}	Een nieuw paginatype heeft het ingebouwde type nodig waarop het gebaseerd is: {}
 A page named {} already exists	Er bestaat al een pagina met de naam {}
 A page needs a name	Een pagina heeft een naam nodig
+A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
+A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
 A segment cannot be moved below itself	Een segment kan niet onder zichzelf worden verplaatst
 A segment needs two different nodes	Een segment heeft twee verschillende knooppunten nodig
 A standard cannot hold {} yet: only {}	Een norm kan {} nog niet bevatten: alleen {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Voegt een installatieplanpagina toe voor elk niveau met ruimtes dat er nog geen heeft; de pagina's worden uit de ruimtes getekend, en wat erop wordt gesleept, verplaatst in de montageruimte
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Voegt een markeringsschema aan het project toe of wijzigt het, verwijdert het, of selecteert het schema dat voor de markeringsexport wordt gebruikt
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Voegt een machine van het project toe of wijzigt deze (een ingebouwde machine met dezelfde ID wordt vervangen), of verwijdert deze
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Voegt een paginatype van het project toe op basis van een ingebouwd type of wijzigt het; een type met de sleutel van een ingebouwd type neemt diens plaats in
 Adds the devices of a template to a segment	Voegt de apparaten van een sjabloon toe aan een segment
 Adds the outline of a machine, building or area to the plant layout	Voegt de contour van een machine, gebouw of zone toe aan de installatielay-out
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Voegt de symbolen van een KiCad-symboolbibliotheek toe aan de symbolen van het project; eerder ingelezen symbolen worden vervangen
@@ -390,6 +394,7 @@ First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
 Fix the errors	Fouten verhelpen
 Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Kenmerken gescheiden door komma's: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Indeling van de apparaatnaam: {letter}, {n} (teller), {page}, {column}, {row}; standaard {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Geef x en y of een symbool op
 Give x and z together	Geef x en z samen op
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Geef x en z op met het nummer van één punt: het punt dat wordt verplaatst of het punt waarna een nieuw wordt toegevoegd
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Geeft een gebouw een bliksembeveiliging of wijzigt die: de klasse, het aantal afleidingen en het artikel van de geleiders; opvanggeleiders op de nokken en hoekkepers (een maas op platte daken), afleidingen met meetverbindingen naar de aardelektroden; of verwijdert die
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Geeft een pagina een type op basis van het ingebouwde type van haar soort; een grafisch type wordt geweigerd voor een pagina met functies
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Geeft een artikel van het project de lichtverdeling van zijn fabrikant uit de tekst van een EULUMDAT-bestand (.ldt) of IES-bestand (.ies), of neemt die weg; de verlichtingsberekening gebruikt die voor elk armatuur met dit artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Geeft een raam in een wand of een dakraam – of elk raam van een ruimte – een zonwering voor het daglicht op een moment, of wijzigt die die het heeft: een doek met het aandeel van het licht dat het doorlaat en het aandeel dat openingen zijn, of lamellen met hun breedte, afstand, kanteling en reflectiefactor, en hoe ver die is neergelaten. Een nieuwe zonwering is helemaal omlaag. Het deel van een raam dat de zonwering bedekt laat zon en hemel alleen door zoals de zonwering dat doet en verstrooit de rest van wat de zonwering doorlaat in de ruimte; de daglichtfactor wordt zonder zonwering berekend
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Geeft het perceel een weerjaar voor het daglicht van de ruimtes over een jaar (calculate_daylight_year): de tekst van een weerbestand (EPW) met de straling van zon en hemel in elk van de 8760 uren van een jaar, of, waar geen bestand van de plaats beschikbaar is, een jaar samengesteld uit heldere, half bewolkte en bewolkte dagen op een breedtegraad en een lengtegraad, dat het weer van geen enkele plaats is. De verlichtingssterkte die de helft van de daglichturen van het jaar haalt wordt die van het perceel (set_daylight). Geeft het daglicht van het perceel met de plaats van het jaar, zijn zonuren en wat het een vlak op de grond toestuurt
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
 Key figures of the project and a list of its device tags	Kengetallen van het project en een lijst van de apparaataanduidingen
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Kengetallen van het project: pagina's, symbolen, draden, apparaten, artikelen, kabels en controleresultaten
+Key of the built-in type whose pages may take it (list_page_types)	Sleutel van het ingebouwde type waarvan de pagina's het mogen aannemen (list_page_types)
 Key of the item: its name; project for the plot style table	Sleutel van het item: de naam; project voor de plotstijltabel
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Sleutel van het gerouteerde element: de kabelaanduiding, hose:van|naar van een buis, van|naar van een draad
+Key of the type	Sleutel van het type
+Key of the type (list_page_types)	Sleutel van het type (list_page_types)
 Key, e.g. user.coupling_relay	Sleutel, bijv. user.coupling_relay
 Key, e.g. user.customer_code	Sleutel, bijv. user.customer_code
 Keys of the routes, comma separated (all if missing)	Sleutels van de routes, gescheiden door komma's (alle als deze ontbreken)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Toont de nummeringsschema's van de bibliotheekitems: soort, segmenten en de niveaus van de boom
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
+Lists the page types: the built-in ones and those of the project, with their flags	Toont de paginatypes: de ingebouwde en die van het project, met hun kenmerken
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
 Lists the placement schemes with their properties and the number of symbols using them	Toont de plaatsingsschema's met hun eigenschappen en het aantal symbolen dat ze gebruikt
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Geeft een lijst van de plotkaders (papierformaat, afdrukstand, kolommen en rijen) en de projectstandaard
@@ -775,6 +785,7 @@ New value	Nieuwe waarde
 No PCT loop {}	Geen PCT-lus {}
 No air-termination rod {} on building {}	Geen opvangstaaf {} op gebouw {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Geen ingebouwde controle heet {}: de instelling geldt voor een controle van een plugin met die naam (list_checks)
+No built-in page type {}	Geen ingebouwd paginatype {}
 No bus system {}	Geen bussysteem {}
 No connection class {}	Geen verbindingsklasse {}
 No connection point {} on this page	Geen aansluitpunt {} op deze pagina
@@ -795,6 +806,7 @@ No motion named {}	Geen beweging met de naam {}
 No page belongs to the structure node {}	Geen pagina hoort bij het structuurknooppunt {}
 No page item with id {}	Geen pagina-element met ID {}
 No page template named {}	Geen paginasjabloon met de naam {}
+No page type {}	Geen paginatype {}
 No panel item with id {}	Geen element met de ID {}
 No plot frame named {}	Geen plotkader met de naam {}
 No potential definition {}	Geen potentiaaldefinitie {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
 Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
 Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
+Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
 Panel layout checks	Controles van de kastlay-out
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Het item van upstream en downstream 
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Remove the profile	Het profiel verwijderen
 Remove the scheme from the project	Het schema uit het project verwijderen
+Remove the type: its pages take the built-in type of their kind	Het type verwijderen: de pagina's krijgen het ingebouwde type van hun soort
 Remove unused definitions (default: false)	Ongebruikte definities verwijderen (standaard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Verwijdert een verbindingsklasse; de draden en verbindingsdefinitiepunten ervan verliezen de klasse en nemen hun waarden weer over van de potentiaal of de projectstandaard
 Removes a control point of the route of a wire, cable or tube, or all of them	Verwijdert een steunpunt van de route van een draad, kabel of buis, of alle
@@ -1472,6 +1487,7 @@ Unknown method {}	Onbekende methode {}
 Unknown numbering scheme: {}	Onbekend nummeringsschema: {}
 Unknown object class: {}	Onbekende objectklasse: {}
 Unknown order: {}	Onbekende volgorde: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Onbekend kenmerk van paginatype {} (gebruik analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Onbekend paginatype: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Onbekend paginatype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan of een rapport uit list_reports)
 Unknown paper format: {}	Onbekend papierformaat: {}

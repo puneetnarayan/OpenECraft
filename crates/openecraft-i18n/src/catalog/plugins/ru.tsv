@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Тип
 A copper bar needs at least one segment	Для медной шины требуется хотя бы один участок
 A mounting plane cannot be parallel to {}	Монтажная плоскость не может быть параллельна {}
 A new formula {} needs its formula	Новой формуле {} нужно выражение
+A new page type needs the built-in type it is based on: {}	Новому типу листа нужен встроенный тип, на котором он основан: {}
 A page named {} already exists	Лист с именем {} уже существует
 A page needs a name	Странице нужно имя
+A page type key is lower case letters, digits and _: {}	Ключ типа листа состоит из строчных букв, цифр и _: {}
+A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
 A segment cannot be moved below itself	Сегмент нельзя переместить под самого себя
 A segment needs two different nodes	Для участка требуются два разных узла
 A standard cannot hold {} yet: only {}	Стандарт пока не может содержать {}: только {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Добавляет лист плана инсталляции для каждого уровня с помещениями, у которого его ещё нет; листы рисуются по помещениям, а то, что на них перетаскивают, перемещается в монтажном пространстве
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Добавляет или изменяет схему маркировки проекта, удаляет её или выбирает схему для экспорта маркировки
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Добавляет или изменяет станок проекта (встроенный станок с тем же ID заменяется) или удаляет его
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Добавляет или изменяет тип листа проекта на основе встроенного; тип с ключом встроенного занимает его место
 Adds the devices of a template to a segment	Добавляет устройства шаблона в сегмент
 Adds the outline of a machine, building or area to the plant layout	Добавляет контур машины, здания или участка на план установки
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Добавляет символы библиотеки символов KiCad к символам проекта; ранее считанные символы заменяются
@@ -390,6 +394,7 @@ First row with the column names	Первая строка с именами ст
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Устанавливает пластиковые крышки всех полей сетки полей шкафа или каждого шкафа либо снимает их все
 Fix the errors	Исправить ошибки
 Fixes the errors of the project check one after the other	Исправляет ошибки проверки проекта одну за другой
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Признаки через запятую: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Плоские крыши и наземные поля: направление, куда обращены модули, в градусах, против часовой стрелки при виде сверху (0: к +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Забывает ручной порядок контактов штекера: они следуют своим обозначениям
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Формат имени устройства: {letter}, {n} (счётчик), {page}, {column}, {row}; по умолчанию {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Укажите x и y или символ
 Give x and z together	Задайте x и z вместе
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Задайте x и z с номером одной точки: точки, которая перемещается, или точки, после которой добавляется новая
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Задаёт листу тип на основе встроенного типа его вида; графический тип для листа с функциями отклоняется
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Назначает изделию проекта светораспределение его изготовителя из текста файла EULUMDAT (.ldt) или IES (.ies) или убирает его; расчёт освещения использует его для каждого светильника с этим изделием
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Назначает окну в стене или мансардному окну — или каждому окну помещения — жалюзи для дневного света в момент времени или изменяет имеющиеся: ткань с долей пропускаемого света и долей отверстий, или ламели с их шириной, расстоянием, наклоном и коэффициентом отражения, и насколько они опущены. Новые жалюзи опущены полностью. Часть окна, закрытая жалюзи, пропускает солнце и небо только так, как это делают жалюзи, и рассеивает остальное, что жалюзи пропускают в помещение; коэффициент естественной освещённости рассчитывается без жалюзи
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Задаёт участку год погоды для дневного света помещений за год (calculate_daylight_year): текст файла погоды (EPW) с излучением солнца и неба в каждый из 8760 часов года или, если файла места нет под рукой, год из ясных, переменно облачных и пасмурных дней при заданных широте и долготе, который не является погодой какого-либо места. Освещённость, которой достигает половина светлых часов года, становится освещённостью участка (set_daylight). Даёт дневной свет участка с местом года, его часы солнечного сияния и что он посылает на плоскость на земле
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Сохранить степень защиты: теплообменник или холодильный агрегат вместо вентиляторов с фильтром
 Key figures of the project and a list of its device tags	Ключевые показатели проекта и список обозначений его устройств
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключевые показатели проекта: листы, символы, провода, устройства, изделия, кабели и результаты проверок
+Key of the built-in type whose pages may take it (list_page_types)	Ключ встроенного типа, листы которого могут его принять (list_page_types)
 Key of the item: its name; project for the plot style table	Ключ элемента: его имя; project для таблицы стилей печати
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ проложенного элемента: обозначение кабеля, hose:от|до для трубки, от|до для провода
+Key of the type	Ключ типа
+Key of the type (list_page_types)	Ключ типа (list_page_types)
 Key, e.g. user.coupling_relay	Ключ, например user.coupling_relay
 Key, e.g. user.customer_code	Ключ, например user.customer_code
 Keys of the routes, comma separated (all if missing)	Ключи трасс через запятую (если не указаны – все)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Выводит схемы нумерации элементов библиотеки: вид, сегменты и уровни дерева
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
+Lists the page types: the built-in ones and those of the project, with their flags	Выводит типы листов: встроенные и типы проекта, с их признаками
 Lists the pages of the project	Выводит список листов проекта
 Lists the placement schemes with their properties and the number of symbols using them	Выводит список схем размещения с их свойствами и числом использующих их символов
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Выводит список рамок листов (формат бумаги, ориентация, столбцы и строки) и рамку по умолчанию для проекта
@@ -775,6 +785,7 @@ New value	Новое значение
 No PCT loop {}	Нет контура КИПиА {}
 No air-termination rod {} on building {}	Нет молниеприёмного стержня {} на здании {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Встроенной проверки с именем {} нет: настройка относится к проверке плагина с этим именем (list_checks)
+No built-in page type {}	Нет встроенного типа листа {}
 No bus system {}	Нет шинной системы {}
 No connection class {}	Нет класса соединения {}
 No connection point {} on this page	На этом листе нет точки подключения {}
@@ -795,6 +806,7 @@ No motion named {}	Нет движения с именем {}
 No page belongs to the structure node {}	Ни один лист не относится к узлу структуры {}
 No page item with id {}	Нет элемента листа с идентификатором {}
 No page template named {}	Нет шаблона листа с именем {}
+No page type {}	Нет типа листа {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
 No plot frame named {}	Нет рамки листа с именем {}
 No potential definition {}	Нет определения потенциала {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Имя страницы (по умолчанию:
 Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Страница цели: full (по умолчанию) или local (номер в разделе, если обе страницы в одном разделе)
 Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
+Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
 Page {} is generated and cannot be edited	Лист {} создаётся автоматически и не может быть изменён
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)
 Panel layout checks	Проверки компоновки шкафа
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Удалить запись для u
 Remove the parts assigned so far	Удалить ранее назначенные изделия
 Remove the profile	Удалить профиль
 Remove the scheme from the project	Удалить схему из проекта
+Remove the type: its pages take the built-in type of their kind	Удалить тип: его листы получат встроенный тип своего вида
 Remove unused definitions (default: false)	Удалить неиспользуемые определения (по умолчанию: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Удаляет класс соединения; его провода и точки определения соединения теряют класс и снова получают значения от потенциала или значения проекта по умолчанию
 Removes a control point of the route of a wire, cable or tube, or all of them	Удаляет опорную точку трассы провода, кабеля или трубки или все
@@ -1472,6 +1487,7 @@ Unknown method {}	Неизвестный метод {}
 Unknown numbering scheme: {}	Неизвестная схема нумерации: {}
 Unknown object class: {}	Неизвестный класс объекта: {}
 Unknown order: {}	Неизвестный порядок: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Неизвестный признак типа листа {} (используйте analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Неизвестный тип листа: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Неизвестный тип листа: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan или отчёт из list_reports)
 Unknown paper format: {}	Неизвестный формат бумаги: {}

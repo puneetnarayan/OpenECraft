@@ -1071,6 +1071,10 @@ versiones anteriores; `API_VERSION` no cambia.
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
 
+### Tipos de página
+
+Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes solo toma las páginas de un tipo `analysed`. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
 ### Origen y destino de las conexiones
 
 Los anfitriones que anuncian `connection_source_target` dan a cada conexión de

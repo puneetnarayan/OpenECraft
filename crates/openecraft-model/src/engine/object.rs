@@ -263,6 +263,8 @@ pub enum PropRef {
     PageGrid,
     PagePlan,
     PageModel,
+    /// The page type (roadmap 2.38); added last of the page fields, so older logs read the same.
+    PageType,
     SymbolTag,
     SymbolLabel,
     SymbolFunctionText,
@@ -290,7 +292,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 16] = [
+    pub const PAGE: [PropRef; 17] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -307,6 +309,7 @@ impl PropRef {
         PropRef::PageGrid,
         PropRef::PagePlan,
         PropRef::PageModel,
+        PropRef::PageType,
     ];
 
     fn kind(self) -> ObjectKind {
@@ -332,6 +335,7 @@ impl PropRef {
             PropRef::PageGrid => Value::Num(pg.grid),
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
+            PropRef::PageType => Value::Text(pg.type_key.clone()),
             _ => unreachable!("{self:?} is no page field"),
         }
     }
@@ -372,6 +376,7 @@ impl PropRef {
             (PropRef::PageGrid, Value::Num(x)) => pg.grid = *x,
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
+            (PropRef::PageType, Value::Text(t)) => pg.type_key = t.clone(),
             _ => return Err(wrong()),
         }
         Ok(())

@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Tavall
 A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden osuuden
 A mounting plane cannot be parallel to {}	Asennustaso ei voi olla yhdensuuntainen tämän kanssa: {}
 A new formula {} needs its formula	Uusi kaava {} tarvitsee kaavalausekkeen
+A new page type needs the built-in type it is based on: {}	Uusi sivutyyppi tarvitsee sisäänrakennetun tyypin, johon se perustuu: {}
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page needs a name	Sivulla on oltava nimi
+A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
+A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
 A segment cannot be moved below itself	Segmenttiä ei voi siirtää itsensä alle
 A segment needs two different nodes	Osuus tarvitsee kaksi eri solmua
 A standard cannot hold {} yet: only {}	Standardi ei vielä voi sisältää kohdetta {}: vain {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lisää asennussuunnitelmasivun jokaiselle kerrokselle, jossa on tiloja ja jolla ei vielä ole sivua; sivut piirretään tiloista, ja niillä vedetyt kohteet siirtyvät asennustilassa
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lisää tai muuttaa projektin merkintäskeeman, poistaa sen tai valitsee merkintöjen viennissä käytettävän skeeman
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lisää tai muuttaa projektin koneen (samalla ID:llä oleva sisäinen kone korvataan) tai poistaa sen
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Lisää tai muuttaa projektin sivutyyppiä, joka perustuu sisäänrakennettuun; sisäänrakennetun avaimella oleva tyyppi korvaa sen
 Adds the devices of a template to a segment	Lisää mallin laitteet segmenttiin
 Adds the outline of a machine, building or area to the plant layout	Lisää koneen, rakennuksen tai alueen ääriviivan laitoksen sijoituskuvaan
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Lisää KiCad-symbolikirjaston symbolit projektin symboleihin; aiemmin luetut symbolit korvataan
@@ -390,6 +394,7 @@ First row with the column names	Ensimmäinen rivi sarakkeiden nimillä
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Asentaa kotelon tai jokaisen kotelon kenttäruudukon kaikkien kenttien muovisuojukset tai irrottaa ne kaikki
 Fix the errors	Korjaa virheet
 Fixes the errors of the project check one after the other	Korjaa projektin tarkistuksen virheet yksi kerrallaan
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Pilkuilla erotetut liput: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Unohtaa pistoliittimen nastojen käsin annetun järjestyksen: ne seuraavat nimityksiään
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Laitteen nimen muoto: {letter}, {n} (laskuri), {page}, {column}, {row}; oletus {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Anna x ja y tai symboli
 Give x and z together	Anna x ja z yhdessä
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Anna x ja z sekä yhden pisteen numero: siirrettävä piste tai piste, jonka jälkeen uusi lisätään
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Antaa rakennukselle ukkossuojauksen tai muuttaa sitä: luokka, alastulojohtimien määrä ja johtimien osa; sieppausjohtimet harjoilla ja taitteilla (silmukka tasakatoilla), alastulojohtimet mittausliitoksin maadoituselektrodeille; tai poistaa sen
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Antaa sivulle tyypin, joka perustuu sen lajin sisäänrakennettuun tyyppiin; graafinen tyyppi hylätään sivulle, jolla on toimintoja
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Antaa projektin osalle valmistajansa valonjaon EULUMDAT-tiedoston (.ldt) tai IES-tiedoston (.ies) tekstistä tai poistaa sen; valaistuslaskenta käyttää sitä jokaiselle tämän osan valaisimelle
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Antaa seinässä olevalle ikkunalle tai kattoikkunalle – tai tilan jokaiselle ikkunalle – kaihtimen päivänvaloon hetkellä tai muuttaa sen nykyistä: kankaan, jonka läpäisemän valon osuus ja aukkojen osuus annetaan, tai lamellit, joiden leveys, väli, kallistus ja heijastuskerroin annetaan, sekä kuinka alas se on laskettu. Uusi kaihdin on aivan alhaalla. Ikkunan osa, jonka kaihdin peittää, päästää auringon ja taivaan läpi vain kaihtimen tavoin ja hajottaa loput kaihtimen läpäisemästä valosta tilaan; päivänvalokerroin lasketaan ilman kaihtimia
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Antaa tontille säävuoden tilojen päivänvaloa varten vuoden aikana (calculate_daylight_year): säätiedoston (EPW) teksti, jossa auringon ja taivaan säteily vuoden jokaisena 8760 tuntina, tai, kun paikan tiedostoa ei ole saatavilla, kirkkaista, puolipilvisistä ja pilvisistä päivistä koottu vuosi tietyllä leveys- ja pituusasteella, joka ei ole minkään paikan säätä. Valaistusvoimakkuudesta, jonka vuoden päivänvalotuntien puolikas saavuttaa, tulee tontin valaistusvoimakkuus (set_daylight). Antaa tontin päivänvalon paikan vuoden mukaan, sen aurinkotunnit ja sen, mitä se lähettää maassa olevalle tasolle
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
+Key of the built-in type whose pages may take it (list_page_types)	Sen sisäänrakennetun tyypin avain, jonka sivut voivat ottaa sen (list_page_types)
 Key of the item: its name; project for the plot style table	Kohteen avain: sen nimi; piirtotyylitaulukolle project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Reititetyn kohteen avain: kaapelin tunnus, putken hose:mistä|mihin, johdon mistä|mihin
+Key of the type	Tyypin avain
+Key of the type (list_page_types)	Tyypin avain (list_page_types)
 Key, e.g. user.coupling_relay	Avain, esim. user.coupling_relay
 Key, e.g. user.customer_code	Avain, esim. user.customer_code
 Keys of the routes, comma separated (all if missing)	Reittien avaimet pilkuin erotettuina (kaikki, jos puuttuu)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Luettelee kaappien asennustasot pintoineen, levyineen ja välitappeineen
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Luettelee kirjaston nimikkeiden numerointikaaviot: laji, segmentit ja puun tasot
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
+Lists the page types: the built-in ones and those of the project, with their flags	Luettelee sivutyypit: sisäänrakennetut ja projektin omat lippuineen
 Lists the pages of the project	Luettelee projektin sivut
 Lists the placement schemes with their properties and the number of symbols using them	Luettelee sijoitteluskeemat ominaisuuksineen sekä niitä käyttävien symbolien määrän
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Luettelee piirustuskehykset (paperikoko, suunta, sarakkeet ja rivit) ja projektin oletuksen
@@ -775,6 +785,7 @@ New value	Uusi arvo
 No PCT loop {}	Ei instrumentointipiiriä {}
 No air-termination rod {} on building {}	Ei ukkosenjohdatintankoa {} rakennuksessa {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Sisäänrakennettua tarkistusta nimeltä {} ei ole: asetus koskee samannimistä laajennuksen tarkistusta (list_checks)
+No built-in page type {}	Ei sisäänrakennettua sivutyyppiä {}
 No bus system {}	Ei väyläjärjestelmää {}
 No connection class {}	Ei yhteysluokkaa {}
 No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {}
@@ -795,6 +806,7 @@ No motion named {}	Ei liikettä nimeltä {}
 No page belongs to the structure node {}	Mikään sivu ei kuulu rakennesolmuun {}
 No page item with id {}	Ei sivun kohdetta tunnuksella {}
 No page template named {}	Ei sivumallia nimeltä {}
+No page type {}	Ei sivutyyppiä {}
 No panel item with id {}	Asennusosaa tunnuksella {} ei ole
 No plot frame named {}	Ei piirustuskehystä nimeltä {}
 No potential definition {}	Ei potentiaalin määritystä {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Sivun nimi (oletus: kaikki sivut)
 Page name (default: next number)	Sivun nimi (oletus: seuraava numero)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
 Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})
+Page {} holds functions, which a graphic page type does not take: {}	Sivulla {} on toimintoja, joita graafinen sivutyyppi ei ota: {}
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)
 Panel layout checks	Kaappiasennuksen tarkistukset
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Poista arvojen upstream ja downstrea
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Remove the profile	Poista profiili
 Remove the scheme from the project	Poista skeema projektista
+Remove the type: its pages take the built-in type of their kind	Poista tyyppi: sen sivut saavat lajinsa sisäänrakennetun tyypin
 Remove unused definitions (default: false)	Poista käyttämättömät määritykset (oletus: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Poistaa yhteysluokan; sen johdot ja yhteyden määrityspisteet menettävät luokan ja saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
 Removes a control point of the route of a wire, cable or tube, or all of them	Poistaa johdon, kaapelin tai putken reitin ohjauspisteen tai kaikki
@@ -1472,6 +1487,7 @@ Unknown method {}	Tuntematon menetelmä {}
 Unknown numbering scheme: {}	Tuntematon numerointiskeema: {}
 Unknown object class: {}	Tuntematon objektiluokka: {}
 Unknown order: {}	Tuntematon järjestys: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Tuntematon sivutyypin lippu {} (käytä: analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Tuntematon sivutyyppi: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tuntematon sivutyyppi: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan tai list_reports-raportti)
 Unknown paper format: {}	Tuntematon paperikoko: {}

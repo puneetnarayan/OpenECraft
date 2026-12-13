@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Una sc
 A copper bar needs at least one segment	Una barra di rame richiede almeno un tratto
 A mounting plane cannot be parallel to {}	Un piano di montaggio non può essere parallelo a {}
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
+A new page type needs the built-in type it is based on: {}	Un nuovo tipo di pagina richiede il tipo predefinito su cui si basa: {}
 A page named {} already exists	Esiste già una pagina denominata {}
 A page needs a name	Una pagina ha bisogno di un nome
+A page type key is lower case letters, digits and _: {}	La chiave di un tipo di pagina è fatta di lettere minuscole, cifre e _: {}
+A page type that connects automatically must be analysed	Un tipo di pagina che collega automaticamente deve essere analizzato
 A segment cannot be moved below itself	Un segmento non può essere spostato sotto se stesso
 A segment needs two different nodes	Un tratto richiede due nodi diversi
 A standard cannot hold {} yet: only {}	Una norma non può ancora contenere {}: solo {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Aggiunge una pagina del piano di installazione per ogni livello con locali che non ne ha ancora; le pagine sono disegnate dai locali, e ciò che vi si trascina si sposta nello spazio di montaggio
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Aggiunge o modifica uno schema di marcatura del progetto, lo rimuove o seleziona lo schema usato per l'esportazione della marcatura
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Aggiunge o modifica una macchina del progetto (una macchina predefinita con lo stesso ID viene sostituita) o la rimuove
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Aggiunge o modifica un tipo di pagina del progetto basato su uno predefinito; un tipo con la chiave di uno predefinito ne prende il posto
 Adds the devices of a template to a segment	Aggiunge i dispositivi di un modello a un segmento
 Adds the outline of a machine, building or area to the plant layout	Aggiunge il contorno di una macchina, di un edificio o di un'area al layout dell'impianto
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Aggiunge i simboli di una libreria di simboli KiCad ai simboli del progetto; i simboli letti in precedenza vengono sostituiti
@@ -390,6 +394,7 @@ First row with the column names	Prima riga con i nomi delle colonne
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta le coperture in plastica di tutti i campi della griglia di un involucro, o di ogni involucro, o le toglie tutte
 Fix the errors	Correggi gli errori
 Fixes the errors of the project check one after the other	Corregge gli errori della verifica del progetto uno dopo l'altro
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicatori separati da virgole: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tetti piani e campi a terra: direzione verso cui sono rivolti i moduli in gradi, in senso antiorario visto dall'alto (0: verso +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Dimentica l'ordine manuale dei pin di un connettore: seguono le loro designazioni
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formato del nome del dispositivo: {letter}, {n} (contatore), {page}, {column}, {row}; predefinito {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Indicare x e y o un simbolo
 Give x and z together	Indicare insieme x e z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Indicare x e z con il numero di un punto: il punto da spostare o il punto dopo il quale ne viene aggiunto uno nuovo
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dà a un edificio un sistema di protezione contro i fulmini o lo modifica: la classe, il numero di calate e l'articolo dei conduttori; conduttori di captazione sui colmi e sulle displuviali (una maglia sui tetti piani), calate con giunti di misura verso i dispersori; o lo rimuove
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Assegna a una pagina un tipo basato sul tipo predefinito della sua specie; un tipo grafico è rifiutato per una pagina con funzioni
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Assegna a un articolo del progetto la distribuzione luminosa del suo produttore dal testo di un file EULUMDAT (.ldt) o IES (.ies), oppure la rimuove; il calcolo dell'illuminazione la usa per ogni apparecchio di illuminazione con questo articolo
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Assegna a una finestra in una parete o a una finestra sul tetto – o a ogni finestra di un locale – una schermatura solare per la luce diurna in un momento, oppure modifica quella esistente: un tessuto con la quota di luce che lascia passare e la quota costituita da aperture, oppure lamelle con la loro larghezza, distanza, inclinazione e fattore di riflessione, e di quanto è abbassata. Una nuova schermatura solare è completamente abbassata. La parte di una finestra coperta dalla sua schermatura solare lascia passare il sole e il cielo solo come fa la schermatura e diffonde nel locale il resto di ciò che essa lascia passare; il fattore di luce diurna è calcolato senza schermature solari
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Assegna al lotto un anno meteorologico per la luce diurna dei locali nell'arco di un anno (calculate_daylight_year): il testo di un file meteo (EPW) con la radiazione del sole e del cielo in ciascuna delle 8760 ore di un anno oppure, dove non è disponibile un file del luogo, un anno composto da giorni sereni, parzialmente nuvolosi e coperti a una data latitudine e longitudine, che non è il meteo di alcun luogo. L'illuminamento raggiunto da metà delle ore diurne dell'anno diventa quello del lotto (set_daylight). Fornisce la luce diurna del lotto con il luogo dell'anno, le sue ore di insolazione e ciò che invia a una superficie a terra
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
+Key of the built-in type whose pages may take it (list_page_types)	Chiave del tipo predefinito le cui pagine possono assumerlo (list_page_types)
 Key of the item: its name; project for the plot style table	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Chiave dell'elemento instradato: la sigla del cavo, hose:da|a di un tubo, da|a di un conduttore
+Key of the type	Chiave del tipo
+Key of the type (list_page_types)	Chiave del tipo (list_page_types)
 Key, e.g. user.coupling_relay	Chiave, ad es. user.coupling_relay
 Key, e.g. user.customer_code	Chiave, ad es. user.customer_code
 Keys of the routes, comma separated (all if missing)	Chiavi dei percorsi, separate da virgole (tutti se omesse)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Elenca i piani di montaggio degli armadi con le loro facce, lamiere e distanziali
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Elenca gli schemi di numerazione degli elementi di libreria: tipo, segmenti e livelli dell'albero
 Lists the page templates (built-in and the project's own)	Elenca i modelli di pagina (integrati e quelli del progetto)
+Lists the page types: the built-in ones and those of the project, with their flags	Elenca i tipi di pagina: quelli predefiniti e quelli del progetto, con i loro indicatori
 Lists the pages of the project	Elenca le pagine del progetto
 Lists the placement schemes with their properties and the number of symbols using them	Elenca gli schemi di posizionamento con le relative proprietà e il numero di simboli che li utilizzano
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Elenca le cornici di stampa (formato carta, orientamento, colonne e righe) e il predefinito del progetto
@@ -775,6 +785,7 @@ New value	Nuovo valore
 No PCT loop {}	Nessun loop PCT {}
 No air-termination rod {} on building {}	Nessuna asta di captazione {} sull'edificio {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nessuna verifica integrata si chiama {}: l'impostazione vale per una verifica di un plugin con questo nome (list_checks)
+No built-in page type {}	Nessun tipo di pagina predefinito {}
 No bus system {}	Nessun sistema bus {}
 No connection class {}	Nessuna classe di collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
@@ -795,6 +806,7 @@ No motion named {}	Nessun movimento denominato {}
 No page belongs to the structure node {}	Nessuna pagina appartiene al nodo di struttura {}
 No page item with id {}	Nessun elemento di pagina con ID {}
 No page template named {}	Nessun modello di pagina denominato {}
+No page type {}	Nessun tipo di pagina {}
 No panel item with id {}	Nessun elemento del layout con ID {}
 No plot frame named {}	Nessuna cornice di stampa denominata {}
 No potential definition {}	Nessuna definizione di potenziale {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Nome della pagina (predefinito: tutte le pagine)
 Page name (default: next number)	Nome pagina (predefinito: numero successivo)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina della destinazione: full (predefinito) o local (numero nella sezione se entrambe le pagine sono nella stessa sezione)
 Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	La pagina {} non può assumere il tipo di pagina {}: non si basa sul tipo della sua specie ({})
+Page {} holds functions, which a graphic page type does not take: {}	La pagina {} contiene funzioni, che un tipo di pagina grafico non accetta: {}
 Page {} is generated and cannot be edited	La pagina {} è generata e non può essere modificata
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Le pagine con un suffisso (3.a) restano sottopagine della pagina precedente (predefinito true)
 Panel layout checks	Verifiche del layout del quadro
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Rimuovi la voce di upstream e downst
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
 Remove the profile	Rimuovi il profilo
 Remove the scheme from the project	Rimuovi lo schema dal progetto
+Remove the type: its pages take the built-in type of their kind	Rimuovi il tipo: le sue pagine assumono il tipo predefinito della loro specie
 Remove unused definitions (default: false)	Rimuovi le definizioni non utilizzate (predefinito: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Rimuove una classe di collegamento; i suoi conduttori e punti di definizione collegamento perdono la classe e riprendono i valori dal potenziale o dal valore predefinito del progetto
 Removes a control point of the route of a wire, cable or tube, or all of them	Rimuove un punto di passaggio del percorso di un conduttore, cavo o tubo, o tutti
@@ -1472,6 +1487,7 @@ Unknown method {}	Metodo sconosciuto {}
 Unknown numbering scheme: {}	Schema di numerazione sconosciuto: {}
 Unknown object class: {}	Classe di oggetto sconosciuta: {}
 Unknown order: {}	Ordine sconosciuto: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Indicatore di tipo di pagina sconosciuto {} (usare analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Tipo di pagina sconosciuto: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tipo di pagina sconosciuto: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan o un report di list_reports)
 Unknown paper format: {}	Formato carta sconosciuto: {}

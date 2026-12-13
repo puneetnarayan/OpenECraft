@@ -41,18 +41,7 @@ pub const PAGE_TYPES: [(&str, &str); 10] = [
 
 /// Key of the page type of a page kind (`PAGE_TYPES`).
 pub fn page_type(kind: PageKind) -> &'static str {
-    match kind {
-        PageKind::Schematic => "schematic",
-        PageKind::Cover => "cover",
-        PageKind::Report(_) => "report",
-        PageKind::Mounting(_) => "mounting",
-        PageKind::Drilling(_) => "drilling",
-        PageKind::Overview => "overview",
-        PageKind::Graphic => "graphic",
-        PageKind::Document => "document",
-        PageKind::InstallationPlan(_) => "installation_plan",
-        PageKind::Model(_) => "model_view",
-    }
+    crate::model::page_types::key_of(kind)
 }
 
 /// File format for exchanging title blocks, report schemes and plot frames (also the

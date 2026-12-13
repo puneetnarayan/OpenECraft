@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	En alm
 A copper bar needs at least one segment	En kobberskinne skal have mindst ét afsnit
 A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
+A new page type needs the built-in type it is based on: {}	En ny sidetype skal have den indbyggede type, den bygger på: {}
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
+A page type key is lower case letters, digits and _: {}	En sidetypenøgle består af små bogstaver, cifre og _: {}
+A page type that connects automatically must be analysed	En sidetype, der forbinder automatisk, skal analyseres
 A segment cannot be moved below itself	Et segment kan ikke flyttes ind under sig selv
 A segment needs two different nodes	Et afsnit skal have to forskellige knuder
 A standard cannot hold {} yet: only {}	En standard kan endnu ikke indeholde {}: kun {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Tilføjer en installationsplanside for hver etage med rum, der endnu ikke har en; siderne tegnes ud fra rummene, og det, der trækkes på dem, flyttes i monteringsrummet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Tilføjer eller ændrer et mærkningsskema i projektet, fjerner det eller vælger det skema, der bruges til mærkningseksporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Tilføjer eller ændrer en maskine i projektet (en indbygget maskine med samme id erstattes) eller fjerner den
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Tilføjer eller ændrer en sidetype i projektet baseret på en indbygget; en type med nøglen for en indbygget tager dens plads
 Adds the devices of a template to a segment	Føjer enhederne fra en skabelon til et segment
 Adds the outline of a machine, building or area to the plant layout	Tilføjer omridset af en maskine, en bygning eller et område til anlægslayoutet
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Tilføjer symbolerne fra et KiCad-symbolbibliotek til projektets symboler; tidligere indlæste symboler erstattes
@@ -390,6 +394,7 @@ First row with the column names	Første række med kolonnenavnene
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterer plastafdækningerne på alle felter i feltrasteret i en kapsling eller i hver kapsling, eller tager dem alle af
 Fix the errors	Ret fejlene
 Fixes the errors of the project check one after the other	Retter projektkontrollens fejl én efter én
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flag adskilt med kommaer: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Format for enhedsnavnet: {letter}, {n} (tæller), {page}, {column}, {row}; standard {letter}{n}
@@ -441,6 +446,7 @@ Give x and y or a symbol	Angiv x og y eller et symbol
 Give x and z together	Angiv x og z sammen
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Angiv x og z med nummeret på ét punkt: det punkt, der flyttes, eller det punkt, et nyt tilføjes efter
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Giver en bygning en lynbeskyttelse eller ændrer den: klasse, antal nedledere og ledernes del; fangledere på rygninger og grater (en maske på flade tage), nedledere med målesamlinger til jordelektroderne; eller fjerner den
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Giver en side en type baseret på den indbyggede type for dens art; en grafisk type afvises for en side med funktioner
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Giver en artikel i projektet producentens lysfordeling fra teksten i en EULUMDAT-fil (.ldt) eller IES-fil (.ies), eller fjerner den; belysningsberegningen bruger den for hver armatur med denne artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Giver et vindue i en væg eller et ovenlysvindue – eller hvert vindue i et rum – en solafskærmning til dagslyset på et tidspunkt, eller ændrer den, det har: et stof med den andel af lyset, det lader passere, og den andel, der er åbninger, eller lameller med deres bredde, afstand, hældning og reflektans, og hvor langt den er sænket. En ny solafskærmning er helt nede. Den del af et vindue, som dets solafskærmning dækker, lader kun sol og himmel slippe igennem, som solafskærmningen gør, og spreder resten af det, solafskærmningen lader passere, ind i rummet; dagslysfaktoren beregnes uden solafskærmning
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Giver grunden et vejrår til rummenes dagslys over et år (calculate_daylight_year): teksten i en vejrfil (EPW) med solens og himlens stråling i hver af årets 8760 timer, eller, hvor der ikke er en fil for stedet ved hånden, et år sammensat af klare, delvist skyede og overskyede dage ved en breddegrad og en længdegrad, som ikke er noget steds vejr. Den belysningsstyrke, som halvdelen af årets dagslystimer når, bliver grundens (set_daylight). Giver grundens dagslys med årets sted, dets solskinstimer og det, det sender til en flade på jorden
@@ -534,8 +540,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
 Key figures of the project and a list of its device tags	Projektets nøgletal og en liste over dets enhedsmærkninger
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
+Key of the built-in type whose pages may take it (list_page_types)	Nøgle for den indbyggede type, hvis sider må tage den (list_page_types)
 Key of the item: its name; project for the plot style table	Elementets nøgle: dets navn; project for plotstiltabellen
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nøgle for det førte element: kablets betegnelse, hose:fra|til for et rør, fra|til for en ledning
+Key of the type	Typens nøgle
+Key of the type (list_page_types)	Typens nøgle (list_page_types)
 Key, e.g. user.coupling_relay	Nøgle, f.eks. user.coupling_relay
 Key, e.g. user.customer_code	Nøgle, f.eks. user.customer_code
 Keys of the routes, comma separated (all if missing)	Nøgler for føringerne, kommasepareret (alle, hvis de mangler)
@@ -622,6 +631,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Viser nummereringsskemaerne for bibliotekselementerne: type, segmenter og træets niveauer
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
+Lists the page types: the built-in ones and those of the project, with their flags	Viser sidetyperne: de indbyggede og projektets, med deres flag
 Lists the pages of the project	Viser projektets sider
 Lists the placement schemes with their properties and the number of symbols using them	Viser placeringsskemaerne med deres egenskaber og antallet af symboler, der bruger dem
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Viser plotrammerne (papirformat, retning, kolonner og rækker) og projektstandarden
@@ -775,6 +785,7 @@ New value	Ny værdi
 No PCT loop {}	Ingen PCT-sløjfe {}
 No air-termination rod {} on building {}	Ingen fangstang {} på bygning {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Ingen indbygget kontrol hedder {}: indstillingen gælder en kontrol i et plugin med det navn (list_checks)
+No built-in page type {}	Ingen indbygget sidetype {}
 No bus system {}	Intet bussystem {}
 No connection class {}	Ingen forbindelsesklasse {}
 No connection point {} on this page	Intet tilslutningspunkt {} på denne side
@@ -795,6 +806,7 @@ No motion named {}	Ingen bevægelse med navnet {}
 No page belongs to the structure node {}	Ingen side hører til strukturknuden {}
 No page item with id {}	Intet sideelement med id {}
 No page template named {}	Ingen sideskabelon med navnet {}
+No page type {}	Ingen sidetype {}
 No panel item with id {}	Intet layoutelement med id {}
 No plot frame named {}	Ingen plotramme med navnet {}
 No potential definition {}	Ingen potentialedefinition {}
@@ -914,6 +926,8 @@ Page name (default: all pages)	Sidenavn (standard: alle sider)
 Page name (default: next number)	Sidenavn (standard: næste nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets side: full (standard) eller local (nummer i afsnittet, hvis begge sider er i samme afsnit)
 Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
+Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
 Page {} is generated and cannot be edited	Side {} genereres og kan ikke redigeres
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sider med suffiks (3.a) forbliver undersider af den forrige side (standard true)
 Panel layout checks	Kontroller af tavlelayout
@@ -1060,6 +1074,7 @@ Remove the entry of upstream and downstream	Fjern posten for upstream og downstr
 Remove the parts assigned so far	Fjern de hidtil tildelte artikler
 Remove the profile	Fjern profilen
 Remove the scheme from the project	Fjern skemaet fra projektet
+Remove the type: its pages take the built-in type of their kind	Fjern typen: dens sider får den indbyggede type for deres art
 Remove unused definitions (default: false)	Fjern ubrugte definitioner (standard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Fjerner en forbindelsesklasse; dens ledninger og forbindelsesdefinitionspunkter mister klassen og overtager igen deres værdier fra potentialet eller projektets standard
 Removes a control point of the route of a wire, cable or tube, or all of them	Fjerner et støttepunkt i føringen af en ledning, et kabel eller et rør, eller dem alle
@@ -1472,6 +1487,7 @@ Unknown method {}	Ukendt metode {}
 Unknown numbering scheme: {}	Ukendt nummereringsskema: {}
 Unknown object class: {}	Ukendt objektklasse: {}
 Unknown order: {}	Ukendt rækkefølge: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Ukendt sidetypeflag {} (brug analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Ukendt sidetype: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ukendt sidetype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan eller en rapport fra list_reports)
 Unknown paper format: {}	Ukendt papirformat: {}

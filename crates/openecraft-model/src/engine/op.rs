@@ -224,6 +224,7 @@ project_fields!(
     preplanning: preplanning::Preplanning,
     structures: structure::Structures,
     page_templates: Vec<page_templates::PageTemplate>,
+    page_types: Vec<crate::model::page_types::PageType>,
     layers: Vec<graphics::Layer>,
     plot_table: Option<graphics::PlotTable>,
     default_layers: graphics::DefaultLayers,

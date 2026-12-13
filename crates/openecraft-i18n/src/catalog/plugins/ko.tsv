@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	일반
 A copper bar needs at least one segment	동바에는 구간이 하나 이상 필요합니다
 A mounting plane cannot be parallel to {}	장착면은 {}와(과) 평행할 수 없음
 A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
+A new page type needs the built-in type it is based on: {}	새 페이지 유형에는 기반이 되는 기본 제공 유형이 필요합니다: {}
 A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
 A page needs a name	페이지에는 이름이 필요합니다
+A page type key is lower case letters, digits and _: {}	페이지 유형 키는 소문자, 숫자, _로 구성됩니다: {}
+A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A standard cannot hold {} yet: only {}	표준에는 아직 {}을(를) 넣을 수 없습니다: {}만 가능
@@ -48,6 +51,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	방이 있고 아직 페이지가 없는 층마다 설치 평면도 페이지를 추가합니다. 페이지는 방에서 그려지며 페이지에서 끌면 레이아웃 공간에서 이동합니다
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	프로젝트의 라벨링 스키마를 추가, 변경 또는 제거하거나 마킹 내보내기에 사용할 스키마를 선택합니다
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	프로젝트의 기계를 추가 또는 변경하거나(ID가 같은 기본 제공 기계는 대체됨) 제거합니다
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	기본 제공 유형을 기반으로 프로젝트의 페이지 유형을 추가하거나 변경합니다. 기본 제공 유형의 키를 가진 유형이 그 자리를 대신합니다
 Adds the devices of a template to a segment	템플릿의 장치를 세그먼트에 추가합니다
 Adds the outline of a machine, building or area to the plant layout	플랜트 레이아웃에 기계, 건물 또는 구역의 외곽선을 추가합니다
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
@@ -387,6 +391,7 @@ First row with the column names	열 이름이 있는 첫 행
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	외함 또는 모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버를 장착하거나 모두 분리합니다
 Fix the errors	오류 수정
 Fixes the errors of the project check one after the other	프로젝트 검사의 오류를 차례로 수정합니다
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	쉼표로 구분한 플래그: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	평지붕과 지상형: 모듈이 향하는 방향 (도), 위에서 보아 반시계 방향 (0: +z 방향)
 Forgets the manual order of the pins of a plug: they follow their designations	플러그 핀의 수동 순서를 지웁니다. 핀은 명칭 순서를 따릅니다
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	장치 이름 형식: {letter}, {n}(카운터), {page}, {column}, {row}. 기본값 {letter}{n}
@@ -438,6 +443,7 @@ Give x and y or a symbol	x와 y 또는 기호를 지정하십시오
 Give x and z together	x와 z를 함께 지정하세요
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x, z와 함께 점 번호를 지정하세요: 이동할 점 또는 새 점을 뒤에 추가할 점
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	페이지에 그 종류의 기본 제공 유형을 기반으로 한 유형을 지정합니다. 기능이 있는 페이지에는 그래픽 유형을 지정할 수 없습니다
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	벽 또는 지붕의 창문, 또는 방의 모든 창문에 특정 시점의 주광을 위한 블라인드를 지정하거나 기존 블라인드를 변경합니다: 빛의 투과 비율과 개구부 비율을 가진 직물, 또는 너비, 간격, 기울기, 반사율을 가진 슬랫, 그리고 내려간 정도. 새 블라인드는 끝까지 내려갑니다. 블라인드가 덮는 창문 부분은 블라인드를 통해서만 햇빛과 하늘빛을 통과시키며, 블라인드를 통과한 나머지는 방 안으로 산란시킵니다. 주광률은 블라인드 없이 계산됩니다
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	방의 연간 주광을 위해 부지에 한 해의 기상을 지정합니다(calculate_daylight_year): 한 해 8760시간 각각의 태양과 하늘의 복사량을 담은 기상 파일(EPW)의 텍스트, 또는 그 장소의 파일이 없을 때 위도와 경도에서 맑은 날, 부분적으로 흐린 날, 흐린 날로 구성한 한 해이며 어느 장소의 실제 기상도 아닙니다. 한 해 주광 시간의 절반이 도달하는 조도가 부지의 조도(set_daylight)가 됩니다. 연중 위치, 일조 시간, 지상 평면이 받는 양을 포함한 부지의 주광을 제공합니다
@@ -530,8 +536,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
 Key figures of the project and a list of its device tags	프로젝트의 주요 지표 및 장치 태그 목록
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	프로젝트의 주요 지표: 페이지, 심볼, 전선, 장치, 부품, 케이블 및 검사 결과
+Key of the built-in type whose pages may take it (list_page_types)	그 페이지가 이 유형을 가질 수 있는 기본 제공 유형의 키 (list_page_types)
 Key of the item: its name; project for the plot style table	항목의 키: 이름. 플롯 스타일 테이블은 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	배선된 항목의 키: 케이블 표시, 튜브는 hose:시작|끝, 전선은 시작|끝
+Key of the type	유형의 키
+Key of the type (list_page_types)	유형의 키 (list_page_types)
 Key, e.g. user.coupling_relay	키(예: user.coupling_relay)
 Key, e.g. user.customer_code	키(예: user.customer_code)
 Keys of the routes, comma separated (all if missing)	쉼표로 구분된 경로 키(없으면 모두)
@@ -614,6 +623,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	라이브러리 항목의 번호 체계를 나열합니다: 종류, 세그먼트 및 트리 수준
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
+Lists the page types: the built-in ones and those of the project, with their flags	페이지 유형을 나열합니다: 기본 제공 유형과 프로젝트의 유형, 그 플래그와 함께
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
 Lists the placement schemes with their properties and the number of symbols using them	배치 스키마를 해당 속성 및 이를 사용하는 심볼 수와 함께 나열합니다
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	플롯 프레임(용지 형식, 방향, 열 및 행)과 프로젝트 기본값을 나열합니다
@@ -767,6 +777,7 @@ New value	새 값
 No PCT loop {}	PCT 루프 {} 없음
 No air-termination rod {} on building {}	건물 {1}에 피뢰침 {0}이(가) 없습니다
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{}(이)라는 기본 제공 검사가 없습니다: 이 설정은 같은 이름의 플러그인 검사에 적용됩니다(list_checks)
+No built-in page type {}	기본 제공 페이지 유형 {}이(가) 없습니다
 No bus system {}	버스 시스템 {} 없음
 No connection class {}	연결 클래스 {} 없음
 No connection point {} on this page	이 페이지에 연결 지점 {}이(가) 없습니다
@@ -787,6 +798,7 @@ No motion named {}	이름이 {}인 모션 없음
 No page belongs to the structure node {}	구조 노드 {}에 속한 페이지가 없습니다
 No page item with id {}	ID가 {}인 페이지 항목이 없습니다
 No page template named {}	이름이 {}인 페이지 템플릿 없음
+No page type {}	페이지 유형 {}이(가) 없습니다
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
 No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
@@ -905,6 +917,8 @@ Page macro that generates its schematic	회로도를 생성하는 페이지 매�
 Page name (default: all pages)	페이지 이름 (기본: 모든 페이지)
 Page name (default: next number)	페이지 이름(기본값: 다음 번호)
 Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	페이지 {0}은(는) 페이지 유형 {1}을(를) 가질 수 없습니다: 그 종류의 유형({2})을 기반으로 하지 않습니다
+Page {} holds functions, which a graphic page type does not take: {}	페이지 {}에 그래픽 페이지 유형이 받지 않는 기능이 있습니다: {}
 Page {} is generated and cannot be edited	페이지 {}은(는) 생성된 페이지이므로 편집할 수 없습니다
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)
 Panel layout checks	패널 레이아웃 검사
@@ -1051,6 +1065,7 @@ Remove the entry of upstream and downstream	upstream 및 downstream 항목 제�
 Remove the parts assigned so far	지금까지 지정된 부품 제거
 Remove the profile	프로필 제거
 Remove the scheme from the project	프로젝트에서 스키마 제거
+Remove the type: its pages take the built-in type of their kind	유형 제거: 그 페이지는 종류의 기본 제공 유형을 갖습니다
 Remove unused definitions (default: false)	사용하지 않는 정의 제거(기본값: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	연결 클래스를 제거합니다. 해당 전선과 연결 정의점에서 클래스가 없어지고 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Removes a control point of the route of a wire, cable or tube, or all of them	전선, 케이블 또는 튜브 경로의 경유점 하나 또는 전부를 제거
@@ -1457,6 +1472,7 @@ Unknown method {}	알 수 없는 방법 {}
 Unknown numbering scheme: {}	알 수 없는 번호 지정 체계: {}
 Unknown object class: {}	알 수 없는 개체 클래스: {}
 Unknown order: {}	알 수 없는 순서: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	알 수 없는 페이지 유형 플래그 {} (analysed, autoconnect, report, graphic, planning, topology 사용)
 Unknown page type: {}	알 수 없는 페이지 유형: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	알 수 없는 페이지 유형: {}(schematic, overview, graphic, cover, mounting, drilling, installation_plan 또는 list_reports의 보고서)
 Unknown paper format: {}	알 수 없는 용지 형식: {}

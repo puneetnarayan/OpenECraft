@@ -1058,6 +1058,10 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
 
+### Seitentypen
+
+Jede Seite hat einen Seitentyp, ein Bibliothekselement (Art `page_type`), das bestimmt, wie sich die Seite verhält: `list_page_types` listet die eingebauten Typen (einer je Seitenart: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) und die des Projekts mit `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` und `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) fügt einen Typ des Projekts auf Basis eines eingebauten hinzu oder ändert ihn (ein neuer Typ beginnt mit den Merkmalen seiner Basis; ein Typ mit dem Schlüssel eines eingebauten tritt an dessen Stelle); `set_page_type` (`page`, `type`) gibt einer Seite einen Typ auf Basis des eingebauten Typs ihrer Art und lehnt einen Grafiktyp für eine Seite mit Funktionen ab. Die Netzliste nimmt nur die Seiten eines Typs mit `analysed`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 ### Quelle und Ziel von Verbindungen
 
 Hosts, die `connection_source_target` bekannt geben, geben jeder Verbindung von

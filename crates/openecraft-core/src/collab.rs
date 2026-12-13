@@ -942,6 +942,7 @@ fn with_data(out: &mut Project, src: &Project) {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         default_layers,
         plot_table,
@@ -1011,6 +1012,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.wiring_marks = wiring_marks.clone();
     out.structures = structures.clone();
     out.page_templates = page_templates.clone();
+    out.page_types = page_types.clone();
     out.layers = layers.clone();
     out.default_layers = default_layers.clone();
     out.plot_table = plot_table.clone();
@@ -1079,6 +1081,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         default_layers,
         plot_table,
@@ -1147,6 +1150,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *wiring_marks == b.wiring_marks
         && structures.same_content(&b.structures)
         && *page_templates == b.page_templates
+        && *page_types == b.page_types
         && *layers == b.layers
         && *default_layers == b.default_layers
         && *plot_table == b.plot_table

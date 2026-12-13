@@ -298,3 +298,29 @@ fn bench_evict_removed_pages() {
     println!("1500 pages: netlist {:?}, index {:?}", q.entries(), idx.entries());
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
+
+#[test]
+fn a_flag_of_a_page_type_reaches_the_incremental_netlist_without_a_page_edit() {
+    use openecraft_core::changes::ChangeSet;
+    use openecraft_core::engine::Patch;
+    use openecraft_core::model::page_types::PageType;
+    let mut prj = openecraft_core::sample::demo_project();
+    let i = prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic && !pg.symbols.is_empty()).unwrap();
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), analysed: true, ..Default::default() });
+    prj.pages[i].type_key = "draft".into();
+    let mut q = NetQueries::default();
+    let before = queried(&mut q, &prj).0;
+    let on_page = |nl: &Netlist| nl.nets.iter().filter(|n| n.pins.iter().any(|p| p.page == i)).count();
+    assert!(on_page(&before) > 0);
+    let mut off = prj.clone();
+    off.page_types[0].analysed = false;
+    let changes = ChangeSet::of_patch(&Patch::between(&prj, &off).unwrap());
+    q.sync_changed(&off, Some(&changes));
+    let (nl, _) = q.netlists(&off);
+    assert_eq!(on_page(&nl), 0, "the page left the netlist");
+    assert_eq!(nl.nets.len(), Netlist::build(&off, false).nets.len());
+    // Back again, as an undo does.
+    let changes = ChangeSet::of_patch(&Patch::between(&off, &prj).unwrap());
+    q.sync_changed(&prj, Some(&changes));
+    assert_eq!(on_page(&q.netlists(&prj).0), on_page(&before));
+}

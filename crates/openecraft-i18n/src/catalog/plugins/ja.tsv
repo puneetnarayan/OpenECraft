@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	一般
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
+A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
+A page type key is lower case letters, digits and _: {}	ページタイプのキーは小文字、数字、_ で構成されます：{}
+A page type that connects automatically must be analysed	自動接続するページタイプは解析対象である必要があります
 A segment cannot be moved below itself	セグメントをそれ自身の下に移動することはできません
 A segment needs two different nodes	区間には異なる 2 つのノードが必要です
 A standard cannot hold {} yet: only {}	規格にはまだ {} を含められません: {} のみ
@@ -48,6 +51,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	部屋があり、まだページがないレベルごとに設置図ページを追加します。ページは部屋から作図され、ページ上でドラッグしたものはレイアウト空間で移動します
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	プロジェクトのラベリングスキームを追加、変更、または削除するか、マーキングのエクスポートに使用するスキームを選択します
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	プロジェクトの機械を追加または変更 (同じ ID の組み込み機械は置き換えられます)、または削除します
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	組み込みタイプに基づくプロジェクトのページタイプを追加または変更します。組み込みタイプのキーを持つタイプはそれに置き換わります
 Adds the devices of a template to a segment	テンプレートのデバイスをセグメントに追加します
 Adds the outline of a machine, building or area to the plant layout	機械、建物、またはエリアの輪郭をプラントレイアウトに追加します
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
@@ -387,6 +391,7 @@ First row with the column names	最初の行に列名を含める
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	筐体またはすべての筐体のフィールドグリッドの全パネルの樹脂カバーを取り付けるか、すべて取り外します
 Fix the errors	エラーを修正
 Fixes the errors of the project check one after the other	プロジェクトチェックのエラーを 1 つずつ修正します
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	カンマ区切りのフラグ：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	デバイス名の書式: {letter}、{n} (カウンター)、{page}、{column}、{row}。既定は {letter}{n}
@@ -438,6 +443,7 @@ Give x and y or a symbol	x と y、またはシンボルを指定してくださ
 Give x and z together	x と z を一緒に指定してください
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x と z を、1点の番号とともに指定してください: 移動する点、または新しい点を追加する点の後ろ
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	壁の窓または天窓(または部屋のすべての窓)に、ある時刻の昼光計算用のブラインドを付けるか、付いているものを変更します: 光を通す割合と開口部の割合を持つ生地、または幅、間隔、傾き、反射率を持つスラット、そしてどこまで下ろすか。新しいブラインドはいっぱいまで下ろされます。ブラインドが覆う窓の部分は、ブラインドを通した分だけ太陽と空の光を通し、ブラインドを通った光の残りは部屋に散乱します。昼光率はブラインドなしで計算されます
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	部屋の年間の昼光(calculate_daylight_year)のため、敷地に年間気象を与えます: 1年の8760時間それぞれの太陽と空の放射を含む気象ファイル(EPW)のテキスト、またはその場所のファイルがない場合は、緯度と経度に基づいて晴れ、薄曇り、曇りの日で作った年(どの場所の気象でもありません)。1年の昼光時間の半分が達する照度が敷地のもの(set_daylight)になります。敷地の昼光に、その年の場所、日照時間、地面の平面に当たる量を与えます
@@ -530,8 +536,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
 Key figures of the project and a list of its device tags	プロジェクトの主要指標とデバイスタグの一覧
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
+Key of the built-in type whose pages may take it (list_page_types)	そのページがこのタイプを取れる組み込みタイプのキー (list_page_types)
 Key of the item: its name; project for the plot style table	項目のキー: その名前。印刷スタイルテーブルは project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	配線済み項目のキー: ケーブルの記号、チューブは hose:始点|終点、電線は 始点|終点
+Key of the type	タイプのキー
+Key of the type (list_page_types)	タイプのキー (list_page_types)
 Key, e.g. user.coupling_relay	キー (例: user.coupling_relay)
 Key, e.g. user.customer_code	キー (例: user.customer_code)
 Keys of the routes, comma separated (all if missing)	ルートのキー (カンマ区切り、省略時はすべて)
@@ -614,6 +623,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
+Lists the page types: the built-in ones and those of the project, with their flags	ページタイプを一覧表示します：組み込みとプロジェクトのもの、そのフラグ付き
 Lists the pages of the project	プロジェクトのページを一覧表示します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	図枠 (用紙サイズ、向き、列と行) とプロジェクトの既定値を一覧表示します
@@ -767,6 +777,7 @@ New value	新しい値
 No PCT loop {}	計装ループ {} はありません
 No air-termination rod {} on building {}	建物 {1} に突針 {0} はありません
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{} という名前の組み込みチェックはありません: 設定は同じ名前のプラグインのチェックに適用されます (list_checks)
+No built-in page type {}	組み込みページタイプ {} がありません
 No bus system {}	バスシステム {} はありません
 No connection class {}	接続クラス {} はありません
 No connection point {} on this page	このページに接続ポイント {} はありません
@@ -787,6 +798,7 @@ No motion named {}	{} という名前のモーションはありません
 No page belongs to the structure node {}	構造ノード {} に属するページはありません
 No page item with id {}	ID {} のページアイテムはありません
 No page template named {}	{} という名前のページテンプレートはありません
+No page type {}	ページタイプ {} がありません
 No panel item with id {}	ID {} の盤アイテムがありません
 No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
@@ -905,6 +917,8 @@ Page macro that generates its schematic	回路図を生成するページマク�
 Page name (default: all pages)	ページ名（既定：すべてのページ）
 Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
+Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is generated and cannot be edited	ページ {} は生成されたページのため編集できません
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
 Panel layout checks	盤レイアウトチェック
@@ -1051,6 +1065,7 @@ Remove the entry of upstream and downstream	upstream と downstream のエント
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Remove the profile	プロファイルを削除
 Remove the scheme from the project	スキームをプロジェクトから削除
+Remove the type: its pages take the built-in type of their kind	タイプを削除：そのページは種類の組み込みタイプになります
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	接続クラスを削除します。その電線と接続定義ポイントはクラスを失い、再び電位またはプロジェクトの既定値から値を引き継ぎます
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
@@ -1457,6 +1472,7 @@ Unknown method {}	不明な方法 {}
 Unknown numbering scheme: {}	不明な番号付けスキーム: {}
 Unknown object class: {}	不明なオブジェクトクラス: {}
 Unknown order: {}	不明な順序: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	不明なページタイプフラグ {}（analysed, autoconnect, report, graphic, planning, topology を使用）
 Unknown page type: {}	不明なページの種類: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	不明なページの種類: {} (schematic、overview、graphic、cover、installation_plan、または list_reports のレポート)
 Unknown paper format: {}	不明な用紙サイズ: {}

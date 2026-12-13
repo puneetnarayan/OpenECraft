@@ -15,7 +15,7 @@ pub use landing::landings;
 
 use crate::geom::P;
 use crate::device_boxes;
-use crate::model::{Page, PageKind, Project, SymbolInst};
+use crate::model::{Page, Project, SymbolInst};
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
@@ -393,7 +393,7 @@ impl Netlist {
     /// `true` the jumpers of terminal strips connect their terminals as well.
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
         let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
+            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
         Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails)

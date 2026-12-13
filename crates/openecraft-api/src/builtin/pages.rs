@@ -204,6 +204,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[],
         run: sort_pages,
     },
+    CtxSpec {
+        name: "list_page_types",
+        help: tr_const!("Lists the page types: the built-in ones and those of the project, with their flags"),
+        params: &[],
+        run: |c, _| Ok(list_page_types(c.project())),
+    },
+    CtxSpec {
+        name: "define_page_type",
+        help: tr_const!("Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place"),
+        params: &[
+            param("key", Kind::Str, tr_const!("Key of the type")),
+            optional("name", Kind::Str, tr_const!("Name")),
+            optional("base", Kind::Str, tr_const!("Key of the built-in type whose pages may take it (list_page_types)")),
+            optional("flags", Kind::Str, tr_const!("Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology")),
+            optional("remove", Kind::Bool, tr_const!("Remove the type: its pages take the built-in type of their kind")),
+        ],
+        run: |c, a| c.edit(|prj| define_page_type(prj, a)),
+    },
+    CtxSpec {
+        name: "set_page_type",
+        help: tr_const!("Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions"),
+        params: &[PAGE, param("type", Kind::Str, tr_const!("Key of the type (list_page_types)"))],
+        run: |c, a| set_page_type(c, a),
+    },
 ];
 
 /// The page aspect `document` (see `structure::PAGE_ASPECTS`).
@@ -788,6 +812,96 @@ fn delete_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     let pg = ctx.edit(|p| ops::delete_page(p, i).map_err(|e| tr(e).to_string()))?;
     Ok(json!({ "deleted": pg.name }))
+}
+
+fn page_type_json(t: &page_types::PageType) -> Value {
+    let flags: Vec<&str> = [("analysed", t.analysed), ("autoconnect", t.autoconnect), ("report", t.report), ("graphic", t.graphic), ("planning", t.planning), ("topology", t.topology)].into_iter().filter(|(_, on)| *on).map(|(f, _)| f).collect();
+    json!({ "key": t.key, "name": t.title(), "base": t.base_key(), "flags": flags, "origin": t.origin, "document_kind": t.document_kind })
+}
+
+fn list_page_types(prj: &Project) -> Value {
+    let builtin = page_types::BUILTIN.iter().filter_map(|(k, ..)| page_types::builtin(k)).filter(|b| !prj.page_types.iter().any(|t| t.key == b.key));
+    Value::Array(builtin.chain(prj.page_types.iter().cloned()).map(|t| page_type_json(&t)).collect())
+}
+
+fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("key").trim();
+    if a.flag("remove") {
+        let n = prj.page_types.len();
+        prj.page_types.retain(|t| t.key != key);
+        if prj.page_types.len() == n {
+            return Err(tr_fmt!("No page type {}", key));
+        }
+        // Pages of a removed type take the built-in type of their kind.
+        prj.pages.iter_mut().filter(|p| p.type_key == key).for_each(|p| p.type_key.clear());
+        return Ok(json!({ "removed": key }));
+    }
+    if key.is_empty() || !key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_') {
+        return Err(tr_fmt!("A page type key is lower case letters, digits and _: {}", key));
+    }
+    let builtin = page_types::builtin(key);
+    let base = match (a.str("base").map(str::trim).filter(|b| !b.is_empty()), &builtin) {
+        (_, Some(_)) => String::new(),
+        (Some(b), None) if page_types::builtin(b).is_some() => b.to_string(),
+        (Some(b), None) => return Err(tr_fmt!("No built-in page type {}", b)),
+        (None, None) => match prj.page_types.iter().find(|t| t.key == key) {
+            Some(t) => t.base.clone(),
+            None => return Err(tr_fmt!("A new page type needs the built-in type it is based on: {}", key)),
+        },
+    };
+    let mut t = prj.page_types.iter().find(|t| t.key == key).cloned().or_else(|| builtin.clone()).unwrap_or_else(|| page_types::builtin(&base).expect("built-in base"));
+    t.key = key.to_string();
+    t.base = base;
+    if let Some(name) = a.str("name") {
+        t.name = name.trim().to_string();
+    }
+    if let Some(flags) = a.str("flags") {
+        let (mut an, mut au, mut re, mut gr, mut pl, mut to) = (false, false, false, false, false, false);
+        for f in flags.split(',').map(str::trim).filter(|f| !f.is_empty()) {
+            match f {
+                "analysed" => an = true,
+                "autoconnect" => au = true,
+                "report" => re = true,
+                "graphic" => gr = true,
+                "planning" => pl = true,
+                "topology" => to = true,
+                _ => return Err(tr_fmt!("Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)", f)),
+            }
+        }
+        if au && !an {
+            return Err(tr("A page type that connects automatically must be analysed").to_string());
+        }
+        (t.analysed, t.autoconnect, t.report, t.graphic, t.planning, t.topology) = (an, au, re, gr, pl, to);
+    }
+    let shown = page_type_json(&t);
+    match prj.page_types.iter_mut().find(|x| x.key == key) {
+        Some(x) => *x = t,
+        None => prj.page_types.push(t),
+    }
+    Ok(shown)
+}
+
+fn set_page_type(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let i = page_index(prj, a.req("page"))?;
+    let key = a.req("type").trim();
+    let page = &prj.pages[i];
+    let Some(t) = prj.page_types_for(page.kind).into_iter().find(|t| t.key == key) else {
+        return Err(tr_fmt!("Page {} cannot take the page type {}: it is not based on the type of its kind ({})", page.name, key, page_types::key_of(page.kind)));
+    };
+    if t.graphic {
+        let functions: Vec<String> = page.symbols.iter().filter(|s| s.device.id().is_some() || !s.tag.is_empty()).map(|s| s.id.to_string()).collect();
+        if !functions.is_empty() {
+            return Err(tr_fmt!("Page {} holds functions, which a graphic page type does not take: {}", page.name, functions.join(", ")));
+        }
+    }
+    let stored = if key == page_types::key_of(page.kind) { String::new() } else { key.to_string() };
+    let name = page.name.clone();
+    ctx.edit(|p| {
+        p.pages[i].type_key = stored;
+        Ok(())
+    })?;
+    Ok(json!({ "page": name, "type": key }))
 }
 
 #[cfg(test)]

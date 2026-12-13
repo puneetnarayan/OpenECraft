@@ -37,6 +37,7 @@ fn every_page_field_has_a_side() {
         grid: "engineering",
         document: "graphics",
         kind: "engineering",
+        type_key: "engineering",
         plan: "engineering",
         model: "engineering",
         report: "engineering",
