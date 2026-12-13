@@ -1019,6 +1019,7 @@ yes	ja	oui	sí
 {} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función
 {} cannot be operated by hand	{} lässt sich nicht von Hand betätigen	{} ne peut pas être actionné à la main	{} no se puede accionar a mano
+{} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
@@ -1039,6 +1040,7 @@ yes	ja	oui	sí
 {} wires	{} Leitungen	{} fils	{} hilos
 {} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, zusammen mit der Leitung nach {}	{}, avec le fil vers {}	{}, junto con el cable hacia {}
+{}: the project was read again from the program that has it open	{}: Das Projekt wurde erneut von dem Programm gelesen, das es geöffnet hat	{} : le projet a été relu depuis le programme qui l'a ouvert	{}: el proyecto se volvió a leer del programa que lo tiene abierto
 {}: {}	{}: {}	{} : {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio

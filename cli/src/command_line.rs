@@ -81,7 +81,7 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
             }
             session.mcp_tools = mcp::tools_from_env();
             session.mcp_root = mcp::root_from_env();
-            mcp::serve(&mut session, std::io::stdin().lock(), std::io::stdout().lock())?;
+            mcp::serve(&mut session, std::io::BufReader::new(std::io::stdin()), std::io::stdout().lock())?;
             Ok(String::new())
         }
         "version" => Ok(version()),

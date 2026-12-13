@@ -308,8 +308,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   in the form of their source (`data/import_sources/`, `source_data`), nor where a kind
   of object has IDs that are texts (checks, rules). A finding has no column: in a file
   written on one line all findings are at line 1, and the same finding twice on a line
-  is named once. Checking the files against their schemas and a pre-commit
-  hook come later.
+  is named once. Checking the files against their schemas comes later; the
+  pre-commit hook of git calls `fold_journal` (below).
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -317,6 +317,48 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   ```
+
+- **A run beside the editor.** When the editor has a project folder open, it is the
+  folder's host: a run of the command line or of the MCP server that opens the folder
+  joins it instead of writing the files. The editor first writes what its operation
+  journal holds into the files, then the run reads them; every step of the run goes to
+  the editor, which shows it at once, puts it in its undo history and writes it to its
+  journal, so the folder has one journal. When the editor refuses a step (it changed the
+  same value meanwhile), the command fails and the run reads the project again from the
+  editor. When the editor does not answer, the run reads the files as they are and
+  writes nothing. When the editor closes, the run writes the files alone from then on; when
+  it opens the folder again, the run joins it. When the editor was ended before it wrote
+  its journal into the files (a crash, a lost power), the run first replays what the
+  journal holds. A second editor that opens the folder joins the first in the same way
+  and shows its changes; when the first closes, the second takes over the folder and its
+  journal. `fold_journal` is for the pre-commit hook of git: it asks the editor to
+  write its journal into the files and fails while changes of the journal are not in the
+  files, so the commit is refused. The editor does not install the hook yet; saved as
+  `.git/hooks/pre-commit`, it is one line:
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
+  ```
+
+- **An MCP server as the host.** An MCP server (`openecraft-cli mcp`) that opens a project
+  folder no other program has open is its host, as the editor is: each step of a tool is
+  a line of its own operation journal at once, on the disk before the tool answers, and the files follow after 2 s without a
+  step, after at most 10 s of steps that keep coming, when another program asks, on
+  `save_project` and when the server ends. While the agent thinks, the server answers the
+  other programs: a command line run or a second MCP server that opens the folder joins
+  it, an editor that opens it follows it and shows the agent's changes at once, and the
+  pre-commit hook's `fold_journal` reaches it. A request that arrives during a tool call
+  is answered after it. When the server ends it writes the files, and an editor that
+  follows it takes over the folder; when it is killed, the editor or the next program
+  replays its journal, so nothing is lost. A one-shot run of the command line never hosts:
+  it writes the files before it ends. An `open_project` or a `save_project` elsewhere that fails keeps the folder hosted. The tools that read or write the files of the folder it
+  hosts (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
+  `reorganize_project`) write them first. Files another program changed meanwhile (a hand
+  edit, a checkout of git) are kept: the server reads the project again with them and says
+  so in the answer of the tool or on stderr. A request that waits longer than 60 s for the
+  end of a tool call is withdrawn: the command line run that sent it does not write its
+  changes and the pre-commit hook refuses the commit; run them again after the call.
 
 - **Ids of new objects.** Every computer that edits a split project or project folder
   creates its objects under a client number of its own, so two people who add objects
