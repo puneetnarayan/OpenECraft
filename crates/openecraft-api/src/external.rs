@@ -61,6 +61,28 @@ struct Description {
     prompts: Vec<PromptDesc>,
     /// Data only: what symbols are in the simulation, no requests.
     device_models: Vec<crate::DeclaredDeviceModel>,
+    /// Data only: buttons in the ribbon for commands of the plugin.
+    ribbon: Vec<RibbonDesc>,
+    /// Answered by `pane`, a table like a report's.
+    panes: Vec<PaneDesc>,
+}
+
+#[derive(Deserialize)]
+struct PaneDesc {
+    name: String,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    help: String,
+}
+
+#[derive(Deserialize)]
+struct RibbonDesc {
+    command: String,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    group: String,
 }
 
 #[derive(Deserialize)]
@@ -531,6 +553,16 @@ impl Plugin for External {
         }
         for m in desc.device_models {
             reg.device_model(m.model()?);
+        }
+        for p in desc.panes {
+            let (t, name) = (self.transport.clone(), p.name.clone());
+            reg.pane(p.name.clone(), text(p.title, &p.name), Text::Owned(p.help), move |prj| {
+                report_table(ask(&t, json!({ "method": "pane", "name": name, "project": project_value(prj) }))?, prj.pages.len())
+            });
+        }
+        for b in desc.ribbon {
+            let title = text(b.title, &b.command);
+            reg.ribbon_button(b.command, title, Text::Owned(b.group));
         }
         for p in desc.prompts {
             let (t, name) = (self.transport.clone(), p.name.clone());

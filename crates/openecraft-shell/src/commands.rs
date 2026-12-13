@@ -268,6 +268,7 @@ pub enum Cmd {
     Vault,
     ManagePlugins,
     PluginCommands,
+    PluginPanes,
     Assistant,
     SimulationPane,
     SimulationTiming,
@@ -960,6 +961,9 @@ pub static ALL: &[Def] = &[
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),
+    d(C::PluginPanes, "plugin_panes", tr_const!("Plugin panes"), I::Plugin)
+        .tool(ToolPane::PluginPanes)
+        .tip(tr_const!("The tables the plugins show of the open project, up to date after every change")),
     d(C::Assistant, "ai_assistant", tr_const!("AI assistant"), I::Assistant)
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")

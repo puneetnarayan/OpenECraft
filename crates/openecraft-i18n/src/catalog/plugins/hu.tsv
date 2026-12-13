@@ -976,6 +976,7 @@ Plugin {} is loaded twice	A(z) {} bővítmény kétszer van betöltve
 Plugin {} needs a newer OpenECraft (API {})	A(z) {} bővítményhez újabb OpenECraft szükséges (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Bővítmény {}: a(z) {} parancsnak nem kell projekt, de módosíthatja azt; projekt nélkül csak read hatású parancs futhat
 Plugin {}: the name '{}' is invalid or already taken	{} bővítmény: a(z) '{}' név érvénytelen vagy már foglalt
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	{0} bővítmény: a(z) {1} menüszalag-gomb a(z) {2} parancsot indítja, amely a bővítményben nincs
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]

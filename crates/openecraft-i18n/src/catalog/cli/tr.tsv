@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Bir şablonun ad�
 Name of the copy and its file (one project only), without the characters file systems refuse	Kopyanın ve dosyasının adı (yalnızca tek proje), dosya sistemlerinin reddettiği karakterler olmadan
 Name of the importer (default: chosen by the extension)	İçe aktarıcının adı (varsayılan: uzantıya göre seçilir)
 Name of the knowledge vault (default Vault)	Bilgi kasasının adı (varsayılan Vault)
+Name of the pane	Panelin adı
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Seçilecek düzenin adı; none = sembollerin harfleri, denetlenmez
 Name of the template (default: its template name, otherwise the project name)	Şablonun adı (varsayılan: şablon adı, yoksa proje adı)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Yeni hesaplar bir yöneticinin onayını bekler (true) veya hemen oturum açar (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projen
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depo sığ olduğundan gönderilen nesneler ayırt edilemiyor: önce geçmişini getirin (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
+The table a pane of a plugin shows of the open project (the panes: plugins)	Bir eklenti panelinin açık projeden gösterdiği tablo (paneller: plugins)
 The value; empty removes the value of the level	Değer; boş bırakılırsa düzeyin değeri kaldırılır
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 This computer keeps no record of its working copies	Bu bilgisayar çalışma kopyalarının kaydını tutmuyor
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. L
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples
 Unknown format {}: give oec, oecp or oecz	Bilinmeyen biçim {}: oec, oecp veya oecz verin
 Unknown letter code scheme: {}	Bilinmeyen harf kodu düzeni: {}
+Unknown pane: {}	Bilinmeyen panel: {}
 Unknown plugin: {}	Bilinmeyen eklenti: {}
 Unknown structure template: {}	Bilinmeyen yapı şablonu: {}
 Unknown template {}: give a built-in one ({}) or a project file	Bilinmeyen şablon {}: yerleşik bir şablon ({}) veya bir proje dosyası belirtin

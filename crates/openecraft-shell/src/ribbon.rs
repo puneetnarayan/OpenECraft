@@ -272,7 +272,7 @@ pub static TABS: &[Tab] = &[
         title: tr_const!("Plugins"),
         key_tip: 'G',
         context: false,
-        groups: &[g("plugin_commands", tr_const!("Plugins"), &[L(C::Assistant), L(C::PluginCommands), L(C::ManagePlugins)])],
+        groups: &[g("plugin_commands", tr_const!("Plugins"), &[L(C::Assistant), L(C::PluginCommands), L(C::PluginPanes), L(C::ManagePlugins)])],
     },
     Tab {
         id: TabId::Help,

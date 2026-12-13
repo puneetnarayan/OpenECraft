@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Имя шабло
 Name of the copy and its file (one project only), without the characters file systems refuse	Имя копии и её файла (только один проект), без символов, которые не принимают файловые системы
 Name of the importer (default: chosen by the extension)	Имя импортёра (по умолчанию: выбирается по расширению)
 Name of the knowledge vault (default Vault)	Имя хранилища (по умолчанию Vault)
+Name of the pane	Имя панели
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Имя выбираемой системы; none = буквы символов, без проверки
 Name of the template (default: its template name, otherwise the project name)	Имя шаблона (по умолчанию: его имя шаблона, иначе имя проекта)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Новые учётные записи ждут одобрения администратора (true) или входят сразу (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	У п�
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторий неглубокий, поэтому отправленные объекты не распознать: сначала загрузите историю (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Состояние запущенной симуляции: устройства с напряжением, током и мощностью, потенциалы и произошедшие изменения состояния
+The table a pane of a plugin shows of the open project (the panes: plugins)	Таблица, которую панель плагина показывает по открытому проекту (панели: plugins)
 The value; empty removes the value of the level	Значение; пустое удаляет значение уровня
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная 
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples
 Unknown format {}: give oec, oecp or oecz	Неизвестный формат {}: укажите oec, oecp или oecz
 Unknown letter code scheme: {}	Неизвестная система буквенных кодов: {}
+Unknown pane: {}	Неизвестная панель: {}
 Unknown plugin: {}	Неизвестный плагин: {}
 Unknown structure template: {}	Неизвестный шаблон структуры: {}
 Unknown template {}: give a built-in one ({}) or a project file	Неизвестный шаблон {}: укажите встроенный ({}) или файл проекта

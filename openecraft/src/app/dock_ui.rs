@@ -475,6 +475,11 @@ impl App {
             T::Vault => self.vault_pane(ui),
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
+            T::PluginPanes => {
+                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, &self.session.prj, self.session.history.rev) {
+                    self.goto(pg, id);
+                }
+            }
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),

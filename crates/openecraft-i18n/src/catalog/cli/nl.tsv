@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Naam van een sjab
 Name of the copy and its file (one project only), without the characters file systems refuse	Naam van de kopie en het bestand ervan (slechts één project), zonder de tekens die bestandssystemen weigeren
 Name of the importer (default: chosen by the extension)	Naam van de importeerder (standaard: gekozen op basis van de extensie)
 Name of the knowledge vault (default Vault)	Naam van de knowledge vault (standaard Vault)
+Name of the pane	Naam van het paneel
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Naam van het te kiezen schema; none = de letters van de symbolen, ongecontroleerd
 Name of the template (default: its template name, otherwise the project name)	Naam van de sjabloon (standaard: de sjabloonnaam, anders de projectnaam)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nieuwe accounts wachten op goedkeuring door een beheerder (true) of melden zich meteen aan (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	Het pr
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	De repository is ondiep, dus de gepushte objecten zijn niet te herkennen: haal eerst de geschiedenis op (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
+The table a pane of a plugin shows of the open project (the panes: plugins)	De tabel die een paneel van een plug-in van het geopende project toont (de panelen: plugins)
 The value; empty removes the value of the level	De waarde; leeg verwijdert de waarde van het niveau
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 This computer keeps no record of its working copies	Deze computer houdt geen register van zijn werkkopieën bij
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Onbekende opdracht: {}.
 Unknown example {}: see list_examples	Onbekend voorbeeld {}: zie list_examples
 Unknown format {}: give oec, oecp or oecz	Onbekende indeling {}: geef oec, oecp of oecz op
 Unknown letter code scheme: {}	Onbekend lettercodeschema: {}
+Unknown pane: {}	Onbekend paneel: {}
 Unknown plugin: {}	Onbekende plugin: {}
 Unknown structure template: {}	Onbekende structuursjabloon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Onbekende sjabloon {}: geef een ingebouwde ({}) of een projectbestand op

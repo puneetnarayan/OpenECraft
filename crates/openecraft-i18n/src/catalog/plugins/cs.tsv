@@ -976,6 +976,7 @@ Plugin {} is loaded twice	Plugin {} je načten dvakrát
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} vyžaduje novější OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: příkaz {} nepotřebuje projekt, ale může ho změnit; bez projektu může běžet jen příkaz s účinkem read
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je neplatný nebo již použitý
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]

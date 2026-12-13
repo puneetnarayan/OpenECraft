@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Egy sablon neve (
 Name of the copy and its file (one project only), without the characters file systems refuse	A másolat és fájljának neve (csak egy projekt), a fájlrendszerek által elutasított karakterek nélkül
 Name of the importer (default: chosen by the extension)	Az importáló neve (alapértelmezés: a kiterjesztés alapján)
 Name of the knowledge vault (default Vault)	A vault neve (alapértelmezés: Vault)
+Name of the pane	A panel neve
 Name of the scheme to choose; none = the letters of the symbols, unchecked	A választandó séma neve; none = a szimbólumok betűi, ellenőrzés nélkül
 Name of the template (default: its template name, otherwise the project name)	A sablon neve (alapértelmezett: a sablonneve, különben a projekt neve)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	A proj
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	A tároló sekély, így a feltöltött objektumok nem azonosíthatók: előbb töltse le az előzményeit (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
+The table a pane of a plugin shows of the open project (the panes: plugins)	A táblázat, amelyet egy bővítmény panelje a megnyitott projektről mutat (a panelek: plugins)
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples
 Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oec, oecp vagy oecz értéket
 Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
+Unknown pane: {}	Ismeretlen panel: {}
 Unknown plugin: {}	Ismeretlen bővítmény: {}
 Unknown structure template: {}	Ismeretlen struktúrasablon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ismeretlen sablon: {}; adjon meg egy beépítettet ({}) vagy egy projektfájlt

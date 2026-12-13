@@ -3,7 +3,7 @@
 
 use openecraft_api::params::Param;
 use openecraft_api::{Command, Table};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{Map, Value};
 
 /// Storage key of the disabled plugin ids.
@@ -22,6 +22,9 @@ pub struct PluginsUi {
     pub result: Option<Result<String, String>>,
     /// Report shown: its title and table.
     pub report: Option<(String, String, Result<Table, String>)>,
+    /// Pane chosen in Plugin panes, with its table and the revision of the project it was made of.
+    pub pane: String,
+    pub pane_table: Option<(String, u64, Result<Table, String>)>,
 }
 
 impl PluginsUi {
@@ -97,3 +100,41 @@ pub fn move_args(mut args: Value, before: Option<String>) -> Value {
     }
     args
 }
+
+/// Plugin panes: the table of the chosen pane of a plugin, made again when the project's revision `rev`
+/// changes. Answers the row link clicked.
+pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_api::Plugins, prj: &openecraft_core::model::Project, rev: u64) -> Option<(usize, u64)> {
+    let panes: Vec<&openecraft_api::PluginPane> = plugins.panes().collect();
+    let Some(first) = panes.first() else {
+        ui.weak(tr("No plugin adds a pane."));
+        return None;
+    };
+    if !panes.iter().any(|p| p.name == st.pane) {
+        st.pane = first.name.clone();
+    }
+    let shown = panes.iter().find(|p| p.name == st.pane)?;
+    egui::ComboBox::from_id_salt("plugin_pane").selected_text(openecraft_api::params::text(&shown.title)).show_ui(ui, |ui| {
+        for p in &panes {
+            ui.selectable_value(&mut st.pane, p.name.clone(), openecraft_api::params::text(&p.title)).on_hover_text(openecraft_api::params::text(&p.help));
+        }
+    });
+    let pane = panes.iter().find(|p| p.name == st.pane)?;
+    if !matches!(&st.pane_table, Some((n, r, _)) if *n == pane.name && *r == rev) {
+        st.pane_table = Some((pane.name.clone(), rev, (pane.run)(prj)));
+    }
+    ui.separator();
+    let mut jump = None;
+    match &st.pane_table.as_ref()?.2 {
+        Ok(t) => {
+            egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| crate::app::electrical_ui::table_grid(ui, "plugin_pane_grid", t, &mut jump));
+        }
+        Err(e) => {
+            ui.label(egui::RichText::new(e).color(crate::style::error()));
+        }
+    }
+    jump
+}
+
+
+#[cfg(test)]
+mod tests;

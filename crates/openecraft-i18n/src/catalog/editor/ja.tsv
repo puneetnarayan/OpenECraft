@@ -1717,6 +1717,7 @@ No parts of the product group Cables in the parts database.	部品データベ�
 No parts of the product group Marking in the parts database.	部品データベースに製品グループ Marking の部品がありません。
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	部品がありません: ピンのプロパティでハウジングを割り当ててください (機能「プラグピン」を持つ部品がピン数を決定します)。
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	部品の技術データにピン配置がありません：ピンは一列に表示されます (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
+No plugin adds a pane.	ペインを追加するプラグインはありません。
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	プラグがありません: 最初に回路図にプラグピン (シンボルグループ「プラグ」) を配置してください。
 No problems found	問題は見つかりませんでした
 No program: the outputs are what is set by hand.	プログラムなし: 出力は手動で設定した値になります。
@@ -2057,6 +2058,7 @@ Plot frames	図枠
 Plot, {}	敷地、{}
 Plug in card	カードを装着
 Plugin commands	プラグインコマンド
+Plugin panes	プラグインペイン
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	プラグインはコマンド、チェック、レポート、エクスポートを追加します。外部プラグインは環境変数 {} のフォルダーから読み込まれます (プラグインごとに plugin.json を含むサブフォルダー 1 つ)。
 Plus and minus leads from the modules to the inverter	モジュールからインバーターへのプラスとマイナスのケーブル
 Points	点
@@ -2990,6 +2992,7 @@ The sun is seen from a seat	席から太陽が見えます
 The symbol is no longer in the library	シンボルはもうライブラリにありません
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	システムがウィンドウの位置を通知しません。ページの右クリック メニュー › プロジェクトへコピー でコピーしてください。
+The tables the plugins show of the open project, up to date after every change	プラグインが開いているプロジェクトについて表示する表。変更のたびに更新されます
 The target languages changed meanwhile	その間にターゲット言語が変更されました
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
 The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。

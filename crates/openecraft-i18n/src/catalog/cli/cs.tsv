@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Název šablony (
 Name of the copy and its file (one project only), without the characters file systems refuse	Název kopie a jejího souboru (pouze jeden projekt), bez znaků, které systémy souborů odmítají
 Name of the importer (default: chosen by the extension)	Název importéru (výchozí: vybrán podle přípony)
 Name of the knowledge vault (default Vault)	Název trezoru (výchozí Vault)
+Name of the pane	Název panelu
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Název systému, který se má zvolit; none = písmena symbolů, bez kontroly
 Name of the template (default: its template name, otherwise the project name)	Název šablony (výchozí: její název šablony, jinak název projektu)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nové účty čekají na schválení správcem (true), nebo se přihlásí hned (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozitář je mělký, takže odeslané objekty nelze rozpoznat: nejprve stáhněte jeho historii (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
+The table a pane of a plugin shows of the open project (the panes: plugins)	Tabulka, kterou panel pluginu zobrazuje z otevřeného projektu (panely: plugins)
 The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 This computer keeps no record of its working copies	Tento počítač nevede záznam svých pracovních kopií
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Neznámý příkaz: {}.
 Unknown example {}: see list_examples	Neznámý příklad {}: viz list_examples
 Unknown format {}: give oec, oecp or oecz	Neznámý formát {}: zadejte oec, oecp nebo oecz
 Unknown letter code scheme: {}	Neznámý systém písmenných kódů: {}
+Unknown pane: {}	Neznámý panel: {}
 Unknown plugin: {}	Neznámý plugin: {}
 Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor

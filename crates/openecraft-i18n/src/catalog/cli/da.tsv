@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Navn på en skabe
 Name of the copy and its file (one project only), without the characters file systems refuse	Navn på kopien og dens fil (kun ét projekt), uden de tegn, som filsystemer afviser
 Name of the importer (default: chosen by the extension)	Importørens navn (standard: vælges efter filendelsen)
 Name of the knowledge vault (default Vault)	Navnet på vaulten (standard Vault)
+Name of the pane	Panelets navn
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Navn på skemaet, der vælges; none = symbolernes bogstaver, ukontrolleret
 Name of the template (default: its template name, otherwise the project name)	Skabelonens navn (standard: dens skabelonnavn, ellers projektnavnet)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nye konti venter på godkendelse af en administrator (true) eller logger på med det samme (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depotet er overfladisk, så de pushede objekter kan ikke afgøres: hent først dets historik (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
+The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen, som et panel i et plugin viser for det åbne projekt (panelerne: plugins)
 The value; empty removes the value of the level	Værdien; tom fjerner niveauets værdi
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
 This computer keeps no record of its working copies	Denne computer fører intet register over sine arbejdskopier
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Ukendt kommando: {}. K�
 Unknown example {}: see list_examples	Ukendt eksempel {}: se list_examples
 Unknown format {}: give oec, oecp or oecz	Ukendt format {}: angiv oec, oecp eller oecz
 Unknown letter code scheme: {}	Ukendt skema for bogstavkoder: {}
+Unknown pane: {}	Ukendt panel: {}
 Unknown plugin: {}	Ukendt plugin: {}
 Unknown structure template: {}	Ukendt strukturskabelon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ukendt skabelon {}: angiv en indbygget ({}) eller en projektfil

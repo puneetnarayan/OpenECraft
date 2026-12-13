@@ -441,6 +441,29 @@ pub struct Prompt {
     pub run: Arc<PromptFn>,
 }
 
+pub type PaneFn = dyn Fn(&Project) -> Result<Table, String> + Send + Sync;
+
+/// A pane of a plugin: a table of the open project that the editor shows in the pane Plugin panes and computes
+/// again after every change; the command line and the MCP server give it with `plugin_pane`.
+#[derive(Clone)]
+pub struct PluginPane {
+    pub name: String,
+    pub title: Text,
+    /// What the pane shows, in the list of panes.
+    pub help: Text,
+    pub run: Arc<PaneFn>,
+}
+
+/// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RibbonButton {
+    /// The command the button starts, one of the plugin's own.
+    pub command: String,
+    pub title: Text,
+    /// The group the button is in; empty: the group named after the plugin.
+    pub group: Text,
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -457,6 +480,9 @@ pub struct Registry {
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// Buttons in the ribbon that start commands of the plugin.
+    pub ribbon: Vec<RibbonButton>,
+    pub panes: Vec<PluginPane>,
 }
 
 impl Registry {
@@ -642,6 +668,18 @@ impl Registry {
         self
     }
 
+    /// A pane that shows the table `run` makes of the open project.
+    pub fn pane(&mut self, name: impl Into<String>, title: impl Into<Text>, help: impl Into<Text>, run: impl Fn(&Project) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        self.panes.push(PluginPane { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
+        self
+    }
+
+    /// A button in the ribbon that starts the plugin's command `command`, in the group `group` (empty: the plugin's).
+    pub fn ribbon_button(&mut self, command: impl Into<String>, title: impl Into<Text>, group: impl Into<Text>) -> &mut Self {
+        self.ribbon.push(RibbonButton { command: command.into(), title: title.into(), group: group.into() });
+        self
+    }
+
     /// A reader of files whose records are imported into the open project ([`Merger`]).
     pub fn merger(
         &mut self,
@@ -666,7 +704,8 @@ impl Registry {
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m)
+        let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m).chain(v)
     }
 }
 

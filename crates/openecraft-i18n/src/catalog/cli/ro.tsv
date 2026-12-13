@@ -161,6 +161,7 @@ Name of a template (list_project_templates) or a template file	Numele unui șabl
 Name of the copy and its file (one project only), without the characters file systems refuse	Numele copiei și al fișierului ei (un singur proiect), fără caracterele refuzate de sistemele de fișiere
 Name of the importer (default: chosen by the extension)	Numele importatorului (implicit: ales după extensie)
 Name of the knowledge vault (default Vault)	Numele seifului de cunoștințe (implicit Vault)
+Name of the pane	Numele panoului
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Numele schemei de ales; none = literele simbolurilor, fără verificare
 Name of the template (default: its template name, otherwise the project name)	Numele șablonului (implicit: numele său de șablon, altfel numele proiectului)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Conturile noi așteaptă aprobarea unui administrator (true) sau se conectează imediat (false)
@@ -305,6 +306,7 @@ The project has no title blocks, report schemes or plot frames of its own	Proiec
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depozitul este superficial, deci obiectele trimise nu pot fi deosebite: preluați mai întâi istoricul (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
+The table a pane of a plugin shows of the open project (the panes: plugins)	Tabelul pe care un panou al unui plugin îl arată despre proiectul deschis (panourile: plugins)
 The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 This computer keeps no record of its working copies	Acest calculator nu ține evidența copiilor sale de lucru
@@ -313,6 +315,7 @@ Unknown command: {}. Run openecraft-cli help for a list.	Comandă necunoscută: 
 Unknown example {}: see list_examples	Exemplu necunoscut {}: vezi list_examples
 Unknown format {}: give oec, oecp or oecz	Format necunoscut {}: indicați oec, oecp sau oecz
 Unknown letter code scheme: {}	Schemă de coduri de litere necunoscută: {}
+Unknown pane: {}	Panou necunoscut: {}
 Unknown plugin: {}	Plugin necunoscut: {}
 Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect

@@ -976,6 +976,7 @@ Plugin {} is loaded twice	Laajennus {} on ladattu kahdesti
 Plugin {} needs a newer OpenECraft (API {})	Laajennus {} vaatii uudemman OpenECraftin (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Laajennus {}: komento {} ei tarvitse projektia mutta voi muuttaa sitä; vain komento, jonka vaikutus on read, voi toimia ilman projektia
 Plugin {}: the name '{}' is invalid or already taken	Laajennus {}: nimi '{}' on virheellinen tai jo käytössä
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Laajennus {}: valintanauhan painike {} käynnistää komennon {}, jota laajennuksella ei ole
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
 Points in between: [[x, y], …]	Välipisteet: [[x, y], …]

@@ -816,6 +816,20 @@ fn a_command_whose_ops_do_not_fit_the_committed_project_is_taken_back() {
     assert!(prj == pending && h.undo_steps() == 0, "the command is taken back, no step");
 }
 
+/// A plugin with a ribbon button for its command, or for `command` when it has none of that name.
+struct Buttons(&'static str);
+
+impl Plugin for Buttons {
+    fn info(&self) -> Info {
+        Info { id: "buttons".into(), name: Text::Borrowed("Buttons"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command("tidy_names", "Tidies the names", vec![], |_, _| Ok(json!(null))).ribbon_button(self.0, "Tidy", "Names");
+        Ok(())
+    }
+}
+
 /// The errors of built-in commands carry their kind (roadmap F24.5); one that fails for another reason is `failed`.
 #[test]
 fn command_errors_carry_their_kind() {
@@ -861,6 +875,45 @@ impl Plugin for Scoped {
         });
         Ok(())
     }
+}
+
+#[test]
+fn a_ribbon_button_starts_a_command_of_its_own_plugin() {
+    let mut p = Plugins::default();
+    let e = p.add(&Buttons("rename"), Origin::BuiltIn).unwrap_err();
+    assert!(e.contains("rename"), "a button for a command the plugin does not have: {e}");
+    p.add(&Buttons("tidy_names"), Origin::BuiltIn).unwrap();
+    let b = &p.list()[0].registry.ribbon[0];
+    assert_eq!((b.command.as_str(), crate::params::text(&b.title), crate::params::text(&b.group)), ("tidy_names", "Tidy", "Names"));
+}
+
+/// A plugin with a pane that counts the pages.
+struct PagePane;
+
+impl Plugin for PagePane {
+    fn info(&self) -> Info {
+        Info { id: "page_pane".into(), name: Text::Borrowed("Page pane"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.pane("page_count", "Pages", "How many pages", |prj| {
+            let mut t = Table::new(["Pages"]);
+            t.push(vec![prj.pages.len().to_string()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_pane_of_a_plugin_shows_a_table_of_the_project_while_the_plugin_is_on() {
+    let mut p = Plugins::default();
+    p.add(&PagePane, Origin::BuiltIn).unwrap();
+    let prj = openecraft_core::sample::demo_project();
+    let t = (p.pane("page_count").unwrap().run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+    p.set_enabled("page_pane", false);
+    assert!(p.pane("page_count").is_none() && p.panes().next().is_none());
 }
 
 fn scoped() -> (Plugins, std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) {

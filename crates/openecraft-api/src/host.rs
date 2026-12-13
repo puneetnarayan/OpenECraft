@@ -101,6 +101,9 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        if let Some(b) = registry.ribbon.iter().find(|b| !registry.commands.iter().any(|c| c.name == b.command)) {
+            return Err(tr_fmt!("Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have", info.id, crate::params::text(&b.title), b.command));
+        }
         let params = registry.commands.iter().flat_map(|c| &c.params).chain(registry.prompts.iter().flat_map(|p| &p.params));
         for p in params {
             if !is_snake_case(&p.name) {
@@ -190,6 +193,15 @@ impl Plugins {
 
     pub fn report(&self, name: &str) -> Option<&Report> {
         self.reports().find(|r| r.name == name)
+    }
+
+    /// The panes of the enabled plugins.
+    pub fn panes(&self) -> impl Iterator<Item = &crate::PluginPane> {
+        self.enabled().flat_map(|r| &r.panes)
+    }
+
+    pub fn pane(&self, name: &str) -> Option<&crate::PluginPane> {
+        self.panes().find(|p| p.name == name)
     }
 
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {
