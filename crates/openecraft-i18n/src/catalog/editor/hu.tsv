@@ -2243,6 +2243,7 @@ Reference point	Referenciapont
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenciapont elhelyezve: x {} m, z {} m; adja meg koordinátáit az Épületek panelen
 Reflectance	Reflexiós tényező
 Refresh example catalog parts (GEN.*)	Példakatalógus-alkatrészek frissítése (GEN.*)
+Region	Tartomány
 Rejected and closed ones too	Az elutasítottak és lezártak is
 Relative column width	Relatív oszlopszélesség
 Relative to the project folder where the file lies in it or beside it	A projektmappához képest relatív, ha a fájl abban vagy mellette van

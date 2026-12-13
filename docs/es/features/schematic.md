@@ -114,9 +114,11 @@ de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una m
 propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
 mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
 distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
-para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
-punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
-selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+para un aspecto que la región da. *Insertar › Región* dibuja una: haz clic en sus esquinas, completa el contorno con doble
+clic, Enter o clic derecho y luego define su nombre, tipo, identificadores y valores en
+las *Propiedades*; una región se selecciona por su contorno y sus esquinas se arrastran
+por sus tiradores. Las regiones se dibujan en pantalla con un contorno de trazo y punto,
+su nombre y sus identificadores, y se omiten en las impresiones y exportaciones. Un proyecto con regiones se escribe
 en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 

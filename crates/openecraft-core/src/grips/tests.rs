@@ -246,3 +246,24 @@ fn turned_frames_change_their_size_in_grid_steps() {
     drag_on_grid(&mut prj, 0, &g, p(30.9, 17.1), 4.0).unwrap();
     assert_eq!(shape_of(&prj, r).b, p(32.0, 16.0));
 }
+
+#[test]
+fn a_region_has_a_grip_at_each_corner_and_keeps_a_valid_outline() {
+    use crate::model::region::Region;
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].regions.push(Region { id, polygon: vec![p(0.0, 0.0), p(40.0, 0.0), p(40.0, 30.0), p(0.0, 30.0)], ..Default::default() });
+    let g = grips(&prj, 0, id);
+    assert_eq!(g.len(), 4);
+    assert!(g.contains(&(Grip::Point(2), p(40.0, 30.0))));
+    let corners = |prj: &Project| prj.pages[0].regions[0].polygon.clone();
+    // A corner dragged out: the outline follows.
+    pull(&mut prj, id, Grip::Point(2), p(60.0, 50.0)).unwrap();
+    assert_eq!(corners(&prj)[2], p(60.0, 50.0));
+    // Dragged across the opposite edge the outline would cross itself: it stays as it was.
+    let g = grab(&prj, 0, id, Grip::Point(1)).unwrap();
+    drag(&mut prj, 0, &g, p(30.0, 10.0)).unwrap();
+    assert_eq!(corners(&prj)[1], p(30.0, 10.0));
+    drag(&mut prj, 0, &g, p(30.0, 60.0)).unwrap();
+    assert_eq!(corners(&prj)[1], p(30.0, 10.0), "a crossing outline is refused, the last valid one stays");
+}

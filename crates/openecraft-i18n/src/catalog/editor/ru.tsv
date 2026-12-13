@@ -2242,6 +2242,7 @@ Reference point	Опорная точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорная точка размещена в x {} м, z {} м; введите её координаты на панели Здания
 Reflectance	Коэффициент отражения
 Refresh example catalog parts (GEN.*)	Обновить изделия примера каталога (GEN.*)
+Region	Область
 Rejected and closed ones too	Также отклонённые и закрытые
 Relative column width	Относительная ширина столбца
 Relative to the project folder where the file lies in it or beside it	Относительно папки проекта, если файл лежит в ней или рядом

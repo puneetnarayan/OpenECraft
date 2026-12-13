@@ -2205,6 +2205,7 @@ Reference point	기준점
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	기준점을 x {} m, z {} m에 배치했습니다. 건물 창에서 좌표를 입력하십시오
 Reflectance	반사율
 Refresh example catalog parts (GEN.*)	예제 카탈로그 부품(GEN.*) 새로 고침
+Region	영역
 Rejected and closed ones too	거부 및 종료된 항목 포함
 Relative column width	상대 열 너비
 Relative to the project folder where the file lies in it or beside it	파일이 프로젝트 폴더 안이나 그 옆에 있으면 프로젝트 폴더 기준 상대 경로

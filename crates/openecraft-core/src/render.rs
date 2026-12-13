@@ -226,7 +226,9 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
         let ink = if opts.selected.contains(&b.id) { Ink::Selected } else { b.color.map(Ink::Color).unwrap_or(Ink::Line) };
         draw_structure_box(d, b, ink);
     }
-    for r in &page.regions {
+    // Regions are drawn on screen only: they give structure and values, prints and exports
+    // show what the devices took.
+    for r in page.regions.iter().filter(|_| opts.screen) {
         d.item(Some(r.id));
         draw_region(d, r, if opts.selected.contains(&r.id) { Ink::Selected } else { Ink::Line });
     }

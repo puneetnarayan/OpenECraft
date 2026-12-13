@@ -264,3 +264,32 @@ fn a_structure_box_and_a_junction_are_edited_as_one_step_when_the_gesture_ends()
     app.session.redo();
     assert_eq!(*app.session.prj, after);
 }
+
+/// Regions review: the typed copy of a region's property value stayed in memory when the field
+/// lost the focus in a frame without the panel, was shown again with the region and was stored
+/// when the field was next left without typing.
+#[test]
+fn a_typed_region_value_left_without_the_panel_is_dropped_not_stored_later() {
+    use openecraft_core::model::properties::{ObjectClass, PropDef};
+    use openecraft_core::model::region::Region;
+    let (ctx, mut app) = app();
+    let page = app.session.page;
+    let id = 987_654_000;
+    super::super::edit_copy(&mut app.session, "add_region", |prj| {
+        openecraft_core::properties::define(prj, PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+        let polygon = vec![openecraft_core::geom::p(10.0, 10.0), openecraft_core::geom::p(60.0, 10.0), openecraft_core::geom::p(60.0, 50.0)];
+        prj.pages[page].regions.push(Region { id, polygon, ..Default::default() });
+        Ok(())
+    })
+    .unwrap();
+    let typed = region_value_id(id, "user.zone");
+    ctx.data_mut(|m| m.insert_temp(typed, "Z9".to_string()));
+    let before = Project::clone(&app.session.prj);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+    let idx = openecraft_core::index::Index::build(&app.session.prj);
+    for _ in 0..2 {
+        frame(&ctx, &mut app, |app, ui| assert!(app.graphic_properties(ui, &idx, id)));
+        assert_eq!(ctx.data(|m| m.get_temp::<String>(typed)), None);
+        unchanged(&app, &before, rev, writes);
+    }
+}

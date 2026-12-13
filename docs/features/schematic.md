@@ -98,9 +98,11 @@ that cross, touch or run over each other); regions that overlap without one lyin
 the other while they are of one type, give one aspect or give a value of one property;
 regions that overlap a structure box so while both set one aspect; devices on the common
 edge of two regions that give them different values; and devices inside a region whose
-tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
-outline; they cannot be clicked yet, a selection window across their outline selects
-them, and drawing them in the editor follows. A project with regions is written in file
+tag has another value for an aspect the region gives. *Insert › Region* draws one: click its corners, end the outline with a double click,
+Enter or a right click, then set its name, type, identifiers and values in the
+*Properties*; a region is picked at its outline and its corners are dragged by their
+grips. Regions are drawn on screen with a dash-dot outline and their name and
+identifiers, and are left out of prints and exports. A project with regions is written in file
 format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
 `get_regions_at`.
 

@@ -62,6 +62,8 @@ pub(in crate::app) enum Step {
     NewCable(String),
     /// The device renamed.
     RenameDevice(String, String),
+    /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
+    RegionValue { page: usize, id: u64, key: String, value: String },
 }
 
 /// What a step gives back.
@@ -322,7 +324,15 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;
             Ok(Done::Nothing)
         }
+        Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),
     }
+}
+
+fn region_value(session: &mut Session, plugins: &Plugins, page: usize, id: u64, key: String, value: String) -> Result<Done, String> {
+    check(&session.prj, page, id, |pg| pg.regions.as_slice(), |r| r.id)?;
+    let args = json!({ "page": page_name(&session.prj, page)?, "id": id, "values": { (key): value } });
+    run_named(session, plugins, "update_region", args)?;
+    Ok(Done::Nothing)
 }
 
 #[cfg(test)]

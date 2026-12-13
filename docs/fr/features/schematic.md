@@ -114,9 +114,12 @@ sont d'un même type, donnent un même aspect ou une valeur d'une même proprié
 régions qui chevauchent ainsi un cadre de structure lorsque tous deux fixent un même
 aspect ; les appareils sur le bord commun de deux régions qui leur donnent des valeurs
 différentes ; et les appareils à l'intérieur d'une région dont le repère a une autre
-valeur pour un aspect que la région donne. Les régions sont dessinées avec un contour en
-trait mixte ; on ne peut pas encore cliquer dessus, un cadre de sélection qui traverse
-leur contour les sélectionne, et leur dessin dans l'éditeur suivra. Un projet avec des
+valeur pour un aspect que la région donne. *Insertion › Région* en dessine une : cliquez ses coins, achevez le contour par un
+double-clic, Entrée ou un clic droit, puis définissez son nom, son type, ses
+identifiants et ses valeurs dans les *Propriétés* ; une région se sélectionne sur son
+contour et ses coins se déplacent par leurs poignées. Les régions sont dessinées à
+l'écran avec un contour en trait mixte, leur nom et leurs identifiants, et sont
+omises des impressions et des exports. Un projet avec des
 régions est écrit au format de fichier 10. Commandes `add_region`, `update_region`,
 `delete_region`, `list_regions`, `get_regions_at`.
 

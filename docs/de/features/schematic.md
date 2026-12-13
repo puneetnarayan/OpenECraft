@@ -116,9 +116,11 @@ vom selben Typ sind, denselben Aspekt geben oder einen Wert derselben Eigenschaf
 Regionen, die einen Strukturkasten so überlappen, wenn beide denselben Aspekt setzen;
 Betriebsmittel auf der gemeinsamen Kante zweier Regionen, die ihnen verschiedene Werte
 geben; und Betriebsmittel in einer Region, deren Kennzeichen für einen Aspekt, den die
-Region gibt, einen anderen Wert hat. Regionen werden strichpunktiert umrandet
-gezeichnet; sie lassen sich noch nicht anklicken, ein Auswahlrahmen über ihren Umriss
-wählt sie aus, und das Zeichnen im Editor folgt. Ein Projekt mit Regionen wird im
+Region gibt, einen anderen Wert hat. *Einfügen › Region* zeichnet eine: ihre Ecken anklicken, den Umriss mit Doppelklick,
+Enter oder Rechtsklick abschließen, dann Name, Typ, Kennzeichen und Werte in den
+*Eigenschaften* festlegen; eine Region wird an ihrem Umriss angeklickt, und ihre Ecken
+werden an ihren Griffen gezogen. Regionen werden am Bildschirm strichpunktiert umrandet
+mit Name und Kennzeichen gezeichnet und fehlen in Ausdrucken und Exporten. Ein Projekt mit Regionen wird im
 Dateiformat 10 geschrieben. Befehle `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
