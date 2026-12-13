@@ -242,7 +242,9 @@ Befehlen wie oben als eigenes Projekt geöffnet (*Datei › Import › Projekt e
 Programms importieren…*, im Editor auch *Datei › Öffnen*, und `import_project` auf der Kommandozeile). Die Datei wird nicht als Baum geladen: die Seiten
 und die Symboldefinitionen, die sie brauchen, werden aus ihrem Text gelesen; Exporte von
 mehreren hundert Megabyte sind daher möglich. Dieser erste Schritt bringt die Seiten der
-Zeichnung; nur in einer Richtung.
+Zeichnung; nur in einer Richtung. Die Artikel, die das Projekt verwendet, werden ebenfalls
+mit ihren Daten und ihren Funktionsvorlagen importiert, und jedes Gerät erhält die Artikel,
+die seine Funktionen nennen.
 
 | Im Export | Im Projekt |
 | --- | --- |
