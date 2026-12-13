@@ -251,7 +251,11 @@ projet à part avec les mêmes commandes que ci-dessus (*Fichier › Importer �
 d'un autre programme…*, dans l'éditeur aussi *Fichier › Ouvrir*, et `import_project` en ligne de commande). Le fichier n'est pas chargé comme arbre : les pages
 et les définitions de symboles dont elles ont besoin sont lues dans son texte ; des exports de
 plusieurs centaines de mégaoctets sont donc possibles. Cette première étape apporte les pages
-du dessin ; dans un seul sens.
+du dessin ; dans un seul sens. Les articles utilisés par le projet sont importés eux aussi,
+avec leurs données et leurs modèles de fonction, et chaque appareil reçoit les articles que
+ses fonctions nomment. Une fonction de la catégorie borne devient une borne de son bornier,
+avec la désignation que l'export lui donne là ; le bornier garde ainsi ses bornes dans l'ordre
+de leurs désignations. Les câbles et les potentiels viendront plus tard.
 
 | Dans l'export | Dans le projet |
 | --- | --- |
@@ -265,8 +269,8 @@ Les fils d'une page sont les connexions automatiques entre les points de connexi
 rejoignent ; les fils de l'export ne sont pas lus. L'import indique ce qu'il a omis : les pages
 de chaque sorte et celles qu'il n'a pas pu lire (une page défectueuse n'arrête pas l'import), les
 placements dont il ne peut pas dessiner le symbole, les repères de connexion, espaces réservés et
-reports et les enregistrements qu'il n'a pas compris. Les articles, bornes, câbles et
-potentiels ne sont pas encore importés.
+reports et les enregistrements qu'il n'a pas compris. Les câbles et les potentiels ne sont
+pas encore importés.
 
 Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
 structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas

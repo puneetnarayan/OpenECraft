@@ -347,6 +347,22 @@ fn referenced_devices_stay_separate_and_keep_the_macro_origin() {
 }
 
 #[test]
+fn a_function_of_the_terminal_category_carries_its_designation() {
+    // Two devices, so the macro is split into them; the first is a terminal.
+    let text = MACRO
+        .replace(r#"<O17 A185="1" "#, r#"<O17 A1381="100" A1382="1" A1383="1" A185="1" "#)
+        .replace("<S61x183", "<P11 P20006=\"-A1\" P20030=\"7\"/><S61x183")
+        .replace("<S40x1201 A762=\"96/84\"/>", "<P11 P20006=\"-A2\"/><S40x1201 A762=\"96/84\"/>");
+    let list = decode(&text).unwrap();
+    assert_eq!(list[0].devices.len(), 2);
+    let kinds: Vec<_> = list[0].devices.iter().map(|d| (d.symbol.func, d.symbol.default_label.as_str())).collect();
+    assert!(kinds.contains(&(openecraft_core::symbols::Func::Terminal, "7")), "{kinds:?}");
+    // Without the terminal category the function stays what it is and carries no label.
+    assert_eq!(kinds.iter().filter(|(f, _)| *f == openecraft_core::symbols::Func::Terminal).count(), 1, "{kinds:?}");
+    assert!(kinds.iter().any(|(f, l)| *f != openecraft_core::symbols::Func::Terminal && l.is_empty()), "{kinds:?}");
+}
+
+#[test]
 fn native_master_mapping_keeps_internal_bridges_and_contact_positions() {
     let mapping = UserSymbol {
         key: "user:eplan-lib:SPECIAL:999:1".into(),

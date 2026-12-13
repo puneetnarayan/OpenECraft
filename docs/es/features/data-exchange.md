@@ -243,7 +243,11 @@ como proyecto propio con los mismos comandos de arriba (*Archivo › Importar �
 de otro programa…*, en el editor también *Archivo › Abrir*, y `import_project` en la línea de comandos). El archivo no se carga como árbol: las páginas y las
 definiciones de símbolos que necesitan se leen de su texto, por lo que son posibles
 exportaciones de cientos de megabytes. Este primer paso trae las páginas del dibujo; en un solo
-sentido.
+sentido. Los artículos que usa el proyecto también se importan, con sus datos y sus plantillas
+de función, y cada dispositivo recibe los artículos que nombran sus funciones. Una función de la
+categoría borne se convierte en un borne de su regleta y recibe la designación que la
+exportación le da allí; la regleta conserva así sus bornes en el orden de sus designaciones.
+Los cables y los potenciales llegarán más tarde.
 
 | En la exportación | En el proyecto |
 | --- | --- |
@@ -257,8 +261,7 @@ Los hilos de una página son las conexiones automáticas entre puntos de conexi�
 los hilos de la exportación no se leen. La importación indica lo que omitió: las páginas de cada
 clase y las que no pudo leer (una página defectuosa no detiene la importación), las colocaciones
 cuyo símbolo no puede dibujar, marcas de conexión, marcadores de posición y transferencias,
-y los registros que no entendió. Los artículos, bornes, cables y potenciales aún no se
-importan.
+y los registros que no entendió. Los cables y los potenciales aún no se importan.
 
 Los números delante del número de página de un identificador de página (`1 2:5`) no son textos de
 estructura, y la exportación no los vincula con los textos; por eso la estructura de las páginas no

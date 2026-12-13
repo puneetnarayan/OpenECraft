@@ -242,7 +242,11 @@ Befehlen wie oben als eigenes Projekt geöffnet (*Datei › Import › Projekt e
 Programms importieren…*, im Editor auch *Datei › Öffnen*, und `import_project` auf der Kommandozeile). Die Datei wird nicht als Baum geladen: die Seiten
 und die Symboldefinitionen, die sie brauchen, werden aus ihrem Text gelesen; Exporte von
 mehreren hundert Megabyte sind daher möglich. Dieser erste Schritt bringt die Seiten der
-Zeichnung; nur in einer Richtung.
+Zeichnung; nur in einer Richtung. Die Artikel, die das Projekt verwendet, werden ebenfalls
+mit ihren Daten und ihren Funktionsvorlagen importiert, und jedes Gerät erhält die Artikel,
+die seine Funktionen nennen. Eine Funktion der Kategorie Klemme wird eine Klemme ihrer
+Leiste und erhält die Bezeichnung, die der Export dort dafür gibt; so behält die Leiste
+ihre Klemmen in der Reihenfolge ihrer Bezeichnungen. Kabel und Potenziale folgen später.
 
 | Im Export | Im Projekt |
 | --- | --- |
@@ -257,7 +261,7 @@ sich treffen; die Leitungen des Exports werden nicht gelesen. Der Import nennt, 
 ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen konnte (eine fehlerhafte
 Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen kann,
 Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht verstanden hat.
-Artikel, Klemmen, Kabel und Potenziale werden noch nicht importiert.
+Kabel und Potenziale werden noch nicht importiert.
 
 Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
 Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:

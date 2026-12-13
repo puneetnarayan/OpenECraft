@@ -208,6 +208,90 @@ fn what_is_not_imported_is_said() {
 }
 
 #[test]
+fn the_parts_of_the_export_are_imported() {
+    let text = EXPORT.replace(
+        "</EplanPxfRoot>",
+        "<O117 A1=\"117/901\"><P11 P22001=\"ACME.RELAY-1\" P22002=\"RELAY\" P22007=\"ACME\"/><S99x5 A3=\"0\"/></O117>\n\
+         <O117 A1=\"117/902\"><P11 P22001=\"ACME.KONTAKTOR-1\" P22003=\"K-24\" P22007=\"ACME\"/><S99x5 A1381=\"200\" A1382=\"1\" A1383=\"1\"><P11 P20030=\"X1\" P21000_1=\"13\" P21000_2=\"14\" P21007_1=\"A1\"/></S99x5></O117>\n\
+         </EplanPxfRoot>",
+    );
+    let imported = import_export(&text).unwrap();
+    let parts = &imported.project.parts;
+    assert_eq!(parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.RELAY-1", "ACME.KONTAKTOR-1"]);
+    assert!(parts.iter().all(|p| p.manufacturer == "ACME"));
+    // The S99x5 without a connection point is the main function: no template; the
+    // other one becomes the function template of its part.
+    assert!(parts[0].functions.is_empty());
+    let f = &parts[1].functions;
+    assert_eq!(f.len(), 1);
+    assert_eq!((f[0].pins.as_str(), f[0].description.as_str()), ("X1.13\n14", "A1"));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("2 parts of the project")), "{:?}", imported.left_out);
+}
+
+#[test]
+fn the_devices_are_linked_to_the_parts_their_functions_name() {
+    let text = EXPORT
+        .replace(r#"<P150 P20013="H" P20014="2"/>"#, r#"<P11 P20100_1="ACME.RELAY-1" P20101_1="2" P20100_2="ACME.KONTAKTOR-1"/><P150 P20013="H" P20014="2"/>"#)
+        .replace(r#"<P150 P20013="H" P20014="5"/>"#, r#"<P11 P20100_1="ACME.RELAY-1"/><P150 P20013="H" P20014="5"/>"#);
+    let imported = import_export(&text).unwrap();
+    let parts = |tag: &str| {
+        imported.project.devices.get(tag).map(|d| d.parts.iter().map(|p| (p.number.as_str(), p.count)).collect::<Vec<_>>())
+    };
+    assert_eq!(parts("-H2").unwrap(), [("ACME.RELAY-1", 2), ("ACME.KONTAKTOR-1", 1)]);
+    assert_eq!(parts("-H5").unwrap(), [("ACME.RELAY-1", 1)]);
+    assert!(parts("-H1").unwrap_or_default().is_empty());
+    assert!(imported.left_out.iter().any(|s| s == "2 devices were linked to their parts"), "{:?}", imported.left_out);
+}
+
+#[test]
+fn the_functions_of_the_terminal_category_are_terminals_of_their_strip() {
+    // The two lamps of page 5 become the two terminals of one strip.
+    let text = EXPORT
+        .replace(r#"A185="1;2"><P150 P20013="H" P20014="5"/>"#, r#"A185="1;2" A1381="100"><P11 P20030="1"/><P150 P20013="X" P20014="1"/>"#)
+        .replace(r#"A185="1;2"><P150 P20013="H" P20014="6"/>"#, r#"A185="1;2" A1381="100"><P11 P20030="2"/><P150 P20013="X" P20014="1"/>"#);
+    let imported = import_export(&text).unwrap();
+    let project = &imported.project;
+    let func = |s: &crate::model::SymbolInst| project.symbols.iter().find(|d| d.key == s.sym).map(|d| d.func);
+    let strip: Vec<_> = project.pages[3].symbols.iter().filter(|s| s.tag == "-X1").collect();
+    assert_eq!(strip.len(), 2);
+    // Both placements of the strip are terminals: neither is demoted to an auxiliary
+    // function because they share the tag of the strip.
+    let kinds: Vec<_> = strip.iter().copied().map(func).collect();
+    assert!(kinds.iter().all(|f| *f == Some(crate::symbols::Func::Terminal)), "{kinds:?}");
+    assert_eq!(strip.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["1", "2"]);
+    // A function of another category stays what it is.
+    let lamp = project.pages[0].symbols.iter().find(|s| s.tag == "-H2").and_then(func);
+    assert!(matches!(lamp, Some(crate::symbols::Func::Main { .. })), "{lamp:?}");
+    // The export names no order, jumpers, levels or spares of the strip.
+    assert!(project.strips.is_empty());
+    assert!(imported.left_out.iter().any(|s| s.starts_with("2 terminals were imported; their order")), "{:?}", imported.left_out);
+    assert!(!import_export(EXPORT).unwrap().left_out.iter().any(|s| s.contains("terminals were imported")));
+}
+
+#[test]
+fn the_parts_of_a_function_without_a_drawing_go_to_its_device() {
+    // The export defines no symbol 99. Its placement is a further function of -H5, which is
+    // drawn on a later page, or of -H1 inside the structure box of page 3.a.
+    let undrawn = |id: &str, number: &str, part: &str, at: &str| {
+        format!(r#"<O17 A1="{id}" A1261="1" A1262="99" A1263="0" A185="1;2"><P11 P20100_1="{part}" P20101_1="2"/><P150 P20013="H" P20014="{number}"/><S40x1201 A762="{at}"/></O17>"#)
+    };
+    let text = EXPORT
+        .replace(r#"<O17 A1="17/3" "#, &format!(r#"{}{}<O17 A1="17/3" "#, undrawn("17/20", "5", "ACME.RELAY-1", "180/100"), undrawn("17/21", "9", "ACME.RELAY-9", "180/50")))
+        .replace(r#"<O17 A1="17/6" "#, &format!(r#"{}<O17 A1="17/6" "#, undrawn("17/22", "1", "ACME.BOXED-1", "70/70")))
+        .replace(r#"<O17 A1="17/9" "#, &format!(r#"{}<O17 A1="17/9" "#, undrawn("17/23", "2", "ACME.OTHER-1", "400/300")))
+        .replace(r#"<P150 P20013="H" P20014="5"/><S40x1201 A762="100/200"/>"#, r#"<P11 P20100_1="ACME.LAMP-1"/><P150 P20013="H" P20014="5"/><S40x1201 A762="100/200"/>"#);
+    let project = import_export(&text).unwrap().project;
+    let parts = |tag: &str| project.devices.get(tag).map(|d| d.parts.iter().map(|p| (p.number.as_str(), p.count)).collect::<Vec<_>>()).unwrap_or_default();
+    assert_eq!(parts("-H5"), [("ACME.LAMP-1", 1), ("ACME.RELAY-1", 2)]);
+    assert_eq!(parts("=BX+LC-H1"), [("ACME.BOXED-1", 2)]);
+    assert!(parts("-H1").is_empty());
+    // A device that is drawn nowhere is not created, and -H2 of another structure is not
+    // the -H2 of the first page.
+    assert!(!project.devices.contains_key("-H9"));
+    assert!(parts("-H2").is_empty());
+}
+
+#[test]
 fn a_page_that_parses_but_cannot_be_drawn_is_left_out() {
     let (open, close) = ("<O37>".repeat(200), "</O37>".repeat(200));
     let deep = format!(r#"<O4 A1="4/9" A47="1" A1101="1 1:9"><P11/>{open}{close}</O4>"#);
