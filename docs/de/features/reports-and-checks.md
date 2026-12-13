@@ -214,6 +214,7 @@ die Zeilen je Berichtsseite, die Ausrichtung jeder Spalte, Spalten, die in einer
 Summenzeile
 unter der letzten Zeile summiert werden (mit der Einheit ihrer Werte), und die Schattierung
 jeder zweiten Zeile.
+**Auswertungsdefinitionen** (Roadmap 3.20, erster Schritt): eine Auswertung aus Formaten – die Objekte einer Art (Seiten, Betriebsmittel, Funktionen, Kabel oder Artikel), die ein Filter behält, nach Formaten sortiert, mit einer Spalte je Format; eine als optional markierte Spalte entfällt, wenn sie in jeder Zeile leer ist. `run_report_definition` führt eine als JSON gegebene Definition aus, ohne sie zu speichern; das Inhaltsverzeichnis entsteht aus einer Definition mit denselben Zeilen wie die mitgelieferte Auswertung.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern

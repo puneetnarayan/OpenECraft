@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Kesme noktalar
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid region type: {}	Geçersiz bölge türü: {}
+Invalid report definition: {}	Geçersiz rapor tanımı: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
 Invalid value for {}: {}	{} için geçersiz değer: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Desenin satırları
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Geçerli sınırlarla standartların kural kütüphaneleri ve müşteri kural setleri; bunları etkinleştirir, devre dışı bırakır, ekler veya kaldırır
 Rule number, from 1	Kural numarası, 1'den başlar
 Run the check	Kontrolü çalıştır
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Bir rapor tanımını kaydetmeden çalıştırır: bir filtrenin tuttuğu tek türdeki nesneler, sıralı, her biçim için bir sütunla
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Komutları tek bir değişiklik olarak art arda çalıştırır: tek bir geri alma adımı; denetimler, raporlar ve çizim sonunda bir kez güncellenir. Bir komut başarısız olursa toplu işin tamamı geri alınır ve hata adımı belirtir (0'dan sayılır). Adım olarak yalnızca eklentilerin komutları kullanılabilir; undo, save_project veya add_page gibi oturum araçları kullanılamaz
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	Sayfaların SVG, HTML, PDF, DXF ve DWG çıktıları, üretim ve PLC listeleri, kablo demeti ve PLC değişim dosyaları, 3D pano yerleşimi ve çeviri sözlüğü
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Eklenecek veya değiştirilecek güvenlik fonksiyonu (ada göre): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Bu bilgisayar�
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
 The cross references (default: shown)	Çapraz referanslar (varsayılan: gösterilir)
 The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	JSON olarak tanım: root (page, device, function, cable veya part), filter, sorts (format, descending) ve columns (header, format, width, optional)
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
 The drawing as DXF text	DXF metni olarak çizim
 The end: from or to	Uç: from veya to

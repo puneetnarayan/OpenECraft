@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Katkoskohdat v
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
+Invalid report definition: {}	Virheellinen raporttimääritys: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
 Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Kuvion rivit
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Standardien sääntökirjastot ja asiakkaiden sääntökokoelmat voimassa olevine raja-arvoineen; ottaa käyttöön, poistaa käytöstä, lisää tai poistaa niitä
 Rule number, from 1	Säännön numero, alkaen 1:stä
 Run the check	Suorita tarkistus
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Suorittaa raporttimäärityksen tallentamatta sitä: yhden lajin objektit, jotka suodatin säilyttää, lajiteltuina, sarake kutakin muotoa kohden
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Suorittaa komennot peräkkäin yhtenä muutoksena: yksi kumoamisvaihe, ja tarkistukset, raportit ja piirustus päivitetään kerran lopussa. Jos komento epäonnistuu, koko erä perutaan ja virhe nimeää vaiheen (laskettu 0:sta). Vaiheina voivat olla vain laajennusten komennot, eivät istunnon työkalut kuten undo, save_project tai add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	Sivujen SVG, HTML, PDF, DXF ja DWG, tuotanto- ja PLC-luettelot, johtosarjojen ja PLC:n siirtotiedostot, kaappiasennus 3D-muodossa ja käännössanasto
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Lisättävä tai korvattava turvatoiminto (nimen mukaan): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Laskurit, jotk
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cross references (default: shown)	Ristiviittaukset (oletus: näytetään)
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Määritys JSON-muodossa: root (page, device, function, cable tai part), filter, sorts (format, descending) ja columns (header, format, width, optional)
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
 The drawing as DXF text	Piirustus DXF-tekstinä
 The end: from or to	Pää: from tai to

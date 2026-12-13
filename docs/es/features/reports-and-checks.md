@@ -206,6 +206,7 @@ columnas, su orden (comando `move_report_column` para los informes integrados), 
 encabezado y las filas por página de informe, la alineación de
 cada columna, las columnas sumadas en una fila de totales bajo la última fila (con la
 unidad de sus valores) y el sombreado de una de cada dos filas.
+**Definiciones de informe** (hoja de ruta 3.20, primer paso): un informe hecho de formatos – los objetos de un tipo (páginas, aparatos, funciones, cables o artículos) que conserva un filtro, ordenados por formatos, con una columna por formato; una columna marcada como opcional se omite cuando está vacía en todas las filas. `run_report_definition` ejecuta una definición dada en JSON sin guardarla; el índice se genera a partir de una definición con las mismas filas que el informe integrado.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas

@@ -450,3 +450,48 @@ impl FormItem {
         }
     }
 }
+
+/// A report built from formats (roadmap 3.20): the objects of one kind that a filter
+/// keeps, in the order of its sorts, with a column per format. Not stored yet.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReportDef {
+    pub name: String,
+    pub title: String,
+    pub root: ReportRoot,
+    /// A format that gives true for the objects listed; empty: all of them.
+    pub filter: String,
+    /// Formats sorted by, first one first; objects equal in all keep their order.
+    pub sorts: Vec<ReportSort>,
+    pub columns: Vec<ReportColumn>,
+}
+
+/// The kind of object a [`ReportDef`] has a row for.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReportRoot {
+    #[default]
+    Page,
+    Device,
+    Function,
+    Cable,
+    Part,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReportSort {
+    pub format: String,
+    pub descending: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReportColumn {
+    pub header: String,
+    pub format: String,
+    /// Relative width; 0: 1.
+    pub width: f32,
+    /// Left out when it is empty in every row.
+    pub optional: bool,
+}

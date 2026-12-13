@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespun
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
 Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid region type: {}	Ugyldig områdetype: {}
+Invalid report definition: {}	Ugyldig rapportdefinition: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
 Invalid value for {}: {}	Ugyldig værdi for {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Mønstrets rækker
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Regelbiblioteker for standarder og kunderegelsæt med de gældende grænser; aktiverer, deaktiverer, tilføjer eller fjerner dem
 Rule number, from 1	Regelnummer, fra 1
 Run the check	Kør kontrollen
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Kører en rapportdefinition uden at gemme den: objekterne af én slags, som et filter beholder, sorteret, med en kolonne pr. format
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Kører kommandoer efter hinanden som én ændring: ét fortryd-trin, og kontroller, rapporter og tegning opdateres én gang til sidst. Hvis en kommando mislykkes, tages hele batchen tilbage, og fejlen angiver trinnet (talt fra 0). Kun kommandoer fra plugins kan være trin, ikke sessionens værktøjer som undo, save_project eller add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF og DWG af siderne, produktions- og PLC-lister, udvekslingsfiler for ledningsnet og PLC, tavlelayoutet i 3D og oversættelsesordbogen
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Sikkerhedsfunktion, der skal tilføjes eller erstattes (efter navn): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Tællerne, som
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cross references (default: shown)	Krydsreferencerne (standard: vist)
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Definitionen som JSON: root (page, device, function, cable eller part), filter, sorts (format, descending) og columns (header, format, width, optional)
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to

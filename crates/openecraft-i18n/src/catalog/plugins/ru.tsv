@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Точки р�
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid region type: {}	Недопустимый тип области: {}
+Invalid report definition: {}	Недопустимое определение отчёта: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
 Invalid value for {}: {}	Недопустимое значение для {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Строки массива
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Библиотеки правил стандартов и наборы правил заказчика с действующими пределами; включает, отключает, добавляет или удаляет их
 Rule number, from 1	Номер правила, начиная с 1
 Run the check	Выполнять проверку
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Выполняет определение отчёта без сохранения: объекты одного вида, оставленные фильтром, отсортированные, со столбцом на каждый формат
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Выполняет команды одну за другой как одно изменение: один шаг отмены, проверки, отчёты и чертёж обновляются один раз в конце. Если команда завершается ошибкой, весь пакет отменяется, а ошибка называет шаг (счёт с 0). Шагами могут быть только команды плагинов, а не инструменты сеанса, такие как undo, save_project или add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF и DWG листов, производственные списки и списки ПЛК, файлы обмена для жгутов и ПЛК, компоновка шкафа в 3D и словарь переводов
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Добавляемая или заменяемая функция безопасности (по имени): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Счётчик
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cross references (default: shown)	Перекрёстные ссылки (по умолчанию: показаны)
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Определение в формате JSON: root (page, device, function, cable или part), filter, sorts (format, descending) и columns (header, format, width, optional)
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
 The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to

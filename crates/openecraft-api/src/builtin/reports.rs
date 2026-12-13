@@ -106,7 +106,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: move_report_column,
     },
+    CtxSpec {
+        name: "run_report_definition",
+        help: tr_const!("Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format"),
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)"))],
+        run: |c, a| run_report_definition(c.project(), a),
+    },
 ];
+
+fn run_report_definition(prj: &Project, a: &Args) -> Result<Value, String> {
+    let def: openecraft_core::forms::ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
+    let t = openecraft_analysis::report_def::run(prj, &def)?;
+    Ok(json!({ "headers": t.headers, "rows": t.rows }))
+}
 
 pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Value {
     let pages: Vec<String> = report_blocks::report_pages(prj, Some(&b.name)).into_iter().map(|i| prj.pages[i].name.clone()).collect();

@@ -519,6 +519,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punkty przerwa
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
 Invalid item number: {}	Nieprawidłowy numer elementu: {}
 Invalid region type: {}	Nieprawidłowy typ obszaru: {}
+Invalid report definition: {}	Nieprawidłowa definicja raportu: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 Invalid title block elements: {}	Nieprawidłowe elementy tabliczki rysunkowej: {}
 Invalid value for {}: {}	Nieprawidłowa wartość dla {}: {}
@@ -1127,6 +1128,7 @@ Rows of the pattern	Wiersze wzoru
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Biblioteki reguł norm i zestawy reguł klienta z obowiązującymi wartościami granicznymi; włącza, wyłącza, dodaje lub usuwa je
 Rule number, from 1	Numer reguły, od 1
 Run the check	Uruchom kontrolę
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Uruchamia definicję raportu bez zapisywania jej: obiekty jednego rodzaju zachowane przez filtr, posortowane, z kolumną dla każdego formatu
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Wykonuje polecenia jedno po drugim jako jedną zmianę: jeden krok cofania, a kontrole, raporty i rysunek są aktualizowane raz na końcu. Gdy polecenie się nie powiedzie, cała partia zostaje cofnięta, a błąd podaje krok (liczony od 0). Krokami mogą być tylko polecenia wtyczek, a nie narzędzia sesji, takie jak undo, save_project czy add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF i DWG stron, listy produkcyjne i PLC, pliki wymiany wiązek przewodów i PLC, zabudowa szafy w 3D i słownik tłumaczeń
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Funkcja bezpieczeństwa do dodania lub zastąpienia (według nazwy): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1341,6 +1343,7 @@ The counters this computer kept for the project, by client number	Liczniki, któ
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
 The cross references (default: shown)	Odsyłacze (domyślnie: pokazane)
 The cycle time has to be between 1 and 10000 ms	Czas cyklu musi mieścić się w zakresie od 1 do 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Definicja jako JSON: root (page, device, function, cable lub part), filter, sorts (format, descending) i columns (header, format, width, optional)
 The devices do not fit onto rail {}	Urządzenia nie mieszczą się na szynie {}
 The drawing as DXF text	Rysunek jako tekst DXF
 The end: from or to	Koniec: from lub to

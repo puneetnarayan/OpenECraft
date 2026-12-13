@@ -515,6 +515,7 @@ Interruption points refer to: all (default), star, pairs or chain	중단점의 �
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid item number: {}	잘못된 항목 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
+Invalid report definition: {}	잘못된 보고서 정의: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
@@ -1116,6 +1117,7 @@ Rows of the pattern	패턴의 행
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	적용되는 한계값과 함께 표준의 규칙 라이브러리와 고객 규칙 세트를 표시합니다. 이를 활성화, 비활성화, 추가 또는 제거합니다
 Rule number, from 1	규칙 번호(1부터)
 Run the check	검사 실행
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	보고서 정의를 저장하지 않고 실행합니다. 필터가 남긴 한 종류의 개체를 정렬하여 형식마다 열 하나로 표시합니다
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	여러 명령을 하나의 변경으로 차례로 실행합니다. 실행 취소 단계는 하나이며, 검사, 보고서, 도면은 마지막에 한 번만 업데이트됩니다. 명령이 실패하면 배치 전체가 취소되고 오류에 해당 단계(0부터 셈)가 표시됩니다. 단계에는 플러그인의 명령만 쓸 수 있으며 undo, save_project, add_page 같은 세션 도구는 쓸 수 없습니다
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	페이지의 SVG, HTML, PDF, DXF 및 DWG, 생산 및 PLC 목록, 하네스 및 PLC 교환 파일, 3D 패널 레이아웃 및 번역 사전
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	추가하거나 교체할 안전 기능(이름 기준): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1328,6 +1330,7 @@ The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cross references (default: shown)	상호 참조(기본값: 표시)
 The cycle time has to be between 1 and 10000 ms	사이클 타임은 1에서 10000 ms 사이여야 합니다
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	JSON 형식의 정의: root (page, device, function, cable 또는 part), filter, sorts (format, descending) 및 columns (header, format, width, optional)
 The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
 The drawing as DXF text	DXF 텍스트로서의 도면
 The end: from or to	끝: from 또는 to

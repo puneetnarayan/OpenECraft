@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Onderbrekingsp
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid region type: {}	Ongeldig gebiedstype: {}
+Invalid report definition: {}	Ongeldige rapportdefinitie: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
 Invalid value for {}: {}	Ongeldige waarde voor {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Rijen van het patroon
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Regelbibliotheken van normen en klantspecifieke regelsets met de geldende grenswaarden; schakelt ze in of uit, voegt ze toe of verwijdert ze
 Rule number, from 1	Regelnummer, vanaf 1
 Run the check	De controle uitvoeren
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Voert een rapportdefinitie uit zonder haar op te slaan: de objecten van één soort die een filter behoudt, gesorteerd, met een kolom per formaat
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Voert opdrachten na elkaar uit als één wijziging: één stap voor ongedaan maken, met controles, rapporten en tekening één keer aan het einde bijgewerkt. Als een opdracht mislukt, wordt de hele batch teruggedraaid en noemt de fout de stap (geteld vanaf 0). Alleen opdrachten van de plug-ins kunnen stappen zijn, geen hulpmiddelen van de sessie zoals undo, save_project of add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF en DWG van de pagina's, productie- en PLC-lijsten, uitwisselingsbestanden voor kabelbomen en PLC, de kastlay-out in 3D en het vertaalwoordenboek
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Toe te voegen of te vervangen veiligheidsfunctie (op naam): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	De tellers die
 The counting step must be at least 1	De telstap moet minstens 1 zijn
 The cross references (default: shown)	De kruisverwijzingen (standaard: getoond)
 The cycle time has to be between 1 and 10000 ms	De cyclustijd moet tussen 1 en 10000 ms liggen
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	De definitie als JSON: root (page, device, function, cable of part), filter, sorts (format, descending) en columns (header, format, width, optional)
 The devices do not fit onto rail {}	De apparaten passen niet op rail {}
 The drawing as DXF text	De tekening als DXF-tekst
 The end: from or to	Het uiteinde: from of to

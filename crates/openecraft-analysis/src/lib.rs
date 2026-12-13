@@ -4,6 +4,7 @@
 //! the analysis together with them.
 
 pub mod checks;
+pub mod report_def;
 pub mod reports;
 
 use openecraft_core::analysis::Analysis;

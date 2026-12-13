@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punctele de î
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid item number: {}	Număr de element nevalid: {}
 Invalid region type: {}	Tip de regiune nevalid: {}
+Invalid report definition: {}	Definiție de raport nevalidă: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
 Invalid value for {}: {}	Valoare nevalidă pentru {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Rândurile modelului
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Biblioteci de reguli ale standardelor și seturi de reguli ale clienților cu limitele în vigoare; le activează, dezactivează, adaugă sau elimină
 Rule number, from 1	Număr regulă, de la 1
 Run the check	Rulează verificarea
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Rulează o definiție de raport fără a o salva: obiectele unui tip păstrate de un filtru, sortate, cu o coloană pentru fiecare format
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Rulează comenzile una după alta ca o singură modificare: un singur pas de anulare, iar verificările, rapoartele și desenul se actualizează o dată la final. Dacă o comandă eșuează, întregul lot este anulat, iar eroarea indică pasul (numărat de la 0). Pași pot fi doar comenzile pluginurilor, nu instrumentele sesiunii precum undo, save_project sau add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF și DWG ale paginilor, liste de producție și PLC, fișiere de schimb pentru cablaje și PLC, amplasarea în tablou în 3D și dicționarul de traduceri
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Funcția de securitate de adăugat sau înlocuit (după nume): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Contoarele pă
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
 The cross references (default: shown)	Referințele încrucișate (implicit: afișate)
 The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Definiția ca JSON: root (page, device, function, cable sau part), filter, sorts (format, descending) și columns (header, format, width, optional)
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
 The drawing as DXF text	Desenul ca text DXF
 The end: from or to	Capătul: from sau to

@@ -518,6 +518,7 @@ Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkte
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
+Invalid report definition: {}	Ogiltig rapportdefinition: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
 Invalid value for {}: {}	Ogiltigt värde för {}: {}
@@ -1126,6 +1127,7 @@ Rows of the pattern	Mönstrets rader
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Regelbibliotek för standarder och kundregelverk med gällande gränsvärden; aktiverar, inaktiverar, lägger till eller tar bort dem
 Rule number, from 1	Regelnummer, från 1
 Run the check	Kör kontrollen
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Kör en rapportdefinition utan att spara den: objekten av ett slag som ett filter behåller, sorterade, med en kolumn per format
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Kör kommandon efter varandra som en enda ändring: ett ångra-steg, med kontroller, rapporter och ritning uppdaterade en gång i slutet. Om ett kommando misslyckas tas hela batchen tillbaka och felet anger steget (räknat från 0). Bara kommandon från tilläggen kan vara steg, inte sessionens verktyg som undo, save_project eller add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF och DWG för sidorna, produktions- och PLC-listor, utbytesfiler för kabelstammar och PLC, skåplayouten i 3D och översättningsordlistan
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Säkerhetsfunktion att lägga till eller ersätta (efter namn): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1340,6 +1342,7 @@ The counters this computer kept for the project, by client number	Räknarna som 
 The counting step must be at least 1	Räknesteget måste vara minst 1
 The cross references (default: shown)	Korsreferenserna (standard: visas)
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Definitionen som JSON: root (page, device, function, cable eller part), filter, sorts (format, descending) och columns (header, format, width, optional)
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
 The drawing as DXF text	Ritningen som DXF-text
 The end: from or to	Änden: from eller to

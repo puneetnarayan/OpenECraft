@@ -515,6 +515,7 @@ Interruption points refer to: all (default), star, pairs or chain	中断ポイ�
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid item number: {}	無効な項目番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
+Invalid report definition: {}	無効なレポート定義: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
@@ -1116,6 +1117,7 @@ Rows of the pattern	パターンの行数
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	規格のルールライブラリと顧客ルールセット、および適用中の制限値。有効化、無効化、追加、削除を行います
 Rule number, from 1	ルール番号 (1 から)
 Run the check	チェックを実行
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	レポート定義を保存せずに実行します。フィルターが残す同じ種類のオブジェクトを並べ替え、書式ごとに 1 列で表示します
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	複数のコマンドを 1 つの変更として順に実行します。元に戻す手順は 1 つで、チェック、レポート、図面は最後に 1 回だけ更新されます。コマンドが失敗すると、バッチ全体が取り消され、エラーにその手順（0 から数えます）が示されます。手順にできるのはプラグインのコマンドだけで、undo、save_project、add_page などのセッションのツールは使えません
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	ページの SVG、HTML、PDF、DXF、DWG、製造リストと PLC リスト、ハーネスと PLC の交換ファイル、盤レイアウト 3D、翻訳辞書
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	追加または置換する安全機能 (名前で指定): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1328,6 +1330,7 @@ The copies would leave the page	コピーがページの外に出てしまいま
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cross references (default: shown)	相互参照（既定：表示）
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	JSON での定義: root (page, device, function, cable または part), filter, sorts (format, descending) と columns (header, format, width, optional)
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
 The drawing as DXF text	DXF テキストとしての図面
 The end: from or to	端: from または to
