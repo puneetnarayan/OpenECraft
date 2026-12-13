@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	A forrásként vagy célként beállított csatlakozási pont élvez elsőbbséget; a Forrás és cél felcserélése egy vezetéken megfordít egy kapcsolatot.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Szállítószalag: motor közvetlen indítása vezérlőáramkörrel és PLC-be- és kimenetekkel.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Az új azonosítójú másolat önálló projekt; az azonosítót megtartó másolat ugyanazon projektként folytatódik.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Kurzor az oldalon a billentyűzethez: a nyílbillentyűk a lépésközzel mozgatják, a Shift és egy nyíl a következő beszúrási vagy csatlakozási pontra ugrik, az Enter ott kattint az eszközzel; a nyílbillentyűk akkor is megjelenítik, ha semmi sincs kijelölve, az egér mozgatása elrejti
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Azonos méretű kivágás ugyanott a szomszéd oldalfalában: együtt kábelátvezetést alkotnak
 A drag to the side turns the 3D view the other way round	Oldalra húzás a 3D nézetet a másik irányba forgatja
 A drag up or down tilts the 3D view the other way round	Felfelé vagy lefelé húzás a 3D nézetet a másik irányba dönti
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Megőrzött módosítások
 Key tips of the ribbon	A menüszalag gyorsbillentyűi
 Key: {}	Kulcs: {}
+Keyboard cursor	Billentyűzetkurzor
+Keyboard cursor to the next point above	Billentyűzetkurzor a következő pontra felül
+Keyboard cursor to the next point below	Billentyűzetkurzor a következő pontra alul
+Keyboard cursor to the next point on the left	Billentyűzetkurzor a következő pontra balra
+Keyboard cursor to the next point on the right	Billentyűzetkurzor a következő pontra jobbra
 Keyboard shortcuts	Billentyűparancsok
 Keyboard shortcuts…	Billentyűparancsok…
 Keys and gestures	Billentyűk és kézmozdulatok
@@ -1606,11 +1612,11 @@ Move right	Mozgatás jobbra
 Move right in the 3D view (held)	Jobbra a 3D nézetben (nyomva tartva)
 Move selection by	Kijelölés mozgatása ennyivel
 Move selection by…	Kijelölés mozgatása…
-Move selection down by one increment	Kijelölés mozgatása egy lépésközzel lefelé
-Move selection left by one increment	Kijelölés mozgatása egy lépésközzel balra
-Move selection right by one increment	Kijelölés mozgatása egy lépésközzel jobbra
-Move selection up by one increment	Kijelölés mozgatása egy lépésközzel felfelé
 Move the devices of this page into the new structure	Az oldal készülékeinek áthelyezése az új struktúrába
+Move the selection or the keyboard cursor down by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel lefelé
+Move the selection or the keyboard cursor left by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel balra
+Move the selection or the keyboard cursor right by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel jobbra
+Move the selection or the keyboard cursor up by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel felfelé
 Move to section	Áthelyezés szakaszba
 Move to window	Áthelyezés ablakba
 Move up	Mozgatás felfelé
@@ -3044,6 +3050,7 @@ The standard {} has a template of this name: choose another name	A(z) {} szabvá
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The status bar counts the coordinates in steps of the grid instead of mm	Az állapotsor mm helyett rácslépésekben számolja a koordinátákat
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	A kijelölést vagy a billentyűzetkurzort mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
 The step of the arrow keys that move the selection: the grid size or a step of its own	A kijelölést mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
 The sun does not rise or set on this day	A nap ezen a napon nem kel és nem nyugszik
 The sun is below the horizon	A nap a horizont alatt van

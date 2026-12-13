@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Un punct de conexiune setat ca sursă sau destinație are prioritate; Inversează sursa și destinația pe un fir întoarce o conexiune.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	O bandă transportoare: pornirea directă a unui motor cu circuit de comandă și intrări și ieșiri PLC.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	O copie cu ID nou este un proiect separat; o copie care păstrează ID-ul continuă ca același proiect.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Un cursor pe pagină pentru tastatură: tastele săgeată îl mută cu incrementul, Shift cu o săgeată sare la următorul punct de inserare sau de conectare, Enter face clic acolo cu instrumentul; tastele săgeată îl afișează și când nu este nimic selectat, mișcarea mouse-ului îl ascunde
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Un decupaj de aceeași dimensiune în același loc în peretele lateral al vecinului: împreună formează o trecere de cabluri
 A drag to the side turns the 3D view the other way round	O tragere în lateral rotește vizualizarea 3D în sens invers
 A drag up or down tilts the 3D view the other way round	O tragere în sus sau în jos înclină vizualizarea 3D în sens invers
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Modificări păstrate
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
+Keyboard cursor	Cursor de tastatură
+Keyboard cursor to the next point above	Cursorul de tastatură la următorul punct de deasupra
+Keyboard cursor to the next point below	Cursorul de tastatură la următorul punct de dedesubt
+Keyboard cursor to the next point on the left	Cursorul de tastatură la următorul punct din stânga
+Keyboard cursor to the next point on the right	Cursorul de tastatură la următorul punct din dreapta
 Keyboard shortcuts	Comenzi rapide de la tastatură
 Keyboard shortcuts…	Comenzi rapide de la tastatură…
 Keys and gestures	Taste și gesturi
@@ -1606,11 +1612,11 @@ Move right	Mutare la dreapta
 Move right in the 3D view (held)	Deplasare la dreapta în vederea 3D (ținut apăsat)
 Move selection by	Mutare selecție cu
 Move selection by…	Mutare selecție cu…
-Move selection down by one increment	Mutați selecția cu un increment în jos
-Move selection left by one increment	Mutați selecția cu un increment la stânga
-Move selection right by one increment	Mutați selecția cu un increment la dreapta
-Move selection up by one increment	Mutați selecția cu un increment în sus
 Move the devices of this page into the new structure	Mutarea dispozitivelor acestei pagini în noua structură
+Move the selection or the keyboard cursor down by one increment	Mutați selecția sau cursorul de tastatură cu un increment în jos
+Move the selection or the keyboard cursor left by one increment	Mutați selecția sau cursorul de tastatură cu un increment la stânga
+Move the selection or the keyboard cursor right by one increment	Mutați selecția sau cursorul de tastatură cu un increment la dreapta
+Move the selection or the keyboard cursor up by one increment	Mutați selecția sau cursorul de tastatură cu un increment în sus
 Move to section	Mută în secțiune
 Move to window	Mută în fereastra
 Move up	Mută în sus
@@ -3044,6 +3050,7 @@ The standard {} has a template of this name: choose another name	Standardul {} a
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The status bar counts the coordinates in steps of the grid instead of mm	Bara de stare numără coordonatele în pași de grilă în loc de mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Pasul tastelor săgeată care mută selecția sau cursorul de tastatură: dimensiunea grilei sau un pas propriu
 The step of the arrow keys that move the selection: the grid size or a step of its own	Pasul tastelor săgeată care mută selecția: dimensiunea grilei sau un pas propriu
 The sun does not rise or set on this day	Soarele nu răsare și nu apune în această zi
 The sun is below the horizon	Soarele se află sub orizont

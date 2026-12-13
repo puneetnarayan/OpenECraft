@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Точка подключения, заданная как источник или цель, имеет приоритет; Поменять источник и цель на проводе разворачивает одно соединение.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Копия с новым ID — отдельный проект; копия, сохранившая ID, продолжает тот же проект.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Курсор на странице для клавиатуры: клавиши со стрелками сдвигают его на шаг перемещения, Shift со стрелкой переходит к следующей точке вставки или подключения, Enter щёлкает там инструментом; клавиши со стрелками показывают его и тогда, когда ничего не выделено, движение мыши скрывает его
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход
 A drag to the side turns the 3D view the other way round	Перетаскивание в сторону вращает 3D-вид в обратную сторону
 A drag up or down tilts the 3D view the other way round	Перетаскивание вверх или вниз наклоняет 3D-вид в обратную сторону
@@ -1386,6 +1387,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Сохранённые изменения
 Key tips of the ribbon	Клавиши доступа ленты
 Key: {}	Ключ: {}
+Keyboard cursor	Клавиатурный курсор
+Keyboard cursor to the next point above	Клавиатурный курсор к следующей точке сверху
+Keyboard cursor to the next point below	Клавиатурный курсор к следующей точке снизу
+Keyboard cursor to the next point on the left	Клавиатурный курсор к следующей точке слева
+Keyboard cursor to the next point on the right	Клавиатурный курсор к следующей точке справа
 Keyboard shortcuts	Сочетания клавиш
 Keyboard shortcuts…	Сочетания клавиш…
 Keys and gestures	Клавиши и жесты
@@ -1605,11 +1611,11 @@ Move right	Сдвинуть вправо
 Move right in the 3D view (held)	Двигаться вправо в 3D-виде (удерживать)
 Move selection by	Переместить выделенное на
 Move selection by…	Переместить выделенное на…
-Move selection down by one increment	Сдвинуть выделение на один шаг вниз
-Move selection left by one increment	Сдвинуть выделение на один шаг влево
-Move selection right by one increment	Сдвинуть выделение на один шаг вправо
-Move selection up by one increment	Сдвинуть выделение на один шаг вверх
 Move the devices of this page into the new structure	Переместить устройства этого листа в новую структуру
+Move the selection or the keyboard cursor down by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вниз
+Move the selection or the keyboard cursor left by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг влево
+Move the selection or the keyboard cursor right by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вправо
+Move the selection or the keyboard cursor up by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вверх
 Move to section	Переместить в раздел
 Move to window	Переместить в окно
 Move up	Переместить вверх
@@ -3044,6 +3050,7 @@ The standard {} has a template of this name: choose another name	В станда
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Состояние сохранения показано в строке состояния и на панели «Сервер проектов»: сохранено, ещё не сохранено, сохранение, ожидание сервера, сбой или сохранено частично. Локальная копия восстановления ведётся дополнительно; она не является сохранением на сервере проектов.
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
 The status bar counts the coordinates in steps of the grid instead of mm	Строка состояния считает координаты в шагах сетки вместо мм
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Шаг клавиш со стрелками, перемещающих выделение или клавиатурный курсор: шаг сетки или собственный шаг
 The step of the arrow keys that move the selection: the grid size or a step of its own	Шаг клавиш со стрелками, перемещающих выделение: шаг сетки или собственный шаг
 The sun does not rise or set on this day	Солнце в этот день не восходит и не заходит
 The sun is below the horizon	Солнце ниже горизонта

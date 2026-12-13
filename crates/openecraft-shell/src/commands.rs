@@ -134,6 +134,7 @@ pub enum Cmd {
     ResetBasePoint,
     Increment,
     GridUnits,
+    KeyboardCursor,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -760,8 +761,12 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point")),
     d(C::ResetBasePoint, "reset_base_point", tr_const!("Reset base point"), I::Home).tip(tr_const!("The coordinates start from the page origin again")),
-    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection: the grid size or a step of its own")),
+    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own")),
     d(C::GridUnits, "grid_units", tr_const!("Coordinates in grid units"), I::Grid).toggle().tip(tr_const!("The status bar counts the coordinates in steps of the grid instead of mm")),
+    d(C::KeyboardCursor, "keyboard_cursor", tr_const!("Keyboard cursor"), I::Select)
+        .toggle()
+        .keys("F9")
+        .tip(tr_const!("A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),

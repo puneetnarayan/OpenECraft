@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Et tilslutningspunkt, der er sat som kilde eller mål, vinder; Byt kilde og mål på en leder vender én forbindelse.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Et transportbånd: direkte start af en motor med styrekreds og PLC-ind- og udgange.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopi med nyt ID er et selvstændigt projekt; en kopi, der beholder ID'et, fortsætter som samme projekt.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	En markør på siden til tastaturet: piletasterne flytter den med trinnet, Skift med en pil springer til næste indsætnings- eller tilslutningspunkt, Enter klikker der med værktøjet; piletasterne viser den også, når intet er markeret, en musebevægelse skjuler den
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	En udskæring af samme størrelse på samme sted i naboens sidevæg: Sammen udgør de en kabelgennemføring
 A drag to the side turns the 3D view the other way round	Et træk til siden drejer 3D-visningen den anden vej
 A drag up or down tilts the 3D view the other way round	Et træk op eller ned vipper 3D-visningen den anden vej
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Gemte ændringer
 Key tips of the ribbon	Båndets genvejstaster
 Key: {}	Nøgle: {}
+Keyboard cursor	Tastaturmarkør
+Keyboard cursor to the next point above	Tastaturmarkøren til næste punkt ovenfor
+Keyboard cursor to the next point below	Tastaturmarkøren til næste punkt nedenfor
+Keyboard cursor to the next point on the left	Tastaturmarkøren til næste punkt til venstre
+Keyboard cursor to the next point on the right	Tastaturmarkøren til næste punkt til højre
 Keyboard shortcuts	Tastaturgenveje
 Keyboard shortcuts…	Tastaturgenveje…
 Keys and gestures	Taster og bevægelser
@@ -1606,11 +1612,11 @@ Move right	Flyt til højre
 Move right in the 3D view (held)	Flyt til højre i 3D-visningen (hold nede)
 Move selection by	Flyt markeringen med
 Move selection by…	Flyt markeringen med…
-Move selection down by one increment	Flyt markeringen et trin ned
-Move selection left by one increment	Flyt markeringen et trin til venstre
-Move selection right by one increment	Flyt markeringen et trin til højre
-Move selection up by one increment	Flyt markeringen et trin op
 Move the devices of this page into the new structure	Flyt enhederne på denne side til den nye struktur
+Move the selection or the keyboard cursor down by one increment	Flyt markeringen eller tastaturmarkøren et trin ned
+Move the selection or the keyboard cursor left by one increment	Flyt markeringen eller tastaturmarkøren et trin til venstre
+Move the selection or the keyboard cursor right by one increment	Flyt markeringen eller tastaturmarkøren et trin til højre
+Move the selection or the keyboard cursor up by one increment	Flyt markeringen eller tastaturmarkøren et trin op
 Move to section	Flyt til afsnit
 Move to window	Flyt til vindue
 Move up	Flyt op
@@ -3045,6 +3051,7 @@ The standard {} has a template of this name: choose another name	Standarden {} h
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen eller tastaturmarkøren: gitterstørrelsen eller et eget trin
 The step of the arrow keys that move the selection: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen: gitterstørrelsen eller et eget trin
 The sun does not rise or set on this day	Solen står ikke op eller går ned denne dag
 The sun is below the horizon	Solen står under horisonten

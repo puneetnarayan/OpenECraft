@@ -143,6 +143,8 @@ impl App {
             Cmd::EnterCoordinates => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none() && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
             Cmd::SetBasePoint => pages > 0 && self.active_doc.is_page() && !self.closed,
             Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
+            // The keys reach the page of the main window, as for Enter coordinates.
+            Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
             _ => true,
         }
     }
@@ -192,6 +194,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.active(),
             Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
@@ -623,6 +626,7 @@ impl App {
                 self.editor.coords.picking_base = false;
             }
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;

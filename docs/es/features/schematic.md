@@ -396,11 +396,29 @@ tiene el suyo. La barra de estado muestra entonces la posición del cursor en es
 respecto a él, marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de
 rejilla* cuenta las coordenadas de la barra de estado en pasos de la rejilla, marcadas con
 × y el tamaño de la rejilla. *Incremento* es el paso de las teclas de flecha que mueven la
-selección: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
+selección o el cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
 incremento y las unidades de rejilla pertenecen al editor, como el zoom, y no se guardan
 en el proyecto; abrir o crear un proyecto olvida el punto base. F8 y la ventana actúan
 para una página de la ventana principal y están desactivados mientras la página en uso
 está en una ventana propia; allí, use el campo de coordenadas de la barra de estado.
+
+**Cursor de teclado** (*Edición › Coordenadas › Cursor de teclado*, F9): un punto de la
+página que mueven las teclas, dibujado como un cuadrado con cuatro brazos, distinto de la
+cruz del puntero. Las teclas de flecha lo mueven el incremento. Mientras haya algo
+seleccionado y el cursor esté oculto, mueven la selección como antes; si no, la primera
+tecla de flecha muestra el cursor en el puntero (si no, en el último punto o en el centro
+de la página), sobre los pasos del incremento desde el punto base. Mayús con una tecla de
+flecha salta al siguiente punto de inserción o de elemento en esa dirección: puntos de
+inserción y de conexión de los símbolos, uniones, extremos de las conexiones, textos y
+los puntos de las formas, primero el más cercano a menos de 45 grados de la dirección
+(Alt con una tecla de flecha sigue siendo *Vista anterior* y *Vista siguiente*). Intro
+hace clic en el cursor con la herramienta en uso: selecciona, coloca un símbolo o un
+texto o añade un punto a una conexión o una forma; Intro de nuevo sobre el último punto
+colocado termina la conexión, la polilínea o el polígono. La barra de estado muestra la
+posición del cursor respecto al punto base, y la vista sigue al cursor cuando sale del
+panel de la página. Mover o pulsar el ratón sobre la página devuelve la página al
+puntero; F9 muestra u oculta el cursor. Las teclas se quedan con un campo de texto que
+tiene el teclado; se cambian en *Archivo › Ajustes › Teclas y gestos*.
 
 ## Textos
 

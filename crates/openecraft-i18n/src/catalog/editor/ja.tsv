@@ -75,6 +75,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	ソースまたは接続先に設定した接続点が優先されます。ワイヤーでソースと接続先を入れ替えると、1つの接続が反転します。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	コンベヤー：制御回路と PLC の入出力を持つモーターの直入れ始動。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	新しい ID のコピーは独立したプロジェクトです。ID を保持したコピーは同じプロジェクトとして続きます。
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	キーボード用のページ上のカーソル：矢印キーで増分ずつ移動し、Shift+矢印で次の挿入点または接続点へジャンプし、Enterでその位置をツールでクリックします。何も選択されていないときも矢印キーで表示され、マウスを動かすと消えます
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります
 A drag to the side turns the 3D view the other way round	横にドラッグすると 3D ビューが逆向きに回転します
 A drag up or down tilts the 3D view the other way round	上下にドラッグすると 3D ビューが逆向きに傾きます
@@ -1369,6 +1370,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	保管された変更
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
+Keyboard cursor	キーボードカーソル
+Keyboard cursor to the next point above	キーボードカーソルを上の次の点へ
+Keyboard cursor to the next point below	キーボードカーソルを下の次の点へ
+Keyboard cursor to the next point on the left	キーボードカーソルを左の次の点へ
+Keyboard cursor to the next point on the right	キーボードカーソルを右の次の点へ
 Keyboard shortcuts	キーボードショートカット
 Keyboard shortcuts…	キーボードショートカット…
 Keys and gestures	キーとジェスチャー
@@ -1582,11 +1588,11 @@ Move right	右へ移動
 Move right in the 3D view (held)	3D ビューで右へ移動（押したまま）
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
-Move selection down by one increment	選択範囲を1増分下へ移動
-Move selection left by one increment	選択範囲を1増分左へ移動
-Move selection right by one increment	選択範囲を1増分右へ移動
-Move selection up by one increment	選択範囲を1増分上へ移動
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
+Move the selection or the keyboard cursor down by one increment	選択範囲またはキーボードカーソルを1増分下へ移動
+Move the selection or the keyboard cursor left by one increment	選択範囲またはキーボードカーソルを1増分左へ移動
+Move the selection or the keyboard cursor right by one increment	選択範囲またはキーボードカーソルを1増分右へ移動
+Move the selection or the keyboard cursor up by one increment	選択範囲またはキーボードカーソルを1増分上へ移動
 Move to section	セクションへ移動
 Move to window	ウィンドウへ移動
 Move up	上へ移動
@@ -3001,6 +3007,7 @@ The standard {} has a template of this name: choose another name	規格 {} に�
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The status bar counts the coordinates in steps of the grid instead of mm	ステータスバーは座標を mm ではなくグリッドの刻みで数えます
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	選択範囲またはキーボードカーソルを動かす矢印キーの増分：グリッドサイズまたは独自の値
 The step of the arrow keys that move the selection: the grid size or a step of its own	選択範囲を動かす矢印キーの増分：グリッドサイズまたは独自の値
 The sun does not rise or set on this day	この日は太陽が昇りも沈みもしません
 The sun is below the horizon	太陽は地平線の下にあります

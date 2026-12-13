@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Lähteeksi tai kohteeksi asetettu liitäntäpiste voittaa; Vaihda lähde ja kohde johtimessa kääntää yhden liitännän.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopio, jolla on uusi tunnus, on oma projektinsa; tunnuksen säilyttävä kopio jatkuu samana projektina.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Kohdistin sivulla näppäimistöä varten: nuolinäppäimet siirtävät sitä askeleen verran, Vaihto ja nuoli hyppää seuraavaan lisäys- tai liitäntäpisteeseen, Enter napsauttaa siinä työkalulla; nuolinäppäimet näyttävät sen myös, kun mitään ei ole valittu, hiiren liike piilottaa sen
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Samankokoinen aukko samassa kohdassa naapurin sivuseinässä: yhdessä ne muodostavat kaapelin läpivientiaukon
 A drag to the side turns the 3D view the other way round	Sivulle vetäminen kääntää 3D-näkymää toiseen suuntaan
 A drag up or down tilts the 3D view the other way round	Ylös tai alas vetäminen kallistaa 3D-näkymää toiseen suuntaan
@@ -1400,6 +1401,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Säilytetyt muutokset
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
+Keyboard cursor	Näppäimistökohdistin
+Keyboard cursor to the next point above	Näppäimistökohdistin seuraavaan pisteeseen yläpuolella
+Keyboard cursor to the next point below	Näppäimistökohdistin seuraavaan pisteeseen alapuolella
+Keyboard cursor to the next point on the left	Näppäimistökohdistin seuraavaan pisteeseen vasemmalla
+Keyboard cursor to the next point on the right	Näppäimistökohdistin seuraavaan pisteeseen oikealla
 Keyboard shortcuts	Pikanäppäimet
 Keyboard shortcuts…	Pikanäppäimet…
 Keys and gestures	Näppäimet ja eleet
@@ -1619,11 +1625,11 @@ Move right	Siirrä oikealle
 Move right in the 3D view (held)	Liiku oikealle 3D-näkymässä (pidä painettuna)
 Move selection by	Siirrä valintaa
 Move selection by…	Siirrä valintaa…
-Move selection down by one increment	Siirrä valintaa yksi askel alas
-Move selection left by one increment	Siirrä valintaa yksi askel vasemmalle
-Move selection right by one increment	Siirrä valintaa yksi askel oikealle
-Move selection up by one increment	Siirrä valintaa yksi askel ylös
 Move the devices of this page into the new structure	Siirrä tämän sivun laitteet uuteen rakenteeseen
+Move the selection or the keyboard cursor down by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel alas
+Move the selection or the keyboard cursor left by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel vasemmalle
+Move the selection or the keyboard cursor right by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel oikealle
+Move the selection or the keyboard cursor up by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel ylös
 Move to section	Siirrä osioon
 Move to window	Siirrä ikkunaan
 Move up	Siirrä ylöspäin
@@ -3084,6 +3090,7 @@ The standard {} has a template of this name: choose another name	Standardissa {}
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Tallennuksen tila näkyy tilarivillä ja Projektipalvelin-ruudussa: tallennettu, ei vielä tallennettu, tallennetaan, odotetaan palvelinta, epäonnistui tai tallennettu osittain. Paikallista palautuskopiota pidetään lisäksi; se ei ole tallennus projektipalvelimelle.
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
 The status bar counts the coordinates in steps of the grid instead of mm	Tilarivi laskee koordinaatit ruudukon askelina millimetrien sijaan
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Valintaa tai näppäimistökohdistinta siirtävien nuolinäppäinten askel: ruudukon koko tai oma askel
 The step of the arrow keys that move the selection: the grid size or a step of its own	Valintaa siirtävien nuolinäppäinten askel: ruudukon koko tai oma askel
 The sun does not rise or set on this day	Aurinko ei nouse eikä laske tänä päivänä
 The sun is below the horizon	Aurinko on horisontin alapuolella

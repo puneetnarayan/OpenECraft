@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Een aansluitpunt dat als bron of doel is ingesteld wint; Bron en doel verwisselen op een draad keert één verbinding om.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Een kopie met een nieuwe ID is een eigen project; een kopie die de ID behoudt, gaat verder als hetzelfde project.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Een cursor op de pagina voor het toetsenbord: de pijltoetsen verplaatsen hem met de stapgrootte, Shift met een pijl springt naar het volgende invoeg- of aansluitpunt, Enter klikt daar met het gereedschap; de pijltoetsen tonen hem ook als niets geselecteerd is, de muis bewegen verbergt hem
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Een uitsparing van dezelfde grootte op dezelfde plaats in de zijwand van de buur: samen vormen ze een kabeldoorvoer
 A drag to the side turns the 3D view the other way round	Slepen opzij draait de 3D-weergave de andere kant op
 A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag kantelt de 3D-weergave de andere kant op
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Bewaarde wijzigingen
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
+Keyboard cursor	Toetsenbordcursor
+Keyboard cursor to the next point above	Toetsenbordcursor naar het volgende punt erboven
+Keyboard cursor to the next point below	Toetsenbordcursor naar het volgende punt eronder
+Keyboard cursor to the next point on the left	Toetsenbordcursor naar het volgende punt links
+Keyboard cursor to the next point on the right	Toetsenbordcursor naar het volgende punt rechts
 Keyboard shortcuts	Sneltoetsen
 Keyboard shortcuts…	Sneltoetsen…
 Keys and gestures	Toetsen en gebaren
@@ -1606,11 +1612,11 @@ Move right	Naar rechts
 Move right in the 3D view (held)	Naar rechts bewegen in de 3D-weergave (ingedrukt houden)
 Move selection by	Selectie verplaatsen met
 Move selection by…	Selectie verplaatsen met…
-Move selection down by one increment	Selectie één stap omlaag verplaatsen
-Move selection left by one increment	Selectie één stap naar links verplaatsen
-Move selection right by one increment	Selectie één stap naar rechts verplaatsen
-Move selection up by one increment	Selectie één stap omhoog verplaatsen
 Move the devices of this page into the new structure	De apparaten van deze pagina naar de nieuwe structuur verplaatsen
+Move the selection or the keyboard cursor down by one increment	Selectie of toetsenbordcursor één stap omlaag verplaatsen
+Move the selection or the keyboard cursor left by one increment	Selectie of toetsenbordcursor één stap naar links verplaatsen
+Move the selection or the keyboard cursor right by one increment	Selectie of toetsenbordcursor één stap naar rechts verplaatsen
+Move the selection or the keyboard cursor up by one increment	Selectie of toetsenbordcursor één stap omhoog verplaatsen
 Move to section	Naar sectie verplaatsen
 Move to window	Naar venster verplaatsen
 Move up	Omhoog
@@ -3045,6 +3051,7 @@ The standard {} has a template of this name: choose another name	Norm {} heeft e
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The status bar counts the coordinates in steps of the grid instead of mm	De statusbalk telt de coördinaten in rasterstappen in plaats van mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	De stap van de pijltoetsen die de selectie of de toetsenbordcursor verplaatsen: de rastergrootte of een eigen stap
 The step of the arrow keys that move the selection: the grid size or a step of its own	De stap van de pijltoetsen die de selectie verplaatsen: de rastergrootte of een eigen stap
 The sun does not rise or set on this day	De zon komt op deze dag niet op of gaat niet onder
 The sun is below the horizon	De zon staat onder de horizon

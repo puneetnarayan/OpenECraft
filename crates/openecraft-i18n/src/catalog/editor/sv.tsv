@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	En anslutningspunkt som är satt som källa eller mål vinner; Byt källa och mål på en ledare vänder en förbindelse.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	En transportör: direktstart av en motor med manöverkrets och PLC-in- och utgångar.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopia med nytt ID är ett eget projekt; en kopia som behåller ID:t fortsätter som samma projekt.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	En markör på sidan för tangentbordet: piltangenterna flyttar den med steglängden, Skift med en pil hoppar till nästa infognings- eller anslutningspunkt, Enter klickar där med verktyget; piltangenterna visar den också när inget är markerat, att flytta musen döljer den
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Ett urtag av samma storlek på samma ställe i grannens sidovägg: tillsammans bildar de en kabelgenomföring
 A drag to the side turns the 3D view the other way round	En dragning åt sidan vrider 3D-vyn åt andra hållet
 A drag up or down tilts the 3D view the other way round	En dragning uppåt eller nedåt lutar 3D-vyn åt andra hållet
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Sparade ändringar
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
+Keyboard cursor	Tangentbordsmarkör
+Keyboard cursor to the next point above	Tangentbordsmarkören till nästa punkt ovanför
+Keyboard cursor to the next point below	Tangentbordsmarkören till nästa punkt nedanför
+Keyboard cursor to the next point on the left	Tangentbordsmarkören till nästa punkt till vänster
+Keyboard cursor to the next point on the right	Tangentbordsmarkören till nästa punkt till höger
 Keyboard shortcuts	Kortkommandon
 Keyboard shortcuts…	Kortkommandon…
 Keys and gestures	Tangenter och gester
@@ -1606,11 +1612,11 @@ Move right	Flytta åt höger
 Move right in the 3D view (held)	Flytta åt höger i 3D-vyn (håll ned)
 Move selection by	Flytta markeringen med
 Move selection by…	Flytta markeringen med…
-Move selection down by one increment	Flytta markeringen ett steg nedåt
-Move selection left by one increment	Flytta markeringen ett steg åt vänster
-Move selection right by one increment	Flytta markeringen ett steg åt höger
-Move selection up by one increment	Flytta markeringen ett steg uppåt
 Move the devices of this page into the new structure	Flytta sidans apparater till den nya strukturen
+Move the selection or the keyboard cursor down by one increment	Flytta markeringen eller tangentbordsmarkören ett steg nedåt
+Move the selection or the keyboard cursor left by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt vänster
+Move the selection or the keyboard cursor right by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt höger
+Move the selection or the keyboard cursor up by one increment	Flytta markeringen eller tangentbordsmarkören ett steg uppåt
 Move to section	Flytta till avsnitt
 Move to window	Flytta till fönster
 Move up	Flytta uppåt
@@ -3045,6 +3051,7 @@ The standard {} has a template of this name: choose another name	Standarden {} h
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Sparningens tillstånd visas i statusfältet och i panelen Projektserver: sparat, inte sparat ännu, sparar, väntar på servern, misslyckades eller delvis sparat. Den lokala återställningskopian förs dessutom; den är ingen sparning på projektservern.
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statusfältet räknar koordinaterna i rutnätssteg i stället för mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen eller tangentbordsmarkören: rutnätets storlek eller ett eget steg
 The step of the arrow keys that move the selection: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen: rutnätets storlek eller ett eget steg
 The sun does not rise or set on this day	Solen går varken upp eller ner den här dagen
 The sun is below the horizon	Solen står under horisonten

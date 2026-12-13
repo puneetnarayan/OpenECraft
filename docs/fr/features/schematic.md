@@ -396,12 +396,30 @@ sien. La barre d'état affiche alors la position du curseur sur cette page par r
 lui, marquée Δ, jusqu'à *Réinitialiser le point de base*. *Coordonnées en unités de
 grille* compte les coordonnées de la barre d'état en pas de grille, marquées de × et de la
 taille de la grille. *Incrément* est le pas des touches fléchées qui déplacent la
-sélection : la taille de la grille, sauf si un autre pas est choisi. Point de base,
+sélection ou le curseur clavier : la taille de la grille, sauf si un autre pas est choisi. Point de base,
 incrément et unités de grille appartiennent à l'éditeur, comme le zoom, et ne sont pas
 enregistrés dans le projet ; ouvrir ou créer un projet oublie le point de base. F8 et la
 fenêtre agissent pour une page de la fenêtre principale et sont désactivés tant que la
 page en cours est dans sa propre fenêtre ; là, utilisez le champ de coordonnées de la
 barre d'état.
+
+**Curseur clavier** (*Édition › Coordonnées › Curseur clavier*, F9) : un point de la page
+que les touches déplacent, dessiné comme un carré à quatre branches, distinct du
+réticule du pointeur. Les touches fléchées le déplacent de l'incrément. Tant que quelque
+chose est sélectionné et que le curseur est masqué, elles déplacent la sélection comme
+avant ; sinon la première touche fléchée affiche le curseur au pointeur (sinon au dernier
+point ou au milieu de la page), sur les pas de l'incrément depuis le point de base. Maj
+avec une touche fléchée saute au point d'insertion ou d'élément suivant dans cette
+direction : points d'insertion et de connexion des symboles, jonctions, extrémités des
+liaisons, textes et points des formes, d'abord le plus proche à moins de 45 degrés de la
+direction (Alt avec une touche fléchée reste *Vue précédente* et *Vue suivante*). Entrée
+clique au curseur avec l'outil en cours : elle sélectionne, place un symbole ou un texte
+ou ajoute un point à une liaison ou une forme ; Entrée de nouveau sur le dernier point
+placé termine la liaison, la polyligne ou le polygone. La barre d'état affiche la
+position du curseur par rapport au point de base, et la vue suit le curseur quand il
+quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page au
+pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
+le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
 
 ## Textes
 

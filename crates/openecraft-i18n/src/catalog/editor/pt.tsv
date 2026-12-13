@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Um ponto de conexão definido como origem ou destino prevalece; Trocar origem e destino num fio inverte uma conexão.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Uma esteira transportadora: partida direta de um motor com circuito de comando e entradas e saídas de CLP.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Uma cópia com novo ID é um projeto próprio; uma que mantém o ID continua como o mesmo projeto.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Um cursor na página para o teclado: as teclas de seta o movem pelo incremento, Shift com uma seta salta para o próximo ponto de inserção ou de conexão, Enter clica ali com a ferramenta; as teclas de seta também o mostram quando nada está selecionado, mover o mouse o oculta
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Um recorte do mesmo tamanho no mesmo lugar na parede lateral do vizinho: juntos formam uma passagem de cabos
 A drag to the side turns the 3D view the other way round	Arrastar para o lado gira a vista 3D no sentido contrário
 A drag up or down tilts the 3D view the other way round	Arrastar para cima ou para baixo inclina a vista 3D no sentido contrário
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Alterações guardadas
 Key tips of the ribbon	Teclas de acesso da faixa de opções
 Key: {}	Chave: {}
+Keyboard cursor	Cursor do teclado
+Keyboard cursor to the next point above	Cursor do teclado para o próximo ponto acima
+Keyboard cursor to the next point below	Cursor do teclado para o próximo ponto abaixo
+Keyboard cursor to the next point on the left	Cursor do teclado para o próximo ponto à esquerda
+Keyboard cursor to the next point on the right	Cursor do teclado para o próximo ponto à direita
 Keyboard shortcuts	Atalhos de teclado
 Keyboard shortcuts…	Atalhos de teclado…
 Keys and gestures	Teclas e gestos
@@ -1606,11 +1612,11 @@ Move right	Mover para a direita
 Move right in the 3D view (held)	Mover para a direita na vista 3D (manter pressionado)
 Move selection by	Mover seleção em
 Move selection by…	Mover seleção em…
-Move selection down by one increment	Mover a seleção um incremento para baixo
-Move selection left by one increment	Mover a seleção um incremento para a esquerda
-Move selection right by one increment	Mover a seleção um incremento para a direita
-Move selection up by one increment	Mover a seleção um incremento para cima
 Move the devices of this page into the new structure	Mover os dispositivos desta página para a nova estrutura
+Move the selection or the keyboard cursor down by one increment	Mover a seleção ou o cursor do teclado um incremento para baixo
+Move the selection or the keyboard cursor left by one increment	Mover a seleção ou o cursor do teclado um incremento para a esquerda
+Move the selection or the keyboard cursor right by one increment	Mover a seleção ou o cursor do teclado um incremento para a direita
+Move the selection or the keyboard cursor up by one increment	Mover a seleção ou o cursor do teclado um incremento para cima
 Move to section	Mover para a seção
 Move to window	Mover para a janela
 Move up	Mover para cima
@@ -3045,6 +3051,7 @@ The standard {} has a template of this name: choose another name	A norma {} tem 
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The status bar counts the coordinates in steps of the grid instead of mm	A barra de status conta as coordenadas em passos da grade em vez de mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	O passo das teclas de seta que movem a seleção ou o cursor do teclado: o tamanho da grade ou um passo próprio
 The step of the arrow keys that move the selection: the grid size or a step of its own	O passo das teclas de seta que movem a seleção: o tamanho da grade ou um passo próprio
 The sun does not rise or set on this day	O sol não nasce nem se põe neste dia
 The sun is below the horizon	O sol está abaixo do horizonte

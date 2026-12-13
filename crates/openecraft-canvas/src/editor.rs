@@ -759,6 +759,8 @@ pub struct Editor {
     pub linked: BTreeSet<u64>,
     /// Base point, increment, grid units and the coordinate entry window.
     pub coords: crate::coords::Coords,
+    /// The keyboard cursor: the arrow keys move it, Enter clicks there.
+    pub key_cursor: crate::key_cursor::KeyCursor,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -895,6 +897,7 @@ impl Default for Editor {
             clip_page: None,
             linked: BTreeSet::new(),
             coords: crate::coords::Coords::default(),
+            key_cursor: crate::key_cursor::KeyCursor::default(),
         }
     }
 }
@@ -1103,6 +1106,7 @@ impl Editor {
         self.forget_views();
         self.clip_page = None;
         self.coords.project_replaced();
+        self.key_cursor.hide();
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
@@ -1165,11 +1169,12 @@ impl Editor {
         self.coords.picking_base = false;
     }
 
-    /// Another page is shown: the operation in progress and the selection belonged to
-    /// the page before.
+    /// Another page is shown: the operation in progress, the selection and the keyboard
+    /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
         self.cancel();
         self.selection.clear();
+        self.key_cursor.hide();
     }
 
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
@@ -1312,6 +1317,7 @@ impl Editor {
     pub fn hand_over(&mut self, to: &mut Editor) {
         // Picking the base point goes along; `cancel` would end it.
         let picking = std::mem::take(&mut self.coords.picking_base);
+        self.key_cursor.hide();
         self.cancel();
         to.cancel();
         to.take_settings(self);
@@ -1657,7 +1663,15 @@ impl Editor {
         // hits); a press or drag that started on the canvas keeps the pointer.
         let covered = |p: Pos2| ui.ctx().layer_id_at(p).is_some_and(|l| l != ui.layer_id()) && !resp.is_pointer_button_down_on();
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|p| rect.contains(*p) && !covered(*p));
-        let world = ptr.map(|s| self.s2w(rect, s));
+        // The keyboard cursor stands for the pointer while it is shown; the mouse moved or
+        // pressed over the page takes over again.
+        if ptr.is_some() && ui.input(|i| i.pointer.delta() != Vec2::ZERO || i.pointer.any_pressed()) {
+            self.key_cursor.at = None;
+        }
+        let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
+        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), kb);
+        let key_at = self.key_cursor.on(prj.pages[page_i].id);
+        let world = key_at.or_else(|| ptr.map(|s| self.s2w(rect, s)));
         if pointer_tools {
             self.plan_page(ui, &resp, rect, prj, an, page_i, world, &mut out);
         }
@@ -1690,7 +1704,7 @@ impl Editor {
         let needs_snap = !self.tool.is_review() && (self.tool != Tool::Select || resp.clicked_by(PointerButton::Primary) || drop_hover);
         let snapped = if needs_snap {
             // A part dragged in is placed at its origin: no object snaps either.
-            world.map(|w| if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
+            world.map(|w| if key_at.is_some() { w } else if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
         } else {
             None
         };
@@ -1709,7 +1723,6 @@ impl Editor {
         }
 
         // ------------------------------------------------------------ keyboard
-        let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
         if kb {
             self.keyboard(ui, prj, page_i, &mut out);
         }
@@ -1897,6 +1910,15 @@ impl Editor {
             clip.circle_stroke(at, 4.0, stroke);
             clip.line_segment([at + vec2(-7.0, 0.0), at + vec2(7.0, 0.0)], stroke);
             clip.line_segment([at + vec2(0.0, -7.0), at + vec2(0.0, 7.0)], stroke);
+        }
+        // The keyboard cursor: a square with arms, apart from the crosshair of the pointer.
+        if let Some(q) = key_at {
+            let (at, stroke) = (self.w2s(rect, q), Stroke::new(1.5, crate::style::snap()));
+            let clip = painter.with_clip_rect(rect);
+            clip.rect_stroke(Rect::from_center_size(at, vec2(10.0, 10.0)), 0.0, stroke, egui::StrokeKind::Middle);
+            for d in [vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0)] {
+                clip.line_segment([at + d * 5.0, at + d * 12.0], stroke);
+            }
         }
         if let Drag::Box { start } = self.drag {
             if let Some(ptr) = ptr {
@@ -2390,6 +2412,70 @@ impl Editor {
                 }
                 _ => {}
             }
+        }
+    }
+
+    /// The keys of the keyboard cursor, read before the pointer: the arrow keys move it by
+    /// the increment (also while the selection is kept: [`key_cursor::arrows`]), Shift
+    /// with an arrow jumps to the next point of the page that way, Enter clicks at it with
+    /// the tool, or ends the wire or shape when it is on the point placed last. Keys it
+    /// takes are taken from the input, so the selection does not move as well. `keys`:
+    /// the keys belong to the page (no text field has them).
+    ///
+    /// [`key_cursor::arrows`]: crate::key_cursor::arrows
+    fn cursor_keys(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, pointer: Option<P>, keys: bool) {
+        use crate::key_cursor::{self as kc, Arrows, Dir};
+        let page = prj.pages[page_i].id;
+        let size = p(self.frame.width(), self.frame.height());
+        let inc = self.coords.increment(self.grid);
+        let shown = self.key_cursor.on(page).is_some();
+        let route = kc::arrows(shown, !self.selection.is_empty());
+        let sc = &self.shortcuts;
+        let (steps, jumps, enter) = if keys {
+            ui.input_mut(|i| {
+                let mut take = |a: Action| sc.consume(i, a.id());
+                let steps: Vec<Dir> = if route == Arrows::Cursor {
+                    [(Action::NudgeLeft, Dir::Left), (Action::NudgeRight, Dir::Right), (Action::NudgeUp, Dir::Up), (Action::NudgeDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect()
+                } else {
+                    Vec::new()
+                };
+                let jumps: Vec<Dir> = [(Action::JumpLeft, Dir::Left), (Action::JumpRight, Dir::Right), (Action::JumpUp, Dir::Up), (Action::JumpDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect();
+                let enter = shown && take(Action::FinishPolyline);
+                (steps, jumps, enter)
+            })
+        } else {
+            (Vec::new(), Vec::new(), false)
+        };
+        let before = self.key_cursor.on(page);
+        let mut at = match before {
+            Some(q) => q,
+            None if std::mem::take(&mut self.key_cursor.show) || !steps.is_empty() || !jumps.is_empty() => {
+                kc::clamp(kc::start(pointer, self.last_point, size * 0.5, self.coords.origin(page), inc), size)
+            }
+            None => return,
+        };
+        for d in steps {
+            at = kc::step(at, d, inc, size);
+        }
+        if !jumps.is_empty() {
+            let points = kc::page_points(prj, &prj.pages[page_i]);
+            for d in jumps {
+                at = kc::jump(at, d, &points).unwrap_or(at);
+            }
+        }
+        self.key_cursor.at = Some((page, at));
+        if enter {
+            let editable = prj.pages[page_i].is_editable() && !self.read_only;
+            if editable && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
+                self.finish_shape(prj, page_i);
+            } else {
+                self.typed = Some(at);
+            }
+        }
+        // The view follows a cursor that leaves it.
+        let s = self.w2s(rect, at);
+        if before != Some(at) && !rect.shrink(16.0).contains(s) {
+            self.offset += rect.center() - s;
         }
     }
 

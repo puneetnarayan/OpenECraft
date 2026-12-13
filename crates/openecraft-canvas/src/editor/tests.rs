@@ -2457,3 +2457,155 @@ fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
     assert!(!ed.busy() && ed.selection.is_empty());
     assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
 }
+
+#[test]
+fn leaving_the_page_hides_the_keyboard_cursor_so_the_next_toggle_shows_it() {
+    let mut ed = Editor::default();
+    ed.key_cursor.toggle();
+    ed.key_cursor.at = Some((1, p(10., 10.)));
+    ed.leave_page();
+    assert!(!ed.key_cursor.active(), "the command is not drawn as on over the next page");
+    assert_eq!(ed.key_cursor.on(1), None, "coming back does not bring the old point");
+    ed.key_cursor.toggle();
+    assert!(ed.key_cursor.active(), "one toggle shows it on the next page");
+}
+
+fn shift_key(key: Key) -> Event {
+    Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::SHIFT }
+}
+
+/// The keyboard cursor of page 0 put at `q`.
+fn cursor_at(ed: &mut Editor, prj: &Project, q: P) {
+    ed.key_cursor.at = Some((prj.pages[0].id, q));
+}
+
+#[test]
+fn arrows_without_a_selection_show_and_move_the_keyboard_cursor_by_the_increment() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let page = prj.pages[0].id;
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowRight)]);
+    let first = ed.key_cursor.on(page).expect("the first arrow shows the cursor");
+    assert_eq!(first, first.snap(ed.grid), "on the steps of the grid");
+    assert_eq!(ed.hover, Some(first), "the status bar follows the cursor");
+    ed.coords.increment = Some(1.0);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowRight)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowDown)]);
+    assert_eq!(ed.key_cursor.on(page), Some(first + p(1.0, 1.0)));
+    assert!(prj.pages[0].symbols.is_empty() && prj.pages[0].wires.is_empty());
+}
+
+#[test]
+fn arrows_move_the_selection_until_the_keyboard_cursor_is_shown() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(coil(7, p(100.0, 100.0), "-K1"));
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.selection = BTreeSet::from([7]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowLeft)]);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(96.0, 100.0), "the selection moves");
+    assert!(ed.key_cursor.at.is_none());
+    cursor_at(&mut ed, &prj, p(40.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowLeft)]);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(96.0, 100.0), "the cursor takes the arrows");
+    assert_eq!(ed.key_cursor.on(prj.pages[0].id), Some(p(36.0, 40.0)));
+}
+
+#[test]
+fn shift_and_an_arrow_jump_to_the_next_point() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(coil(7, p(100.0, 100.0), "-K1"));
+    prj.pages[0].wires.push(Wire { id: 8, a: p(40.0, 60.0), b: p(40.0, 160.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let page = prj.pages[0].id;
+    cursor_at(&mut ed, &prj, p(20.0, 100.0));
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![shift_key(Key::ArrowRight)], Modifiers::SHIFT);
+    assert_eq!(ed.key_cursor.on(page), Some(p(100.0, 100.0)), "the insertion point of the coil");
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![shift_key(Key::ArrowLeft)], Modifiers::SHIFT);
+    let left = ed.key_cursor.on(page).unwrap();
+    assert!(left.x == 40.0 && (left.y == 60.0 || left.y == 160.0), "a wire end: {left:?}");
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![shift_key(Key::ArrowLeft)], Modifiers::SHIFT);
+    assert_eq!(ed.key_cursor.on(page), Some(left), "nothing further left: it stays");
+}
+
+#[test]
+fn enter_at_the_keyboard_cursor_draws_a_polygon_from_the_keyboard_alone() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Polygon);
+    cursor_at(&mut ed, &prj, p(40.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    for k in [Key::ArrowRight, Key::ArrowDown] {
+        for _ in 0..5 {
+            frame(&mut ed, &ctx, &mut prj, 0, vec![key(k)]);
+        }
+        frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    }
+    assert!(prj.pages[0].shapes.is_empty(), "still drawn");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    let s = &prj.pages[0].shapes[0];
+    assert_eq!((s.kind, s.pts.clone()), (ShapeKind::Polygon, vec![p(40.0, 40.0), p(60.0, 40.0), p(60.0, 60.0)]), "Enter again on the last point ends it");
+}
+
+#[test]
+fn enter_at_the_keyboard_cursor_places_a_symbol_and_selects() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Place("coil"));
+    cursor_at(&mut ed, &prj, p(80.0, 80.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert_eq!(prj.pages[0].symbols.len(), 1);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(80.0, 80.0));
+    let id = prj.pages[0].symbols[0].id;
+    ed.set_tool(Tool::Select);
+    ed.selection.clear();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert_eq!(ed.selection, BTreeSet::from([id]), "Enter selects what is at the cursor");
+}
+
+#[test]
+fn moving_the_mouse_gives_the_page_back_to_the_pointer() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(pos2(500.0, 400.0))]);
+    cursor_at(&mut ed, &prj, p(40.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert!(ed.key_cursor.at.is_some(), "a pointer that stays leaves the cursor");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(pos2(520.0, 410.0))]);
+    assert!(ed.key_cursor.at.is_none());
+    assert_eq!(ed.hover, Some(ed.s2w(SCREEN, pos2(520.0, 410.0))));
+}
+
+#[test]
+fn keys_of_the_keyboard_cursor_stay_with_a_text_field() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+    let mut text = String::new();
+    for events in [vec![], vec![key(Key::ArrowRight), shift_key(Key::ArrowRight), key(Key::Enter)]] {
+        let input = RawInput { screen_rect: Some(SCREEN), events, ..Default::default() };
+        let _ = ctx.run_ui(input, |ui| {
+            let r = ui.text_edit_singleline(&mut text);
+            r.request_focus();
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
+        });
+    }
+    assert!(ed.key_cursor.at.is_none() && ed.typed.is_none());
+}

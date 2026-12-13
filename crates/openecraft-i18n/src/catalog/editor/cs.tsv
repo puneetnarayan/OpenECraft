@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Připojovací bod nastavený jako zdroj nebo cíl má přednost; Prohodit zdroj a cíl na vodiči obrátí jedno spojení.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Dopravník: přímé spouštění motoru s řídicím obvodem a vstupy a výstupy PLC.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopie s novým ID je samostatný projekt; kopie, která si ID ponechá, pokračuje jako tentýž projekt.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Kurzor na stránce pro klávesnici: šipky jím posouvají o krok, Shift se šipkou skočí na další bod vložení nebo připojení, Enter tam klikne nástrojem; šipky jej zobrazí i tehdy, když není nic vybráno, pohyb myši jej skryje
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Výřez stejné velikosti na stejném místě v boční stěně souseda: společně tvoří kabelovou průchodku
 A drag to the side turns the 3D view the other way round	Tažení do strany otáčí 3D pohled opačně
 A drag up or down tilts the 3D view the other way round	Tažení nahoru nebo dolů naklání 3D pohled opačně
@@ -1387,6 +1388,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	Uchované změny
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
+Keyboard cursor	Kurzor klávesnice
+Keyboard cursor to the next point above	Kurzor klávesnice na další bod nahoře
+Keyboard cursor to the next point below	Kurzor klávesnice na další bod dole
+Keyboard cursor to the next point on the left	Kurzor klávesnice na další bod vlevo
+Keyboard cursor to the next point on the right	Kurzor klávesnice na další bod vpravo
 Keyboard shortcuts	Klávesové zkratky
 Keyboard shortcuts…	Klávesové zkratky…
 Keys and gestures	Klávesy a gesta
@@ -1606,11 +1612,11 @@ Move right	Posunout doprava
 Move right in the 3D view (held)	Pohyb doprava v 3D pohledu (držet)
 Move selection by	Posunout výběr o
 Move selection by…	Posunout výběr o…
-Move selection down by one increment	Posunout výběr o jeden krok dolů
-Move selection left by one increment	Posunout výběr o jeden krok doleva
-Move selection right by one increment	Posunout výběr o jeden krok doprava
-Move selection up by one increment	Posunout výběr o jeden krok nahoru
 Move the devices of this page into the new structure	Přesunout přístroje této stránky do nové struktury
+Move the selection or the keyboard cursor down by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok dolů
+Move the selection or the keyboard cursor left by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doleva
+Move the selection or the keyboard cursor right by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doprava
+Move the selection or the keyboard cursor up by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok nahoru
 Move to section	Přesunout do oddílu
 Move to window	Přesunout do okna
 Move up	Posunout nahoru
@@ -3045,6 +3051,7 @@ The standard {} has a template of this name: choose another name	Norma {} má š
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
 The status bar counts the coordinates in steps of the grid instead of mm	Stavový řádek počítá souřadnice v krocích mřížky místo v mm
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok šipek, které posouvají výběr nebo kurzor klávesnice: velikost mřížky nebo vlastní krok
 The step of the arrow keys that move the selection: the grid size or a step of its own	Krok šipek, které posouvají výběr: velikost mřížky nebo vlastní krok
 The sun does not rise or set on this day	Slunce tento den nevychází ani nezapadá
 The sun is below the horizon	Slunce je pod obzorem

@@ -75,6 +75,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	원본 또는 대상으로 설정한 연결점이 우선합니다. 와이어에서 원본과 대상 바꾸기를 하면 연결 하나가 반대로 됩니다.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	새 ID를 가진 복사본은 별도의 프로젝트이고, ID를 유지한 복사본은 같은 프로젝트로 이어집니다.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	키보드용 페이지 위의 커서: 화살표 키로 증분만큼 이동하고, Shift+화살표로 다음 삽입점 또는 연결점으로 이동하며, Enter로 그 위치를 도구로 클릭합니다. 아무것도 선택되지 않았을 때도 화살표 키로 표시되고, 마우스를 움직이면 숨겨집니다
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	인접 외함 측벽의 같은 위치에 있는 같은 크기의 컷아웃: 함께 케이블 통로를 이룹니다
 A drag to the side turns the 3D view the other way round	옆으로 끌면 3D 보기가 반대 방향으로 회전합니다
 A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D 보기가 반대 방향으로 기울어집니다
@@ -1367,6 +1368,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	보관된 변경 내용
 Key tips of the ribbon	리본의 액세스 키
 Key: {}	키: {}
+Keyboard cursor	키보드 커서
+Keyboard cursor to the next point above	키보드 커서를 위쪽의 다음 점으로
+Keyboard cursor to the next point below	키보드 커서를 아래쪽의 다음 점으로
+Keyboard cursor to the next point on the left	키보드 커서를 왼쪽의 다음 점으로
+Keyboard cursor to the next point on the right	키보드 커서를 오른쪽의 다음 점으로
 Keyboard shortcuts	바로 가기 키
 Keyboard shortcuts…	바로 가기 키…
 Keys and gestures	키와 제스처
@@ -1580,11 +1586,11 @@ Move right	오른쪽으로 이동
 Move right in the 3D view (held)	3D 보기에서 오른쪽으로 이동(누른 채로)
 Move selection by	선택 항목 이동 거리
 Move selection by…	선택 항목 이동…
-Move selection down by one increment	선택 항목을 한 증분 아래로 이동
-Move selection left by one increment	선택 항목을 한 증분 왼쪽으로 이동
-Move selection right by one increment	선택 항목을 한 증분 오른쪽으로 이동
-Move selection up by one increment	선택 항목을 한 증분 위로 이동
 Move the devices of this page into the new structure	이 페이지의 장치를 새 구조로 이동
+Move the selection or the keyboard cursor down by one increment	선택 항목 또는 키보드 커서를 한 증분 아래로 이동
+Move the selection or the keyboard cursor left by one increment	선택 항목 또는 키보드 커서를 한 증분 왼쪽으로 이동
+Move the selection or the keyboard cursor right by one increment	선택 항목 또는 키보드 커서를 한 증분 오른쪽으로 이동
+Move the selection or the keyboard cursor up by one increment	선택 항목 또는 키보드 커서를 한 증분 위로 이동
 Move to section	구역으로 이동
 Move to window	창으로 이동
 Move up	위로 이동
@@ -2998,6 +3004,7 @@ The standard {} has a template of this name: choose another name	표준 {}에 �
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	선택 항목 또는 키보드 커서를 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
 The step of the arrow keys that move the selection: the grid size or a step of its own	선택 항목을 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
 The sun does not rise or set on this day	이날 태양은 뜨거나 지지 않습니다
 The sun is below the horizon	태양이 지평선 아래에 있습니다
