@@ -251,3 +251,20 @@ fn a_filled_sector_is_a_fan_of_solids() {
     // One triangle from the centre per piece of the arc (90° in 5° steps).
     assert_eq!(filled - count(&prj), 18);
 }
+
+#[test]
+fn a_spline_is_a_polyline_along_its_curve_in_dxf() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let pts = vec![P { x: 20.0, y: 20.0 }, P { x: 40.0, y: 30.0 }, P { x: 60.0, y: 20.0 }];
+    prj.pages[0].shapes.push(crate::model::Shape { id, kind: crate::model::ShapeKind::Polyline, pts, spline: true, ..Default::default() });
+    let vertices = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "VERTEX")).count()
+    };
+    let curve = vertices(&prj);
+    prj.pages[0].shapes[0].spline = false;
+    let corners = vertices(&prj);
+    // R12 has no SPLINE: the curve is the line through many points along it.
+    assert!(curve >= corners + 2 * 8 - 1, "{curve} {corners}");
+}

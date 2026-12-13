@@ -287,9 +287,31 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
             (v, true)
         }
         ShapeKind::Arc => (arc_pts(s), false),
-        ShapeKind::Polyline => (s.pts.clone(), false),
+        ShapeKind::Polyline | ShapeKind::Polygon if is_spline(s) && s.pts.len() > 1 => {
+            let closed = s.kind == ShapeKind::Polygon;
+            let mut v = crate::geom::cubic_points(&spline_pieces(s));
+            if closed {
+                v.pop();
+            }
+            (v, closed)
+        }
+        ShapeKind::Polyline | ShapeKind::Other(_) => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
     }
+}
+
+/// A spline: the smooth curve through the points of a polyline (open) or a polygon
+/// (closed).
+pub fn is_spline(s: &Shape) -> bool {
+    s.spline && matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon)
+}
+
+/// The Bézier pieces of a spline ([`crate::geom::catmull_rom`]); none for other shapes.
+pub fn spline_pieces(s: &Shape) -> Vec<crate::geom::Cubic> {
+    if !is_spline(s) {
+        return Vec::new();
+    }
+    crate::geom::catmull_rom(&s.pts, s.kind == ShapeKind::Polygon)
 }
 
 /// A sector: an arc closed by its two radii.
@@ -391,7 +413,8 @@ pub fn page_scale(page: &Page) -> f32 {
 }
 
 /// Sizes of a shape in mm on the page: width and height of its outline, the length of
-/// lines and the length of the outline of polylines, polygons, circles, arcs and sectors.
+/// lines and the length of the outline of polylines, polygons, splines, circles, arcs and
+/// sectors.
 pub fn shape_size(s: &Shape) -> (P, f32) {
     let r = shape_bounds(s);
     let (pts, closed) = outline(s);

@@ -2973,7 +2973,7 @@ fn unit() -> f32 {
     1.0
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum ShapeKind {
     #[default]
     Line,
@@ -2984,10 +2984,61 @@ pub enum ShapeKind {
     Ellipse,
     /// Centre `a`, start point `b`, `sweep` degrees counter-clockwise.
     Arc,
-    /// Open line through `pts`.
+    /// Open line through `pts` (a curve with [`Shape::spline`]).
     Polyline,
-    /// Closed area through `pts`.
+    /// Closed area through `pts` (a curve with [`Shape::spline`]).
     Polygon,
+    /// A kind of a later version, by its name: read, drawn as the line through `pts`
+    /// and written back unchanged, so a save here keeps it.
+    Other(&'static str),
+}
+
+impl ShapeKind {
+    /// The kinds this version knows, by the names they are stored with.
+    const KNOWN: [ShapeKind; 7] = [ShapeKind::Line, ShapeKind::Rect, ShapeKind::Circle, ShapeKind::Ellipse, ShapeKind::Arc, ShapeKind::Polyline, ShapeKind::Polygon];
+
+    /// The name the kind is stored with.
+    pub fn name(self) -> &'static str {
+        match self {
+            ShapeKind::Line => "Line",
+            ShapeKind::Rect => "Rect",
+            ShapeKind::Circle => "Circle",
+            ShapeKind::Ellipse => "Ellipse",
+            ShapeKind::Arc => "Arc",
+            ShapeKind::Polyline => "Polyline",
+            ShapeKind::Polygon => "Polygon",
+            ShapeKind::Other(name) => name,
+        }
+    }
+
+    /// The kind stored as `name`; [`ShapeKind::Other`] for a name this version does not
+    /// know. Such names are kept for the life of the program, once each.
+    pub fn named(name: &str) -> ShapeKind {
+        if let Some(k) = Self::KNOWN.into_iter().find(|k| k.name() == name) {
+            return k;
+        }
+        static OTHER: std::sync::Mutex<Vec<&'static str>> = std::sync::Mutex::new(Vec::new());
+        let mut other = OTHER.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(n) = other.iter().find(|n| **n == name) {
+            return ShapeKind::Other(n);
+        }
+        let n: &'static str = Box::leak(name.into());
+        other.push(n);
+        ShapeKind::Other(n)
+    }
+}
+
+impl Serialize for ShapeKind {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(self.name())
+    }
+}
+
+impl<'de> Deserialize<'de> for ShapeKind {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let name = std::borrow::Cow::<'de, str>::deserialize(d)?;
+        Ok(ShapeKind::named(&name))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -3013,6 +3064,12 @@ pub struct Shape {
     /// into an arc for good when they save.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub pie: bool,
+    /// Polylines and polygons: the smooth curve through `pts` ([`crate::geom::catmull_rom`])
+    /// instead of straight lines, a spline. Stored beside the kind `Polyline` or
+    /// `Polygon`: versions before this field show a spline as the straight lines through
+    /// its points.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spline: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
     /// degrees, counter-clockwise. Other shapes turn their points.
     #[serde(skip_serializing_if = "is_zero")]

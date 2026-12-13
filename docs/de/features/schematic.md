@@ -425,8 +425,11 @@ MCP: `add_text`, `update_text`.
 ## Schaltplangrafik
 
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Kreissektoren (*Einfügen › Grafik › Kreissektor*:
-Mittelpunkt, Startpunkt und Endpunkt, durch die beiden Radien geschlossen), Polylinien und
-Polygone (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / horizontal /
+Mittelpunkt, Startpunkt und Endpunkt, durch die beiden Radien geschlossen), Polylinien,
+Polygone, Splines (*Einfügen › Grafik › Spline*: eine glatte Kurve durch die angeklickten
+Punkte, eine zentripetale Catmull-Rom-Kurve, offen oder mit *Geschlossene Kurve* in ihren
+Eigenschaften geschlossen; Bézierkurven im PDF- und SVG-Export, eine Polylinie entlang der
+Kurve im DXF- und DWG-Export) (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / horizontal /
 vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). **Ebenen**
 (Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe, Linienart, Linienstärke, Texthöhe,
 fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
@@ -439,7 +442,7 @@ Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt
 Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder Form ändern,
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte
-von Linien, Polylinien, Polygonen und Bemaßungen, vier Punkte eines Kreises für seinen
+von Linien, Polylinien, Polygonen und Bemaßungen, die Punkte, durch die ein Spline läuft, vier Punkte eines Kreises für seinen
 Radius und beide Enden eines Bogens oder Kreissektors. Ein runder **Drehgriff** über einer ausgewählten
 Form, einem Bild oder einem Text dreht es um seine Mitte, in Schritten von 15° (1° mit
 gehaltener Alt-Taste), der Winkel steht neben dem Mauszeiger; Rechtecke, Ellipsen und

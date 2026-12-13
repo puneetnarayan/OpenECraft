@@ -362,3 +362,97 @@ fn a_layer_only_items_use_is_defined_and_moved() {
     let names: Vec<_> = prj.layers.iter().map(|l| l.name.as_str()).collect();
     assert_eq!(names, ["Used", "A"]);
 }
+
+#[test]
+fn a_spline_runs_through_its_points_and_a_closed_one_encloses_an_area() {
+    let pts = vec![p(0.0, 0.0), p(10.0, -10.0), p(20.0, 0.0), p(10.0, 10.0)];
+    let open = Shape { kind: ShapeKind::Polyline, pts: pts.clone(), spline: true, ..Default::default() };
+    let (curve, closed) = outline(&open);
+    assert!(is_spline(&open) && !closed && !shape_closed(&open));
+    for q in &pts {
+        assert!(curve.iter().any(|c| c.dist(*q) < 1e-3), "through {q:?}");
+    }
+    assert!(curve[0].dist(pts[0]) < 1e-3 && curve.last().unwrap().dist(pts[3]) < 1e-3);
+    // Round, not the straight corner line: the middle of the first piece lies outside it.
+    assert!(curve.iter().any(|q| dist_to_segment(*q, pts[0], pts[1]) > 0.5));
+    let ring = Shape { kind: ShapeKind::Polygon, fill: true, ..open.clone() };
+    let (curve, closed) = outline(&ring);
+    assert!(closed && shape_closed(&ring));
+    assert!(curve.last().unwrap().dist(curve[0]) > 1e-3, "the closing point is not repeated");
+    assert!(shape_hit(&ring, p(10.0, 0.0), 0.1), "filled: hit inside");
+    assert!(!shape_hit(&Shape { fill: false, ..ring.clone() }, p(10.0, 0.0), 0.1));
+    assert!(shape_hit(&ring, p(20.0, 0.0), 0.1), "on a point it runs through");
+    // A circle-like ring through four points of a circle of radius 10 is about as long as the circle.
+    let (size, len) = shape_size(&ring);
+    assert!((size.x - 20.0).abs() < 1.0 && (size.y - 20.0).abs() < 1.0, "{size:?}");
+    let corners = 4.0 * 200f32.sqrt();
+    assert!(len > corners + 1.0 && len < 2.0 * std::f32::consts::PI * 10.0, "{len}");
+    // Without the flag the same points are the polygon through them.
+    assert_eq!(outline(&Shape { spline: false, ..ring }).0, pts);
+}
+
+#[test]
+fn a_spline_is_stored_as_a_polyline_or_polygon_that_older_versions_read() {
+    let open = Shape { id: 1, kind: ShapeKind::Polyline, pts: vec![p(0.0, 0.0), p(10.0, 5.0)], spline: true, ..Default::default() };
+    let text = serde_json::to_string(&open).unwrap();
+    assert_eq!(text, r#"{"id":1,"kind":"Polyline","a":{"x":0.0,"y":0.0},"b":{"x":0.0,"y":0.0},"dashed":false,"pts":[{"x":0.0,"y":0.0},{"x":10.0,"y":5.0}],"spline":true}"#);
+    assert_eq!(serde_json::from_str::<Shape>(&text).unwrap(), open);
+    let closed = Shape { kind: ShapeKind::Polygon, ..open.clone() };
+    assert!(serde_json::to_string(&closed).unwrap().contains(r#""kind":"Polygon""#));
+    // Without the field: the straight polyline of before.
+    assert!(!serde_json::to_string(&Shape { spline: false, ..open }).unwrap().contains("spline"));
+}
+
+#[test]
+fn a_shape_kind_of_a_later_version_is_kept_through_a_save() {
+    let text = r#"{"id":7,"kind":"Hatch","pts":[{"x":1.0,"y":2.0},{"x":3.0,"y":4.0}],"pattern":"ANSI31"}"#;
+    let s: Shape = serde_json::from_str(text).unwrap();
+    assert_eq!(s.kind, ShapeKind::Other("Hatch"));
+    assert_eq!(s.kind, ShapeKind::named("Hatch"), "one name, one kind");
+    assert_eq!(s.kind.name(), "Hatch");
+    assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"id":7,"kind":"Hatch","a":{"x":0.0,"y":0.0},"b":{"x":0.0,"y":0.0},"dashed":false,"pts":[{"x":1.0,"y":2.0},{"x":3.0,"y":4.0}],"pattern":"ANSI31"}"#);
+    // Drawn as the line through its points, so it can be seen, picked and deleted.
+    assert_eq!(outline(&s), (vec![p(1.0, 2.0), p(3.0, 4.0)], false));
+    for k in ["Line", "Rect", "Circle", "Ellipse", "Arc", "Polyline", "Polygon"] {
+        assert_eq!(ShapeKind::named(k).name(), k);
+        assert!(!matches!(ShapeKind::named(k), ShapeKind::Other(_)), "{k}");
+    }
+}
+
+/// A project as the version before splines writes it, with every kind of shape.
+const SHAPES_BEFORE_SPLINES: &str = r#"{"pages":[{"shapes":[{"id":1,"kind":"Line","b":{"x":10.0,"y":0.0}},{"id":2,"kind":"Rect","b":{"x":10.0,"y":5.0},"fill":true},{"id":3,"kind":"Circle","b":{"x":3.0,"y":0.0}},{"id":4,"kind":"Ellipse","b":{"x":8.0,"y":4.0},"angle":30.0},{"id":5,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true},{"id":6,"kind":"Polyline","pts":[{"x":0.0,"y":0.0},{"x":5.0,"y":5.0},{"x":10.0,"y":0.0}],"dashed":true},{"id":7,"kind":"Polygon","pts":[{"x":0.0,"y":0.0},{"x":5.0,"y":5.0},{"x":10.0,"y":0.0}],"color":[200,0,0]}]}]}"#;
+
+#[test]
+fn a_project_of_the_version_before_splines_loads_and_saves_unchanged() {
+    let read = |text: &str| Project::from_json(text).unwrap_or_else(|e| panic!("{e}"));
+    let before = read(SHAPES_BEFORE_SPLINES);
+    let shapes = &before.pages[0].shapes;
+    assert_eq!(shapes.len(), 7);
+    assert!(shapes.iter().all(|s| !s.spline && !matches!(s.kind, ShapeKind::Other(_))));
+    let saved = before.to_json();
+    assert_eq!(read(&saved).to_json(), saved, "a second save writes the same");
+    assert!(!saved.contains("spline"));
+    // The demo project too.
+    let demo = openecraft_core::sample::demo_project().to_json();
+    assert_eq!(read(&demo).to_json(), demo);
+}
+
+#[test]
+fn a_project_with_splines_round_trips_byte_for_byte() {
+    let mut prj = Project::from_json(SHAPES_BEFORE_SPLINES).unwrap();
+    let format = prj.file_format();
+    let pts = vec![p(0.0, 0.0), p(5.0, 5.0), p(10.0, 0.0)];
+    let ids = [prj.new_id(), prj.new_id(), prj.new_id()];
+    let shapes = &mut prj.pages[0].shapes;
+    shapes.push(Shape { id: ids[0], kind: ShapeKind::Polyline, pts: pts.clone(), spline: true, ..Default::default() });
+    shapes.push(Shape { id: ids[1], kind: ShapeKind::Polygon, pts, spline: true, fill: true, ..Default::default() });
+    shapes.push(Shape { id: ids[2], ..serde_json::from_str::<Shape>(r#"{"kind":"Hatch","pattern":"ANSI31"}"#).unwrap() });
+    let saved = prj.to_json();
+    let again = Project::from_json(&saved).unwrap();
+    let resaved = again.to_json();
+    let diff = saved.lines().zip(resaved.lines()).enumerate().find(|(_, (a, b))| a != b);
+    assert!(diff.is_none(), "{diff:?}");
+    assert_eq!(resaved, saved);
+    assert_eq!(again.pages[0].shapes[7..], prj.pages[0].shapes[7..]);
+    assert_eq!(again.file_format(), format, "a spline needs no newer file format");
+}

@@ -423,8 +423,11 @@ MCP: `add_text`, `update_text`.
 ## Gráficos del esquema
 
 Líneas, rectángulos, círculos, elipses, arcos, sectores (*Insertar › Gráficos › Sector*:
-centro, punto inicial y punto final, cerrado por los dos radios), polilíneas y
-polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
+centro, punto inicial y punto final, cerrado por los dos radios), polilíneas,
+polígonos, splines (*Insertar › Gráficos › Spline*: una curva suave que pasa por los puntos
+pulsados, una curva de Catmull-Rom centrípeta, abierta o cerrada con *Curva cerrada* en sus
+propiedades; curvas de Bézier en la exportación PDF y SVG, una polilínea a lo largo de la
+curva en la exportación DXF y DWG) (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
 **Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
@@ -437,7 +440,7 @@ Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
 mantiene la relación de aspecto), los extremos y vértices de líneas, polilíneas, polígonos
-y cotas, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
+y cotas, los puntos por los que pasa una spline, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
 **tirador de giro** redondo sobre una forma, imagen o texto seleccionado lo gira
 alrededor de su centro, en pasos de 15° (1° con Alt pulsada), con el ángulo junto al
 puntero; los rectángulos, elipses e imágenes guardan el ángulo (*Rotación* en sus

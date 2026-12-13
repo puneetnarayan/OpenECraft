@@ -490,6 +490,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Faceți clic pe colțurile unei mașini sau ale unei clădiri, dublu clic pentru a termina
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Faceți clic pe colțurile limitei terenului · clic pe primul, dublu clic sau Enter: închidere · Backspace: înapoi · Esc: oprire
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Faceți clic pe capetele pereților interiori; fiecare clic îl începe pe următorul, capetele de lângă un perete se lipesc de el. Esc, Enter sau un dublu clic încheie lanțul, încă un Esc instrumentul.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Faceți clic pe punctele prin care trece curba · dublu clic, {} sau clic dreapta încheie spline-ul · Esc pentru a termina
 Click to add a node of the route network	Faceți clic pentru a adăuga un nod al rețelei de trasee
 Click to add to the selected text.	Faceți clic pentru a adăuga la textul selectat.
 Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
@@ -529,6 +530,7 @@ Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
 Closed / filled	Închis / umplut
+Closed curve	Curbă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
@@ -2429,6 +2431,7 @@ Run the simulation first	Porniți mai întâi simularea
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Porniți simularea pentru a acționa butoanele și comutatoarele din pagină și pentru a vedea ce conductoare sunt sub tensiune.
 Run the simulation to record its timing diagram.	Porniți simularea pentru a-i înregistra diagrama de timp.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Porniți simularea pentru a urmări intrările, ieșirile și variabilele PLC-ului și pentru a le seta manual.
+Runs through {} points	Trece prin {} puncte
 SVG drawing	Desen SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funcții de securitate conform ISO 13849-1: fiecare subsistem (intrare, logică, ieșire) cu dispozitivele unui canal, categoria sa, acoperirea diagnosticului și manevrele pe an. Dispozitivele contează cu PL / PFHd, MTTFd sau B10d ale articolelor lor.
 Save a selection under this name with another variant to add one.	Salvați o selecție sub acest nume cu altă variantă pentru a adăuga una.
@@ -2689,6 +2692,7 @@ Smallest	Cea mai mică
 Smallest cross-section of control circuits	Cea mai mică secțiune a circuitelor de comandă
 Smallest cross-section of power circuits	Cea mai mică secțiune a circuitelor de putere
 Smallest room	Cea mai mică încăpere
+Smooth curve through the clicked points	Curbă netedă prin punctele clicate
 Socket outlets, data and antenna outlets	Prize, prize de date și de antenă
 Solid	Continuu
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Unele modificări ale dvs. nu au fost preluate de serverul de proiecte. Versiunea dvs. rămâne în panoul Server de proiecte, și după eliminare.
@@ -2710,6 +2714,7 @@ Spare terminals	Borne de rezervă
 Special text	Text special
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Text special: proprietățile proiectului și ale paginii, cum ar fi {page} sau {prop:Name}, sunt completate la desenarea paginii
 Speed: {} %	Turație: {} %
+Spline	Spline
 Split down	Împarte în jos
 Split project	Proiect divizat
 Split right	Împarte la dreapta

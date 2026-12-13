@@ -490,6 +490,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Kattintson egy gép vagy épület sarkaira, a befejezéshez kattintson duplán
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
@@ -529,6 +530,7 @@ Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
 Closed / filled	Zárt / kitöltött
+Closed curve	Zárt görbe
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
@@ -2429,6 +2431,7 @@ Run the simulation first	Előbb indítsa el a szimulációt
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Indítsa el a szimulációt, hogy működtethesse az oldalon lévő nyomógombokat és kapcsolókat, és lássa, mely vezetékek vannak feszültség alatt.
 Run the simulation to record its timing diagram.	Indítsa el a szimulációt az idődiagram rögzítéséhez.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Indítsa el a szimulációt a PLC bemeneteinek, kimeneteinek és változóinak megfigyeléséhez és kézi beállításához.
+Runs through {} points	{} ponton halad át
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
 Save a selection under this name with another variant to add one.	Változat hozzáadásához mentsen egy kijelölést ezen a néven egy másik változattal.
@@ -2689,6 +2692,7 @@ Smallest	Legkisebb
 Smallest cross-section of control circuits	Vezérlőáramkörök legkisebb keresztmetszete
 Smallest cross-section of power circuits	Erősáramú áramkörök legkisebb keresztmetszete
 Smallest room	Legkisebb helyiség
+Smooth curve through the clicked points	Sima görbe a kattintott pontokon át
 Socket outlets, data and antenna outlets	Dugaszolóaljzatok, adat- és antennaaljzatok
 Solid	Folytonos
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	A projektszerver nem vette át néhány módosítását. Az Ön változata a Projektszerver panelen marad, elvetés után is.
@@ -2710,6 +2714,7 @@ Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
 Speed: {} %	Fordulatszám: {} %
+Spline	Spline
 Split down	Felosztás lefelé
 Split project	Felosztott projekt
 Split right	Felosztás jobbra

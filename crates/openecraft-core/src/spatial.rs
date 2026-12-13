@@ -424,6 +424,7 @@ fn shape_prims(s: &crate::model::Shape, geo: &mut Vec<Prim>) {
             }
         }
         ShapeKind::Ellipse => geo.push(Prim::Centre(R::from_points(s.a, s.b).center())),
+        _ if graphics::is_spline(s) => geo.extend(s.pts.iter().map(|q| Prim::Point(*q))),
         _ => {
             let (pts, closed) = graphics::outline(s);
             let edges = if closed { pts.len() } else { pts.len().saturating_sub(1) };

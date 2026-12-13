@@ -2115,6 +2115,53 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
 }
 
 #[test]
+fn a_dashed_spline_keeps_its_gaps_along_the_whole_curve() {
+    let spline = |dashed: bool| Shape {
+        kind: ShapeKind::Polyline,
+        pts: vec![p(20.0, 20.0), p(40.0, 30.0), p(60.0, 20.0)],
+        spline: true,
+        dashed,
+        ..Default::default()
+    };
+    let (pts, _) = graphics::outline(&spline(true));
+    let len: f32 = pts.windows(2).map(|w| w[0].dist(w[1])).sum();
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &spline(true), Ink::Line);
+    // The strokes are dashes of 1.5 mm with gaps of 1 mm, not the short steps of the curve.
+    assert!(draw.lines.is_empty());
+    let n = draw.polys.len() as f32;
+    assert!(n >= (len / 2.5).floor() && n <= (len / 2.5).ceil(), "{n} strokes on {len} mm");
+    for (stroke, _, fill) in &draw.polys {
+        assert!(!fill);
+        let l: f32 = stroke.windows(2).map(|w| w[0].dist(w[1])).sum();
+        assert!(l <= 1.5 + 1e-3, "{l}");
+    }
+    let gap = draw.polys[0].0.last().unwrap().dist(draw.polys[1].0[0]);
+    assert!((gap - 1.0).abs() < 0.05, "{gap}");
+    // Solid, it is one curve.
+    let mut solid = Rec::default();
+    draw_shape(&mut solid, &spline(false), Ink::Line);
+    assert!(solid.lines.is_empty() && solid.polys.len() == 1, "{:?}", solid.polys.len());
+}
+
+#[test]
+fn a_dash_dot_spline_draws_its_dashes_across_the_steps_of_the_curve() {
+    let s = Shape {
+        kind: ShapeKind::Polygon,
+        pts: vec![p(0.0, 0.0), p(40.0, 0.0), p(40.0, 30.0), p(0.0, 30.0)],
+        spline: true,
+        ..Default::default()
+    };
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { line_type: graphics::LineType::DashDot, ..graphics::Layer::new("Hidden") });
+    let look = graphics::Look::of(&prj, "Hidden");
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &s, Ink::Line, look);
+    let longest = draw.polys.iter().map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>()).fold(0.0, f32::max);
+    assert!((longest - 6.0).abs() < 1e-3, "{longest}");
+}
+
+#[test]
 fn resulting_labels_fall_back_to_the_values_of_the_wire() {
     use crate::model::wiring::{WireLabel, WireLabelKind};
     let mut prj = Project::default();

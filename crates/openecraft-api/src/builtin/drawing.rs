@@ -1636,6 +1636,8 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
                 }
             }
         }
+        // A kind of a later version keeps its points, as it has no grips.
+        ShapeKind::Other(_) => {}
     }
     if let Some(v) = sweep {
         s.sweep = v;

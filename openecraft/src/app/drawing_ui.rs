@@ -187,6 +187,7 @@ impl App {
                 ui.label(tr("Dashed"));
                 ui.checkbox(&mut s.dashed, "");
                 ui.end_row();
+                spline_closed_row(ui, s);
                 if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
@@ -204,7 +205,7 @@ impl App {
             });
             color_field(ui, &mut s.color);
             if matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
-                ui.weak(tr_fmt!("{} corner points", s.pts.len()));
+                ui.weak(if s.spline { tr_fmt!("Runs through {} points", s.pts.len()) } else { tr_fmt!("{} corner points", s.pts.len()) });
             }
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
@@ -1302,6 +1303,20 @@ fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<
         .enumerate()
         .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
         .collect()
+}
+
+/// The row that closes a spline (a polygon) or opens it (a polyline); a closed curve
+/// needs three points.
+fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::is_spline(s) {
+        return;
+    }
+    ui.label(tr("Closed curve"));
+    let mut closed = s.kind == ShapeKind::Polygon;
+    if ui.add_enabled(closed || s.pts.len() > 2, egui::Checkbox::without_text(&mut closed)).changed() {
+        s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
+    }
+    ui.end_row();
 }
 
 #[cfg(test)]

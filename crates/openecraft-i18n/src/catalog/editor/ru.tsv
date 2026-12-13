@@ -490,6 +490,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Щёлкните углы машины или здания, дважды щёлкните для завершения
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Щёлкайте по углам границы участка · по первому, двойной щелчок или Enter: замкнуть · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Щёлкайте по концам внутренних стен; каждый щелчок начинает следующую, концы у стены притягиваются к ней. Esc, Enter или двойной щелчок завершают цепочку, повторный Esc — инструмент.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Щёлкните точки, через которые проходит кривая · двойной щелчок, {} или правый щелчок завершает сплайн · Esc для завершения
 Click to add a node of the route network	Щёлкните, чтобы добавить узел сети трасс
 Click to add to the selected text.	Щёлкните, чтобы добавить к выбранному тексту.
 Click to insert · Esc cancel	Щелчок – вставить · Esc – отмена
@@ -529,6 +530,7 @@ Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
 Closed / filled	Замкнутый / с заливкой
+Closed curve	Замкнутая кривая
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the start page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
@@ -2428,6 +2430,7 @@ Run the simulation first	Сначала запустите симуляцию
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Запустите симуляцию, чтобы приводить в действие кнопки и выключатели на листе и видеть, какие провода под напряжением.
 Run the simulation to record its timing diagram.	Запустите симуляцию, чтобы записать её временную диаграмму.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Запустите симуляцию, чтобы наблюдать за входами, выходами и переменными ПЛК и задавать их вручную.
+Runs through {} points	Точек кривой: {}
 SVG drawing	Чертёж SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Функции безопасности по ISO 13849-1: каждая подсистема (вход, логика, выход) с устройствами канала, его категорией, охватом диагностики и числом срабатываний в год. Устройства учитываются с PL / PFHd, MTTFd или B10d их изделий.
 Save a selection under this name with another variant to add one.	Сохраните выделенное под этим именем с другим вариантом, чтобы добавить вариант.
@@ -2688,6 +2691,7 @@ Smallest	Наименьшее
 Smallest cross-section of control circuits	Наименьшее сечение цепей управления
 Smallest cross-section of power circuits	Наименьшее сечение силовых цепей
 Smallest room	Наименьшее помещение
+Smooth curve through the clicked points	Гладкая кривая через указанные точки
 Socket outlets, data and antenna outlets	Розетки, информационные и антенные розетки
 Solid	Сплошная
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Сервер проектов принял не все ваши изменения. Ваша версия остаётся на панели «Сервер проектов», даже после отказа.
@@ -2709,6 +2713,7 @@ Spare terminals	Резервные клеммы
 Special text	Специальный текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Специальный текст: свойства проекта и листа, например {page} или {prop:Name}, подставляются при отрисовке листа
 Speed: {} %	Частота вращения: {} %
+Spline	Сплайн
 Split down	Разделить вниз
 Split project	Разделённый проект
 Split right	Разделить вправо
