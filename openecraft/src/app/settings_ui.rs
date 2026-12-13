@@ -249,7 +249,8 @@ impl App {
     }
 
     /// Under *Reopen last project*: the level the choice comes from and whether the last
-    /// page is shown too, kept as the user's setting (desktop: the browser has no levels).
+    /// page and the dialogs open at exit are shown too, kept as the user's settings
+    /// (desktop: the browser has no levels).
     fn reopen_page_row(&mut self, ui: &mut egui::Ui, level: Option<openecraft_core::settings::SettingLevel>, files: bool) {
         use openecraft_core::settings;
         if let Some(level) = level {
@@ -258,18 +259,24 @@ impl App {
         if !files {
             return;
         }
-        let (mut on, page_level) = match settings::outer(settings::REOPEN_PAGE) {
-            Some((v, l)) => (v == "true", l),
-            None => (false, settings::SettingLevel::Default),
-        };
-        ui.horizontal(|ui| {
-            if ui.checkbox(&mut on, tr("Show the page that was open last in the reopened project")).changed() {
-                if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
-                    self.notify_error(ui.ctx(), e);
+        let rows = [
+            (settings::REOPEN_PAGE, tr("Show the page that was open last in the reopened project")),
+            (settings::REOPEN_DIALOGS, tr("Open the dialogs again that were open at exit in the reopened project")),
+        ];
+        for (key, text) in rows {
+            let (mut on, row_level) = match settings::outer(key) {
+                Some((v, l)) => (v == "true", l),
+                None => (false, settings::SettingLevel::Default),
+            };
+            ui.horizontal(|ui| {
+                if ui.checkbox(&mut on, text).changed() {
+                    if let Err(e) = crate::io::set_user_setting(key, if on { "true" } else { "false" }) {
+                        self.notify_error(ui.ctx(), e);
+                    }
                 }
-            }
-            ui.weak(origin_text(page_level));
-        });
+                ui.weak(origin_text(row_level));
+            });
+        }
     }
 
     fn appearance_settings(&mut self, ui: &mut egui::Ui) {

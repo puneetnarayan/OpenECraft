@@ -823,3 +823,69 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_open_dialogs_are_stored_with_the_shell() {
+    let shell = ShellState { open_dialogs: vec!["project_properties".into()], ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.open_dialogs, ["project_properties"]);
+    let old: ShellState = serde_json::from_str(r#"{"startup": "ReopenLast"}"#).unwrap();
+    assert!(old.open_dialogs.is_empty(), "stores written before name no dialogs");
+}
+
+/// The editor started from `storage` (what an earlier one saved), reopening the last
+/// project with the user level `user`.
+fn restarted(storage: &Memory, user: &[(&str, &str)]) -> App {
+    use openecraft_core::settings;
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(storage);
+    let mut app = App::new(&cc);
+    let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    settings::with_levels(levels, || app.open_first(None, false));
+    app
+}
+
+#[test]
+fn the_dialogs_open_at_exit_open_again_at_the_start_with_the_setting_on() {
+    use super::dialog::Kept;
+    use openecraft_core::settings::REOPEN_DIALOGS;
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let section = openecraft_core::sections::add(&mut prj, 0, "A");
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    app.shell.startup = crate::startup::Startup::ReopenLast;
+    app.settings.open = true;
+    app.settings.node = settings_ui::Node::Startup;
+    app.show_project = true;
+    app.section_props = Some(section);
+    app.open_maintenance();
+    let open = vec![Kept::Settings(settings_ui::Node::Startup), Kept::ProjectProperties, Kept::SectionProperties(section), Kept::ProjectMaintenance];
+    assert_eq!(app.kept_dialogs(), open);
+    let mut storage = Memory::default();
+    eframe::App::save(&mut app, &mut storage);
+
+    let on = restarted(&storage, &[(REOPEN_DIALOGS, "true")]);
+    assert!(!on.closed);
+    assert_eq!(on.kept_dialogs(), open, "the same dialogs open again");
+    assert_eq!(on.settings.node, settings_ui::Node::Startup);
+    let off = restarted(&storage, &[]);
+    assert!(off.kept_dialogs().is_empty(), "without the setting the editor starts as before");
+    // Only with the last project: the start page opens none of them.
+    let mut shell: ShellState = serde_json::from_str(&storage.get_string(UI_KEY).unwrap()).unwrap();
+    shell.startup = crate::startup::Startup::ProjectManager;
+    shell.startup_chosen = true;
+    let mut elsewhere = Memory(storage.0.clone());
+    elsewhere.set_string(UI_KEY, serde_json::to_string(&shell).unwrap());
+    assert!(restarted(&elsewhere, &[(REOPEN_DIALOGS, "true")]).kept_dialogs().is_empty());
+}
+
+#[test]
+fn the_properties_of_a_section_that_is_gone_stay_closed_at_the_start() {
+    use super::dialog::Kept;
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    app.reopen_dialogs(&[Kept::SectionProperties(9_999_999), Kept::DeviceNumbering, Kept::RenumberPages]);
+    assert_eq!(app.section_props, None);
+    assert_eq!(app.kept_dialogs(), [Kept::DeviceNumbering, Kept::RenumberPages]);
+}

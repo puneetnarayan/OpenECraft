@@ -142,6 +142,9 @@ pub struct ShellState {
     /// The id of the page shown when the editor ended (0: none), shown again at the start
     /// with the setting `project.reopen_last_page` on.
     pub last_page: u64,
+    /// The dialogs open when the editor ended (`dialog::Kept::key`), opened again at the
+    /// start with the setting `project.reopen_dialogs` on.
+    pub open_dialogs: Vec<String>,
     /// Placement and floating panes of the other workspaces.
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -220,6 +223,7 @@ impl Default for ShellState {
             placement: crate::dock::Placement::default(),
             page_views: Vec::new(),
             last_page: 0,
+            open_dialogs: Vec::new(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             hidden: crate::dock::Hidden::default(),

@@ -121,9 +121,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
   Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
   Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden); `project.reopen_last_project` und `project.reopen_last_page`
-  lassen den Editor beim Start das Projekt der letzten Sitzung wieder öffnen, auf der
-  zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
+  neu zu verbinden); `project.reopen_last_project`, `project.reopen_last_page`
+  und `project.reopen_dialogs` lassen den Editor beim Start das Projekt der letzten
+  Sitzung wieder öffnen, auf der zuletzt gezeigten Seite mit den damals offenen
+  Dialogen (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
   sollen folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.

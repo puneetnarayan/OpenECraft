@@ -119,9 +119,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
   lisent au démarrage, le projet ne les enregistre jamais. Le premier réglage est
   `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
-  déplacés) ; `project.reopen_last_project` et `project.reopen_last_page` font rouvrir
-  à l'éditeur le projet de la dernière session au démarrage, sur la dernière page
-  affichée (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
+  déplacés) ; `project.reopen_last_project`, `project.reopen_last_page` et
+  `project.reopen_dialogs` font rouvrir à l'éditeur le projet de la dernière session au
+  démarrage, sur la dernière page affichée avec les boîtes de dialogue alors ouvertes
+  (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
   encore ouvert, et `set_setting` les refuse) ; d'autres de la boîte de dialogue des
   paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.

@@ -60,6 +60,32 @@ impl Node {
         if project_open || !Node::PROJECT.contains(&self) { self } else { Node::Appearance }
     }
 
+    /// The name the node is kept by between sessions.
+    pub fn key(self) -> &'static str {
+        match self {
+            Node::WireNumbering => "wire_numbering",
+            Node::DeviceTags => "device_tags",
+            Node::CrossReferences => "cross_references",
+            Node::Wires => "wire_crossings",
+            Node::Checks => "checks",
+            Node::Marking => "marking",
+            Node::Scheme => "scheme",
+            Node::ProjectTools => "project_tools",
+            Node::Appearance => "appearance",
+            Node::Startup => "startup",
+            Node::Shortcuts => "keys",
+            Node::Ribbon => "ribbon",
+            Node::Servers => "servers",
+            Node::Assistant => "assistant",
+            Node::Updates => "updates",
+        }
+    }
+
+    /// The node kept as `key` ([`Node::key`]).
+    pub fn from_key(key: &str) -> Option<Node> {
+        Node::PROJECT.into_iter().chain(Node::USER).find(|n| n.key() == key)
+    }
+
     pub fn title(self) -> &'static str {
         match self {
             Node::WireNumbering => tr("Wire numbering"),

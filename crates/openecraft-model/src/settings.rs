@@ -23,10 +23,15 @@ pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
 /// A project reopened at the start shows the page that was shown when the editor ended.
 pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 
+/// A project reopened at the start opens the dialogs again that were open when the editor
+/// ended.
+pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
+
 /// A setting of this computer alone: it is asked before a project is open, so the project
-/// level neither takes nor gives a value ([`REOPEN_PROJECT`], [`REOPEN_PAGE`]).
+/// level neither takes nor gives a value ([`REOPEN_PROJECT`], [`REOPEN_PAGE`],
+/// [`REOPEN_DIALOGS`]).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | REOPEN_DIALOGS)
 }
 
 /// Refuses a value of a setting of this computer for the project (`key` the full key; ""
