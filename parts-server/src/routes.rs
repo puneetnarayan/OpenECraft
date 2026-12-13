@@ -1,10 +1,10 @@
 //! HTTP routes of the parts server (see `openecraft_parts::api` for the API).
 
-use crate::auth::{hash_password, verify_account_password, Account};
+use crate::auth::{hash_password, sha256_hex, verify_account_password, Account};
 use crate::bundled;
 use crate::cloudflare;
 use crate::groups;
-use crate::storage::{now, Store};
+use crate::storage::{now, now_nanos, Store};
 use crate::web;
 use axum::body::Bytes;
 use axum::extract::{DefaultBodyLimit, Path, Query, Request, State};
@@ -23,7 +23,9 @@ use openecraft_parts::api::{
     PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
-use openecraft_parts::portal::{catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, User};
+use openecraft_parts::portal::{
+    catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, Submission, SubmissionKind, User,
+};
 use openecraft_parts::{import, to_csv, Part};
 use serde::Deserialize;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -168,6 +170,8 @@ type Result<T> = std::result::Result<T, AppError>;
 
 /// Largest body of a request anybody may send (sign-in, search).
 const SMALL_BODY: usize = 64 * 1024;
+/// Most submissions one user may have waiting for an administrator.
+const SUBMISSIONS_PER_USER: usize = 20;
 
 pub fn router(state: AppState) -> Router {
     let api = |path: &str| format!("{API_PREFIX}{path}");
@@ -176,6 +180,7 @@ pub fn router(state: AppState) -> Router {
         .route("/portal.js", get(web::script))
         .route("/admin.js", get(web::admin_script))
         .route("/edit.js", get(web::edit_script))
+        .route("/submit.js", get(web::submit_script))
         .route("/dashboard.js", get(web::dashboard_script))
         .route(&api("/texts"), get(web::texts))
         .merge(openecraft_web::routes())
@@ -216,6 +221,9 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/users/{name}"), axum::routing::put(put_user).delete(delete_user))
         .route(&api("/users/{name}/sessions"), delete(end_sessions))
         .route(&api("/users/{name}/approval"), post(approve_user))
+        .route(&api("/submissions"), get(submissions).post(add_submission).layer(DefaultBodyLimit::max(SMALL_BODY)))
+        .route(&api("/submissions/{id}"), delete(reject_submission))
+        .route(&api("/submissions/{id}/approval"), post(approve_submission))
         .route(&api("/bundled"), get(bundled_catalogs))
         .route(&api("/bundled/{id}"), post(install_bundled))
         .route(&api("/access"), get(access).put(save_access))
@@ -551,9 +559,18 @@ async fn accessories(State(state): State<AppState>, headers: HeaderMap, Path(num
     Ok(Json(store.accessories(&part)?))
 }
 
+/// `410 Gone` for the history of a part that was removed on request ([`Store::remove`]).
+fn not_removed(store: &Store, number: &str) -> Result<()> {
+    if store.removed(number)? {
+        return Err(AppError::new(StatusCode::GONE, format!("part '{number}' was removed from the server")));
+    }
+    Ok(())
+}
+
 async fn history(State(state): State<AppState>, headers: HeaderMap, Path(number): Path<String>) -> Result<Json<Vec<HistoryEntry>>> {
     reader(&state, &headers)?;
     let store = store(&state);
+    not_removed(&store, &number)?;
     let history = store.history(&number)?;
     if history.is_empty() && store.get(&number)?.is_none() {
         return Err(not_found(format!("part '{number}' not found")));
@@ -563,7 +580,9 @@ async fn history(State(state): State<AppState>, headers: HeaderMap, Path(number)
 
 async fn history_part(State(state): State<AppState>, headers: HeaderMap, Path((number, revision)): Path<(String, u64)>) -> Result<Json<Part>> {
     reader(&state, &headers)?;
-    store(&state).history_part(&number, revision)?.map(Json).ok_or_else(|| not_found(format!("no version {revision} of part '{number}'")))
+    let store = store(&state);
+    not_removed(&store, &number)?;
+    store.history_part(&number, revision)?.map(Json).ok_or_else(|| not_found(format!("no version {revision} of part '{number}'")))
 }
 
 #[derive(Deserialize)]
@@ -1106,6 +1125,134 @@ async fn approve_user(State(state): State<AppState>, headers: HeaderMap, Path(na
         log::info!("approved user {} ({})", account.user.name, admin.name);
     }
     Ok(Json(account.user))
+}
+
+/// Models and files do not travel with a submission; they stay with the part the
+/// submitter changes directly.
+fn strip_models(part: &mut Part) {
+    part.model_2d = None;
+    part.model_3d = None;
+    part.connection_points.clear();
+    part.eplan_variants.clear();
+    part.attachments.clear();
+}
+
+/// Submissions awaiting approval, newest first (administrator).
+async fn submissions(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Vec<Submission>>> {
+    with_right(&state, &headers, PartsRight::Administer, SERVER)?;
+    let mut list = store(&state).submissions()?;
+    list.sort_by(|a, b| b.time.cmp(&a.time).then_with(|| b.id.cmp(&a.id)));
+    Ok(Json(list))
+}
+
+/// A new part or a removal, proposed by a signed-in user, pending until an
+/// administrator approves it. The catalog and the rights are checked when it is
+/// approved, not now: anyone signed in may propose.
+async fn add_submission(State(state): State<AppState>, headers: HeaderMap, Json(mut submission): Json<Submission>) -> Result<(StatusCode, Json<Submission>)> {
+    let (user, _) = user(&state, &headers)?;
+    // The stored submission names the submitter and the time of the request.
+    submission.user = user.name.clone();
+    submission.time = now();
+    let hash = sha256_hex(format!("{}|{:?}|{}|{}|{}", user.name, submission.kind, submission.number, now_nanos(), std::process::id()).as_bytes());
+    submission.id = hash[..24].to_string();
+    let mut store = store(&state);
+    if store.submissions()?.iter().filter(|s| s.user == user.name).count() >= SUBMISSIONS_PER_USER {
+        return Err(AppError::new(StatusCode::TOO_MANY_REQUESTS, format!("{SUBMISSIONS_PER_USER} suggestions are waiting for an administrator already")));
+    }
+    match submission.kind {
+        SubmissionKind::NewPart => {
+            if !submission.licence_confirmed {
+                return Err(bad("confirm that all input is licence free"));
+            }
+            let mut part = submission.part.clone();
+            strip_models(&mut part);
+            check_part(&part)?;
+            // Only the fields of a new part are kept.
+            submission.number = part.number.clone();
+            submission.reason.clear();
+            if store.get(&part.number)?.is_some() {
+                return Err(AppError::new(StatusCode::CONFLICT, format!("part '{}' already exists", part.number)));
+            }
+            if part.successor == part.number {
+                return Err(bad("a part cannot be its own successor"));
+            }
+            if !part.catalog.trim().is_empty() && store.catalog(part.catalog.trim())?.is_none() {
+                return Err(bad(format!("catalog '{}' of part '{}' not found: create the catalog first", part.catalog.trim(), part.number)));
+            }
+            check_new_number(&store, &part.number)?;
+            if !part.successor.is_empty() && store.get(&part.successor)?.is_none() {
+                return Err(bad(format!("successor '{}' not found", part.successor)));
+            }
+            submission.part = part;
+        }
+        SubmissionKind::Removal => {
+            // Only the number and the reason are kept.
+            submission.part = Part::default();
+            submission.number = submission.number.trim().to_string();
+            if submission.number.is_empty() {
+                return Err(bad("the part number must not be empty"));
+            }
+            if submission.reason.trim().is_empty() {
+                return Err(bad("say why the part should be removed"));
+            }
+            part_of(&store, &submission.number)?;
+        }
+    }
+    store.put_submission(submission.clone())?;
+    log::info!("submission {} ({}) by {}", submission.id, submission.kind.title(), submission.user);
+    Ok((StatusCode::CREATED, Json(submission)))
+}
+
+fn submission_of(store: &Store, id: &str) -> Result<Submission> {
+    store.submissions()?.into_iter().find(|s| s.id == id).ok_or_else(|| not_found(format!("submission '{id}' not found")))
+}
+
+/// Applies a submission (a new part as if the submitter had written it, a removal in
+/// the name of the approving administrator), then removes it (fails
+/// before that if it cannot be applied, so the submission stays pending).
+async fn approve_submission(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>) -> Result<Json<Submission>> {
+    let (admin, access) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
+    let mut store = store(&state);
+    let submission = submission_of(&store, &id)?;
+    match submission.kind {
+        SubmissionKind::NewPart => {
+            let mut part = submission.part.clone();
+            strip_models(&mut part);
+            check_part(&part)?;
+            if store.get(&part.number)?.is_some() {
+                return Err(AppError::new(StatusCode::CONFLICT, format!("part '{}' already exists", part.number)));
+            }
+            check_new_number(&store, &part.number)?;
+            if part.successor == part.number {
+                return Err(bad("a part cannot be its own successor"));
+            }
+            if !part.successor.is_empty() && store.get(&part.successor)?.is_none() {
+                return Err(bad(format!("successor '{}' not found", part.successor)));
+            }
+            check_catalog(&store, &admin, &access, &part, None)?;
+            store.put_parts(&submission.user, vec![part])?;
+        }
+        SubmissionKind::Removal => {
+            if store.get(&submission.number)?.is_none() {
+                return Err(AppError::new(StatusCode::CONFLICT, format!("part '{}' does not exist", submission.number)));
+            }
+            store.remove(&admin.name, &submission.number, submission.reason.trim())?;
+        }
+    }
+    store.delete_submission(&submission.id)?;
+    log::info!("approved submission {} ({}) ({})", submission.id, submission.kind.title(), admin.name);
+    Ok(Json(submission))
+}
+
+/// Rejects a submission (it is removed; the parts stay as they are).
+async fn reject_submission(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>) -> Result<StatusCode> {
+    let (admin, _) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
+    let mut store = store(&state);
+    if !store.delete_submission(&id)? {
+        return Err(not_found(format!("submission '{id}' not found")));
+    }
+    log::info!("rejected submission {id} ({})", admin.name);
+    Ok(StatusCode::NO_CONTENT)
 }
 
 async fn registration(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Registration>> {

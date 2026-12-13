@@ -6,6 +6,7 @@
 const ADMIN_TABS = [
   ["overview", "Overview", () => true, adminOverview],
   ["users", "Users", () => may("administer", "*"), adminUsers],
+  ["submissions", "Submissions", () => may("administer", "*"), adminSubmissions],
   ["access", "Access rights", () => may("administer", "*"), adminAccess],
   ["groups", "Groups", () => may("administer", "*"), adminGroups],
   ["directories", "Directories", () => may("administer", "*"), adminDirectories],
@@ -202,6 +203,41 @@ function userForm(u) {
     const same = [...document.querySelectorAll("#user-list strong")].map(s => s.textContent).find(n => n.toLowerCase() === name.toLowerCase());
     return !same || confirm(tp("User {} exists already. Change it?", same));
   }
+}
+
+// Submissions: new parts and removals proposed by users, pending approval.
+
+async function adminSubmissions() {
+  let list;
+  try { list = await api("/submissions"); }
+  catch (e) { adminBody('<p class="error">' + esc(e.message) + "</p>"); return; }
+  let html = '<div class="toolbar"><strong>' + esc(t("Submissions")) + "</strong></div>" +
+    '<div class="table-wrap"><table class="plain"><thead><tr><th>' + esc(t("Kind")) + "</th><th>" + esc(t("Part number")) + "</th><th>" + esc(t("Description")) + "</th>" +
+    '<th class="hide-narrow">' + esc(t("User name")) + "</th><th>" + esc(t("Submitted")) + '</th><th></th></tr></thead><tbody>';
+  list.forEach((s, i) => {
+    const isPart = s.kind === "NewPart";
+    const number = isPart ? s.part.number : s.number;
+    html += "<tr><td>" + esc(key("submission", s.kind)) + '</td><td>' + (isPart ? partLink(number) : esc(number)) + "</td><td>" + esc(isPart ? s.part.description : s.reason) +
+      '</td><td class="hide-narrow">' + esc(s.user) + "</td><td>" + esc(dateTime(s.time)) +
+      '</td><td class="actions"><button class="small primary" data-approve="' + i + '">' + esc(t("Approve")) + '</button><button class="small danger" data-reject="' + i + '">' + esc(t("Reject")) + "</button></td></tr>";
+  });
+  if (!list.length) html += '<tr><td colspan="6" class="muted">' + esc(t("No submissions")) + "</td></tr>";
+  adminBody(html + "</tbody></table></div><p id=\"submissions-msg\"></p>");
+  document.querySelectorAll("[data-approve]").forEach(b => b.onclick = async () => {
+    const s = list[+b.dataset.approve];
+    try {
+      await api("/submissions/" + encodeURIComponent(s.id) + "/approval", { method: "POST" });
+      await showAdmin();
+      message("submissions-msg", s.kind === "NewPart" ? tp("Part {} added", s.part.number) : tp("Part {} removed", s.number), true);
+    } catch (e) { message("submissions-msg", e.message); }
+  });
+  document.querySelectorAll("[data-reject]").forEach(b => b.onclick = async () => {
+    const s = list[+b.dataset.reject];
+    const number = s.kind === "NewPart" ? s.part.number : s.number;
+    if (!confirm(tp("Reject the suggestion for {}?", number))) return;
+    try { await api("/submissions/" + encodeURIComponent(s.id), { method: "DELETE" }); await showAdmin(); }
+    catch (e) { message("submissions-msg", e.message); }
+  });
 }
 
 // Access rights: anonymous access, defined roles, grants and directories.

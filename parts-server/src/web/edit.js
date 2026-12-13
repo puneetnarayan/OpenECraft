@@ -23,6 +23,26 @@ const PART_FIELDS = [
 ];
 const PART_HINTS = { tech_data: "One line per value, e.g. Coil voltage: 24 V DC", width: "mm", height: "mm", depth: "mm", weight: "kg", datasheet: "https://…" };
 
+/// One input of a part form: the field `f` of `PART_FIELDS` with its kind; `open`:
+/// the catalogs to offer (the part form only the ones the user may write, a
+/// submission all of them).
+function partInput(f, kind, part, open) {
+  const v = part[f] ?? "";
+  const id = "pf-" + f;
+  const keys = k => Object.keys(T.keys).filter(x => x.startsWith(k + ":")).map(x => x.slice(k.length + 1));
+  switch (kind) {
+    case "area": return '<textarea id="' + id + '" rows="' + (f === "tech_data" ? 5 : 2) + '">' + esc(v) + "</textarea>";
+    // Text, so that both decimal separators work.
+    case "number": case "int": return '<input id="' + id + '" inputmode="' + (kind === "int" ? "numeric" : "decimal") + '" value="' + esc(v === 0 ? "" : v) + '">';
+    case "maker": return '<input id="' + id + '" list="pf-makers" value="' + esc(v) + '">';
+    case "group": case "subgroup": return '<input id="' + id + '" list="pf-' + kind + 's" value="' + esc(v) + '">';
+    case "catalog": return '<select id="' + id + '"><option value="">' + esc(t("Without catalog")) + "</option>" +
+      open.map(c => '<option value="' + esc(c.id) + '"' + ((v || "").toLowerCase() === c.id.toLowerCase() ? " selected" : "") + ">" + esc(c.name + " (" + c.manufacturer + ")") + "</option>").join("") + "</select>";
+    case "top_group": case "lifecycle": return '<select id="' + id + '">' + keys(kind).map(k => '<option value="' + esc(k) + '"' + (k === v ? " selected" : "") + ">" + esc(key(kind, k)) + "</option>").join("") + "</select>";
+    default: return '<input id="' + id + '" value="' + esc(v) + '">';
+  }
+}
+
 /// Values of the facets of all parts (manufacturers, groups), for suggestions.
 async function facetValues() {
   try {
@@ -42,22 +62,7 @@ async function partForm(p) {
   const part = Object.assign({ top_group: "Electrical", lifecycle: "Active", currency: "EUR", price_unit: 1, quantity_unit: "pcs" }, p || {});
   // The catalogs the user may add parts to, and the part's own.
   const open = catalogs.filter(c => mayOnPart("edit_parts", { manufacturer: c.manufacturer, catalog: c.id }) || (p && (p.catalog || "").toLowerCase() === c.id.toLowerCase()));
-  const keys = kind => Object.keys(T.keys).filter(k => k.startsWith(kind + ":")).map(k => k.slice(kind.length + 1));
-  const input = (f, kind) => {
-    const v = part[f] ?? "";
-    const id = "pf-" + f;
-    switch (kind) {
-      case "area": return '<textarea id="' + id + '" rows="' + (f === "tech_data" ? 5 : 2) + '">' + esc(v) + "</textarea>";
-      // Text, so that both decimal separators work.
-      case "number": case "int": return '<input id="' + id + '" inputmode="' + (kind === "int" ? "numeric" : "decimal") + '" value="' + esc(v === 0 ? "" : v) + '">';
-      case "maker": return '<input id="' + id + '" list="pf-makers" value="' + esc(v) + '">';
-      case "group": case "subgroup": return '<input id="' + id + '" list="pf-' + kind + 's" value="' + esc(v) + '">';
-      case "catalog": return '<select id="' + id + '"><option value="">' + esc(t("Without catalog")) + "</option>" +
-        open.map(c => '<option value="' + esc(c.id) + '"' + ((v || "").toLowerCase() === c.id.toLowerCase() ? " selected" : "") + ">" + esc(c.name + " (" + c.manufacturer + ")") + "</option>").join("") + "</select>";
-      case "top_group": case "lifecycle": return '<select id="' + id + '">' + keys(kind).map(k => '<option value="' + esc(k) + '"' + (k === v ? " selected" : "") + ">" + esc(key(kind, k)) + "</option>").join("") + "</select>";
-      default: return '<input id="' + id + '" value="' + esc(v) + '">';
-    }
-  };
+  const input = (f, kind) => partInput(f, kind, part, open);
   let html = '<form id="pf" class="detail"><div class="head"><div><a href="#" id="pf-back">← ' + esc(t(p ? "Back to the part" : "Back to the results")) + "</a><h2>" +
     (p ? tf("Edit part {}", p.number) : esc(t("New part"))) + "</h2></div></div>";
   html += '<div class="form" style="margin-bottom:14px">' + labelFor("Part number", '<input id="pf-number">') + '<div><input id="pf-number" required autocomplete="off"' +
