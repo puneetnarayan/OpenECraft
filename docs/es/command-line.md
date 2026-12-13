@@ -338,7 +338,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ni donde un tipo de objeto tiene textos como ID (comprobaciones, reglas). Un problema no
   tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
   1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
-  archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
+  archivos frente a sus esquemas vendrá más adelante; el hook pre-commit de git llama a
+  `fold_journal` (abajo).
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -346,6 +347,52 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   ```
+
+- **Una ejecución junto al editor.** Cuando el editor tiene abierta una carpeta de
+  proyecto, es el anfitrión de la carpeta: una ejecución de la línea de comandos o del
+  servidor MCP que abre la carpeta se une a él en lugar de escribir los archivos. El
+  editor escribe primero en los archivos lo que contiene su diario de operaciones y
+  luego la ejecución los lee; cada paso de la ejecución va al editor, que lo muestra al
+  instante, lo pone en su historial de deshacer y lo escribe en su diario, de modo que la
+  carpeta tiene un solo diario. Cuando el editor rechaza un paso (cambió el mismo valor
+  entretanto), el comando falla y la ejecución vuelve a leer el proyecto del editor.
+  Cuando el editor no responde, la ejecución lee los archivos tal como están y no escribe
+  nada. Cuando el editor se cierra, la ejecución escribe sola los archivos desde entonces;
+  cuando vuelve a abrir la carpeta, la ejecución se une a él de nuevo. Cuando el editor
+  terminó antes de escribir su diario en los archivos (un fallo, un corte de corriente),
+  la ejecución reproduce primero lo que contiene el diario. Un segundo editor que abre la
+  carpeta se une al primero de la misma manera y muestra sus cambios; cuando el primero se
+  cierra, el segundo toma la carpeta y su diario. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
+  diario en los archivos y falla mientras haya cambios del diario que no estén en los
+  archivos, de modo que se rechaza el commit. El editor aún no instala el hook; guardado
+  como `.git/hooks/pre-commit`, es una línea:
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
+  ```
+
+- **Un servidor MCP como host.** Un servidor MCP (`openecraft-cli mcp`) que abre una
+  carpeta de proyecto que ningún otro programa tiene abierta es su host, como el editor:
+  cada paso de una herramienta es al instante una línea de su propio diario de
+  operaciones, en el disco antes de que la herramienta responda, y los archivos siguen tras 2 s sin pasos, tras como mucho 10 s de pasos
+  continuos, cuando otro programa lo pide, con `save_project` y cuando el servidor
+  termina. Mientras el agente piensa, el servidor responde a los demás programas: una
+  ejecución de la línea de comandos o un segundo servidor MCP que abre la carpeta se une a
+  él, un editor que la abre lo sigue y muestra al instante los cambios del agente, y el
+  `fold_journal` del hook pre-commit lo alcanza. Una petición que llega durante la llamada
+  a una herramienta se responde después de ella. Cuando el servidor termina, escribe los
+  archivos, y un editor que lo sigue toma la carpeta; cuando se le mata, el editor o el
+  programa siguiente reproduce su diario, de modo que no se pierde nada. Una ejecución
+  única de la línea de comandos nunca es host: escribe los archivos antes de terminar.
+  Un `open_project` o un `save_project` en otro lugar que falla lo deja como host de la carpeta. Las herramientas que leen o escriben los archivos de la carpeta de la que es host
+  (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
+  `reorganize_project`) los escriben primero. Los archivos que otro programa ha cambiado
+  entretanto (una edición a mano, un checkout de git) se conservan: el servidor vuelve a
+  leer el proyecto con ellos y lo indica en la respuesta de la herramienta o en stderr. Una
+  petición que espera más de 60 s el final de la llamada a una herramienta se retira: la
+  ejecución de la línea de comandos que la envió no escribe sus cambios y el hook
+  pre-commit rechaza el commit; vuelva a ejecutarlos después de la llamada.
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
   o una carpeta de proyecto crea sus objetos con un número de cliente propio, de modo que

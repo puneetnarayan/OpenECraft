@@ -129,6 +129,19 @@ fn a_held_file_waits_for_its_holder() {
 }
 
 #[test]
+fn a_try_to_hold_a_held_file_gives_none_without_waiting() {
+    let dir = disk_folder("native-try-hold");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join(".lock");
+    let held = Native.try_hold(&path).unwrap().expect("nobody holds it");
+    assert!(Native.try_hold(&path).unwrap().is_none(), "held by the first");
+    drop(held);
+    assert!(Native.try_hold(&path).unwrap().is_some(), "free again");
+    let _ = std::fs::remove_dir_all(dir);
+    assert!(MemoryFs::new().try_hold(Path::new("/mem/.lock")).unwrap().is_some());
+}
+
+#[test]
 fn every_memory_file_system_has_an_id_of_its_own() {
     let (a, b) = (MemoryFs::new(), MemoryFs::new());
     assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());

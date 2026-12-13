@@ -3813,6 +3813,7 @@ name = "openecraft-core"
 version = "0.1.6"
 dependencies = [
  "blake3",
+ "getrandom 0.4.3",
  "miniz_oxide 0.8.9",
  "openecraft-base",
  "openecraft-design",
@@ -3839,7 +3840,6 @@ dependencies = [
  "openecraft-model",
  "openecraft-parts",
  "openecraft-query",
- "rstar",
  "serde",
  "serde_json",
  "serde_path_to_error",
@@ -3992,7 +3992,6 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-query",
- "rstar",
  "serde",
  "serde_json",
  "serde_path_to_error",

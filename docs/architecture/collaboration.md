@@ -67,7 +67,10 @@ session, as the team server would; the others join it.
    - Checking the number is not enough on its own: a host that stalls after its check (a paused virtual machine, a
      long garbage collection of the file server) can still finish a write after the takeover, and an atomic rename
      does not stop it. Saves are therefore staged in `.save/<n>/`, and a new host first moves the old host's staging
-     folder aside, so a host that wakes in the middle of a save has nothing left to rename. Item
+     folder aside, so a host that wakes in the middle of a save has nothing left to rename; the new host finishes
+     the save from the folder moved aside, by the save journal and the hashes of the files, and a guest or a tool
+     that only reads leaves it to the new host (built with 3.26 PR 5c,
+     `store::fold::apply_staged`, [storage.md](storage.md#storage)). Item
      [5.11](../roadmap/phase-5-co-authoring.md#5-11) proves it by failure tests on Windows Server, Samba and a NAS: a host
      stalled in the middle of a save, or a laptop that sleeps and wakes, cannot change a file after a guest took over.
 7. **Permanent owner.** A project can name one machine that hosts whenever it runs, such as the lead engineer's
@@ -75,7 +78,106 @@ session, as the team server would; the others join it.
 
 **Safety.** Only people who can read the share can read the session key and join. The connection is encrypted, and
 guests check the host's certificate against the fingerprint in the session file, so no other machine can pose as
-the host.
+the host. Built so far (3.26 PR 5d, `store::share`) with the key alone: host and guest each prove that they know
+the key of the session file before a request passes, without sending it, and every message is then encrypted and
+carries a keyed hash, so no other machine poses as the host or a guest; a certificate (and with it forward
+secrecy) needs a crate the workspace does not have yet. See [Security of the connections](#security-of-the-connections)
+for what this protects and what it does not.
+
+### Security of the connections
+
+The connections of a share and of one computer (`store::share::wire`, `store::local`) are built against this threat:
+a machine on the same network that cannot read the share must not read or change the operations it carries, pose
+as the host or a guest, or replay what it recorded; and a person who may only read the share must not change the
+project through the host.
+
+- **The key and the random numbers of the handshake come from the operating system** (`getrandom`, in the browser its
+  `crypto.getRandomValues`). When it gives none, nothing is hosted. The random numbers of `uuid::random` (the hash
+  seeds of std) are kept for names that are not secret.
+- **The handshake** (`OECSHARE/2`): the guest sends the protocol, the host a random number, the guest its own random
+  number and its proof of the key, and only then the host its proof: a host answers nobody who does not hold the
+  key with anything keyed by it, so a scanner gets no hash of the key to guess against. Proofs and keys are keyed
+  BLAKE3 hashes of the transcript (protocol and version, both random numbers), so a changed version or a recorded
+  handshake fails. The whole handshake has one deadline of 3 seconds, not one per read. A host that refuses a
+  guest's proof answers with random bytes where its proof would be, so the guest tells a wrong key from a
+  connection the host cut off or closed (tried again a few times, waiting longer each time: nothing was sent yet).
+  A wrong key means that the program at the host's address is not the host the guest joined (a new host at its
+  port): the guest keeps its transactions, takes the host for gone after a few tries in a row and reads the session
+  file again to join the one that is.
+- **The messages**: per direction a cipher key and a hash key derived from the key and the transcript; each message
+  is encrypted with the BLAKE3 output of its number and carries a keyed hash of its number, length and bytes. Its
+  length is checked by a hash of its own before the message is read, and the message is read as it arrives: a
+  changed length costs the host no memory and no wait.
+- **Writing needs more than reading.** The key lies in a file of the share, which everyone who may read the folder
+  reads. A guest therefore also writes an admission into `.session/guests-<n>/` (a random name, the hash of a secret
+  of its own) and sends the name and the secret with every transaction; the host checks them against the file, read
+  again after 5 seconds, so that an admission removed from the folder admits nothing more from then on; only one that
+  is gone or holds another hash admits no more: while the share cannot give the file (a reconnect), the host keeps
+  what it read before, or answers nothing when it never read it, and the guest sends the transaction again. A program
+  keeps its admission for every join of one session instead of writing a new one each time, and writes it only once it
+  changes the project: a commit of git or a command line run that only reads leaves none. A fold needs none (it
+  writes only what the host journaled), nor following the host: who may only read the folder follows the host and
+  reads the files after a fold, and its changes are answered as not admitted, told once and taken back by reading the
+  files again, never sent again. One computer does the same in `.session/guests-local/`, emptied by every host that
+  starts and removed with it: a user of a terminal server who may only read the folder reads `local.json` too.
+- **The connections that have not proved the key** take at most 2 of one address (an IPv6 network of 64 bits counts
+  as one) and 16 in all of the 64 the host serves, counted before a place is taken. A new one beyond either cuts off
+  the oldest that is older than half a second instead of being refused, so that slow handshakes of machines without
+  the key do not keep out a guest; when all are younger it is closed at once, so that peers that reconnect fast cut
+  off no guest whose handshake began. A connection cut off counts until its thread ends: an address holds at most 4
+  places however fast it reconnects, all of them at most 32. The host listens on the address it names in the session
+  file only, not on every network of its computer.
+- **Handing over** empties the key of the session file. **One computer** uses the same handshake on 127.0.0.1 with
+  the key of `.session/local.json`, which names its computer: a program never sends the key to whoever listens at a
+  port, and a session file of another computer (whose lock a share shows) is not joined.
+
+Limits, accepted until a crate for an exchange of keys or a certificate builds for every target of core:
+
+- **The key is a shared secret, not a certificate.** Whoever reads the session file can decrypt the connections,
+  pose as the host to the guests, and with a copy read later decrypt what was recorded (no forward secrecy). On a
+  share whose traffic is not encrypted (SMB without encryption, NFS without `krb5p`) a machine that records the
+  network reads the file as it goes by, and with it everything: **such a share must be encrypted** (SMB 3
+  encryption, NFS with `krb5p`) where the network is not trusted. The same holds for the admission of a guest,
+  which crosses the encrypted connection.
+- A guest is any program that holds the key and could write to the folder; a guest can answer other guests as the
+  host would if it takes the host's address on the network.
+- A session file left by a host that crashed keeps its key until the next host removes it.
+- The key stays in memory as text in some places (session files, announcements) and may end up in a crash dump; the
+  key itself is overwritten when it goes, and the requests a host has not answered are counted by a name of the key.
+- A connection that proved the key waits a minute per read; only holders of the key can keep one open.
+- The handshakes are not authenticated before they end: a machine with more than 8 addresses (or IPv6 networks of
+  64 bits) that opens new handshakes faster than every half second on each of 16 places keeps a guest's new
+  connections out while it does (the guest finds no host and joins again, its transactions kept); so does a machine
+  that floods from the address a guest shares with it (the same computer, the same NAT). A guest whose handshake
+  began is not cut off by it.
+- Who may only read the folder can still make the host fold (it writes only what the host journaled, at the cost of
+  the share's time) and follow it. An admission removed from the folder admits nothing more after at most 5 seconds;
+  one left by a program that ended stays until the next host removes its session's folder (one per program that
+  changed the project, not per run that only read).
+- One computer: a program on a computer without a name (macOS) cannot tell a session file of another such computer
+  from its own; it connects to its own 127.0.0.1, where only a holder of the key is believed.
+
+**Built (3.26 PR 5d).** An editor that opens a folder on a share (a `\\server\share` path, a mapped drive, a network
+mount on Linux) claims the `.session/<n>.json` lease instead of `.lock`: the first hosts and writes its address and
+key there, with a heartbeat renewed by a thread of its own; the next ones join it over the network with the requests
+of one computer ([below](#several-programs-on-one-computer)), sealed. A program that would take `.lock` joins a host
+that holds the lease, and one that would claim the lease joins a program that holds `.lock`. The host puts every
+transaction on the share before it publishes or confirms it and checks the lease before and after. A host that
+closes hands over at once; a guest, or the next program that opens the folder, takes over once the heartbeat is
+older than the lease, replays the old host's journal up to its last complete line and records that point
+(`journal/<client>-<session>.cut`): lines the old host writes later are never read. The old host, once it notices,
+answers its guests nothing (they take their transactions to the new host), closes its listener and follows the new
+host by itself, sending it the steps it journaled after that point, or, when there is none, all those the files lack.
+A new host that cannot read the old host's journal or record that point does not host; the record stays when the
+old host's journal goes, since the share is not trusted to show whether its program still runs. Without the lease
+nothing fences a write, so an editor that can neither host nor join the folder (the share fails for a moment)
+writes nothing to it and tries again every 2 seconds; a check of the lease that fails for a moment answers a guest
+nothing, so it sends its edit again instead of losing it. The session file names the lease of its host, which
+every program waits for. A guest waits seconds, not minutes, for a host whose computer went without a word (no
+reset comes over a network), and a closing window at most 5 seconds; a machine without the key holds at most 4
+connections of the host in the handshake, 2 of them going. Left for later: the guests that cannot reach the
+host opening read-only, the permanent owner, the check-out, an MCP server or command line run that hosts a share,
+and the tests of 5.11 on Windows Server, Samba and a NAS.
 
 **When guests cannot reach the host,** for example behind a firewall, they open the project read-only and are told
 why. A user who works alone can also check the project out: the project is locked for others, edited in a local

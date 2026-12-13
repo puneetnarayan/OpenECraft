@@ -36,6 +36,8 @@ impl App {
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
+        // The project folder gets what its journal holds at once (Save folds).
+        self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
         // the working copy is not written (a copy saved as a new file does not need it).
         if let (Err(e), false) = (self.session.keep_counter(), save_as) {
@@ -214,6 +216,11 @@ impl App {
         } else {
             path
         };
+        // The folder of another window is written by its session: this one would write over
+        // its files and then follow it.
+        if self.project_with_folder(&path, Some(self.current)).is_some() {
+            return Err(tr_fmt!("{} is open in another window: close it there or choose another place.", io::short_name(&path)));
+        }
         io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked).map(|foreign| (path, foreign))
     }
 
@@ -1036,6 +1043,12 @@ impl App {
         }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
+        }
+        // A project folder another window has open stays in that window: a second session
+        // would follow the first, which answers on the same thread.
+        if let Some(p) = self.project_with_folder(&loaded.name, (!new_window).then_some(self.current)) {
+            self.show_project(ctx, p);
+            return self.notify(ctx, tr_fmt!("{} is open in another window already.", io::short_name(&loaded.name)));
         }
         if let Some(files) = loaded.folder.take() {
             let opened = match loaded.handle {
