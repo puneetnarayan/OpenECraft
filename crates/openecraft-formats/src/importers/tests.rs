@@ -208,6 +208,21 @@ fn what_is_not_imported_is_said() {
 }
 
 #[test]
+fn the_parts_of_the_export_are_imported() {
+    let text = EXPORT.replace(
+        "</EplanPxfRoot>",
+        "<O117 A1=\"117/901\"><P11 P22001=\"ACME.RELAY-1\" P22002=\"RELAY\" P22007=\"ACME\"/><S99x5 A3=\"0\"/></O117>\n\
+         <O117 A1=\"117/902\"><P11 P22001=\"ACME.KONTAKTOR-1\" P22003=\"K-24\" P22007=\"ACME\"/></O117>\n\
+         </EplanPxfRoot>",
+    );
+    let imported = import_export(&text).unwrap();
+    let parts = &imported.project.parts;
+    assert_eq!(parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.RELAY-1", "ACME.KONTAKTOR-1"]);
+    assert!(parts.iter().all(|p| p.manufacturer == "ACME" && p.functions.is_empty()));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("2 parts of the project")), "{:?}", imported.left_out);
+}
+
+#[test]
 fn a_page_that_parses_but_cannot_be_drawn_is_left_out() {
     let (open, close) = ("<O37>".repeat(200), "</O37>".repeat(200));
     let deep = format!(r#"<O4 A1="4/9" A47="1" A1101="1 1:9"><P11/>{open}{close}</O4>"#);

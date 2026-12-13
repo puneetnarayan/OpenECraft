@@ -251,7 +251,9 @@ projet à part avec les mêmes commandes que ci-dessus (*Fichier › Importer �
 d'un autre programme…*, dans l'éditeur aussi *Fichier › Ouvrir*, et `import_project` en ligne de commande). Le fichier n'est pas chargé comme arbre : les pages
 et les définitions de symboles dont elles ont besoin sont lues dans son texte ; des exports de
 plusieurs centaines de mégaoctets sont donc possibles. Cette première étape apporte les pages
-du dessin ; dans un seul sens.
+du dessin ; dans un seul sens. Les articles utilisés par le projet sont importés eux aussi,
+avec leurs données ; leurs modèles de fonction et le lien des appareils avec eux suivront
+plus tard.
 
 | Dans l'export | Dans le projet |
 | --- | --- |

@@ -2,12 +2,12 @@
 //! file whose root `EplanPxfRoot` is of the type `Project` (the window macros `.ema`
 //! share the format, `symlib::ema`). Step one reads the pages: every schematic page
 //! becomes a page with the drawing and the devices on it, drawn with the symbols the
-//! export itself defines (`symlib::ema::definitions`). One way only; devices' parts,
-//! terminals, cables, potentials and the panel layout come in later steps. Every
-//! function placement is a symbol of its own, tagged by its designation (the same
-//! tag on two pages of the same page structure is one device; a tag reused under another
-//! structure is left untagged, as the export does not name the structure texts); the wires
-//! are the automatic connections.
+//! export itself defines (`symlib::ema::definitions`); step two reads the parts the
+//! project uses (`O117`). One way only; terminals, cables, potentials and the panel
+//! layout come in later steps. Every function placement is a symbol of its own, tagged by its
+//! designation (the same tag on two pages of the same page structure is one device; a
+//! tag reused under another structure is left untagged, as the export does not name the
+//! structure texts); the wires are the automatic connections.
 //!
 //! Exports are large (hundreds of MB), so there is no DOM of the file: the pages are
 //! found as `O4` blocks and only schematic ones are parsed, the symbol definitions
@@ -24,6 +24,7 @@
 //! | `O4/P11` | `P11011` | page description (language texts) |
 //! | `O4/P11` | `P11016` | name of the page's form (plot frame); `P11048` the drawing scale: the sheet is the form's size times the scale |
 //! | `O21` | `A902` | form record, named; `P11` `P12033` width, `P12034` height in mm |
+//! | `O117/P11` | `P22001`, `P22002`, `P22007` … | part record: the properties of the part by number (`P22001` the part number, `P22002` the type number, `P22007` the manufacturer, …); the function templates `S99x5` are left out |
 //! | `O17/P150` | `P20013`, `P20014` | letter code and counter of the designation of the function's device (`P144` likewise) |
 //! | root | `Name` | project name |
 
@@ -36,6 +37,7 @@ use crate::symlib::ema::{self, definitions, Source, Which};
 use crate::symlib::UserSymbol;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::xml::{self, Element};
+use openecraft_parts::{from_project_properties, Part};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A project read from an export.
@@ -142,6 +144,9 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
     let mut project = Project::default();
     project.pages.clear();
     project.info.name = name.trim().to_string();
+    // The parts of the project (O117 records), one per part number.
+    project.parts = parts(text);
+    let parts_added = project.parts.len();
     let mut used = BTreeSet::new();
     let (mut renamed, mut scaled, mut guessed, mut structured, mut wires) = (0, 0, 0, 0, 0);
     let mut owners: BTreeMap<String, String> = BTreeMap::new();
@@ -180,7 +185,7 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
     }
     one_main_function(&mut project);
     project.sync_device_ids();
-    left_out.extend(summary(&Summary { pages: &pages, imported, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
+    left_out.extend(summary(&Summary { pages: &pages, imported, parts: parts_added, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
     Ok(Import { project, left_out })
 }
 
@@ -336,6 +341,35 @@ fn forms(text: &str) -> BTreeMap<String, (f32, f32)> {
     out
 }
 
+/// The parts the project uses (`O117` records): the attributes of each record's first
+/// `P11` child by number, read into a part. Two records of the same part number give
+/// one part.
+fn parts(text: &str) -> Vec<Part> {
+    let mut out: Vec<Part> = Vec::new();
+    let mut numbers = BTreeSet::new();
+    let mut at = 0;
+    while let Some(start) = text[at..].find("<O117 ").map(|i| at + i) {
+        let Some(head) = text[start..].find('>').map(|i| start + i) else { break };
+        at = head + 1;
+        if text[..head].ends_with('/') {
+            continue;
+        }
+        let end = text[at..].find("</O117>").map_or(text.len(), |i| at + i);
+        if let Ok(el) = xml::parse(&format!("<O117>{}</O117>", &text[at..end])) {
+            if let Some(p11) = el.child("P11") {
+                let props: BTreeMap<String, String> = p11.attributes.iter().cloned().collect();
+                if let Some(part) = from_project_properties(&props) {
+                    if numbers.insert(part.number.clone()) {
+                        out.push(part);
+                    }
+                }
+            }
+        }
+        at = end;
+    }
+    out
+}
+
 /// The text between the root tag and the first record that is not a table of the
 /// header, as one element: the symbol library table `ESymLib` and the layers `O76`.
 fn header(text: &str) -> Result<Element, String> {
@@ -440,6 +474,7 @@ fn page_name(page: &Element, used: &mut BTreeSet<String>) -> (String, bool) {
 struct Summary<'a> {
     pages: &'a Pages,
     imported: usize,
+    parts: usize,
     renamed: usize,
     scaled: usize,
     guessed: usize,
@@ -497,7 +532,10 @@ fn summary(s: &Summary) -> Vec<String> {
         out.push(tr_fmt!("{} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)", s.warnings));
     }
     out.push(tr_fmt!("{} wires were drawn between the connection points that meet; the wires, numbers and cables of the export were not read", s.wires));
-    out.push(tr("Parts, terminals, cables, potentials and the panel layout of the export were not imported yet").into());
+    if s.parts > 0 {
+        out.push(tr_fmt!("{} parts of the project were imported, without their function templates; the devices are not linked to them yet", s.parts));
+    }
+    out.push(tr("Terminals, cables, potentials and the panel layout of the export were not imported yet").into());
     out
 }
 

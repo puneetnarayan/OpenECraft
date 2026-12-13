@@ -18,7 +18,7 @@
 use crate::productgroups::{self, Classification};
 use crate::xml::{self, Element};
 use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, LinkKind, Part, PartLink, PlacedCutout};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write;
 
 /// The text looks like an EPLAN parts XML file.
@@ -316,6 +316,59 @@ fn rail_mounting(snap_height: f32, center_offset: f32, description: &str, others
 fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
     // Values of the variant win over those of the part.
     let get = |name: &str| variant.and_then(|v| attr(v, name)).or_else(|| attr(el, name));
+    let templates: Vec<&Element> = variant.into_iter().flat_map(|v| v.all("functiontemplate")).collect();
+    let templates = if templates.is_empty() { el.all("functiontemplate").collect() } else { templates };
+    part_from(&get, templates)
+}
+
+/// The fields a part of an EPLAN project export (`O117` record) carries: the parts XML
+/// name and the number of its attribute in the `P11` element of the record.
+const PROJECT_FIELDS: &[(&str, &str)] = &[
+    ("P_ARTICLE_PARTNR", "P22001"),
+    ("P_ARTICLE_TYPENR", "P22002"),
+    ("P_ARTICLE_ORDERNR", "P22003"),
+    ("P_ARTICLE_DESCR1", "P22004"),
+    ("P_ARTICLE_DESCR2", "P22005"),
+    ("P_ARTICLE_MANUFACTURER", "P22007"),
+    ("P_ARTICLE_SUPPLIER", "P22008"),
+    ("P_ARTICLE_NOTE", "P22009"),
+    ("P_ARTICLE_MACRO", "P22010"),
+    ("P_ARTICLE_HEIGHT", "P22012"),
+    ("P_ARTICLE_WIDTH", "P22013"),
+    ("P_ARTICLE_DEPTH", "P22014"),
+    ("P_ARTICLE_PRODUCTSUBGROUP", "P22028"),
+    ("P_ARTICLE_PRODUCTGROUP", "P22041"),
+    ("P_ARTICLE_QUANTITYUNIT", "P22042"),
+    ("P_ARTICLE_PICTUREFILE", "P22045"),
+    ("P_ARTICLE_WEIGHT", "P22046"),
+    ("P_ARTICLE_CERTIFICATE", "P22048"),
+    ("P_ARTICLE_PRODUCTTOPGROUP", "P22138"),
+    ("P_ARTICLE_GROUPSYMBOLMACRO", "P22145"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_1", "P22149"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_2", "P22150"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_3", "P22151"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_4", "P22235"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_5", "P22236"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_6", "P22237"),
+    ("P_ARTICLE_SPACING_LEFT", "P22152"),
+    ("P_ARTICLE_SPACING_RIGHT", "P22153"),
+    ("P_ARTICLE_SPACING_ABOVE", "P22154"),
+    ("P_ARTICLE_SPACING_BELOW", "P22155"),
+    ("P_ARTICLE_SNAPHEIGHT", "P22211"),
+    ("P_ARTICLE_MIDDLEOFFSET", "P22215"),
+];
+
+/// The part of the properties of one `O117` record of an EPLAN project export (its `P11`
+/// attributes by their numbers, [`PROJECT_FIELDS`]); `None` when the record names no
+/// part number. Function templates are not in the properties; they come later.
+pub fn from_project_properties(props: &BTreeMap<String, String>) -> Option<Part> {
+    let get = |name: &str| {
+        PROJECT_FIELDS.iter().find(|(n, _)| *n == name).and_then(|(_, number)| props.get(*number)).map(String::as_str)
+    };
+    part_from(&get, Vec::new())
+}
+
+fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>) -> Option<Part> {
     let text = |name: &str| get(name).map(language_text).unwrap_or_default();
     let number = text("P_ARTICLE_PARTNR");
     if number.is_empty() {
@@ -381,8 +434,6 @@ fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
     md.clearance_left = num(get("P_ARTICLE_SPACING_LEFT"));
     md.clearance_right = num(get("P_ARTICLE_SPACING_RIGHT"));
     md.clearance_front = num(get("P_ARTICLE_SPACING_FRONT"));
-    let templates: Vec<&Element> = variant.into_iter().flat_map(|v| v.all("functiontemplate")).collect();
-    let templates = if templates.is_empty() { el.all("functiontemplate").collect() } else { templates };
     part.functions = templates.into_iter().filter_map(function_template).collect();
     let c = Classification {
         top_group: num(get("P_ARTICLE_PRODUCTTOPGROUP")) as u16,

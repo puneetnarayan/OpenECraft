@@ -243,7 +243,8 @@ como proyecto propio con los mismos comandos de arriba (*Archivo › Importar �
 de otro programa…*, en el editor también *Archivo › Abrir*, y `import_project` en la línea de comandos). El archivo no se carga como árbol: las páginas y las
 definiciones de símbolos que necesitan se leen de su texto, por lo que son posibles
 exportaciones de cientos de megabytes. Este primer paso trae las páginas del dibujo; en un solo
-sentido.
+sentido. Los artículos que usa el proyecto también se importan, con sus datos; sus
+plantillas de función y el vínculo de los dispositivos con ellos seguirán más tarde.
 
 | En la exportación | En el proyecto |
 | --- | --- |
