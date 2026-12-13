@@ -258,7 +258,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'M',
         context: false,
         groups: &[
-            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::ImportSymbols)]),
+            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts)]),
