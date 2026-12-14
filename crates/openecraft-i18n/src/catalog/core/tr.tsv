@@ -2160,6 +2160,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
 The light transmittance of a glass is above 0 and at most 1	Bir camın ışık geçirgenliği 0'ın üzerinde ve en çok 1'dir
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Bir ofis katının aydınlatması: kullanımlarıyla bir açık plan ofis, bir koridor ve bir toplantı odası, kendi ışık dağılımlı LED paneller ve her kullanımın istediği aydınlık şiddeti için Aydınlatma alanının düzenlediği alanlar olarak spot armatürler; seviyenin lüks haritası, odaların istediği ve ulaştığı değerlerle raporu, kurulum planındaki armatürler.
+The lock {} was left by a program that stopped and was taken over	Durmuş bir programın bıraktığı {} kilidi devralındı
 The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} mm altında asılabilir
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
@@ -2678,6 +2679,7 @@ yellow	sarı
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
 {} regions were left out: a region cannot belong to a model option	{} bölge dışarıda bırakıldı: bir bölge bir model seçeneğine ait olamaz
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
+{} revision lines of library items could not be written to the history of the project folder and were given up	Kütüphane öğelerinin {} revizyon satırı proje klasörünün geçmişine yazılamadı ve bırakıldı
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} sayfa kat planı: {} oda, {} kapı ve {} cihaz içeriyor

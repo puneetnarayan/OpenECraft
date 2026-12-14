@@ -1739,6 +1739,29 @@ impl App {
     }
 }
 
+impl App {
+    /// Commits finished edits as one undo step and shows what the session has to tell;
+    /// returns whether an edit could be committed (no input in progress).
+    fn commit_frame(&mut self, ctx: &egui::Context) -> bool {
+        let can_commit = !self.input_busy(ctx);
+        if self.session.commit(can_commit) {
+            // Undo, the title and the status bar show the change at once.
+            ctx.request_repaint();
+        }
+        for note in self.session.take_notes() {
+            self.notify_warning(ctx, note);
+        }
+        if let Some(e) = self.session.take_save_error() {
+            self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
+        }
+        let foreign = self.session.take_store_foreign();
+        if foreign > 0 {
+            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
+        }
+        can_commit
+    }
+}
+
 impl eframe::App for App {
     /// Tab picks the next routing of the connection symbol tool while no widget has
     /// the keyboard focus, instead of moving the focus to the first widget.
@@ -1868,22 +1891,7 @@ impl eframe::App for App {
         self.windows(&ctx);
         self.probe_repaint(&ctx);
 
-        // Commit finished edits as one undo step.
-        let can_commit = !self.input_busy(&ctx);
-        if self.session.commit(can_commit) {
-            // Undo, the title and the status bar show the change at once.
-            ctx.request_repaint();
-        }
-        for note in self.session.take_notes() {
-            self.notify_warning(&ctx, note);
-        }
-        if let Some(e) = self.session.take_save_error() {
-            self.notify_error(&ctx, tr_fmt!("The changes could not be saved: {}", e));
-        }
-        let foreign = self.session.take_store_foreign();
-        if foreign > 0 {
-            self.notify_warning(&ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
-        }
+        let can_commit = self.commit_frame(&ctx);
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.remote.busy() || self.vault.busy()) {
             self.perform(&ctx, r);

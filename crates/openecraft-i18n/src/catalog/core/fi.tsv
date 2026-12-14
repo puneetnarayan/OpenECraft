@@ -2163,6 +2163,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The light transmittance of a glass is above 0 and at most 1	Lasin valonläpäisykerroin on yli 0 ja enintään 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Toimistokerroksen valaistus: avokonttori, käytävä ja kokoushuone käyttötarkoituksineen, LED-paneelit omalla valonjaollaan ja alasvalot kenttinä, jotka Valaistus-alue järjestää kunkin käyttötarkoituksen vaatimalle valaistusvoimakkuudelle; kerroksen luksikartta, tilojen raportti vaatimuksineen ja saavutettuine arvoineen, valaisimet asennuskaaviossa.
+The lock {} was left by a program that stopped and was taken over	Pysähtyneen ohjelman jättämä lukko {} otettiin haltuun
 The loop does not end within a cycle	Silmukka ei pääty yhden kierron aikana
 The luminaire can hang 0 to {} mm below the ceiling	Katon valaisin voi riippua 0–{} mm katon alapuolella
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
@@ -2681,6 +2682,7 @@ yellow	keltainen
 {} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} kirjaston kohteiden muutosriviä ei voitu kirjoittaa projektikansion historiaan, ja ne hylättiin
 {} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Pohjapiirroslehtiä: {}; tiloja: {}, ovia: {}, laitteita: {}

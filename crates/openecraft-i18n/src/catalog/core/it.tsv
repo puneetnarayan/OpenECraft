@@ -2161,6 +2161,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	La libreria contiene {} macro; indicarne una
 The light transmittance of a glass is above 0 and at most 1	La trasmittanza luminosa di un vetro è superiore a 0 e al massimo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	L'illuminazione di un piano di uffici: un ufficio open space, un corridoio e una sala riunioni con i loro usi, pannelli LED con una distribuzione luminosa propria e downlight come i campi che l'area Illuminazione dispone per l'illuminamento richiesto da ciascun uso; la mappa dei lux del livello, il report dei locali con ciò che richiedono e raggiungono, gli apparecchi di illuminazione sul piano di installazione.
+The lock {} was left by a program that stopped and was taken over	Il blocco {} lasciato da un programma terminato è stato rilevato
 The loop does not end within a cycle	Il loop non termina entro un ciclo
 The luminaire can hang 0 to {} mm below the ceiling	L'apparecchio di illuminazione può essere sospeso da 0 a {} mm sotto il soffitto
 The macro box has no items left	Il riquadro macro non ha più elementi
@@ -2679,6 +2680,7 @@ yellow	giallo
 {} protective devices of the mains have no breaking capacity data	{} dispositivi di protezione della rete non hanno dati sul potere di interruzione
 {} regions were left out: a region cannot belong to a model option	{} regioni sono state tralasciate: una regione non può appartenere a un'opzione di modello
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} righe di revisione di elementi della libreria non sono state scritte nella cronologia della cartella del progetto e sono state scartate
 {} rooms, doors and devices of floor plans that found no place in the layout	{} locali, porte e apparecchi di piante che non hanno trovato posto nello spazio di montaggio
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} fogli sono piante con {} locali, {} porte e {} apparecchi

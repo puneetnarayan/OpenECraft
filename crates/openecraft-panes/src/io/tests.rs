@@ -26,7 +26,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     let prj = demo_project();
 
     let file = dir.join("demo.oec").display().to_string();
-    assert_eq!(write_project(&io, &file, &prj, &mut None), Ok(0));
+    assert_eq!(write_project(&io, &file, &prj, &mut None, None), Ok(0));
     let bytes = std::fs::read(&file).unwrap();
     let (back, _, archive) = read_project(&file, &bytes).unwrap();
     assert!(back == prj && !archive);
@@ -34,7 +34,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     // A split project is read from the folder of its index, whatever was loaded.
     let index = dir.join("split").join("demo.oecp").display().to_string();
     let mut tracked = None;
-    assert_eq!(write_project(&io, &index, &prj, &mut tracked), Ok(0));
+    assert_eq!(write_project(&io, &index, &prj, &mut tracked, None), Ok(0));
     assert!(dir.join("split").join("pages").is_dir() && tracked.is_some());
     // A file another program changed meanwhile is kept and counted.
     let page = dir.join("split").join("pages").join(format!("{}.json", prj.pages[0].id));
@@ -43,7 +43,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     std::fs::write(&page, &openecraft_core::storage::split(&theirs).unwrap()[&format!("pages/{}.json", prj.pages[0].id)]).unwrap();
     let mut ours = prj.clone();
     ours.info.name = "Ours".into();
-    assert_eq!(write_project(&io, &index, &ours, &mut tracked), Ok(1));
+    assert_eq!(write_project(&io, &index, &ours, &mut tracked, None), Ok(1));
     let merged = folder::open(Path::new(&index)).unwrap().0;
     assert_eq!((merged.info.name.as_str(), merged.pages[0].description.as_str()), ("Ours", "Theirs"));
     let prj = merged;
@@ -134,7 +134,7 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
     // Saving writes the folder, never the project over the manifest.
     let mut ours = prj.clone();
     ours.info.name = "Ours".into();
-    assert_eq!(write_project(&io, &name, &ours, &mut None), Ok(0));
+    assert_eq!(write_project(&io, &name, &ours, &mut None, None), Ok(0));
     assert!(ProjectFolder::open(&manifest).is_ok() && folder.load().unwrap().project.info.name == "Ours");
 }
 
@@ -252,7 +252,7 @@ fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
     let file = dir.join("plant.oec");
     let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     std::fs::write(&file, &newer).unwrap();
-    let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None).unwrap_err();
+    let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None, None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), newer);
 }
@@ -376,4 +376,30 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
         open_project(&name, b"").unwrap();
         assert!(cache.is_dir(), "an open to edit writes the open cache");
     });
+}
+
+#[test]
+fn a_save_in_the_editor_names_the_editor_whatever_the_last_step_was() {
+    let dir = temp_dir("io-save-writer");
+    let mut prj = demo_project();
+    prj.symbols.push(openecraft_core::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    // The last step came from the assistant; the user then saves over the folder.
+    let mut writer = Writer::editor();
+    writer.set_origin(Origin::Mcp);
+    writer.command = "rename_symbol".into();
+    let mut ours = prj.clone();
+    ours.symbols[prj.symbols.len() - 1].name = "X saved".into();
+    assert_eq!(write_project(&FileIo::default(), &manifest.display().to_string(), &ours, &mut None, Some(&mut writer)), Ok(0));
+    let mut found = Vec::new();
+    for client in std::fs::read_dir(dir.join("plant/history")).unwrap().flatten() {
+        for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
+            for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+                let line: openecraft_core::store::history::Line = serde_json::from_str(text).unwrap();
+                found.push((line.front_end, line.command));
+            }
+        }
+    }
+    assert_eq!(found, [("editor".to_string(), "save".to_string())]);
 }

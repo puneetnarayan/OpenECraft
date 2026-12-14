@@ -2161,6 +2161,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	A biblioteca contém {} macros; indique uma
 The light transmittance of a glass is above 0 and at most 1	A transmitância luminosa de um vidro é maior que 0 e no máximo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	A iluminação de um andar de escritórios: um escritório de planta aberta, um corredor e uma sala de reuniões com seus usos, painéis LED com distribuição luminosa própria e luminárias de embutir como os campos que a área Iluminação organiza para a iluminância que cada uso exige; o mapa de lux do nível, o relatório das salas com o que exigem e atingem, as luminárias na planta de instalação.
+The lock {} was left by a program that stopped and was taken over	O bloqueio {} foi deixado por um programa que parou e foi assumido
 The loop does not end within a cycle	O laço não termina dentro de um ciclo
 The luminaire can hang 0 to {} mm below the ceiling	A luminária pode ficar suspensa de 0 a {} mm abaixo do teto
 The macro box has no items left	A caixa de macro não tem mais itens
@@ -2679,6 +2680,7 @@ yellow	amarelo
 {} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
 {} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} linhas de revisão de itens da biblioteca não puderam ser gravadas no histórico da pasta do projeto e foram descartadas
 {} rooms, doors and devices of floor plans that found no place in the layout	{} salas, portas e aparelhos de plantas baixas que não encontraram lugar no espaço de montagem
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} folhas são plantas baixas com {} salas, {} portas e {} aparelhos

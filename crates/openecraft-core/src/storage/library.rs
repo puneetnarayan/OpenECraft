@@ -874,6 +874,22 @@ fn normal_form(value: &Value, out: &mut String) {
     }
 }
 
+/// The item the library file `rel` holds (`content`), with its hash: none for an order file,
+/// a file of another standard, one that is no envelope or whose key is empty (such an entry is
+/// not listed by [`items_of`] either).
+pub fn item_of_file(rel: &str, content: &[u8]) -> Option<Item> {
+    // An order file is the only library file directly in the folder of the standard.
+    let in_kind = rel.strip_prefix(&format!("{DIR}/{STANDARD}/")).is_some_and(|rest| rest.contains('/'));
+    if !is_file(rel) || !in_kind {
+        return None;
+    }
+    let envelope: Envelope<Value> = serde_json::from_slice(content).ok()?;
+    if envelope.key.is_empty() || !KINDS.iter().any(|k| k.name == envelope.kind) {
+        return None;
+    }
+    Some(Item { hash: item_hash(&envelope.item), kind: envelope.kind, key: envelope.key, id: envelope.id })
+}
+
 /// The library items of the project with their hashes, from the files a project folder
 /// writes for it ([`extract`]), so that a hash equals that of the item in its file. A repeated
 /// key or a shared file name keeps the whole kind in its record, and so does an empty key in

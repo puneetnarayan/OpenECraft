@@ -2083,6 +2083,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	库中有 {} 个宏；请指定一个
 The light transmittance of a glass is above 0 and at most 1	玻璃的透光率大于 0 且至多为 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	办公楼层的照明：含其用途的开放式办公室、走廊和会议室，带有自身配光的 LED 面板，以及按各用途所要求照度由“照明”区域排布的筒灯阵列；楼层的勒克斯分布图、含房间要求值和达到值的房间报告，以及安装平面图上的灯具。
+The lock {} was left by a program that stopped and was taken over	锁 {} 由已停止的程序留下，已被接管
 The loop does not end within a cycle	循环未在一个周期内结束
 The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板下方 0 到 {} mm
 The macro box has no items left	宏边框中已没有元素
@@ -2587,6 +2588,7 @@ yellow	黄色
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
 {} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} 条库项目修订记录无法写入项目文件夹的历史，已放弃
 {} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 页是平面图，其中有 {} 个房间、{} 个门和 {} 个设备
