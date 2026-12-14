@@ -381,6 +381,66 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
 }
 
 #[test]
+fn a_run_replays_the_journal_the_folder_lacks_and_writes_it_with_its_next_change() {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    let dir = temp_dir("session-replay");
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // An editor ended before its fold left a rename in the journal.
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("Replayed".into()) };
+    let line = Line::at(1, 0, "a1b2", &Txn::new(ClientId(0), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)]), 0);
+    let journal = dir.join("plant").join(journal::DIR);
+    std::fs::create_dir_all(&journal).unwrap();
+    std::fs::write(journal.join("0-2026-12-03-a1b2.jsonl"), line.to_json()).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Replayed");
+    assert_eq!(s.take_warnings().len(), 1, "the replay is told");
+    assert!(s.unsaved(), "the folder lacks it");
+    s.edit("", |p| p.info.name = "Changed".into()).unwrap();
+    s.write_back().unwrap();
+    let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
+    assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("Replayed", "Changed"));
+    assert!(!journal.join("0-2026-12-03-a1b2.jsonl").exists(), "the replayed segment goes");
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 1);
+    // Opened again: nothing to replay.
+    let mut again = session();
+    again.open(file.to_str().unwrap()).unwrap();
+    assert!(again.take_warnings().is_empty());
+}
+
+#[test]
+fn a_run_leaves_the_journal_of_a_running_editor_to_it() {
+    use openecraft_core::engine::{ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    let dir = temp_dir("session-live");
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // An editor has the folder open and has a rename in its journal, not folded yet.
+    let mut editor = journal::Journal::open(openecraft_core::fsys::native(), &dir.join("plant"), 0).unwrap();
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("Running".into()) };
+    editor.record(&Txn::new(ClientId(0), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)])).unwrap();
+    editor.flush().unwrap();
+    // A run that only reads.
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, page.name, "not replayed: the editor folds it");
+    assert_eq!(s.take_warnings().len(), 1, "told that the editor has changes not in the files");
+    assert!(!s.unsaved());
+    s.write_back().unwrap();
+    let plant = dir.join("plant");
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].name, page.name, "nothing written");
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &plant).unwrap(), 0);
+    assert_eq!(journal::segments(&openecraft_core::fsys::Native, &plant).unwrap().segments.len(), 1, "the editor's segment stays");
+    // The editor ended without its fold: its lines are replayed now.
+    drop(editor);
+    let mut again = session();
+    again.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(again.project().unwrap().pages[0].name, "Running");
+}
+
+#[test]
 fn a_failed_tool_takes_back_the_steps_it_made() {
     let mut s = session();
     s.replace(Project::default(), None);
