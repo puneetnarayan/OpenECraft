@@ -13,7 +13,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{history as folder_history, journal, layout, replay, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
@@ -59,6 +59,9 @@ pub struct Session {
     /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
+    /// The number of the last step of the log of `history` kept in the history of the project
+    /// folder ([`Session::keep_history`]).
+    historied: u64,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
     /// The analyses built ([`Session::analysis`], [`Session::checked`]): the tests count them.
@@ -73,6 +76,9 @@ pub struct Session {
     pub changed: Vec<String>,
     /// Warnings for the answer of the tool that runs ([`Session::take_warnings`]).
     warnings: Vec<String>,
+    /// The segments of the journal of the project folder replayed on opening and the highest
+    /// number replayed: they go once the folder holds the replayed changes.
+    replayed: Option<(Vec<String>, u64)>,
     pub server: Server,
     pub vault: Vault,
     /// Built-in plugins; the command line adds the external ones (see `main`).
@@ -120,12 +126,14 @@ impl Session {
             saved: None,
             rows_checked: false,
             history: None,
+            historied: 0,
             queries: QueryDb::default(),
             #[cfg(test)]
             analyses: 0,
             older: None,
             changed: Vec::new(),
             warnings: Vec::new(),
+            replayed: None,
             server,
             vault,
             plugins,
@@ -263,6 +271,7 @@ impl Session {
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
+        self.replayed = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
             (key, registered)
@@ -276,6 +285,8 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        // Opening is no step of the history.
+        self.historied = self.last_step();
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -293,6 +304,9 @@ impl Session {
     /// Opens a project file or archive, converted to the current file format in memory:
     /// nothing is written but the open cache of a project folder, in its `.cache/`, which
     /// ignores itself in git. Whether a file of an older format may be written over is `upgrade`.
+    /// A project folder replays the lines of its journal that programs ended before their
+    /// fold left ([`replay_journal`]): the next write puts them into the files. The lines of
+    /// a program that has the folder open now are its own to fold and stay as they are.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);
@@ -301,9 +315,18 @@ impl Session {
             self.replace_tracked(prj, Some(file.clone()), Some(tracked));
             (conv, false)
         } else if layout::is_manifest(&file) {
-            let Loaded { project, conversion: conv, changed } = ProjectFolderStore::open(&file)?.load()?;
+            let Loaded { mut project, conversion: conv, changed } = ProjectFolderStore::open(&file)?.load()?;
+            let replayed = replay_journal(&file, &mut project);
             self.replace(project, Some(file.clone()));
             self.changed = changed;
+            if let Some((base, replayed)) = replayed {
+                // The folder lacks the replayed changes: the next write puts them there.
+                if base.is_some() {
+                    self.saved = base;
+                }
+                self.warnings.extend(replayed.notes());
+                self.replayed = Some((replayed.segments, replayed.seq));
+            }
             (conv, false)
         } else {
             let (prj, conv, is_archive) = read_project(&file)?;
@@ -401,14 +424,33 @@ impl Session {
                 ProjectFolderStore::create(&path, prj)?;
                 (path, Saved::default())
             };
+            let same = self.path.as_deref() == Some(path.as_path());
             if saved.foreign > 0 {
                 // Another program changed files of the folder meanwhile: they were
                 // kept, the project is read again with them and they are listed.
                 let Loaded { project, changed, .. } = ProjectFolderStore::open(&path)?.load()?;
+                // The run's changes are in the files all the same: into the history before the log starts anew.
+                if let Some(dir) = path.parent().filter(|_| same) {
+                    if let Some((segments, seq)) = self.replayed.take() {
+                        drop_replayed(dir, &segments, seq);
+                    }
+                    self.keep_history(dir);
+                }
                 self.replace_tracked(project, Some(path.clone()), None);
                 self.changed = changed;
             } else {
+                // The folder the journal was replayed from holds the replayed changes now.
+                if let Some((segments, seq)) = self.replayed.take().filter(|_| same) {
+                    if let Some(dir) = path.parent() {
+                        drop_replayed(dir, &segments, seq);
+                    }
+                }
                 self.written(synced);
+                // The steps since the last write are in the folder now; another folder starts without them.
+                match path.parent().filter(|_| same) {
+                    Some(dir) => self.keep_history(dir),
+                    None => self.historied = self.last_step(),
+                }
                 self.changed.clear();
                 self.path = Some(path.clone());
                 self.work_on_copy();
@@ -491,9 +533,50 @@ impl Session {
         if done.is_ok() {
             self.saved = self.project.clone();
             self.rows_checked = true;
+            if let (Some((segments, seq)), Some(dir)) = (self.replayed.take(), path.parent()) {
+                drop_replayed(dir, &segments, seq);
+            }
+            // After the replayed lines: the run's lines are numbered after them.
+            if let Some(dir) = path.parent() {
+                self.keep_history(dir);
+            }
             if let Some((_, registered)) = &mut self.working {
                 *registered = false;
             }
+        }
+    }
+
+    /// The number of the last step of the log of the undo history; 0 without one.
+    fn last_step(&self) -> u64 {
+        self.history.as_ref().and_then(|h| h.log().entries().last().map(|e| e.seq)).unwrap_or(0)
+    }
+
+    /// Keeps the steps written to the project folder of `dir` since the last write (undo and
+    /// redo as such) in its history, in the segment of the runs of the command line of today
+    /// and the branch of git ([`folder_history::record_run`]). An error is a warning: the
+    /// changes are in the files, and the steps are tried again with the next write.
+    fn keep_history(&mut self, dir: &Path) {
+        let (Some(h), Some(prj)) = (&self.history, &self.project) else { return };
+        let entries = h.log().entries();
+        let last = entries.last().map_or(0, |e| e.seq);
+        // The log starts anew with a replacement.
+        if last < self.historied {
+            self.historied = 0;
+        }
+        let txns: Vec<engine::Txn> = entries
+            .iter()
+            .filter(|e| e.seq > self.historied)
+            .map(|e| match e.kind {
+                engine::Kind::Do => e.txn.clone(),
+                engine::Kind::Undo => engine::Txn { command: "undo".into(), ..e.txn.clone() },
+                engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
+            })
+            .collect();
+        let fs = openecraft_core::fsys::Native;
+        let session = folder_history::run_session(folder_history::git_branch(&fs, dir).as_deref());
+        match folder_history::record_run(&fs, dir, prj.client, &session, &txns, openecraft_core::uuid::now_ms()) {
+            Ok(_) => self.historied = last,
+            Err(e) => self.warnings.push(tr_fmt!("The history of the project folder cannot be written: {}", openecraft_i18n::io_error(&e))),
         }
     }
 
@@ -784,6 +867,33 @@ fn no_project() -> String {
 /// ([`openecraft_core::store::backup_original`]).
 pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
     openecraft_core::store::backup_original(path, conv, None).map(|_| ())
+}
+
+/// Replays the lines of the journal of the project folder of `manifest` that its files lack
+/// over `prj`, the project of the files (`openecraft_core::store::replay`): the project of
+/// the files (normalised) when the replay changed `prj`, and what it did; none when there is
+/// nothing to replay. A run of the command line keeps no journal: the next write of the
+/// project puts the replayed changes into the files ([`drop_replayed`]).
+fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
+    let dir = manifest.parent()?;
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
+    let foreign = ProjectFolderStore::open(manifest).ok().and_then(|store| store.changed_since_fold()).is_none_or(|changed| !changed.is_empty());
+    prj.normalize();
+    let base = prj.clone();
+    let replayed = pending.replay(prj, foreign);
+    Some((replayed.report.changed().then_some(base), replayed))
+}
+
+/// The folder `dir` holds the replayed changes up to `seq`: the number is recorded as folded
+/// and the replayed segments go. Best effort: the lines left are applied already at the next replay.
+fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
+    let fs = openecraft_core::fsys::Native;
+    let Ok(folded) = journal::folded_seq(&fs, dir) else { return };
+    // An editor that opened the folder since: its lines are not in the files.
+    let seq = journal::live_floor(&fs, dir, None).map_or(seq, |first| seq.min(first - 1));
+    if journal::write_seq(&fs, dir, folded.max(seq)).is_ok() {
+        replay::drop_replayed(&fs, dir, segments, folded.max(seq));
+    }
 }
 
 pub fn same_file(a: &Path, b: &Path) -> bool {

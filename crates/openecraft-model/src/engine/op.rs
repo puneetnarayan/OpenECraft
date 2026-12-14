@@ -88,8 +88,7 @@ macro_rules! project_fields {
             }
 
             /// The value of the same field of `p` now.
-            #[cfg(test)]
-            fn current(&self, p: &Project) -> FieldValue {
+            pub fn current(&self, p: &Project) -> FieldValue {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 

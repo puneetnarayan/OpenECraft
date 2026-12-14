@@ -368,6 +368,7 @@ The commands in their order, tools such as check, export and save_project too: [
 The file has {} pages	Die Datei hat {} Seiten	Le fichier a {} pages	El archivo tiene {} páginas
 The file name {} cannot name the files of the steps	Der Dateiname {} kann die Dateien der Schritte nicht benennen	Le nom de fichier {} ne peut pas nommer les fichiers des étapes	El nombre de archivo {} no puede nombrar los archivos de los pasos
 The folder has no EPLAN window macros	Der Ordner enthält keine EPLAN-Fenstermakros	Le dossier ne contient aucune macro de fenêtre EPLAN	La carpeta no contiene macros de ventana EPLAN
+The history of the project folder cannot be written: {}	Der Verlauf des Projektordners kann nicht geschrieben werden: {}	L'historique du dossier de projet ne peut pas être écrit : {}	No se puede escribir el historial de la carpeta del proyecto: {}
 The open project has unsaved changes: save it first or pass discard	Das offene Projekt hat ungespeicherte Änderungen: zuerst speichern oder discard angeben	Le projet ouvert a des modifications non enregistrées : enregistrez-le d'abord ou indiquez discard	El proyecto abierto tiene cambios sin guardar: guárdelo primero o indique discard
 The part number must not be empty	Die Artikelnummer darf nicht leer sein	Le numéro d'article ne doit pas être vide	El número de artículo no puede estar vacío
 The parts server has no form library yet	Der Artikelserver hat noch keine Formularbibliothek	Le serveur d'articles n'a pas encore de bibliothèque de formulaires	El servidor de artículos aún no tiene biblioteca de formularios

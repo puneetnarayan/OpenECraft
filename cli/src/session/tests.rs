@@ -381,6 +381,123 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
 }
 
 #[test]
+fn a_run_replays_the_journal_the_folder_lacks_and_writes_it_with_its_next_change() {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    let dir = temp_dir("session-replay");
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // An editor ended before its fold left a rename in the journal.
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("Replayed".into()) };
+    let line = Line::at(1, 0, "a1b2", &Txn::new(ClientId(0), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)]), 0);
+    let journal = dir.join("plant").join(journal::DIR);
+    std::fs::create_dir_all(&journal).unwrap();
+    std::fs::write(journal.join("0-2026-12-03-a1b2.jsonl"), line.to_json()).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Replayed");
+    assert_eq!(s.take_warnings().len(), 1, "the replay is told");
+    assert!(s.unsaved(), "the folder lacks it");
+    s.edit("rename", |prj| prj.info.name = "Changed".into()).unwrap();
+    s.write_back().unwrap();
+    // The replayed line in the history of its session, the run's change in the run's segment after it.
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, &dir.join("plant"));
+    let kept: Vec<(String, u64, String)> = history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.seq, l.command.clone()))).collect();
+    assert_eq!(kept, [("a1b2".to_string(), 1, "rename_page".to_string()), ("cli".to_string(), 2, "rename".to_string())]);
+    let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
+    assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("Replayed", "Changed"));
+    assert!(!journal.join("0-2026-12-03-a1b2.jsonl").exists(), "the replayed segment goes");
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 2, "the run's line is folded too");
+    // Opened again: nothing to replay.
+    let mut again = session();
+    again.open(file.to_str().unwrap()).unwrap();
+    assert!(again.take_warnings().is_empty());
+}
+
+#[test]
+fn a_run_leaves_the_journal_of_a_running_editor_to_it() {
+    use openecraft_core::engine::{ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    let dir = temp_dir("session-live");
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // An editor has the folder open and has a rename in its journal, not folded yet.
+    let mut editor = journal::Journal::open(openecraft_core::fsys::native(), &dir.join("plant"), 0).unwrap();
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("Running".into()) };
+    editor.record(&Txn::new(ClientId(0), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)])).unwrap();
+    editor.flush().unwrap();
+    // A run that only reads.
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, page.name, "not replayed: the editor folds it");
+    assert_eq!(s.take_warnings().len(), 1, "told that the editor has changes not in the files");
+    assert!(!s.unsaved());
+    s.write_back().unwrap();
+    let plant = dir.join("plant");
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].name, page.name, "nothing written");
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &plant).unwrap(), 0);
+    assert_eq!(journal::segments(&openecraft_core::fsys::Native, &plant).unwrap().segments.len(), 1, "the editor's segment stays");
+    // The editor ended without its fold: its lines are replayed now.
+    drop(editor);
+    let mut again = session();
+    again.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(again.project().unwrap().pages[0].name, "Running");
+}
+
+/// The project folder of the demo project in `dir`/plant and its manifest.
+fn demo_folder(dir: &Path) -> PathBuf {
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()
+}
+
+/// The sessions and commands of the history of the project folder `plant`.
+fn kept_history(plant: &Path) -> Vec<(String, String)> {
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, plant);
+    history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.command.clone()))).collect()
+}
+
+#[test]
+fn a_save_that_keeps_files_another_program_changed_keeps_the_runs_steps_in_the_history() {
+    let dir = temp_dir("session-history-foreign");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // Another program (git) changes a page file while the run has the folder open.
+    let page = std::fs::read_dir(plant.join("pages")).unwrap().flatten().map(|e| e.path()).find(|p| p.extension().is_some_and(|e| e == "json")).unwrap();
+    let theirs = format!("{}\n", std::fs::read_to_string(&page).unwrap());
+    std::fs::write(&page, &theirs).unwrap();
+    s.edit("rename", |prj| prj.info.name = "Mine".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), theirs, "kept");
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Mine");
+    assert_eq!(kept_history(&plant), [("cli".to_string(), "rename".to_string())]);
+}
+
+#[test]
+fn steps_the_history_could_not_keep_are_kept_with_the_next_write() {
+    let dir = temp_dir("session-history-retry");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // The folded number cannot be read for a while.
+    let seq = plant.join(journal::DIR).join(journal::SEQ_FILE);
+    std::fs::create_dir_all(seq.parent().unwrap()).unwrap();
+    std::fs::write(&seq, "not json").unwrap();
+    s.edit("first", |prj| prj.info.name = "First".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(s.take_warnings().len(), 1, "the history cannot be written");
+    assert!(kept_history(&plant).is_empty());
+    std::fs::remove_file(&seq).unwrap();
+    s.edit("second", |prj| prj.info.name = "Second".into()).unwrap();
+    s.write_back().unwrap();
+    assert!(s.take_warnings().is_empty());
+    let commands: Vec<String> = kept_history(&plant).into_iter().map(|(_, c)| c).collect();
+    assert_eq!(commands, ["first", "second"]);
+}
+
+#[test]
 fn a_failed_tool_takes_back_the_steps_it_made() {
     let mut s = session();
     s.replace(Project::default(), None);
