@@ -282,13 +282,17 @@ Layers, bottom up (a module may use its own layer and the layers below):
    with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 11, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 6, versions 1 to 5 still read; the files of
-   one save are not journaled across files, unlike the split project's `.oecp-save`;
+   a commit take their places as one step of the save journal `store/fold`
+   (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
+   is not journaled across files yet, unlike the split project's `.oecp-save`);
    there is no database store: the files are the project, ADR 0015; `store/journal` is the
    writer of the operation journal, roadmap 3.26: a thread appends every transaction as a
    line of `engine::journal` to `journal/<client>-<date>-<session>.jsonl`, with its own
    sequence number continued on open (after the segments and `journal/seq.json`; a
    journal whose files cannot all be read is not opened), and keeps the lines it cannot
-   write in memory; one writer per folder, no session feeds it yet),
+   write in memory; one writer per folder; the session of a project folder feeds it and
+   folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
+   writing `journal/seq.json` with them, roadmap 3.26 PR 2),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

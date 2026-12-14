@@ -27,7 +27,11 @@
 //! editor and the command line, two editors) each count from the same number; [`segments`]
 //! keeps the lines of both and lists the numbers of more than one session
 //! ([`Segments::shared`]). Local clients that join the first program are plan 3.26 PR 5.
-//! shortcut: standalone, no session or store feeds it yet; folding, replay and history are plan 3.26 PR 2 to 4
+//!
+//! The session of a project folder feeds it (`openecraft-session`) and folds it into the
+//! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
+//! with the files and then drops the folded segments of its session ([`drop_folded`]).
+//! shortcut: no replay of the segments of other sessions and no history yet, plan 3.26 PR 3 and 4
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
@@ -293,13 +297,31 @@ struct FoldedSeq {
     seq: u64,
 }
 
-/// Records `seq` as the last folded sequence number of the journal of `project_dir` (the
-/// fold, plan 3.26 PR 2, writes it before it drops the folded segments).
+/// Records `seq` as the last folded sequence number of the journal of `project_dir`. A fold
+/// writes [`seq_json`] in the step of its files instead ([`crate::store::fold`]).
 pub fn write_seq(fs: &dyn FileSystem, project_dir: &Path, seq: u64) -> io::Result<()> {
     let dir = project_dir.join(DIR);
     fs.create_dir_all(&dir)?;
-    let json = serde_json::to_string(&FoldedSeq { seq }).map_err(io::Error::other)? + "\n";
-    fs.write_atomic(&dir.join(SEQ_FILE), json.as_bytes())
+    fs.write_atomic(&dir.join(SEQ_FILE), &seq_json(seq))
+}
+
+/// The content of [`SEQ_FILE`] for the last folded sequence number `seq`.
+pub fn seq_json(seq: u64) -> Vec<u8> {
+    (serde_json::to_string(&FoldedSeq { seq }).expect("a number is JSON") + "\n").into_bytes()
+}
+
+/// Removes the segments of `session` of `client` whose lines are all folded (their numbers
+/// are `seq` or lower), once the fold that holds them is on the disk with its number
+/// ([`SEQ_FILE`]). The segments of other sessions stay. Returns how many went; a segment
+/// that cannot be read or removed stays.
+pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, seq: u64) -> usize {
+    let Ok(files) = segment_files(fs, project_dir) else { return 0 };
+    let ours = |name: &str| {
+        let (other, number, _, named, _, _) = segment_key(name);
+        !other && number == client && named == session
+    };
+    let folded = files.into_iter().filter(|(name, bytes)| ours(name) && bytes.as_ref().is_ok_and(|b| lines::max_seq(b) <= seq));
+    folded.filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
 }
 
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
@@ -382,7 +404,7 @@ const MAX_SKIPS: u32 = 100;
 
 /// An error of a file another program holds for a moment (a virus scanner, a sync client):
 /// the file was not opened, so nothing was written. Windows: a sharing or lock violation.
-fn held(e: &io::Error) -> bool {
+pub(crate) fn held(e: &io::Error) -> bool {
     matches!(e.kind(), io::ErrorKind::PermissionDenied | io::ErrorKind::ResourceBusy) || (cfg!(windows) && matches!(e.raw_os_error(), Some(32 | 33)))
 }
 
