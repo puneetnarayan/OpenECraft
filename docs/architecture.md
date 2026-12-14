@@ -9,7 +9,7 @@ is in [architecture-analysis.md](architecture-analysis.md). The architecture the
 
 ```
 openecraft-query (generic engine, no dependencies) ─► openecraft-core (`changes`: input keys of a change)
-openecraft-jobs (cancellable jobs, progress, partial results; no dependencies) ─► openecraft-canvas (`jobs`), openecraft-session (analysis and checks beside the window)
+openecraft-jobs (cancellable jobs, progress, partial results; no dependencies) ─► openecraft-core (`store::cache`: writes of the open cache), openecraft-canvas (`jobs`), openecraft-session (analysis and checks beside the window)
 openecraft-i18n ──┐
 openecraft-fonts ─┤
 openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / openecraft-edz / openecraft-scan
@@ -268,8 +268,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user, `.cache/` ignoring itself): a header
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
-   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp and
-   written anew otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
+   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp, with
+   the changed files read alone into their sections when they can be (`ProjectFolder::patched`), and written anew
+   otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/layout` is the project folder `Name.oecproj`:
@@ -396,7 +397,8 @@ refer to each other (the registry kinds take an `&Analysis`).
   (`cancel()`, `progress()`, `take_partials()`, `take()` giving an `Outcome`: done, cancelled, or failed by a
   panic). Cancelling is cooperative: the job stops at its next check. A `Runner` is the injected spawn and
   notify (repaint); `Runner::inline()` runs the work at once, the path without threads, with the same results.
-  `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one. Analysis on
+  `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one; the writes of the
+  open cache of project folders (`openecraft_core::store::cache::Writer`, plan 3.27) are such jobs, one per folder. Analysis on
   workers (1.3) is built on it; jobs on a server are 5.7. A page has one thread, so a job for another instance of
   the module (1.6) cannot be a closure: `openecraft_jobs::remote::{Kind, run}` names it, with a text input and a
   text output (`openecraft_session::worker` has the check).
@@ -562,7 +564,10 @@ on every machine.
 `crates/openecraft-analysis/benches/speed.rs` (no benchmark crate: the median of a few runs of a
 closure) measures opening (read the JSON, build the analysis; and a project folder of the
 project opened as the published builds open it, with the open cache: from its files, which
-writes the cache, from the cache, and saved whole, which writes it again; the benchmark is
+writes the cache, from the cache, a copy with a line drawn on every page from the cache with one page shown, which asserts that the open
+reads no page or graphics file and the page shown one, and prints the memory the open project holds (a
+global allocator that counts only while the project is dropped), and saved whole, which writes it
+again; the benchmark is
 built without a build ID and gives the cache with `store::layout::with_open_cache`), an edit of a symbol with the
 analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end) and
 all built-in checks. Each result has a *target*, the budget above, which is only reported,

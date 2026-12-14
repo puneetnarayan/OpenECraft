@@ -158,7 +158,11 @@ Plant A/
 3. Unchanged files: their sections. Changed, added or removed files: read and parsed alone into their section (a
    page into a `Page`, a group file into its records, an area into its field, the index into page order and the
    small fields) and checked for merge markers (`integrity::check_markers`), as today only for changed files.
-   `Loaded::changed` names them as today.
+   `Loaded::changed` names them as today. *As built (PR 3):* PR 2 keeps everything but the pages in one section
+   (`sections::REST`), so a changed file other than a page or graphics file reads all files but the pages into that
+   section (`storage::join_rest`); a changed page file is its section as it stands (the files and the sections share
+   the store form in JSON), and the index always gives the page order. A section per record, area or library file
+   is left for later.
 4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
 5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others
    rebuilt (first version: all of them when any file changed); the save's tracking is filled from the stamps.
@@ -270,13 +274,52 @@ with a flipped bit are rebuilt without an error, a folder with the `.gitignore` 
 **PR 3 (M). Changed files patch the cache.** Section 3 steps 3 and 4. Tests: a checkout that changes three pages
 reads three files, a page added and one removed, the page order changed through the index, a group file changed by a
 merge, a structure row renamed in its file only changes the identifiers on every page, a file of an older layout
-reads every file, a file with merge markers is refused as today.
+reads every file, a file with merge markers is refused as today. As built: "reads three files" counts the page files
+(the index is read for the order at every patched open); a changed file outside `pages/` reads all files outside
+`pages/` (step 3).
 
 **PR 4 (M). Written in the background.** Section 5: the saved state, the job, the times, the writing program only,
 cancellation; the editor's open of a folder moves to a job too. Tests: the UI thread never waits on a slow file
 system (a `MemoryFs` that sleeps), a write cancelled halfway leaves the old cache valid, a read-only client never
 writes the cache, an edit after a save then a cache write and a kill reopens with the files' project (with 3.26: the
 operation applied once), a save followed by an open reads no file.
+*As built:* an open or save hands a `cache::Write` of what the files held (the project and the stamps it read or
+wrote) to the writer of the process (`cache::write_in_background`; the editor installs one on its jobs runner, a
+`Slots` entry per folder; without one, the command line, the write runs at once). The save's write takes the time of
+the file system and stamps the files again when it runs, so a file changed in between keeps the save's stamp. A write
+appends section by section to its temporary file and stops at the next section when cancelled or when a newer write
+of the folder was handed out (a number per folder, checked again under a lock before the rename), removing its
+temporary file. Deviation: the editor's commits write only the files that changed, and the project in memory is not
+always what they leave (a normalised open, a file of another program kept, a group file merged), so the cache after
+commits is not encoded from the project but refreshed from the files (`ProjectFolder::refresh_cache`: the files changed
+since the cache are read into their sections as section 3 reads them), at most once a minute after a commit and as a
+step of the closing window; a full save still hands over the project it wrote. The writer of the folder is the process
+that read it to edit (`load`); a read (`peek`) never hands a write over. The editor reads a project folder as a job and
+shows that it reads it instead of the project until it is read. Tests: a `MemoryFs` on a share that sleeps and stops
+for `.cache/` (the save returns, the old cache stays until the write ends), a write cancelled after its temporary file
+was begun, an older write stopped by a newer one, a read-only client, a save, a commit, its write and a kill, a save
+followed by an open that reads no project file, a commit that kept a file of another program, and in the session one
+cache write per minute and the last at the close. With 3.26 (not on this branch): the cache records the folded
+sequence number and the journal is replayed after it, so the operation after the save is applied once; here the
+commit's files give it. After review: "on close" is best effort as well: the closing window waits for the last refresh
+at most three seconds, then asks it to stop and closes (a write stuck on a share ends with the process; the old cache
+stays). A refresh runs the write of its read inside itself, under its own number and cancellation (`Writer::within`),
+so a save handed out while it reads wins and a cancel of its job stops it; a stopped write never removes `.cache/`,
+which a newer write may have begun in. A commit left due when another project replaces the folder's is handed over
+then, and the close uses the folder of the last commit (no manifest read on the UI thread). Opens dropped onto the
+window or read while a folder is read wait for it, so the last choice wins. The editor installs the writer before
+its window opens (`App::write_caches_beside`), not in `App::new`, so the editor's tests keep writing at once. Tests
+added: a hung last write does not hold the close, a save during a refresh's read stops the refresh, a refresh
+cancelled while it writes leaves the old cache, an open write stopped by a save leaves `.cache/` to it, a commit
+hands its write to the session's writer and a replaced project hands over the due one, a project dropped while a
+folder is read opens after it, and building an `App` installs no writer. After the third review: the close also waits,
+within the same three seconds, for the writes already handed to the process writer (the first commit of a minute, an
+open that read files, a save: `cache::background_writer`, `Writer::busy`); a refresh takes the cache context of its
+commit to the thread it runs on; a folder opened with File › Open replaces the project in front when it was chosen,
+not the one in front when its read ends; the page of the last session waits for the folder read again at the start;
+an open stopped by the close question is told. Tests: the closing writes are written (the caches of both project
+windows), the close waits for the writes handed over and not longer than its limit, a frame during the read keeps the
+last page, File › Open in a project window replaces that project.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache
@@ -295,6 +338,29 @@ part makes the fields private. Everything stays loaded. Tests: the `.oec` and sp
 for byte unchanged, an edit of a shape copies one `Arc`, a `.oecp` save writes no graphics file for an unchanged
 page, the ratchet fails a new direct use.
 
+As built (#615, #666, #730, #736, #761 and the last part): the readers moved crate by crate; the last part moved
+those of `openecraft-model` (`engine/object`: the lists of `page_objects!` are given as a read and a write path, the
+drawn ones `graphics().shapes()` / `graphics_mut().shapes_mut()`; `graphics`: layers of drawn items; `options`:
+`take_list!` and `put` of parked content) and the editor's `app/pages_ui` (a page's document saved), then made the
+five fields private. They stay fields of `Page`, not yet a `Drawn` (PR 8 brings it with the on-disk state), so serde,
+the store form and equality are unchanged: the `.oec` and split files of the demo and every example were compared
+byte for byte before and after (by hand); `storage::graphics`'s `the_drawn_fields_keep_their_file_forms` pins the
+`.oec`, engineering and graphics forms of a page with every drawn field (it passes on the commit before as well), while
+`every_example_writes_the_same_files_through_the_accessors` only shows that the accessors write what the fields hold,
+in one build. Only `model/page_graphics` names them; `graphics_fields.txt` lists it alone. A struct literal of
+`Page` with `..` outside `model` no longer compiles (private fields), so the few that remained (tests, the page
+properties' `PageFields::page`, `routing3d::queries::view`, the check of enclosure models, `revision`) build the page
+with `Page::new` or `Page::default()` and set fields. The engineering comparison of the split files
+(`storage::graphics::engineering_eq`), which names every field of `Page` so that a new one does not compile until it
+has a side, moved into the model as `Page::same_engineering`, where the private fields can be named. The side of
+every field is listed in the model's `page_graphics` test `every_page_field_has_a_side`, which destructures `Page`
+whole (a new field does not compile there until listed), compares the drawn ones with `PageGraphics::FIELDS` and reads
+`same_engineering` to see that it leaves out exactly those and compares every other field. The whole-project writers
+of the model (`graphics::for_each_layer_field`, `options::take`) take `graphics_mut()` of every page, and
+`page_objects!` and the layer lists read `graphics()` of every page; free today, PR 8 has them look before they load
+or copy (a read before the write, or `has_graphics()`), so that a rename of a layer or a parked option does not load
+and rewrite the graphics of every page.
+
 **PR 8 (M). Graphics loaded on demand.** The on-disk and loading states, `GraphicsSource` with its counter, the folder
 open without graphics files, missing and damaged files, foreign changes at load, the LRU, saves that never write
 unloaded graphics and load before removing, the IDs, and the revision marks by hash. Tests: done-when 3 (5,000 pages,
@@ -304,6 +370,53 @@ drawing changes and without, an edit of the engineering of a page on disk writes
 changed after the open is reported, a branch switch that removes a graphics file leaves an empty, editable drawing,
 a damaged graphics file is never written over, an unloaded page deleted, saved, undone, saved and reopened keeps its
 drawing, a new shape never takes the ID of an unloaded one.
+
+As built (PR 8, first part): the on-disk state is not a `Drawn` enum beside empty fields but an optional
+`DiskCell` beside the five fields (`Page::disk`, skipped by serde): loaded pages keep their fields as before, so the
+file forms and the accessors' borrows stay; a page on disk has empty fields and its cell (source, page ID, stamp hash,
+`Summary`, `OnceLock` of the loaded drawing). An edit takes the drawing into the fields (no `Arc` copy on write yet).
+`Page`'s serde is derived as `Page::serialize` / `Page::deserialize` (`remote = "Self"`) and wrapped by the traits,
+which load a page on disk for the call; `PartialEq` is `same_engineering` plus the drawing, by cell when both are the
+same file. Deviations: the open still reads every graphics file once, for its stamp and the `Summary` (the drawn IDs
+that `fix_next_id`, `object_ids`, the check of duplicate IDs and the engine's search take without loading; the
+counter of 3.28 and PR 11's stamps will spare the read), but parses no drawing and reads no embedded file it names;
+`graphics_ready` loads at once (one file; in the background with PR 12); the revision marks load a drawing, for one
+call, where the hashes differ, so that their changes stay item by item (none is loaded for a drawing that is the
+release's); a whole save removes no embedded file while pages are on disk (their files are not in the split). Save as
+into another folder, `.oec`, `.oecp` and archives load every drawing (`graphics_left_on` names the one folder whose
+files stay), as do the layer lists (`layer_names`, `layer_count`) and the other whole-project readers of PR 9; the
+layer renames and parked options read before they take a drawing for the edit. The LRU drops drawings in the project
+and the history's committed copy; the analysis' query inputs keep the clones they hold until their page changes.
+Left for later: a load-time change is reported by `FolderGraphics::take_changed` but no front end shows it yet; the
+loads in the background (`graphics_ready` without waiting); rebinding the pages a save wrote to their new files (an
+edited page stays loaded until the next open).
+
+As built (PR 8, after review): a drawing whose file cannot be read is never written without it: `Serialize` of the
+page fails (`.oec`, archives, a revision snapshot), as does its graphics file in the split files of any save but its
+own folder's (Save as, `.oecp`), naming the page and the file; a file damaged at the open has a `Summary::unread`
+(the page is not empty; its drawn IDs stay unknown until it is repaired). The session lets go only of drawings of
+the folder it saves to (`Session::drawings`) and only while their files hold what the folder last read or wrote
+(`GraphicsSource::holds`): after Save as the pages keep the drawings they loaded instead of a rebind (PR 9), and an
+undo across a save is not replaced by the file. The `Summary` holds the layers of the drawn items, so the layer lists
+load nothing and a rename loads only the pages it changes. The revision marks keep the changes of a drawing that
+differs from the release by the hashes of both sides (`revision::Drawn`): a refresh loads it again only when it
+changed. The load-time changes reach the user as a session note (`Session::take_notes`), once per file; a damaged
+graphics file of a deleted page stays while an undo step holds the page. Equality of two cells of one file is
+symmetric when either load failed.
+
+As built (PR 8, second review): a whole-project reader that meets a damaged graphics file marks the drawing failed
+(`with_graphics`, `try_with_graphics`), as `graphics()` does; every exporter of `Plugins` runs inside
+`page_graphics::drawings_read`, so an export that read such a drawing (PDF, SVG, DXF, …) fails naming the page instead
+of writing it empty, while one that reads no drawing runs; the revision marks mark no drawn change of an unreadable
+drawing and keep nothing of it. The command state of Reload reference drawings asks `ref_drawing::any`
+(`drawn_counts`) instead of reading every drawing each frame; `options::item_ids_mut` (the repair of duplicate IDs,
+renumbering copies) reads the drawn IDs first and takes a drawing only when one of its IDs changes. The LRU also lets
+go of the drawings in the session's copy of the folder (`stored`, which shares the cells), and the pages of second
+views count as shown (`Session::show_also`). The folder sources are held weakly by the process. Left as known: a page
+on disk answers its drawn IDs from the summary of the open, so a graphics file another program changed after the open
+can bring an ID that `new_id` gave meanwhile; the check of duplicate IDs finds it once the page is loaded and the repair
+renumbers it (the counter of 3.28 removes the case). Save as, `.oec`, `.oecp` and archives still load every drawing
+into the shared cells (PR 9); the next page that leaves the 32 shown last drops them again.
 
 **PR 9 (M). Whole-project readers and Save as.** Exports, archives, the project comparison and the data check
 through `with_graphics` on jobs; Save as rebinding. Tests: exporting 5,000 pages keeps at most N graphics loaded, an
@@ -318,6 +431,52 @@ the field still gets the whole project.
 **PR 11 (S). Cache and graphics together.** The stamps' graphics entries (highest IDs) feed section 6 on an open
 from the cache; the benchmark opens 5,000 pages from the cache, shows one page and reports loaded pages and memory.
 Done-when 1 and 3 together.
+
+As built (PR 11): the cache's part of the files (`cache::Files`) gains `drawings`, by page a `cache::Drawn`: the
+hash of the graphics file, its `Summary` (drawn IDs, counts, layers, document) and the embedded files it names. An
+open that keeps the drawings on disk (`load`, a refresh) takes the record of a file whose stamp has its hash and
+reads no graphics file at all, only checking that the embedded files named are there (one gone is a miss, as
+before); a file without a record or of another hash (changed since: a patched open) is read alone for its record.
+The records come from what the open read: the read of the files (`Drawn::of` of each file), the cache, and for the
+writes after a save from the project (`FolderGraphics::drawings`: a page on disk not loaded gives what the open knew
+of its file, the folder source keeping the embedded names; a loaded page the canonical file of its drawing when that
+has the stamp's hash; any other page none, so the next open reads its file). A cache of the build before (no
+records) reads the drawings once and is written again with them (a restamp). The highest drawn ID of the records
+passes the ID counter at `put_on_disk`, as `fix_next_id` does for a whole read (a graphics file another program
+changed may bring a higher ID). Deviation: the stamps table itself is unchanged; the records sit beside it in the
+same part. A read-only open (`peek`, `load_to_save`) still joins the drawings and reads their files. The speed
+benchmark opens the folder from its cache, shows one page (loads its drawing) and prints the drawings loaded, the
+pages still on disk and the bytes of the open project (a counting global allocator in `speed.rs`); it asserts one
+drawing loaded. Tests: the 5,000-page project opened from its cache reads fewer than 50 files (no page or graphics file)
+and showing one page loads one drawing (done-when 1 and 3 together, `drawn::tests`); an open from the cache reads no
+graphics or embedded file, a drawing changed since is the only one read and the patched cache knows it, an embedded
+file of a drawing gone is a miss, a cache without records learns them.
+
+As built (PR 11, after review): the benchmark project draws nothing, so the step found no page on disk and failed at
+every run; it now opens a copy with a line drawn on every page (a folder of its own, opened twice first so that its
+cache is written and its stamps clean), through a file system that counts the page and graphics
+files read and asserts none read by the open and one by the page shown (a miss, or records the cache lost, read
+them all and fail it), with one load; it runs as many times as the other folder steps and reports the median. The
+counting allocator counts only while the open project is dropped (the bytes it frees: what it held, without the
+stamps the process keeps for the folder's saves), so the other budgets pay one read of a flag per allocation.
+`FolderGraphics::drawings` gives the record the open made for every page still holding the file it read, loaded or
+not, a damaged file's too: the open after a save no longer writes the cache again for it. Tests: a save records a
+damaged drawing and one shown as the next open makes them; a drawn ID known only from the cache (another program's,
+after the patched open and from the cache) is never handed out again. The two 5,000-page tests are in the slow list
+of the `quick` nextest profile.
+
+As built (PR 11, second review): a graphics file another program changed after the open reaches the ID counter when
+its page is loaded, not only when the change came before the open: `FolderGraphics::load` notes the drawn IDs of a
+file whose hash is not the stamp's in a `DrawnIds` of the source (counters by client), which `put_on_disk` shares
+with the project (`Project::share_drawn_ids`, kept in `IdFloor` beside the counter: never compared, cloned with the
+project, kept by an undo); `new_id` passes it, whichever clone loaded the page. The read of a refresh of the cache
+(`refresh_cache`, held while it writes) puts its pages on disk with a source of its own, so that a save meanwhile
+(`FolderGraphics::keep`) loads only the pages of the session and `loaded()` counts only those. The benchmark draws
+200 lines on three layers on every page (as many drawn IDs and layers in the cache as a real project), and waits a
+time step of the file system (`stamps::resolution`, 2 s on FAT or a share of whole seconds) before the open that
+takes the stamps anew, instead of a fixed 50 ms. Tests: a new ID after loading a drawing changed since the open, from
+the project, a clone or an undo, is none of its IDs; a save while a refresh writes the cache loads no drawing of the
+refresh's project.
 
 **PR 12 (S). Browser.** After the OPFS implementation of 3.30: the cache and the graphics source in the OPFS worker,
 `graphics_ready` answered from it. Tests in the web build: a reopen from OPFS uses the cache, a page shown loads one

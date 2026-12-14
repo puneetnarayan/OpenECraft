@@ -192,7 +192,7 @@ fn a_recovery_copy_that_cannot_be_read_stays_in_the_store_until_the_project_chan
     autosave.save(&session, &PartsDb::default());
     autosave.finish();
     assert_eq!(stored(&store), Some(foreign.clone()));
-    let mut closing = crate::shutdown::Shutdown::start(&mut autosave, &session, &PartsDb::default(), &Default::default(), &ctx);
+    let mut closing = crate::shutdown::Shutdown::start(&mut autosave, &session, &[], &PartsDb::default(), &Default::default(), &ctx);
     while !closing.poll() {
         assert!(closing.error.is_none(), "{:?}", closing.error);
         std::thread::yield_now();

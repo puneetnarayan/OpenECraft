@@ -4,11 +4,12 @@
 
 use openecraft_core::store::split_folder::Tracked;
 use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
-use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{cache, layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
+use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
 use openecraft_core::ext::CheckQueries;
 use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
@@ -79,6 +80,12 @@ impl Prj {
     /// How many times the project was written (typed ops).
     pub fn writes(&self) -> u64 {
         self.writes
+    }
+
+    /// Drops the loaded drawings of the pages on disk for which `keep` is false
+    /// (`Project::unload_graphics`): no change of the project, which stays equal.
+    pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
+        self.project.unload_graphics(of, keep)
     }
 
     /// Adds `op`, applied to the project already, to the open ones; setting a property or a field or replacing an
@@ -154,6 +161,10 @@ pub struct Session {
     pub prj: Prj,
     /// Index of the page shown.
     pub page: usize,
+    /// The pages shown last, whose drawings stay loaded ([`Session::refresh`]).
+    shown_pages: openecraft_core::model::RecentPages,
+    /// The pages shown beside the page worked in ([`Session::show_also`]).
+    shown_also: Vec<u64>,
     pub history: History,
     pub analysis: Analysis,
     /// Page scans of the last analysis: only changed pages are scanned again.
@@ -197,6 +208,11 @@ pub struct Session {
     /// holds it, which every committed change is written against ([`Session::commit`]).
     /// None: the project has no folder (Save writes it).
     stored: Option<Project>,
+    /// The drawings of the pages of the folder of `stored` (plan 3.27, section 6): the only ones
+    /// the pages shown last let go ([`Session::refresh`]); its files another program changed
+    /// are noted once ([`Session::take_notes`]).
+    drawings: Option<Arc<layout::FolderGraphics>>,
+    drawings_changed: Vec<String>,
     /// The files of the folder were compared with `stored` since it was attached: they are of this
     /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
     /// write writes every file); until then the first write checks.
@@ -209,6 +225,16 @@ pub struct Session {
     save_error: Option<String>,
     /// Files of the folder another program changed that a write would have replaced.
     store_foreign: usize,
+    /// When the open cache of the folder was last handed over (milliseconds of
+    /// `uuid::now_ms`): after a commit at most once a minute.
+    cache_written: Option<u64>,
+    /// The folder a commit wrote since its open cache was last handed over: its write is
+    /// handed over by a later commit, when the project goes to another file or is closed,
+    /// or at the close; with the file name of the folder.
+    cache_due: Option<(String, layout::CacheRefresh)>,
+    /// Who writes the open cache of the folder: none, the writer of the process (tests: a
+    /// held one).
+    pub cache_writer: Option<cache::Writer>,
     /// The project is new to the session (at its start or replaced) and has no analysis
     /// yet: the next one is built in the background (`opening`).
     replaced: bool,
@@ -357,6 +383,9 @@ type Routed = Arc<Mutex<Option<Result<QueryDb, ()>>>>;
 /// Where a build in the background starts.
 const STARTED: Progress = Progress { step: Step::Netlists, done: 0, total: 0 };
 
+/// Milliseconds between two writes of the open cache of a project folder after commits.
+const CACHE_EVERY: u64 = 60_000;
+
 struct Built {
     progress: Progress,
     result: Option<Result<(Analysis, QueryDb), ()>>,
@@ -395,6 +424,8 @@ impl Session {
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
+            shown_pages: Default::default(),
+            shown_also: Vec::new(),
             prj: Prj::new(prj, 0),
             page,
             history,
@@ -416,11 +447,16 @@ impl Session {
             working,
             copies,
             stored: None,
+            drawings: None,
+            drawings_changed: Vec::new(),
             store_failed: None,
             store_writes: 0,
             stored_checked: false,
             save_error: None,
             store_foreign: 0,
+            cache_written: None,
+            cache_due: None,
+            cache_writer: None,
             replaced: true,
             opening: None,
             waiting: None,
@@ -626,6 +662,7 @@ impl Session {
     /// the project is saved only by Save.
     pub fn attach_store(&mut self) {
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
+        self.drawings = folder.and_then(|f| ProjectFolderStore::open(f).ok()).map(|f| f.graphics());
         self.stored = folder.map(|_| {
             let mut base = self.prj.clone();
             // The client number registered on opening is not in the folder yet.
@@ -636,15 +673,67 @@ impl Session {
         });
         self.stored_checked = false;
         self.store_failed = None;
+        self.settle_cache();
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
     /// is the folder as it is on disk; the project and its unsaved state stay, so that the
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
+        self.drawings = self.file_name.as_deref().and_then(|f| ProjectFolderStore::open(std::path::Path::new(f)).ok()).map(|f| f.graphics());
         self.stored = Some(base);
         self.stored_checked = false;
         self.store_failed = None;
+        self.settle_cache();
+    }
+
+    /// The project was attached to its file anew: the commits of another folder before
+    /// (replaced, File › Save as) still reach its cache; those of the same folder, read or
+    /// saved again, are in the cache that read or save writes.
+    fn settle_cache(&mut self) {
+        if self.cache_due.as_ref().is_some_and(|(of, _)| self.file_name.as_deref() != Some(of.as_str())) {
+            self.hand_over_cache();
+        }
+        self.cache_written = None;
+        self.cache_due = None;
+    }
+
+    /// Hands the write of the open cache of the folder (`store::cache`) to the writer of the
+    /// process: the folder as the commits left it, never an edit not written
+    /// (`ProjectFolder::refresh_cache`), at most once a minute ([`CACHE_EVERY`]; a clock set
+    /// back since the last does not hold it back); a commit within the minute is written by
+    /// a later one, when the project goes to another file or is closed
+    /// ([`Session::close_cache`]), or at the close ([`Session::closing_cache_write`]).
+    fn write_open_cache(&mut self, store: &ProjectFolderStore) {
+        let now = openecraft_core::uuid::now_ms();
+        let Some(file) = self.file_name.clone() else { return };
+        self.cache_due = Some((file, store.cache_refresh()));
+        if self.cache_written.is_some_and(|at| now.checked_sub(at).is_some_and(|since| since < CACHE_EVERY)) {
+            return;
+        }
+        self.hand_over_cache();
+        self.cache_written = Some(now);
+    }
+
+    /// The project is closed (its window, the session dropped): the write of the open cache
+    /// its commits left due is handed to the writer.
+    pub fn close_cache(&mut self) {
+        self.hand_over_cache();
+    }
+
+    /// Hands the write of the open cache a commit left due to the writer.
+    fn hand_over_cache(&mut self) {
+        if let Some(write) = self.cache_due.take().and_then(|(_, due)| due.write()) {
+            cache::submit_to(self.cache_writer.as_ref(), write);
+        }
+    }
+
+    /// The write of the open cache of the folder at the close of the project, when a commit
+    /// wrote the folder since its cache was last handed over; none without a folder. Reads
+    /// no file: the folder is the one of the commit. Run it beside the window
+    /// ([`cache::Write::run`]): it is the last, and stops the writes before it.
+    pub fn closing_cache_write(&self) -> Option<cache::Write> {
+        self.cache_due.as_ref()?.1.write()
     }
 
     /// The project is saved per operation: it has a folder.
@@ -677,10 +766,10 @@ impl Session {
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
             let changes = store.changes(Some(base), &self.prj, stale)?;
-            store.commit_counted(&changes)
+            store.commit_counted(&changes).map(|saved| (store, saved))
         };
         match folder.and_then(write) {
-            Ok(saved) => {
+            Ok((store, saved)) => {
                 self.store_writes += 1;
                 self.stored = Some(self.prj.clone());
                 self.stored_checked = true;
@@ -690,6 +779,7 @@ impl Session {
                 self.store_failed = None;
                 self.store_foreign += saved.foreign;
                 self.mark_saved();
+                self.write_open_cache(&store);
             }
             Err(e) => {
                 self.store_failed = Some(self.history.state());
@@ -914,6 +1004,7 @@ impl Session {
     pub fn take_notes(&mut self) -> Vec<String> {
         let mut notes = std::mem::take(&mut self.structure_kept);
         notes.append(&mut self.refused);
+        notes.append(&mut self.drawings_changed);
         notes
     }
 
@@ -1024,6 +1115,7 @@ impl Session {
     /// ([`Analysis::routes_pending`] until it is ready, then the analysis is built
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
+        self.keep_shown_drawings();
         self.refresh_analysis(plugins);
         let writes = self.prj.writes();
         // Writes not committed yet reach the index while `editing` only (a drag shows its devices as it goes).
@@ -1035,6 +1127,39 @@ impl Session {
         self.index = self.index_db.build_changed(&self.prj, changes.as_ref());
         self.index_rev = self.history.rev;
         self.index_writes = Some(writes);
+    }
+
+    /// Keeps the drawings of the pages shown last loaded and drops those of the others that
+    /// are on disk and unchanged (plan 3.27, section 6: the 32 most recent), in the project, its
+    /// history and the copy of the folder (`stored`, which shares the pages' cells).
+    fn keep_shown_drawings(&mut self) {
+        let Some(id) = self.prj.pages.get(self.page).map(|pg| pg.id) else { return };
+        let Some(drawings) = self.drawings.clone() else { return };
+        let mut dropped = false;
+        for page in self.shown_also.iter().copied().chain([id]) {
+            dropped |= self.shown_pages.show(page);
+        }
+        if dropped {
+            // Only drawings of the folder saved to go: one of another folder (the project was
+            // saved as, or the page copied) is not read there again.
+            let (shown, of): (_, Arc<dyn GraphicsSource>) = (&self.shown_pages, drawings.clone());
+            self.prj.unload_graphics(&of, |page| shown.holds(page));
+            self.history.unload_graphics(&of, |page| shown.holds(page));
+            if let Some(stored) = &mut self.stored {
+                stored.unload_graphics(&of, |page| shown.holds(page));
+            }
+        }
+        let changed = drawings.take_changed().len();
+        if changed > 0 {
+            self.drawings_changed.push(openecraft_i18n::tr_fmt!("Another program changed the drawings of {} pages since the project was opened: they are shown as their files are now", changed));
+        }
+    }
+
+    /// The pages the front end shows beside the page worked in (second pages, a frozen page,
+    /// a page in a window of its own): their drawings stay loaded like those of the pages shown
+    /// last ([`Session::refresh`]).
+    pub fn show_also(&mut self, pages: Vec<u64>) {
+        self.shown_also = pages;
     }
 
     /// Rebuilds the analysis like [`Session::refresh`], but not the device index: a

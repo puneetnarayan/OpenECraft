@@ -46,7 +46,7 @@ fn a_sector_is_its_arc_closed_by_the_two_radii() {
 #[test]
 fn a_sector_is_stored_as_an_arc_that_older_versions_read() {
     let page: Page = serde_json::from_str(r#"{"shapes":[{"id":1,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true},{"id":2,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0}]}"#).unwrap();
-    let shapes = &page.shapes;
+    let shapes = page.graphics().shapes();
     assert!(is_sector(&shapes[0]));
     assert!(!shapes[1].pie && !is_sector(&shapes[1]), "without pie: a plain arc");
     let text = serde_json::to_string(&shapes[0]).unwrap();
@@ -148,7 +148,7 @@ fn layers_hide_rename_remove() {
 fn layer_names_include_used_ones() {
     let mut prj = Project::default();
     prj.layers.push(Layer::new("A"));
-    prj.pages[0].shapes.push(Shape { layer: "B".into(), ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { layer: "B".into(), ..Default::default() });
     assert_eq!(layer_names(&prj), vec!["A".to_string(), "B".to_string()]);
 }
 
@@ -170,7 +170,7 @@ fn image_keeps_aspect_ratio() {
     png.extend_from_slice(&200u32.to_be_bytes());
     png.extend_from_slice(&100u32.to_be_bytes());
     let id = add_image(&mut prj, 0, p(10.0, 10.0), "logo.png", &png, 60.0, "");
-    let img = prj.pages[0].images.iter().find(|i| i.id == id).unwrap();
+    let img = prj.pages[0].graphics().images().iter().find(|i| i.id == id).unwrap();
     assert_eq!(img.b, p(70.0, 40.0));
     assert_eq!(img.file.bytes().unwrap(), png);
 }
@@ -233,9 +233,9 @@ fn project_with_styled_items(layer: &str) -> Project {
     let mut prj = Project::default();
     prj.layers.push(styled_layer());
     let pg = &mut prj.pages[0];
-    pg.shapes.push(Shape { id: 90, kind: ShapeKind::Line, a: p(20.0, 50.0), b: p(60.0, 50.0), layer: layer.into(), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: 90, kind: ShapeKind::Line, a: p(20.0, 50.0), b: p(60.0, 50.0), layer: layer.into(), ..Default::default() });
     pg.texts.push(TextItem { id: 91, pos: p(20.0, 70.0), text: "Note".into(), size: 3.0, layer: layer.into(), ..Default::default() });
-    pg.dimensions.push(Dimension { id: 92, a: p(20.0, 100.0), b: p(60.0, 100.0), layer: layer.into(), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 92, a: p(20.0, 100.0), b: p(60.0, 100.0), layer: layer.into(), ..Default::default() });
     prj
 }
 
@@ -252,7 +252,7 @@ fn layer_settings_change_the_drawing_and_the_exports() {
     assert!(svg.matches("stroke-width=\"0.77\"").count() >= 3);
     // Items with their own weight and dashes keep them.
     let mut prj = project_with_styled_items("Styled");
-    prj.pages[0].shapes[0].width = 1.9;
+    prj.pages[0].graphics_mut().shapes_mut()[0].width = 1.9;
     assert!(openecraft_core::svg::page_svg_with(&prj, &openecraft_core::analysis::Analysis::build(&prj), 0).contains("stroke-width=\"1.90\""));
 
     let dxf = openecraft_core::dxf::pages_dxf_with(&project_with_styled_items("Styled"), &openecraft_core::analysis::Analysis::build(&project_with_styled_items("Styled")), &[0], true);

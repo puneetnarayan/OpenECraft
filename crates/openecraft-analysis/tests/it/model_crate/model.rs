@@ -182,7 +182,8 @@ fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
         let pg: Page = serde_json::from_str(text).unwrap();
         assert_eq!(pg.own_grid(), None, "{text}");
     }
-    let mut pg = Page { grid: f32::NAN, ..Page::default() };
+    let mut pg = Page::default();
+    pg.grid = f32::NAN;
     assert_eq!(pg.own_grid(), None);
     pg.grid = 8.0;
     assert_eq!(pg.own_grid(), Some(8.0));
@@ -194,7 +195,8 @@ fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
 /// when the page is a drawing again.
 #[test]
 fn a_page_that_becomes_no_drawing_drops_its_grid_size() {
-    let mut pg = Page { grid: 8.0, ..Page::default() };
+    let mut pg = Page::default();
+    pg.grid = 8.0;
     pg.set_kind(PageKind::Graphic);
     assert_eq!(pg.own_grid(), Some(8.0));
     pg.set_kind(PageKind::Cover);
@@ -214,7 +216,8 @@ fn a_grid_size_out_of_range_never_reaches_the_next_save() {
         assert_eq!(again.grid, 0.0, "{text}");
     }
     for odd in [f32::INFINITY, f32::NAN, 3.7] {
-        let pg = Page { grid: odd, ..Page::default() };
+        let mut pg = Page::default();
+        pg.grid = odd;
         let text = serde_json::to_string(&pg).unwrap();
         assert!(!text.contains("grid"), "{text}");
         assert_eq!(serde_json::from_str::<Page>(&text).unwrap().grid, 0.0);

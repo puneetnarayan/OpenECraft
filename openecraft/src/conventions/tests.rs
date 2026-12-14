@@ -1125,8 +1125,8 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
-/// the last part makes the fields private.
+/// same file (`take_list!(shapes, …)` would expand to `pg.shapes`). The readers moved crate by crate;
+/// the last part made the fields private, so only the accessors themselves name them.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 
 /// Names of the drawn fields of a page.

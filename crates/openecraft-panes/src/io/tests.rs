@@ -324,7 +324,7 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     use openecraft_core::storage::{graphics, join, split, INDEX};
     let mut prj = demo_project();
     let id = prj.new_id();
-    prj.pages[1].shapes.push(Shape { id, ..Default::default() });
+    prj.pages[1].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
     // The files of layout 3: each page whole in its page file.
     let mut old = split(&prj).unwrap();
     for drawn in old.keys().filter(|name| name.ends_with(graphics::EXT)).cloned().collect::<Vec<_>>() {
@@ -340,7 +340,7 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     assert!(join(&old).unwrap().0 == prj);
     // The drawing of a page deleted and nothing else: the shapes stay gone.
     let mut edited = prj.clone();
-    edited.pages[1].shapes.clear();
+    edited.pages[1].graphics_mut().shapes_mut().clear();
     let new = split(&edited).unwrap();
     let (_, after) = folder_write("", "p.oecp", &old, new.clone());
     assert!(join(&after).unwrap().0 == edited);
@@ -376,4 +376,14 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
         open_project(&name, b"").unwrap();
         assert!(cache.is_dir(), "an open to edit writes the open cache");
     });
+}
+
+#[test]
+fn a_project_folder_is_read_beside_the_window_and_a_file_at_once() {
+    let dir = temp_dir("io-beside");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &demo_project()).unwrap();
+    assert!(reads_beside(&manifest.display().to_string()));
+    assert!(!reads_beside(&dir.join("plant.oec").display().to_string()));
+    assert!(!reads_beside("drawing.dxf"));
 }
