@@ -337,6 +337,7 @@ Length	Длина
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
+Library items	Элементы библиотеки
 Lifecycle	Жизненный цикл
 Light	Светлая
 Light distribution	Светораспределение
@@ -497,6 +498,7 @@ OK	OK
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
+Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
@@ -859,6 +861,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
 Unknown node: {}	Неизвестный узел: {}
@@ -931,6 +934,7 @@ page {}	лист {}
 pcs	шт.
 portrait	книжная
 rejected	отклонено
+removed	удалено
 right	вправо
 spare	резерв
 strip {} mm, {}	зачистить {} мм, {}

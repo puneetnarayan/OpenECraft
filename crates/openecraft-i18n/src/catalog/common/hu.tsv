@@ -339,6 +339,7 @@ Length	Hossz
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
+Library items	Könyvtárelemek
 Lifecycle	Életciklus
 Light	Világos
 Light distribution	Fényeloszlás
@@ -499,6 +500,7 @@ OK	OK
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
@@ -862,6 +864,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz
 Unknown node: {}	Ismeretlen csomópont: {}
@@ -934,6 +937,7 @@ page {}	{}. oldal
 pcs	db
 portrait	álló
 rejected	elutasítva
+removed	eltávolítva
 right	jobbra
 spare	tartalék
 strip {} mm, {}	csupaszítás {} mm, {}

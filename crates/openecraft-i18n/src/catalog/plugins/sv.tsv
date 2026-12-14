@@ -581,7 +581,6 @@ Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
 Library id or customer rule set name to no longer verify against	Biblioteks-ID eller namn på kundregelverk att inte längre kontrollera mot
 Library id or customer rule set name to verify against	Biblioteks-ID eller namn på kundregelverk att kontrollera mot
-Library items	Biblioteksobjekt
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
 Light transmittance of the glass, above 0 up to 1	Glasets ljustransmittans, över 0 upp till 1
 Lighting of rooms: their use and the light it asks for, working plane and reflectances, the luminaires with their light distributions	Belysning av rum: deras användning och det ljus den kräver, arbetsplan och reflektanser, armaturerna med sina ljusfördelningar
@@ -867,7 +866,6 @@ Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
-Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Bara objekten vars nummer börjar med dessa segment, t.ex. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Endast sidorna i denna strukturnod, t.ex. =A1, +L1 eller =A1+L1
 Only the pages of this work area (list_structure)	Endast sidorna i det här arbetsområdet (list_structure)
@@ -1460,7 +1458,6 @@ Unknown jump style: {}	Okänd hoppstil: {}
 Unknown jumper kind: {}	Okänd bygeltyp: {}
 Unknown jumping wire: {}	Okänd hoppande ledning: {}
 Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
-Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown kind of library item: {} (one of {})	Okänd typ av biblioteksobjekt: {} (en av {})
 Unknown kind of mounting plane: {}	Okänd typ av monteringsplan: {}
 Unknown kind: {}	Okänd typ: {}

@@ -337,6 +337,7 @@ Length	Längd
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
+Library items	Biblioteksobjekt
 Lifecycle	Livscykel
 Light	Ljust
 Light distribution	Ljusfördelning
@@ -497,6 +498,7 @@ OK	OK
 Off	Av
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
+Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft levereras utan garanti. Dess beräkningar och kontroller stöder projekteringen; en kvalificerad person måste kontrollera resultaten mot gällande standarder och föreskrifter.
@@ -859,6 +861,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta
 Unknown node: {}	Okänd nod: {}
@@ -931,6 +934,7 @@ page {}	sida {}
 pcs	st.
 portrait	stående
 rejected	avvisad
+removed	borttagen
 right	höger
 spare	reserv
 strip {} mm, {}	skala {} mm, {}

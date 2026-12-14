@@ -332,6 +332,7 @@ Length	長さ
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
+Library items	ライブラリ項目
 Lifecycle	ライフサイクル
 Light	ライト
 Light distribution	配光
@@ -492,6 +493,7 @@ OK	OK
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
@@ -853,6 +855,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス
 Unknown node: {}	不明なノード: {}
@@ -923,6 +926,7 @@ page {}	ページ {}
 pcs	個
 portrait	縦
 rejected	却下
+removed	削除
 right	右
 spare	予備
 strip {} mm, {}	被覆除去 {} mm、{}

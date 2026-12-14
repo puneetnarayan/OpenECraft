@@ -337,6 +337,7 @@ Length	Lunghezza
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
+Library items	Elementi di libreria
 Lifecycle	Ciclo di vita
 Light	Chiaro
 Light distribution	Distribuzione luminosa
@@ -497,6 +498,7 @@ OK	OK
 Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
+Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
@@ -859,6 +861,7 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
 Unknown macro box	Riquadro macro sconosciuto
 Unknown node: {}	Nodo sconosciuto: {}
@@ -931,6 +934,7 @@ page {}	pagina {}
 pcs	pz.
 portrait	verticale
 rejected	rifiutato
+removed	rimosso
 right	verso destra
 spare	riserva
 strip {} mm, {}	spelare {} mm, {}

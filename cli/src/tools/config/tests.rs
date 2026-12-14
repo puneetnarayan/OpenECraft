@@ -203,3 +203,19 @@ fn every_changing_configuration_tool_is_one_named_step() {
     assert_eq!(one_step(&mut s, "generate_pages", json!({ "macros": path("macros.json") }))["pages"].as_array().unwrap().len(), 1);
 }
 
+
+#[test]
+fn an_author_set_on_a_level_names_the_next_lines_of_the_open_project() {
+    use openecraft_core::settings::{self, Levels, REVISION_AUTHOR};
+    let mut s = new_session();
+    let levels = Levels { user: [(REVISION_AUTHOR.to_string(), "Ann Smith".to_string())].into(), ..Default::default() };
+    settings::with_levels(levels, || {
+        level_changed(&mut s, "project.reopen");
+        assert_ne!(s.writer.author, "Ann Smith", "another key leaves the author");
+        level_changed(&mut s, REVISION_AUTHOR);
+        assert_eq!(s.writer.author, "Ann Smith");
+        s.set_author(Some("Bob".into()));
+        level_changed(&mut s, REVISION_AUTHOR);
+        assert_eq!(s.writer.author, "Bob", "--author wins");
+    });
+}

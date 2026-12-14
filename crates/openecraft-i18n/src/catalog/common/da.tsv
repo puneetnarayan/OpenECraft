@@ -337,6 +337,7 @@ Length	Længde
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
 Light distribution	Lysfordeling
@@ -497,6 +498,7 @@ OK	OK
 Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
@@ -858,6 +860,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks
 Unknown node: {}	Ukendt knude: {}
@@ -930,6 +933,7 @@ page {}	side {}
 pcs	stk.
 portrait	stående
 rejected	afvist
+removed	fjernet
 right	højre
 spare	reserve
 strip {} mm, {}	afisoler {} mm, {}

@@ -13,6 +13,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
+use openecraft_core::store::history::Writer;
 use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
@@ -94,6 +95,11 @@ pub struct Session {
     /// The search index of the parts of the project folder as last read, by the manifest
     /// ([`Session::search_local`]); none inside: the folder cannot hold one.
     parts_index: RefCell<Option<(PathBuf, Option<PartsIndex>)>>,
+    /// The revision lines of the library items the writes of the project folder make
+    /// (`store::history`): one segment per working copy, day and branch.
+    pub writer: Writer,
+    /// The author of the revision lines (`--author`); none: the setting of this computer, else the login name.
+    pub author: Option<String>,
     /// Writes no project: a dry run of `run_script`; saving is refused, a project folder is not written.
     pub dry_run: bool,
     /// Writes a project folder only on [`Session::write_back`], not after every tool: a project of `run_script`, which
@@ -135,6 +141,8 @@ impl Session {
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),
+            writer: Writer::cli(),
+            author: None,
             dry_run: false,
             hold_writes: false,
         }
@@ -276,6 +284,10 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        // Another project: a writer of its own (the lines of the one before are written as it goes).
+        if path != self.path {
+            self.writer.replace(self.new_writer());
+        }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -394,7 +406,9 @@ impl Session {
         if layout::is_manifest(&path) {
             // A new manifest makes a folder of its own: `create` refuses one with other files in it.
             let (path, saved) = if path.is_file() {
-                let saved = ProjectFolderStore::save_to(&path, prj)?;
+                self.writer.set_origin(self.origin);
+                self.writer.command = "save_project".into();
+                let saved = ProjectFolderStore::save_to(&path, prj, Some(&mut self.writer))?;
                 (path, saved)
             } else {
                 let path = layout::place(&path);
@@ -482,10 +496,17 @@ impl Session {
         if let Some((_, true)) = self.working {
             base.clients.0.retain(|c| c.number != prj.client);
         }
+        // The line names the command of the last step.
+        self.writer.set_origin(self.origin);
+        self.writer.command = self.history.as_ref().and_then(|h| h.log().entries().last()).map(|e| e.txn.command.clone()).unwrap_or_default();
+        self.writer.client = prj.client;
+        let writer = &mut self.writer;
         let done = ProjectFolderStore::open(&path).and_then(|mut store| {
             let stale = !checked && store.pages_stale(&base)?;
             let changes = store.changes(Some(&base), prj, stale)?;
-            store.commit(&changes)
+            let saved = store.commit_with(&changes, Some(writer))?;
+            // Files another program changed: an error, as a commit of the trait gives it.
+            if saved.foreign > 0 { Err(String::new()) } else { Ok(saved) }
         });
         // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
         if done.is_ok() {
@@ -579,10 +600,51 @@ impl Session {
         }
     }
 
+    /// A writer of the revision lines naming the author of `--author`, if given.
+    pub fn new_writer(&self) -> Writer {
+        let mut writer = Writer::cli();
+        writer.author = self.author_name();
+        writer
+    }
+
+    /// The author the revision lines name: `--author`, else the setting of this computer,
+    /// else the login name.
+    fn author_name(&self) -> String {
+        self.author.as_deref().map(str::trim).filter(|a| !a.is_empty()).map_or_else(openecraft_session::session::default_author, str::to_string)
+    }
+
+    /// Sets the author of the revision lines (`--author`), for the open project's writer too.
+    pub fn set_author(&mut self, author: Option<String>) {
+        self.author = author;
+        self.writer.author = self.author_name();
+    }
+
+    /// The history of the library items of the open project folder, read now; none for a
+    /// project that is not in a folder.
+    pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
+        let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
+        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?))
+    }
+
+    /// What the check of the history of the open project folder finds
+    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    pub fn history_check(&self) -> Vec<String> {
+        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
+        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
+    }
+
+    /// Adds a warning to the answer of the tool that runs.
+    pub fn warn(&mut self, warning: String) {
+        self.warnings.push(warning);
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
-    /// written, or pages of report blocks that could not follow a command.
+    /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
+    /// tell (a lock taken over, lines given up).
     pub fn take_warnings(&mut self) -> Vec<String> {
-        std::mem::take(&mut self.warnings)
+        let mut warnings = std::mem::take(&mut self.warnings);
+        warnings.extend(self.writer.take_notes().iter().map(|n| n.message()));
+        warnings
     }
 
     /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with

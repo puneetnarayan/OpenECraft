@@ -332,6 +332,7 @@ Length	长度
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
+Library items	库条目
 Lifecycle	生命周期
 Light	浅色
 Light distribution	配光
@@ -492,6 +493,7 @@ OK	OK
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
+Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
@@ -853,6 +855,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
 Unknown node: {}	未知节点：{}
@@ -924,6 +927,7 @@ page {}	页 {}
 pcs	件
 portrait	纵向
 rejected	已拒绝
+removed	已移除
 right	向右
 spare	备用
 strip {} mm, {}	剥线 {} mm，{}

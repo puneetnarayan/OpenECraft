@@ -70,6 +70,11 @@ pub struct Computer {
     /// stops writing ([`Installed::keep`]) and none takes it again.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub retired: BTreeMap<String, BTreeSet<u16>>,
+    /// The ID and the last sequence number of the revision lines of each working copy
+    /// (`store::history`, roadmap 3.13) by project ID, then canonical folder path: a
+    /// reclone at the same place finds them again, two folders never share one.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub copies: BTreeMap<String, BTreeMap<String, CopyRecord>>,
     /// The places [`Computer::place`] and [`Computer::accept`] recorded since the record
     /// was last written.
     #[serde(skip)]
@@ -77,6 +82,16 @@ pub struct Computer {
     /// The places [`Computer::place`] forgot since the record was last written.
     #[serde(skip)]
     pub forgotten: BTreeMap<String, Vec<String>>,
+}
+
+/// What the record keeps of the revision lines of a working copy ([`Computer::copies`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyRecord {
+    /// A random name of 8 hex digits.
+    pub id: String,
+    /// The sequence number of the last line written.
+    pub seq: u64,
 }
 
 /// What a recorded place of a project holds now ([`Computer::place`]).
@@ -167,6 +182,32 @@ impl Computer {
         true
     }
 
+    /// The working copy of `project` at the canonical folder path `folder` ([`Computer::copies`]).
+    pub fn copy(&self, project: &str, folder: &str) -> Option<&CopyRecord> {
+        self.copies.get(project).and_then(|f| f.get(folder))
+    }
+
+    /// Keeps `copy` as the working copy of `project` at `folder`: the first ID kept for a
+    /// place stays (another program of the computer may have drawn one first), its larger
+    /// sequence number wins. Returns whether the record changed.
+    pub fn keep_copy(&mut self, project: &str, folder: &str, copy: &CopyRecord) -> bool {
+        if project.is_empty() || copy.id.is_empty() {
+            return false;
+        }
+        let folders = self.copies.entry(project.into()).or_default();
+        match folders.get_mut(folder) {
+            None => {
+                folders.insert(folder.into(), copy.clone());
+                true
+            }
+            Some(kept) if kept.id == copy.id && copy.seq > kept.seq => {
+                kept.seq = copy.seq;
+                true
+            }
+            Some(_) => false,
+        }
+    }
+
     /// Takes the larger counters of `other` (the record as another program on this
     /// computer left it) and its places, with the places this record added or forgot
     /// since it was last written.
@@ -178,6 +219,11 @@ impl Computer {
         }
         for (project, numbers) in &other.retired {
             self.retired.entry(project.clone()).or_default().extend(numbers);
+        }
+        for (project, folders) in &other.copies {
+            for (folder, copy) in folders {
+                self.keep_copy(project, folder, copy);
+            }
         }
         self.folders = other.folders.clone();
         for (id, places) in &self.added {
@@ -859,6 +905,22 @@ impl Installed {
             }
         }
         if prj.keep_counter(&mut self.computer, project) || self.unsaved {
+            self.write()?;
+        }
+        Ok(())
+    }
+
+    /// The working copy of `project` at `folder` ([`Computer::copy`]), from the record read
+    /// again first.
+    pub fn copy(&mut self, project: &str, folder: &str) -> Option<CopyRecord> {
+        self.reread();
+        self.computer.copy(project, folder).cloned()
+    }
+
+    /// [`Computer::keep_copy`] on the record read again first; written when it changed.
+    pub fn keep_copy(&mut self, project: &str, folder: &str, copy: &CopyRecord) -> Result<(), String> {
+        self.reread();
+        if self.computer.keep_copy(project, folder, copy) || self.unsaved {
             self.write()?;
         }
         Ok(())
