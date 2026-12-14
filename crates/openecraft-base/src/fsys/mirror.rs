@@ -6,7 +6,7 @@
 //! system as a [`Batch`] (one buffer, [`Batch::encode`]), and the worker applies it
 //! change by change as [`apply`] does and confirms it. The worker reads a folder back as
 //! a [`snapshot`], which [`MirrorFs::load`] takes. Nothing here knows the browser: the
-//! glue of the page will be in `openecraft_ui::io` (slice 2 of the plan).
+//! worker is `openecraft/opfs.js`, the glue of the page `openecraft_ui::io::OpfsWorker`.
 //!
 //! Changes are never merged or reordered: a page killed at any time leaves on the disk
 //! the changes up to some point of the log, as a disk does after a crash, which the
@@ -17,7 +17,8 @@
 //!
 //! The change times of the mirror count from its load and would repeat on the next load
 //! of the page, so [`MirrorFs`] reports none (every stamp of a file is checked by its
-//! hash) until the snapshot carries the times of the files (slice 3).
+//! hash) until the snapshot carries the times of the files (a later slice). An append goes to
+//! the worker as the bytes it adds ([`Change::Append`], wire version 2).
 
 use super::{Entry, FileSystem, MemoryFs, Stat};
 use std::io::{self, ErrorKind};
@@ -40,6 +41,9 @@ pub enum Change {
     /// The changes before it are durable (flushed) before the worker confirms it; a
     /// change confirmed without a later barrier is made, not necessarily durable.
     Flush { path: PathBuf },
+    /// Adds `bytes` to the end of the file, made if missing (the journal's lines): only
+    /// the bytes added go to the worker, not the whole file again. Wire version 2.
+    Append { path: PathBuf, bytes: Vec<u8> },
 }
 
 /// The changes logged since the last batch; `first` is the number of the first one
@@ -53,9 +57,13 @@ pub struct Batch {
     pub changes: Vec<Change>,
 }
 
-/// The mark and version of an encoded [`Batch`]; another version is refused.
+/// The mark and version of an encoded [`Batch`]; another version is refused. Version 2
+/// adds [`Change::Append`]; a batch without one is written as version 1, which a worker of
+/// version 1 still takes, and version 1 is read as before.
 const MAGIC: &[u8; 4] = b"OECM";
-const VERSION: u8 = 1;
+const VERSION: u8 = 2;
+/// The version without [`Change::Append`].
+const PLAIN: u8 = 1;
 
 /// The length of the head of an encoded batch: mark, version, mirror, first and count.
 const HEADER: usize = 4 + 1 + 8 + 8 + 4;
@@ -70,9 +78,13 @@ impl Batch {
     /// and the count, then per change a tag, its paths (length `u32`, UTF-8, as [`wire`]
     /// spells them) and its content (length `u64`), little endian.
     pub fn encode(&self) -> io::Result<Vec<u8>> {
-        let mut out = Vec::with_capacity(HEADER + self.changes.iter().map(|c| 32 + if let Change::Write { bytes, .. } = c { bytes.len() } else { 0 }).sum::<usize>());
+        let content = |c: &Change| match c {
+            Change::Write { bytes, .. } | Change::Append { bytes, .. } => bytes.len(),
+            _ => 0,
+        };
+        let mut out = Vec::with_capacity(HEADER + self.changes.iter().map(|c| 32 + content(c)).sum::<usize>());
         out.extend_from_slice(MAGIC);
-        out.push(VERSION);
+        out.push(if self.changes.iter().any(|c| matches!(c, Change::Append { .. })) { VERSION } else { PLAIN });
         out.extend_from_slice(&self.mirror.to_le_bytes());
         out.extend_from_slice(&self.first.to_le_bytes());
         out.extend_from_slice(&u32::try_from(self.changes.len()).map_err(|_| invalid("too many changes"))?.to_le_bytes());
@@ -84,6 +96,7 @@ impl Batch {
                 Change::RemoveDir { path } => (4, [Some(path), None]),
                 Change::CreateDir { path } => (5, [Some(path), None]),
                 Change::Flush { path } => (6, [Some(path), None]),
+                Change::Append { path, .. } => (7, [Some(path), None]),
             };
             out.push(tag);
             for path in paths.into_iter().flatten() {
@@ -91,7 +104,7 @@ impl Batch {
                 out.extend_from_slice(&u32::try_from(text.len()).map_err(|_| invalid("path too long"))?.to_le_bytes());
                 out.extend_from_slice(text.as_bytes());
             }
-            if let Change::Write { bytes, .. } = change {
+            if let Change::Write { bytes, .. } | Change::Append { bytes, .. } = change {
                 out.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
                 out.extend_from_slice(bytes);
             }
@@ -103,7 +116,11 @@ impl Batch {
     /// as do numbers no mirror gives (a first change 0, a last one past `u64::MAX`).
     pub fn decode(data: &[u8]) -> io::Result<Batch> {
         let mut at = Reader(data);
-        if at.take(4)? != MAGIC || at.take(1)?[0] != VERSION {
+        if at.take(4)? != MAGIC {
+            return Err(invalid("no batch of this version"));
+        }
+        let version = at.take(1)?[0];
+        if !(PLAIN..=VERSION).contains(&version) {
             return Err(invalid("no batch of this version"));
         }
         let mirror = at.u64()?;
@@ -121,6 +138,7 @@ impl Batch {
                 4 => Change::RemoveDir { path: at.path()? },
                 5 => Change::CreateDir { path: at.path()? },
                 6 => Change::Flush { path: at.path()? },
+                7 if version >= 2 => Change::Append { path: at.path()?, bytes: at.bytes()? },
                 tag => return Err(invalid(&format!("unknown change {tag}"))),
             };
             changes.push(change);
@@ -200,6 +218,53 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// A folder as the worker read it ([`snapshot`]): each path with its content, none for a folder.
+pub type Snapshot = Vec<(PathBuf, Option<Vec<u8>>)>;
+
+/// A [`snapshot`] as the worker sends it to the page: a [`Batch`] of the mirror `mirror`
+/// numbered from 1 that creates each folder and writes each file, in the order of the
+/// snapshot.
+pub fn encode_snapshot(mirror: u64, entries: &[(PathBuf, Option<Vec<u8>>)]) -> io::Result<Vec<u8>> {
+    let changes = entries
+        .iter()
+        .map(|(path, bytes)| match bytes {
+            None => Change::CreateDir { path: path.clone() },
+            Some(bytes) => Change::Write { path: path.clone(), bytes: bytes.clone() },
+        })
+        .collect();
+    Batch { mirror, first: 1, changes }.encode()
+}
+
+/// The mirror and the snapshot of [`encode_snapshot`]; a batch with other changes than
+/// folders and files fails with `InvalidData`.
+pub fn decode_snapshot(data: &[u8]) -> io::Result<(u64, Snapshot)> {
+    let batch = Batch::decode(data)?;
+    let entries = batch
+        .changes
+        .into_iter()
+        .map(|change| match change {
+            Change::CreateDir { path } => Ok((path, None)),
+            Change::Write { path, bytes } => Ok((path, Some(bytes))),
+            _ => Err(invalid("a snapshot holds folders and files only")),
+        })
+        .collect::<io::Result<_>>()?;
+    Ok((batch.mirror, entries))
+}
+
+/// An answer of the worker, with the id of the mirror of the batch or load it answers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Answer {
+    /// The changes up to `last` are made.
+    Done { mirror: u64, last: u64 },
+    /// Change `number` could not be made, nor anything of the mirror after it.
+    Failed { mirror: u64, number: u64, message: String },
+    /// The folder `path` as the worker read it ([`encode_snapshot`]) after the changes of
+    /// the mirror up to `as_of`.
+    Loaded { mirror: u64, path: PathBuf, as_of: u64, snapshot: Vec<u8> },
+    /// The folder `path` could not be read.
+    NotLoaded { mirror: u64, path: PathBuf, message: String },
+}
+
 /// Makes `change` on `fs`, as the worker makes it on the private file system.
 pub fn apply(fs: &dyn FileSystem, change: &Change) -> io::Result<()> {
     match change {
@@ -209,6 +274,7 @@ pub fn apply(fs: &dyn FileSystem, change: &Change) -> io::Result<()> {
         Change::RemoveDir { path } => fs.remove_dir(path),
         Change::CreateDir { path } => fs.create_dir_all(path),
         Change::Flush { path } => fs.flush(path),
+        Change::Append { path, bytes } => fs.append(path, bytes),
     }
 }
 
@@ -261,6 +327,8 @@ struct Log {
 pub struct MirrorFs {
     mem: MemoryFs,
     log: Mutex<Log>,
+    /// Milliseconds since 1970 by the clock of the page; none: the system's (native tests).
+    clock: Option<fn() -> u64>,
     nonce: u64,
     /// The [`FileSystem::id`], new with every [`MirrorFs::load`].
     id: AtomicU64,
@@ -273,7 +341,13 @@ impl MirrorFs {
     /// An empty mirror. `nonce` is drawn by the page (`crypto.getRandomValues`): the hash
     /// seeds of std are the same in every browser.
     pub fn new(nonce: u64) -> MirrorFs {
-        MirrorFs { mem: MemoryFs::new(), log: Mutex::new(Log { next: 1, ..Log::default() }), nonce, id: AtomicU64::new(MIRROR_IDS.fetch_add(1, Ordering::Relaxed)) }
+        MirrorFs { mem: MemoryFs::new(), log: Mutex::new(Log { next: 1, ..Log::default() }), nonce, clock: None, id: AtomicU64::new(MIRROR_IDS.fetch_add(1, Ordering::Relaxed)) }
+    }
+
+    /// The mirror tells the time of `clock` (milliseconds since 1970: `Date.now()` of the
+    /// page) as [`FileSystem::now`]: std has no clock in the browser.
+    pub fn with_clock(self, clock: fn() -> u64) -> MirrorFs {
+        MirrorFs { clock: Some(clock), ..self }
     }
 
     /// Takes a folder as the disk holds it (a [`snapshot`] of the worker for the mirror
@@ -379,6 +453,37 @@ impl MirrorFs {
         true
     }
 
+    /// Takes an answer of the worker: a confirmation or failure as [`MirrorFs::confirm`]
+    /// and [`MirrorFs::fail`] do, a snapshot as [`MirrorFs::load`] does. A load answers with
+    /// its folder and whether the mirror took it: a snapshot of another folder than the
+    /// answer names, or a damaged one, fails with `InvalidData` and changes nothing. Like
+    /// every answer, a load's answer for another mirror (the mirror of a project closed
+    /// meanwhile, or this one before its last load) is ignored: none.
+    pub fn answer(&self, answer: Answer) -> Option<(PathBuf, io::Result<()>)> {
+        match answer {
+            Answer::Loaded { mirror, .. } | Answer::NotLoaded { mirror, .. } if mirror != self.id() => None,
+            Answer::Done { mirror, last } => {
+                self.confirm(mirror, last);
+                None
+            }
+            Answer::Failed { mirror, number, message } => {
+                self.fail(mirror, number, &message);
+                None
+            }
+            Answer::Loaded { mirror, path, as_of, snapshot } => {
+                let loaded = decode_snapshot(&snapshot).and_then(|(of, entries)| {
+                    let root = entries.first().map(|(root, _)| wire(root)).transpose()?;
+                    if of != mirror || root.is_none() || root != Some(wire(&path)?) {
+                        return Err(invalid("a snapshot of another folder or mirror than the answer names"));
+                    }
+                    self.load(mirror, as_of, entries)
+                });
+                Some((path, loaded))
+            }
+            Answer::NotLoaded { path, message, .. } => Some((path, Err(io::Error::other(message)))),
+        }
+    }
+
     /// Why changes are refused, after [`MirrorFs::fail`].
     pub fn failure(&self) -> Option<String> {
         self.log().failed.clone()
@@ -387,6 +492,13 @@ impl MirrorFs {
     /// The number of the last change logged.
     pub fn logged(&self) -> u64 {
         self.log().next - 1
+    }
+
+    /// The number of the last change handed out ([`MirrorFs::take`]): a load asked for
+    /// after it reads the folder as of this change, since the worker makes the changes and
+    /// the loads in the order they were sent (a failure arrives before the load's answer).
+    pub fn handed(&self) -> u64 {
+        self.log().handed
     }
 
     /// The number of the last change the worker confirmed: every change up to it is made
@@ -477,6 +589,18 @@ impl FileSystem for MirrorFs {
 
     fn nonce(&self) -> u64 {
         self.nonce
+    }
+
+    fn now(&self) -> std::time::SystemTime {
+        match self.clock {
+            Some(clock) => std::time::UNIX_EPOCH + std::time::Duration::from_millis(clock()),
+            None => std::time::SystemTime::now(),
+        }
+    }
+
+    /// Logs the bytes added ([`Change::Append`]), not the whole file.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.change(&[path], |m| m.append(path, bytes).map(|_| true), || Change::Append { path: path.to_path_buf(), bytes: bytes.to_vec() })
     }
 }
 
