@@ -33,6 +33,17 @@ pub struct PinRef {
     pub pin: usize,
 }
 
+impl PinRef {
+    /// World position of the connection point in `prj`; `None` where an edit since the
+    /// netlist was built moved or removed the page, symbol or pin it names.
+    pub fn world(self, prj: &Project) -> Option<crate::geom::P> {
+        let s = prj.pages.get(self.page)?.symbols.get(self.sym)?;
+        let d = prj.symbol(&s.sym)?;
+        let pin = d.pins.get(self.pin)?;
+        Some(s.pos + pin.pos.transform(s.rot, s.mirror))
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Net {
     pub name: String,

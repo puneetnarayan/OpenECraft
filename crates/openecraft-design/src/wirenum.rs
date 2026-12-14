@@ -44,8 +44,9 @@ pub fn split(prj: &Project, net: &Net) -> Vec<Net> {
         .pins
         .iter()
         .filter_map(|p| {
-            let s = &prj.pages[p.page].symbols[p.sym];
-            prj.symbol(&s.sym).map(|d| (*p, d.func.has_tag(), d.pin_world(p.pin, s.pos, s.rot, s.mirror)))
+            let s = prj.pages.get(p.page)?.symbols.get(p.sym)?;
+            let d = prj.symbol(&s.sym)?;
+            Some((*p, d.func.has_tag(), p.world(prj)?))
         })
         .collect();
     let touches = |w: &Wire, q| w.a.same(q) || w.b.same(q) || w.contact_inside(q);

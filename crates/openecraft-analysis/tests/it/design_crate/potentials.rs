@@ -567,3 +567,34 @@ fn wires_are_exported_in_the_colour_of_a_code_of_the_project() {
     assert!(out.contains("#78bef0"), "light blue N wires");
     assert!(!out.contains("#1e5ad2"), "not the blue of IEC 60757");
 }
+
+#[test]
+fn wire_colours_skip_pins_of_symbols_removed_since_the_netlist_was_built() {
+    let mut prj = Project::new_default();
+    prj.pages.push(Page { kind: PageKind::Schematic, ..Default::default() });
+    let mut add = |key: &str, x: f32, y: f32, tag: &str| {
+        let def = prj.symbol(key).unwrap();
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst {
+            id, sym: key.into(), pos: p(x, y), tag: tag.into(),
+            pins: def.pins.iter().map(|pin| pin.label.to_string()).collect(),
+            ..Default::default()
+        });
+        id
+    };
+    let first = add("pot_pe", 40.0, 40.0, "");
+    add("cb3", 80.0, 80.0, "-Q1");
+    add("pot_pe", 80.0, 40.0, "");
+    let def = prj.symbol("cb3").unwrap();
+    let pin4 = def.pin_world(4, p(80.0, 80.0), 0, false);
+    let wid = wire(&mut prj, pin4.x, pin4.y, pin4.x, pin4.y + 20.0);
+    wire_mut(&mut prj, wid).color = "RD".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert!(open.nets.iter().any(|n| n.pins.iter().any(|r| r.pin == 4)));
+
+    // Deleting the first symbol shifts the indices: the old PinRef of cb3:5 now names
+    // the single-pin pot_pe, which must be skipped rather than panic.
+    prj.pages[0].symbols.retain(|s| s.id != first);
+    let colours = wire_colors(&prj, &nl, &open);
+    assert_eq!(colours.get(&wid).map(String::as_str), Some("RD"));
+}

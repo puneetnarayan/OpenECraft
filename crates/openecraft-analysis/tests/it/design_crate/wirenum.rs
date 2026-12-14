@@ -237,3 +237,33 @@ fn wire_numbers_by_column_follow_the_column_numbering_of_the_frame() {
     assert_eq!(numbers(&mut prj, NumberScheme::PageColumn, ""), format!("{name}.{}.1", column + offset));
     assert_eq!(numbers(&mut prj, NumberScheme::Format, "{page}.{column}"), format!("{name}.{}", column + offset));
 }
+
+#[test]
+fn per_wire_split_skips_pins_of_symbols_removed_since_the_netlist_was_built() {
+    let mut prj = Project::new_default();
+    prj.pages.push(Page { kind: PageKind::Schematic, ..Default::default() });
+    let mut add = |key: &str, x: f32, y: f32, tag: &str| {
+        let def = prj.symbol(key).unwrap();
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst {
+            id, sym: key.into(), pos: openecraft_core::geom::p(x, y), tag: tag.into(),
+            pins: def.pins.iter().map(|pin| pin.label.to_string()).collect(),
+            ..Default::default()
+        });
+        id
+    };
+    let first = add("pot_pe", 40.0, 40.0, "");
+    add("cb3", 80.0, 80.0, "-Q1");
+    add("pot_pe", 80.0, 40.0, "");
+    let pin4 = prj.symbol("cb3").unwrap().pin_world(4, openecraft_core::geom::p(80.0, 80.0), 0, false);
+    let wid = prj.new_id();
+    prj.pages[0].wires.push(Wire {
+        id: wid, a: pin4, b: openecraft_core::geom::p(pin4.x, pin4.y + 20.0), ..Default::default()
+    });
+    prj.wire_numbering.per = NumberPer::Wire;
+    let open = Netlist::build(&prj, false);
+
+    prj.pages[0].symbols.retain(|s| s.id != first);
+    let parts = units(&prj, &open);
+    assert!(parts.iter().any(|n| n.wires.contains(&(0, wid))));
+}
