@@ -56,6 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referans çizimi dosyasıyla bağlantısını kaybetti: yeniden bağlayın.
 1 window	1 pencere
 1. File › New creates a project (or open the demo from File › Start).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı Dosya › Başlat bölümünden açın).
+2D and 3D environment	2B ve 3B ortam
 3D macro	3D makro
 3D macro {} inserted	3D makro {} eklendi
 3D macro {} saved	3D makro {} kaydedildi
@@ -90,6 +91,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Yerel bir dosya veya proje sunucusundaki bir proje
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Hareket, devrenin hareket ettirdiği şeydir: bir silindir valfi açıkken dışarı çıkar, bir iş parçası motor çalışırken ilerler. Konum şalterleri yolun bir bölümünde tahrik edilir.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Mesafe parçaları üzerinde montaj düzlemi: önüne yerleştirmek için 3B görünümde montaj plakasına veya panonun bir duvarına (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Proje sunucusunun bildiği bir ad (oturum açmış kullanıcı veya onun için yazılmış bir kullanıcı adı) yorumları, işaretlemeleri, onayları ve yeni revizyonları imzalar ve onaylayanlarla karşılaştırılan addır. O yoksa yukarıdaki ad yazılır; o da yoksa bu bilgisayarın hesap adı veya projenin oluşturucusu.
 A new enclosure of the same part, bayed at this frame	Aynı parçadan yeni bir pano, bu çerçeveye eklenmiş
 A new enclosure standing in this room	Bu odada duran yeni bir pano
 A new project	Yeni bir proje
@@ -1385,6 +1387,8 @@ Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
+Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
 Key tips of the ribbon	Şeridin erişim tuşları
 Key: {}	Anahtar: {}
 Keyboard shortcuts	Klavye kısayolları
@@ -1792,6 +1796,7 @@ Not changed: {}	Değiştirilmedi: {}
 Not changed: {}. Your version is kept in the Project server pane.	Değiştirilmedi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
 Not declared	Belirtilmedi
+Not every setting of the settings files of this computer could be read	Bu bilgisayarın ayar dosyalarındaki ayarların hepsi okunamadı
 Not found: {}	Bulunamadı: {}
 Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
@@ -2863,6 +2868,8 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
 The band of 500 mm around the task area, as far as it lies in the room	Görev alanının etrafındaki 500 mm'lik şerit, odanın içinde kaldığı kadarıyla
 The baselines changed meanwhile	Referans sürümler bu arada değişti
+The browser keeps no settings file: the environment keeps the program default.	Tarayıcı ayar dosyası tutmaz: ortam programın varsayılanını korur.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
@@ -2954,6 +2961,7 @@ The open project already has your version	Açık projede zaten sizin sürümün�
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Açık projede henüz proje sunucusuna kaydedilmemiş değişiklikler var. Önce kaydedilip kaydedilmeyeceği sorulur; kopyaya yalnızca kaydedilmiş değişiklikler dahildir.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Açık proje yerel bir kurtarma kopyasıdır. Değişiklikleri proje sunucusuna kaydedilmedi; paylaşılan proje açılmadan önce bunları yerel olarak kaydetmeye veya atmaya siz karar verirsiniz.
+The open project keeps its own number of undo steps: {}	Açık proje kendi geri alma adımı sayısını tutar: {}
 The page has changed	Sayfa değişti
 The page keeps this grid size; the other pages use yours	Sayfa bu ızgara boyutunu korur; diğer sayfalar sizinkini kullanır
 The page name gets the section number	Sayfa adı bölüm numarasını alır

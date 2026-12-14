@@ -203,9 +203,19 @@ pub fn install_computer() {
 /// files of the user, the workstation and the company the command line reads too. The
 /// browser has none: there a setting comes from the project or the program default.
 pub fn install_settings() {
-    for note in openecraft_client::places::install_settings() {
+    let notes = openecraft_client::places::install_settings();
+    for note in &notes {
         log::warn!("{note}");
     }
+    *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()) = notes;
+}
+
+static SETTINGS_NOTES: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+
+/// The notes of reading the settings files at start ([`install_settings`]), once: the
+/// editor shows them as a message.
+pub fn take_settings_notes() -> Vec<String> {
+    std::mem::take(&mut *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 /// Keeps a setting as the user's default for every project: the user's settings file.

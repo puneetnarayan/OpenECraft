@@ -23,7 +23,7 @@ Applies a CSV exported with table_get (and changed in a spreadsheet): the change
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Применяет шаблон структуры: аспекты листов, его идентификаторы и коды его аспектов листа (виды документов)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Одобряет пользователя, зарегистрировавшегося на сервере изделий, чтобы он мог войти (только администраторы)
 Archive file (.oecz)	Файл архива (.oecz)
-Author of comments without one (default: the user name)	Автор комментариев без автора (по умолчанию: имя пользователя)
+Author of comments without one (default: the setting project.identity, else the user name)	Автор комментариев без автора (по умолчанию: имя из настройки project.identity, иначе имя пользователя)
 AutomationML file	Файл AutomationML
 Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Перед слиянием папки проекта или разделённого проекта в git, после git fetch или после pull, остановившегося на файле клиента и прерванного: если другая сторона тоже взяла номер клиента этой рабочей копии (две копии взяли его до чьего-либо push), эта копия берёт новый номер и перенумеровывает свои неотправленные объекты (которых нет в базе слияния с указанной ревизией: объекты, отправленные только в другую ветку, тоже перенумеровываются) со всеми ссылками на них; сделайте коммит изменённых файлов, затем слияние (git pull --no-rebase: rebase повторяет коммиты, сделанные до перенумерации)
 Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, simulation or lighting	Встроенное рабочее пространство: schematic, panel, wiring, mounting, review, preplanning, simulation или lighting
@@ -70,9 +70,9 @@ Deletes a part from the parts server	Удаляет изделие с серве
 Deletes a template of the user from the templates folder (a bundled one of the same name comes back)	Удаляет пользовательский шаблон из папки шаблонов (поставляемый шаблон с тем же именем возвращается)
 Deletes a user of the parts server (administrators only)	Удаляет пользователя сервера изделий (только администраторы)
 Descending order	По убыванию
-Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Файл словаря вместо файла системного словаря (OPENECRAFT_DICTIONARY или dictionary.csv в папке данных)
 Description (default: the one the workspace has)	Описание (по умолчанию: описание рабочего пространства)
 Description of the copy (default: the one of the workspace)	Описание копии (по умолчанию: описание рабочего пространства)
+Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Файл словаря вместо файла системного словаря (OPENECRAFT_DICTIONARY или dictionary.csv в папке данных)
 Discard unsaved changes of the open project	Отменить несохранённые изменения открытого проекта
 Downloads a file of a part from the parts server	Скачивает файл изделия с сервера изделий
 Downloads a file version from the vault	Скачивает версию файла из хранилища

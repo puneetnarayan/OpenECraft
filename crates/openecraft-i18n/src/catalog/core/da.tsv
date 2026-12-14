@@ -315,6 +315,9 @@ Coils / Relays	Spoler / relæer
 Coils and contacts	Spoler og kontakter
 Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
 Collision	Kollision
+Colour of highlighted objects	Farve på fremhævede objekter
+Colour of new objects being placed	Farve på nye objekter, der placeres
+Colour of selected objects	Farve på markerede objekter
 Column Segment is missing	Kolonnen Segment mangler
 Column {} cannot be changed	Kolonnen {} kan ikke ændres
 Commercial kitchen	Storkøkken
@@ -526,6 +529,7 @@ Disconnector 3-pole, lockable	Adskiller 3-polet, aflåselig
 Disconnector 4-pole	Adskiller 4-polet
 Disconnector 4-pole, lockable	Adskiller 4-polet, aflåselig
 Displacement	Slagvolumen
+Distance at which the pointer snaps to a key point	Afstand, hvor markøren fanger et nøglepunkt
 Distribution board	Fordelingstavle
 Distribution board (IEC 61439)	Fordelingstavle (IEC 61439)
 Division by zero in the formula	Division med nul i formlen
@@ -633,6 +637,7 @@ Engineered	Projekteret
 Engineering unit	Fysisk enhed
 Entire project	Hele projektet
 Entire project without reports	Hele projektet uden rapporter
+Entries in the list of recent projects	Poster i listen over seneste projekter
 Environment	Miljø
 Equipment accessible for operation, inspection and maintenance	Materiel tilgængeligt for betjening, eftersyn og vedligeholdelse
 Equipment and protective measures suit the external influences	Materiel og beskyttelsesforanstaltninger passer til de ydre påvirkninger
@@ -837,6 +842,7 @@ Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
 Height of the room	Rumhøjde
 Hertz	Hertz
+Hide the axis triad of the 3D view	Skjul aksekorset i 3D-visningen
 High-risk task area	Højrisiko-arbejdsplads
 Higher-level product (-)	Overordnet produkt (-)
 Higher-level product of the page	Sidens overordnede produkt
@@ -1227,6 +1233,7 @@ NO contact, on-delay KT (GOST)	Sluttekontakt, tiltrækningsforsinket KT (GOST)
 NO contact, on-delay TLR (JIS)	Sluttekontakt, tiltrækningsforsinket TLR (JIS)
 NO contact, timed closing (NFPA)	Sluttekontakt, forsinket lukning (NFPA)
 Nailboard {}	Sømbræt {}
+Name written as creator and editor	Navn, der skrives som opretter og redaktør
 Names building level {}, which the files do not have	Nævner etagen {}, som filerne ikke har
 Names enclosure {}, which the files do not have	Nævner kapslingen {}, som filerne ikke har
 Names panel item {}, which the files do not have	Nævner skabsdelen {}, som filerne ikke har
@@ -1321,6 +1328,7 @@ Number of rows of the plot frame	Antal rækker i plotrammen
 Number of sheets	Antal ark
 Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
+Number of undo steps	Antal fortryd-trin
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
@@ -1879,6 +1887,8 @@ Service unit (filter, regulator, lubricator)	Behandlingsenhed (filter, regulator
 Setpoint	Sætpunkt
 Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
+Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
+Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
@@ -1931,6 +1941,7 @@ Single-pole switching devices in the line conductors	Enpolede koblingsudstyr i f
 Siren	Sirene
 Site address	Opstillingsstedets adresse
 Size (mm)	Størrelse (mm)
+Size of the grips of a selected item	Størrelse på greb for et markeret element
 Skipped	Sprunget over
 Slats	Lameller
 Slats are above 0 and at most 500 mm wide and apart	Lameller er over 0 og højst 500 mm brede og med højst 500 mm afstand
@@ -2263,6 +2274,7 @@ Through-beam transmitter	Gennemstrålingssender
 Thyristor	Thyristor
 Tightening torque	Tilspændingsmoment
 Tilted on a flat roof	Skråt på fladt tag
+Time a key point stays marked after the pointer left it	Tid, et nøglepunkt forbliver markeret, efter markøren har forladt det
 Time function	Tidsfunktion
 Time range	Tidsområde
 Time relay coil KT (GB)	Tidsrelæspole KT (GB)
@@ -2622,7 +2634,9 @@ yellow	gul
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
+{} is a setting of the user: only the settings file of the user holds it	{} er en indstilling for brugeren: kun brugerens indstillingsfil indeholder den
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} er en indstilling for denne computer: angiv den under Indstillinger › Ved start eller med set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} er en indstilling for denne computer: angiv den i indstillingsdialogen eller med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}
@@ -2684,6 +2698,8 @@ yellow	gul
 {} single part assignments converted to part lists	{} enkelte artikeltildelinger konverteret til artikellister
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
+{} takes a colour written #rrggbb, not {}	{} tager en farve skrevet #rrggbb, ikke {}
+{} takes a whole number from {} to {}	{} tager et heltal fra {} til {}
 {} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}
 {} unused device data records removed	{} ubrugte enhedsdataposter fjernet

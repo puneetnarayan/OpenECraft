@@ -315,6 +315,9 @@ Coils / Relays	Катушки / реле
 Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
+Colour of highlighted objects	Цвет выделенных объектов
+Colour of new objects being placed	Цвет новых объектов при размещении
+Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
 Column {} cannot be changed	Столбец {} нельзя изменить
 Commercial kitchen	Профессиональная кухня
@@ -526,6 +529,7 @@ Disconnector 3-pole, lockable	Разъединитель 3-полюсный, с 
 Disconnector 4-pole	Разъединитель 4-полюсный
 Disconnector 4-pole, lockable	Разъединитель 4-полюсный, с запиранием
 Displacement	Рабочий объём
+Distance at which the pointer snaps to a key point	Расстояние, на котором указатель привязывается к ключевой точке
 Distribution board	Распределительный щит
 Distribution board (IEC 61439)	Распределительный щит (IEC 61439)
 Division by zero in the formula	Деление на ноль в формуле
@@ -633,6 +637,7 @@ Engineered	Спроектирован
 Engineering unit	Единица измерения
 Entire project	Весь проект
 Entire project without reports	Весь проект без отчётов
+Entries in the list of recent projects	Записи в списке последних проектов
 Environment	Окружающая среда
 Equipment accessible for operation, inspection and maintenance	Оборудование доступно для управления, проверки и обслуживания
 Equipment and protective measures suit the external influences	Оборудование и меры защиты соответствуют внешним воздействиям
@@ -837,6 +842,7 @@ Heating element three-phase	Нагревательный элемент трёх
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Height of the room	Высота помещения
 Hertz	Герц
+Hide the axis triad of the 3D view	Скрыть оси координат 3D-вида
 High-risk task area	Рабочая зона повышенной опасности
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
@@ -1227,6 +1233,7 @@ NO contact, on-delay KT (GOST)	Замыкающий контакт с задер
 NO contact, on-delay TLR (JIS)	Замыкающий контакт с задержкой срабатывания TLR (JIS)
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
+Name written as creator and editor	Имя, записываемое как автор и редактор
 Names building level {}, which the files do not have	Ссылается на этаж {}, которого нет в файлах
 Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
 Names panel item {}, which the files do not have	Ссылается на элемент шкафа {}, которого нет в файлах
@@ -1321,6 +1328,7 @@ Number of rows of the plot frame	Число строк рамки
 Number of sheets	Количество листов
 Number of switch positions	Число положений переключателя
 Number of symbols	Число символов
+Number of undo steps	Число шагов отмены
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
@@ -1879,6 +1887,8 @@ Service unit (filter, regulator, lubricator)	Блок подготовки во�
 Setpoint	Уставка
 Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
+Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
+Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -1931,6 +1941,7 @@ Single-pole switching devices in the line conductors	Однополюсные к
 Siren	Сирена
 Site address	Адрес места установки
 Size (mm)	Размер (мм)
+Size of the grips of a selected item	Размер ручек выбранного элемента
 Skipped	Пропущено
 Slats	Ламели
 Slats are above 0 and at most 500 mm wide and apart	Ламели больше 0 и не шире и не дальше друг от друга 500 mm
@@ -2263,6 +2274,7 @@ Through-beam transmitter	Излучатель оптического датчи�
 Thyristor	Тиристор
 Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
+Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция
 Time range	Диапазон времени
 Time relay coil KT (GB)	Катушка реле времени KT (GB)
@@ -2623,7 +2635,9 @@ yellow	жёлтый
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
+{} is a setting of the user: only the settings file of the user holds it	{} — настройка пользователя: её содержит только файл настроек пользователя
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — настройка этого компьютера: задайте её в Настройки › При запуске или с помощью set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} является настройкой этого компьютера: задайте её в окне настроек или командой set_setting_level
 {} is above the last step	{} выше последней ступени
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку
 {} is damaged: {}	{} повреждён: {}
@@ -2685,6 +2699,8 @@ yellow	жёлтый
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
+{} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
+{} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}
 {} unused device data records removed	Удалено неиспользуемых записей данных устройств: {}

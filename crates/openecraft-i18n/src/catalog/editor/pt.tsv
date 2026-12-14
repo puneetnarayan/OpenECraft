@@ -56,6 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 desenho de referência perdeu o vínculo com seu arquivo: vincule-o novamente.
 1 window	1 janela
 1. File › New creates a project (or open the demo from File › Start).	1. Arquivo › Novo cria um projeto (ou abra a demonstração em Arquivo › Início).
+2D and 3D environment	Ambiente 2D e 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserida
 3D macro {} saved	Macro 3D {} salva
@@ -90,6 +91,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Um arquivo local ou um projeto no servidor de projetos
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Um movimento é o que o circuito move: um cilindro avança enquanto sua válvula está ativada, uma peça se desloca enquanto o motor gira. As chaves de posição são acionadas em uma parte do curso.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plano de montagem sobre espaçadores: clique na placa de montagem ou numa parede do armário na vista 3D (ou na face mostrada) para colocá-lo à frente e depois arraste as alças para movê-lo
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Um nome que o servidor de projetos conhece (o usuário conectado ou um nome de usuário digitado para ele) assina comentários, marcações, aprovações e novas revisões, e é o nome comparado com os aprovadores. Sem ele, o nome acima é escrito; sem este, o nome da conta deste computador ou o criador do projeto.
 A new enclosure of the same part, bayed at this frame	Um novo gabinete da mesma peça, acoplado neste quadro
 A new enclosure standing in this room	Um novo gabinete nesta sala
 A new project	Um novo projeto
@@ -1385,6 +1387,8 @@ Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Kept changes	Alterações guardadas
+Kept in the settings file of the user and used by every project.	Guardado no arquivo de configurações do usuário e usado por todos os projetos.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Guardadas no arquivo de configurações do usuário. Um projeto pode definir seu próprio número de passos de desfazer; o nome e os projetos recentes são configurações deste computador.
 Key tips of the ribbon	Teclas de acesso da faixa de opções
 Key: {}	Chave: {}
 Keyboard shortcuts	Atalhos de teclado
@@ -1792,6 +1796,7 @@ Not changed: {}	Não alterado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Não alterado: {}. Sua versão fica guardada no painel Servidor de projetos.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ainda não ligado: nenhum equipamento, nenhum cabo. Escolha o dispositivo de proteção do seu circuito.
 Not declared	Não declarada
+Not every setting of the settings files of this computer could be read	Nem todas as configurações dos arquivos de configurações deste computador puderam ser lidas
 Not found: {}	Não encontrado: {}
 Not imported, as a standard of the project has them: {}	Não importados, pois uma norma do projeto os tem: {}
 Not in the project parts – synchronize in parts management	Não está nas peças do projeto – sincronize no gerenciamento de peças
@@ -2863,6 +2868,8 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
 The band of 500 mm around the task area, as far as it lies in the room	A faixa de 500 mm ao redor da área de tarefa, na medida em que fica na sala
 The baselines changed meanwhile	As linhas de base mudaram entretanto
+The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.
 The check warns about cable ducts filled above this level	A verificação avisa sobre canaletas ocupadas acima deste nível
@@ -2954,6 +2961,7 @@ The open project already has your version	O projeto aberto já tem a sua versão
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	O projeto aberto tem alterações que ainda não foram salvas no servidor de projetos. Você será perguntado se elas devem ser salvas antes; somente as alterações salvas fazem parte da cópia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	O projeto aberto é uma cópia de recuperação local deste projeto. Suas alterações não estão no servidor de projetos e não fazem parte da cópia.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	O projeto aberto é uma cópia de recuperação local. Suas alterações não estão salvas no servidor de projetos; antes de o projeto compartilhado abrir, você decide se as salva localmente ou as descarta.
+The open project keeps its own number of undo steps: {}	O projeto aberto tem seu próprio número de etapas de desfazer: {}
 The page has changed	A página foi alterada
 The page keeps this grid size; the other pages use yours	A página mantém este tamanho de grade; as outras páginas usam o seu tamanho de grade geral
 The page name gets the section number	O nome da página recebe o número da seção

@@ -315,6 +315,9 @@ Coils / Relays	Kelat / releet
 Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
+Colour of highlighted objects	Korostettujen objektien väri
+Colour of new objects being placed	Sijoitettavien uusien objektien väri
+Colour of selected objects	Valittujen objektien väri
 Column Segment is missing	Sarake Segment puuttuu
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
 Commercial kitchen	Suurkeittiö
@@ -526,6 +529,7 @@ Disconnector 3-pole, lockable	Erotin, 3-napainen, lukittava
 Disconnector 4-pole	Erotin, 4-napainen
 Disconnector 4-pole, lockable	Erotin, 4-napainen, lukittava
 Displacement	Kierrostilavuus
+Distance at which the pointer snaps to a key point	Etäisyys, jolta osoitin tarttuu avainpisteeseen
 Distribution board	Jakokeskus
 Distribution board (IEC 61439)	Jakokeskus (IEC 61439)
 Division by zero in the formula	Jako nollalla kaavassa
@@ -633,6 +637,7 @@ Engineered	Suunnittelu valmis
 Engineering unit	Fysikaalinen yksikkö
 Entire project	Koko projekti
 Entire project without reports	Koko projekti ilman raportteja
+Entries in the list of recent projects	Viimeisimpien projektien luettelon merkinnät
 Environment	Ympäristö
 Equipment accessible for operation, inspection and maintenance	Laitteet käytettävissä käyttöä, tarkastusta ja huoltoa varten
 Equipment and protective measures suit the external influences	Laitteet ja suojaustoimenpiteet sopivat ulkoisiin olosuhteisiin
@@ -837,6 +842,7 @@ Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Height of the room	Tilan korkeus
 Hertz	Hertsi
+Hide the axis triad of the 3D view	Piilota 3D-näkymän akselisto
 High-risk task area	Korkean riskin tehtäväalue
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
@@ -1227,6 +1233,7 @@ NO contact, on-delay KT (GOST)	Sulkeutuva kosketin, vetoviive KT (GOST)
 NO contact, on-delay TLR (JIS)	Sulkeutuva kosketin, vetoviive TLR (JIS)
 NO contact, timed closing (NFPA)	Sulkeutuva kosketin, hidastettu sulkeutuminen (NFPA)
 Nailboard {}	Naulalauta {}
+Name written as creator and editor	Luojana ja muokkaajana kirjoitettava nimi
 Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota tiedostoissa ei ole
 Names enclosure {}, which the files do not have	Viittaa koteloon {}, jota tiedostoissa ei ole
 Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota tiedostoissa ei ole
@@ -1321,6 +1328,7 @@ Number of rows of the plot frame	Piirustuskehyksen rivien määrä
 Number of sheets	Arkkien määrä
 Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
+Number of undo steps	Kumoamisvaiheiden määrä
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektit kopioidaan vain piirikaavio-, yleiskatsaus- tai grafiikkasivulle; sivu {} ei ole mikään niistä
@@ -1879,6 +1887,8 @@ Service unit (filter, regulator, lubricator)	Huoltoyksikkö (suodatin, säädin,
 Setpoint	Asetusarvo
 Setting range	Asettelualue
 Setting range of the motor protection switch	Moottorinsuojakytkimen asettelualue
+Setting {} takes a single value, not a list or an object: its value is left out	Asetus {} ottaa yhden arvon, ei luetteloa eikä objektia: sen arvo jätetään pois
+Setting {} takes a whole number from {} to {}: {} is read as {}	Asetus {} ottaa kokonaisluvun {} ja {} väliltä: {} luetaan arvona {}
 Sheath colour	Vaipan väri
 Sheath material	Vaipan materiaali
 Shed roof	Pulpettikatto
@@ -1931,6 +1941,7 @@ Single-pole switching devices in the line conductors	Yksinapaiset kytkinlaitteet
 Siren	Sireeni
 Site address	Asennuspaikan osoite
 Size (mm)	Koko (mm)
+Size of the grips of a selected item	Valitun kohteen kahvojen koko
 Skipped	Ohitettu
 Slats	Lamellit
 Slats are above 0 and at most 500 mm wide and apart	Lamellit ovat yli 0 ja enintään 500 mm leveitä ja välein
@@ -2265,6 +2276,7 @@ Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
 Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
+Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
 Time range	Aika-alue
 Time relay coil KT (GB)	Aikareleen kela KT (GB)
@@ -2625,7 +2637,9 @@ yellow	keltainen
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
+{} is a setting of the user: only the settings file of the user holds it	{} on käyttäjän asetus: vain käyttäjän asetustiedosto sisältää sen
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} on tämän tietokoneen asetus: aseta se kohdassa Asetukset › Käynnistettäessä tai komennolla set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} on tämän tietokoneen asetus: aseta se asetusikkunassa tai komennolla set_setting_level
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}
@@ -2687,6 +2701,8 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
+{} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin

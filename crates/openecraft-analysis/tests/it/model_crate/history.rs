@@ -183,9 +183,10 @@ fn steps_are_capped_at_200_and_the_log_is_bounded() {
         super::commit(&mut h, &prj);
     }
     assert_eq!(h.undo_steps(), 200);
-    assert_eq!(h.log().len(), 400);
+    // The engine keeps one step more (an amend joins the last step), the log twice that.
+    assert_eq!(h.log().len(), 402);
     assert_eq!(h.log().entries().last().unwrap().seq, 450);
-    assert_eq!(h.log().entries()[0].seq, 51);
+    assert_eq!(h.log().entries()[0].seq, 49);
 }
 
 #[test]
@@ -211,7 +212,7 @@ fn undo_and_redo_keep_the_log_bounded() {
         h.undo(&mut prj);
         h.redo(&mut prj);
     }
-    assert_eq!(h.log().len(), 400);
+    assert_eq!(h.log().len(), 402);
 }
 
 /// The snapshot history this one replaced, as the reference of the differential test.

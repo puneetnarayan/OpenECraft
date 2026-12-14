@@ -52,6 +52,13 @@ pub trait Plugin {
 }
 
 /// Name rule of plugin ids, commands, checks, reports and exporters.
+/// Names the creator of a project a command makes new, as the editor does without a
+/// project server: the override identity, else the account name (`settings::sign_new`).
+/// Every command that makes a new project calls it.
+pub fn sign_new_project(prj: &mut openecraft_core::model::Project) {
+    openecraft_core::settings::sign_new(prj, &[]);
+}
+
 pub fn is_snake_case(name: &str) -> bool {
     name.starts_with(|c: char| c.is_ascii_lowercase()) && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
 }

@@ -103,6 +103,39 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- **Settings of the user**: `project.identity` is the name written as creator of a new
+  project, as author of a new revision and of comments, markups and approvals, and the
+  name checked against the approvers, while no name is known from the project server:
+  a name the server knows (the caller a server behind Cloudflare Access names, the
+  signed-in user, a user name typed for the server) signs first, then `project.identity`,
+  then the account name or the project's creator. A template opened to be edited is
+  signed by no one. `project.undo_steps` are the undo steps kept (200 without a value,
+  1 to 10,000, also per project): a new limit applies at the next change and when the
+  setting is changed, undo and redo drop no step. `project.recent_projects` are the
+  unpinned entries of the list of recent projects (12 without a value, 0 to 100); while
+  a settings file cannot be read the list is not shortened. Values outside the range are
+  refused when set (also by `import_settings`); in a settings file they are kept within
+  the range, with a note, and a whole number written as `50.0` is read as `50`. They
+  are settings of the levels below: `set_setting_level --level user --key identity
+  --value "J. Doe"` keeps one for every project, and *Settings › General* of the editor
+  writes the same file. `project.identity` and `project.recent_projects` are settings of
+  this computer: `set_setting` refuses them for the project and `set_project_defaults`
+  names them under `skipped` with the reason. `project.identity` is read from the
+  settings file of the user alone: a company or workstation file that holds it gets a
+  note, and `set_setting_level` refuses it there. The notes of reading the settings files
+  are shown by the editor at start.
+- **Environment of the user**: `project.handle_size` is the size of the grips of a
+  selected item in the flat views and of the control points of the 3D view (7 px without
+  a value, 3 to 30), `project.key_point_radius` how near the pointer snaps to a key point
+  of the object snap (10 px, 2 to 50) and `project.key_point_time` how long its marker
+  stays after the pointer left it (0 ms, 0 to 10,000). `project.selection_color`,
+  `project.highlight_color` and `project.new_object_color` (written `#rrggbb`) paint
+  what is selected, what is highlighted and the preview of what is placed in the page
+  editor, the panel layout and the 3D view in place of the colours of the theme;
+  `project.hide_axis_triad` hides the axis triad of the 3D view. They are settings of
+  this computer, like `project.recent_projects`: `set_setting_level --level user --key
+  handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
+  writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),
@@ -112,12 +145,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes a file of this computer: `settings/user.json` in the data folder of the user,
   `settings/workstation.json` in its local data folder, and for the company the file
   `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
-  start, the project never stores them. The first setting is `project.warn_moved`
-  (a warning per line instead of reconnecting moved devices); `project.reopen_last_project` and
-  `project.reopen_last_page` make the editor reopen the project of the last session at
+  start, the project never stores them. The settings are `project.warn_moved`
+  (a warning per line instead of reconnecting moved devices), `project.reopen_last_project` and
+  `project.reopen_last_page`, which make the editor reopen the project of the last session at
   start, on the page shown last (only the levels of this computer count for them: no
-  project is open yet, and `set_setting` refuses them); more of the settings dialog are
-  to follow. In the browser only the program default and the project count.
+  project is open yet, and `set_setting` refuses them), and the settings of the user
+  above; further ones of the settings dialog follow. In the browser only the program default and the project count.
 - **Workspaces**: the saved workspaces of the editor go to a file with *View ›
   Workspaces › Export workspaces…* and come back on another computer with *Import
   workspaces…* (a name in use gets a number). The command line works on such a file

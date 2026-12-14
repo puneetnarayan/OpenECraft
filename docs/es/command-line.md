@@ -109,6 +109,41 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   el nombre de una incluida ocupa su lugar. `new_project --edit` abre una plantilla en
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
+- **Ajustes del usuario**: `project.identity` es el nombre escrito como creador de un
+  proyecto nuevo, como autor de una revisión nueva y de los comentarios, marcas y
+  aprobaciones, y el nombre que se compara con los aprobadores, mientras no se conozca
+  ningún nombre del servidor de proyectos: un nombre que el servidor conoce (el llamante
+  que nombra un servidor detrás de Cloudflare Access, el usuario con la sesión iniciada,
+  un nombre de usuario escrito para el servidor) firma primero, luego `project.identity`,
+  luego el nombre de la cuenta o el creador del proyecto. Una plantilla abierta para
+  editarla no la firma nadie. `project.undo_steps` son los pasos de deshacer que se
+  guardan (200 sin valor, de 1 a 10.000, también por proyecto): un límite nuevo se
+  aplica en el cambio siguiente y cuando se cambia el ajuste, deshacer y rehacer no
+  descartan ningún paso. `project.recent_projects` son las entradas no fijadas de la
+  lista de proyectos recientes (12 sin valor, de 0 a 100); mientras un archivo de
+  ajustes no se pueda leer, la lista no se acorta. Los valores fuera del rango se
+  rechazan al fijarlos (también en `import_settings`); en un archivo de ajustes se
+  llevan al rango, con una nota, y un número entero escrito como `50.0` se lee como
+  `50`. Son ajustes de los niveles de abajo: `set_setting_level --level user --key
+  identity --value "J. Doe"` guarda uno para cada proyecto, y *Ajustes › General* del
+  editor escribe el mismo archivo. `project.identity` y `project.recent_projects` son
+  ajustes de este equipo: `set_setting` los rechaza para el proyecto y
+  `set_project_defaults` los nombra en `skipped` con el motivo. `project.identity` solo
+  se lee del archivo de ajustes del usuario: un archivo de la empresa o del puesto de
+  trabajo que lo contenga recibe una nota, y `set_setting_level` lo rechaza allí. El
+  editor muestra al iniciar las notas de la lectura de los archivos de ajustes.
+- **Entorno del usuario**: `project.handle_size` es el tamaño de los tiradores de un
+  elemento seleccionado en las vistas planas y de los puntos de paso de la vista 3D
+  (7 px sin valor, de 3 a 30), `project.key_point_radius` la distancia a la que el
+  puntero se ajusta a un punto clave de la referencia a objetos (10 px, de 2 a 50) y
+  `project.key_point_time` el tiempo que su marca sigue después de que el puntero lo deja
+  (0 ms, de 0 a 10.000). `project.selection_color`, `project.highlight_color` y
+  `project.new_object_color` (escritos `#rrggbb`) pintan lo seleccionado, lo resaltado y
+  la vista previa de lo que se coloca en el editor de páginas, el diseño del armario y la
+  vista 3D en lugar de los colores del tema; `project.hide_axis_triad` oculta el triedro
+  de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
+  `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
+  Entorno 2D y 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que
@@ -119,13 +154,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` en la carpeta de datos del usuario, `settings/workstation.json` en su
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
-  proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos);
-  `project.reopen_last_project` y `project.reopen_last_page` hacen que el editor vuelva
+  proyecto nunca los guarda. Los ajustes son `project.warn_moved` (un aviso
+  por línea en lugar de reconectar los dispositivos movidos),
+  `project.reopen_last_project` y `project.reopen_last_page`, que hacen que el editor vuelva
   a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
-  abierto, y `set_setting` los rechaza); otros del cuadro de ajustes
-  seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
+  cuadro de ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - **Espacios de trabajo**: los espacios de trabajo guardados del editor van a un archivo
   con *Ver › Espacios de trabajo › Exportar espacios de trabajo…* y vuelven en otro
