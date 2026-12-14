@@ -2161,6 +2161,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The light transmittance of a glass is above 0 and at most 1	Et glas' lystransmittans er over 0 og højst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen af en kontoretage: et storrumskontor, en korridor og et mødelokale med deres anvendelser, LED-paneler med egen lysfordeling og downlights som de felter, området Belysning arrangerer til den belysningsstyrke, hver anvendelse kræver; niveauets luxkort, rapporten over rummene med det, de kræver og når, armaturerne på installationsplanen.
+The lock {} was left by a program that stopped and was taken over	Låsen {} blev efterladt af et program, der stoppede, og er overtaget
 The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {} mm under loftet
 The macro box has no items left	Makroboksen har ikke flere elementer
@@ -2557,7 +2558,6 @@ pink	lyserød
 pressure	tryk
 red	rød
 released	frigivet
-removed	fjernet
 rerouted (frozen route no longer possible)	ført igen (fastlåst føring ikke længere mulig)
 resolved	løst
 return	retur
@@ -2678,6 +2678,7 @@ yellow	gul
 {} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
 {} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionslinjer for bibliotekselementer kunne ikke skrives til projektmappens historik og blev opgivet
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} ark er plantegninger med {} rum, {} døre og {} apparater

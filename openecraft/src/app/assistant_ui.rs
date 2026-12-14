@@ -47,6 +47,15 @@ impl Workspace for Tools<'_> {
         Ok(value)
     }
 
+    fn folder(&self) -> Option<(openecraft_core::fsys::Fs, std::path::PathBuf)> {
+        let manifest = self.0.file_name.as_deref().map(std::path::Path::new).filter(|f| openecraft_core::store::layout::is_manifest(f) && f.is_file())?;
+        Some((openecraft_core::fsys::native(), manifest.parent()?.to_path_buf()))
+    }
+
+    fn note_sync(&mut self, notes: Vec<openecraft_core::store::history::Synced>) {
+        self.0.writer.note_sync(notes);
+    }
+
     fn undo(&mut self) -> Result<Value, String> {
         self.settle()?;
         let next = self.0.history.next_undo().map(|t| (t.origin, t.command.clone()));

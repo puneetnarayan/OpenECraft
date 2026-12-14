@@ -1260,11 +1260,18 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             properties::freeze(prj, &obj, &key).map(|_| ())
         })?,
         Step::Import(library) => {
+            // The project's newer revisions of items stay (3.13), as on the command line.
+            let mut library = *library;
+            let folder = super::library_items_ui::folder(session);
+            let older = openecraft_api::builtin::library::properties_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &session.prj, &mut library)?;
             let mut n = 0;
             edit_copy(session, "import_property_library", |prj| {
-                n = properties::merge_library(prj, *library);
+                n = properties::merge_library(prj, library);
                 Ok(())
             })?;
+            if !older.is_empty() {
+                return Ok(Some(tr_fmt!("Imported {} entries of the property library; kept the project's newer revisions of {}", n, older.join(", "))));
+            }
             return Ok(Some(tr_fmt!("Imported {} entries of the property library", n)));
         }
     }
@@ -1337,3 +1344,6 @@ fn through_label(ui: &mut egui::Ui, d: &FunctionDef) {
         }
     });
 }
+
+#[cfg(test)]
+mod tests;

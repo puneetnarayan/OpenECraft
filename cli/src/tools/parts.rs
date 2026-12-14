@@ -479,9 +479,12 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
         return publish_company_forms(s);
     }
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
-    let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
+    let mut lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
+    // The project's newer revisions of items stay (3.13).
+    let folder = s.folder();
+    let older = openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), s.project()?, &mut lib)?;
     let n = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
-    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed }))
+    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed, "older": older }))
 }
 
 fn publish_company_forms(s: &mut Session) -> Result<Value, String> {

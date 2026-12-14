@@ -61,7 +61,7 @@ impl App {
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
-            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked).map(|foreign| Some((path.clone(), foreign))),
+            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| Some((path.clone(), foreign))),
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
@@ -214,7 +214,7 @@ impl App {
         } else {
             path
         };
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked).map(|foreign| (path, foreign))
+        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a
@@ -400,13 +400,24 @@ impl App {
     /// the company library of the parts server).
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
-            Ok(lib) => match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
-                Ok(n) => {
-                    self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
-                    self.notify_shadowed(ctx, &n.shadowed);
+            Ok(mut lib) => {
+                // The project's newer revisions of items stay (3.13), as on the command line.
+                let folder = super::library_items_ui::folder(&self.session);
+                let older = match openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &self.session.prj, &mut lib) {
+                    Ok(older) => older,
+                    Err(e) => return self.notify_error(ctx, e),
+                };
+                match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
+                    Ok(n) => {
+                        self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
+                        self.notify_shadowed(ctx, &n.shadowed);
+                        if !older.is_empty() {
+                            self.notify(ctx, tr_fmt!("Not imported, as the project has newer revisions of them: {}", older.join(", ")));
+                        }
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
-                Err(e) => self.notify_error(ctx, e),
-            },
+            }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
         }
     }

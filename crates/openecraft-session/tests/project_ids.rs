@@ -67,7 +67,7 @@ fn save_as_goes_on_as_a_project_of_its_own() {
     add_page(&mut s);
     // Save as: the folder is written, then the project becomes a working copy of it.
     let path = dir.join("copy/Copy.oecproj");
-    ProjectFolderStore::save_to(&path, &s.prj).unwrap();
+    ProjectFolderStore::save_to(&path, &s.prj, None).unwrap();
     s.file_name = Some(path.display().to_string());
     s.work_on_copy();
     s.attach_store();

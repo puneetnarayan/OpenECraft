@@ -67,6 +67,8 @@ mod ref_drawings_ui;
 mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
+mod library_items_ui;
+mod library_sync_ui;
 mod engineering;
 mod field_ui;
 mod forms_ui;
@@ -340,6 +342,8 @@ pub struct App {
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
+    library_items: library_items_ui::LibraryItemsUi,
+    library_sync: library_sync_ui::LibrarySyncUi,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -722,6 +726,8 @@ impl App {
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
             import_preview: Default::default(),
+            library_items: Default::default(),
+            library_sync: Default::default(),
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1688,6 +1694,7 @@ impl App {
             (&mut self.templates_ui.open, Pane::Tool(T::ProjectTemplate)),
             (&mut self.compare_ui.open, Pane::Tool(T::Compare)),
             (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
+            (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
@@ -1736,6 +1743,29 @@ impl App {
             crate::style::text_contrast(ctx, self.shell.text_contrast);
             self.contrast_applied = Some(self.shell.text_contrast);
         }
+    }
+}
+
+impl App {
+    /// Commits finished edits as one undo step and shows what the session has to tell;
+    /// returns whether an edit could be committed (no input in progress).
+    fn commit_frame(&mut self, ctx: &egui::Context) -> bool {
+        let can_commit = !self.input_busy(ctx);
+        if self.session.commit(can_commit) {
+            // Undo, the title and the status bar show the change at once.
+            ctx.request_repaint();
+        }
+        for note in self.session.take_notes() {
+            self.notify_warning(ctx, note);
+        }
+        if let Some(e) = self.session.take_save_error() {
+            self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
+        }
+        let foreign = self.session.take_store_foreign();
+        if foreign > 0 {
+            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
+        }
+        can_commit
     }
 }
 
@@ -1868,22 +1898,7 @@ impl eframe::App for App {
         self.windows(&ctx);
         self.probe_repaint(&ctx);
 
-        // Commit finished edits as one undo step.
-        let can_commit = !self.input_busy(&ctx);
-        if self.session.commit(can_commit) {
-            // Undo, the title and the status bar show the change at once.
-            ctx.request_repaint();
-        }
-        for note in self.session.take_notes() {
-            self.notify_warning(&ctx, note);
-        }
-        if let Some(e) = self.session.take_save_error() {
-            self.notify_error(&ctx, tr_fmt!("The changes could not be saved: {}", e));
-        }
-        let foreign = self.session.take_store_foreign();
-        if foreign > 0 {
-            self.notify_warning(&ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
-        }
+        let can_commit = self.commit_frame(&ctx);
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.remote.busy() || self.vault.busy()) {
             self.perform(&ctx, r);

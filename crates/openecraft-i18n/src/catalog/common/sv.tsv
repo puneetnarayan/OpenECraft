@@ -337,6 +337,7 @@ Length	Längd
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
+Library items	Biblioteksobjekt
 Lifecycle	Livscykel
 Light	Ljust
 Light distribution	Ljusfördelning
@@ -859,6 +860,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta
 Unknown node: {}	Okänd nod: {}
@@ -931,6 +933,7 @@ page {}	sida {}
 pcs	st.
 portrait	stående
 rejected	avvisad
+removed	borttagen
 right	höger
 spare	reserv
 strip {} mm, {}	skala {} mm, {}

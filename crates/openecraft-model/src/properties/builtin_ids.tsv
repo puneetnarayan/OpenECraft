@@ -482,3 +482,4 @@
 482	function.interruption_direction
 483	function.xref_display
 484	device.xref_display
+485	project.revision_author

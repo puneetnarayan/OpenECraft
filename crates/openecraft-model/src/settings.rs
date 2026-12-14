@@ -23,16 +23,24 @@ pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
 /// A project reopened at the start shows the page that was shown when the editor ended.
 pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 
-/// A setting of this computer alone: it is asked before a project is open, so the project
-/// level neither takes nor gives a value ([`REOPEN_PROJECT`], [`REOPEN_PAGE`]).
+/// The author the revision lines of library items name (`store::history`) for the user of
+/// this computer; none: the login name. The command line's `--author` wins over it.
+pub const REVISION_AUTHOR: &str = "project.revision_author";
+
+/// A setting of this computer alone: it is asked before a project is open or names the user
+/// of this computer, so the project level neither takes nor gives a value
+/// ([`REOPEN_PROJECT`], [`REOPEN_PAGE`], [`REVISION_AUTHOR`]).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | REVISION_AUTHOR)
 }
 
 /// Refuses a value of a setting of this computer for the project (`key` the full key; ""
 /// removes nothing and passes). Every path that writes project settings asks it before it
 /// writes anything.
 pub fn check_project(key: &str, value: &str) -> Result<(), String> {
+    if key == REVISION_AUTHOR && !value.trim().is_empty() {
+        return Err(tr_fmt!("{} is a setting of this computer: set it in Settings › Author or with set_setting_level", key));
+    }
     if machine_only(key) && !value.trim().is_empty() {
         return Err(tr_fmt!("{} is a setting of this computer: set it in Settings › On startup or with set_setting_level", key));
     }

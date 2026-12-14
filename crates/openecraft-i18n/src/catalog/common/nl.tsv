@@ -337,6 +337,7 @@ Length	Lengte
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
+Library items	Bibliotheekitems
 Lifecycle	Levenscyclus
 Light	Licht
 Light distribution	Lichtverdeling
@@ -858,6 +859,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
 Unknown macro box	Onbekend macrokader
 Unknown node: {}	Onbekend knooppunt: {}
@@ -930,6 +932,7 @@ page {}	pagina {}
 pcs	st.
 portrait	staand
 rejected	afgewezen
+removed	verwijderd
 right	naar rechts
 spare	reserve
 strip {} mm, {}	strippen {} mm, {}

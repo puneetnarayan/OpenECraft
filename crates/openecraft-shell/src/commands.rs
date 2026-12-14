@@ -266,6 +266,8 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     Forms,
+    LibraryItems,
+    SyncLibrary,
     ReportBlocks,
     PartsManagement,
     DataPortal,
@@ -966,6 +968,11 @@ pub static ALL: &[Def] = &[
     d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
+    d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
+        .tool(ToolPane::LibraryItems)
+        .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
+    d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
+        .tip(tr_const!("Synchronizes the library items of the project from another project folder by their hashes and histories: newer items are taken, older ones kept (desktop only)")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)

@@ -764,3 +764,37 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
+
+#[test]
+fn a_form_library_with_an_older_revision_of_a_title_block_keeps_the_projects_in_a_folder() {
+    use openecraft_core::forms::{Form, FormItem, FormLibrary};
+    let block = |width: f32| Form { name: "TB".into(), items: vec![FormItem::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(10.0, 0.0), width, color: None, dashed: false, show: Default::default() }] };
+    let dir = std::env::temp_dir().join(format!("openecraft-forms-older-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.forms.title_blocks.push(block(0.1));
+    openecraft_core::store::ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    let loaded = openecraft_core::store::ProjectFolder::open(&manifest).unwrap().load().unwrap();
+    app.session.replace(loaded.project, Some(manifest.display().to_string()), None);
+    step(&mut app.session, "edit_title_block", |prj| {
+        prj.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().items = block(0.2).items;
+        Ok(())
+    })
+    .unwrap();
+    app.session.commit(true);
+    let library = |width: f32| serde_json::to_string(&FormLibrary { title_blocks: vec![block(width)], ..Default::default() }).unwrap();
+    // The first revision: left out and named, as the command line's filter does.
+    app.messages.clear();
+    let before = snapshot(&app);
+    app.import_forms(&ctx, &library(0.1));
+    assert_eq!(app.session.prj.forms.title_blocks, before.forms.title_blocks);
+    let texts: Vec<String> = app.messages.iter().map(|m| m.text.clone()).collect();
+    assert!(texts.contains(&tr_fmt!("Imported {} title blocks and {} report schemes", 0, 0)), "{texts:?}");
+    assert!(texts.contains(&tr_fmt!("Not imported, as the project has newer revisions of them: {}", "title_block:TB")), "{texts:?}");
+    // A revision the project does not know: taken as before.
+    app.import_forms(&ctx, &library(0.3));
+    assert_eq!(app.session.prj.forms.title_blocks.iter().find(|f| f.name == "TB").unwrap(), &block(0.3));
+    let _ = std::fs::remove_dir_all(dir);
+}

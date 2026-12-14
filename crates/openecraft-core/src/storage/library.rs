@@ -874,6 +874,22 @@ fn normal_form(value: &Value, out: &mut String) {
     }
 }
 
+/// The item the library file `rel` holds (`content`), with its hash: none for an order file,
+/// a file of another standard, one that is no envelope or whose key is empty (such an entry is
+/// not listed by [`items_of`] either).
+pub fn item_of_file(rel: &str, content: &[u8]) -> Option<Item> {
+    // An order file is the only library file directly in the folder of the standard.
+    let in_kind = rel.strip_prefix(&format!("{DIR}/{STANDARD}/")).is_some_and(|rest| rest.contains('/'));
+    if !is_file(rel) || !in_kind {
+        return None;
+    }
+    let envelope: Envelope<Value> = serde_json::from_slice(content).ok()?;
+    if envelope.key.is_empty() || !KINDS.iter().any(|k| k.name == envelope.kind) {
+        return None;
+    }
+    Some(Item { hash: item_hash(&envelope.item), kind: envelope.kind, key: envelope.key, id: envelope.id })
+}
+
 /// The library items of the project with their hashes, from the files a project folder
 /// writes for it ([`extract`]), so that a hash equals that of the item in its file. A repeated
 /// key or a shared file name keeps the whole kind in its record, and so does an empty key in
@@ -993,6 +1009,57 @@ pub fn items_of(files: &Files) -> Result<Items, String> {
         }
     }
     Ok(out)
+}
+
+/// The project with its library files changed by `change` (the files by their path in the
+/// folder, as a project folder writes them: [`extract`]), read back as an open reads them
+/// ([`restore`]) into the kinds `kinds` (names of [`kinds`]) with their IDs; everything else of
+/// `prj` stays as it is. A library sync takes items this way (`store::library_sync`).
+pub fn with_files(prj: &Project, kinds: &BTreeSet<String>, change: impl FnOnce(&mut Files) -> Result<(), String>) -> Result<Project, String> {
+    // The pages hold no library items: they are left out of the round trip.
+    let bare = Project { pages: Vec::new(), ..prj.clone() };
+    let mut files = crate::storage::split(&bare)?;
+    extract(&mut files)?;
+    let mut library: Files = Files::new();
+    for path in files.keys().filter(|p| is_file(p)).cloned().collect::<Vec<_>>() {
+        library.extend(files.remove_entry(&path));
+    }
+    change(&mut library)?;
+    restore(&mut files, &library)?;
+    let (read, _) = crate::storage::join(&files)?;
+    let mut out = prj.clone();
+    for kind in kinds {
+        take_kind(&mut out, &read, kind);
+    }
+    Ok(out)
+}
+
+/// Puts the items of `kind` and their IDs of `from` into `out`.
+fn take_kind(out: &mut Project, from: &Project, kind: &str) {
+    match kind {
+        "part" => out.parts = from.parts.clone(),
+        "symbol" => out.symbols = from.symbols.clone(),
+        "title_block" => out.forms.title_blocks = from.forms.title_blocks.clone(),
+        "plot_frame" => out.forms.frames = from.forms.frames.clone(),
+        "macro" => out.layout.macros = from.layout.macros.clone(),
+        "report_scheme" => out.forms.schemes = from.forms.schemes.clone(),
+        "property_scheme" => out.property_db.schemes = from.property_db.schemes.clone(),
+        "function_definition" => out.property_db.functions = from.property_db.functions.clone(),
+        "property" => out.property_db.properties = from.property_db.properties.clone(),
+        "table" => out.property_db.replacements = from.property_db.replacements.clone(),
+        "page_template" => out.page_templates = from.page_templates.clone(),
+        "layer" => out.layers = from.layers.clone(),
+        "report_form" => out.forms.reports = from.forms.reports.clone(),
+        "rule_set" => out.electrical.rule_sets = from.electrical.rule_sets.clone(),
+        "plot_style_table" => out.plot_table = from.plot_table.clone(),
+        "dictionary" => out.languages.dictionary = from.languages.dictionary.clone(),
+        "labeling_scheme" => out.marking.schemes = from.marking.schemes.clone(),
+        _ => return,
+    }
+    match from.library_ids.get(kind) {
+        Some(ids) => _ = out.library_ids.insert(kind.to_string(), ids.clone()),
+        None => _ = out.library_ids.remove(kind),
+    }
 }
 
 /// The files of the project as a folder of layout 8 (split layout 5) held them: the library
