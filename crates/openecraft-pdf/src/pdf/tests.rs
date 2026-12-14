@@ -351,7 +351,7 @@ fn with_document(pdfa: bool) -> String {
     let mut prj = demo_project();
     let id = prj.new_id();
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
-    doc.document = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj.baselines.push(Default::default());
     export(&prj, Options { pdfa, layers: false, ..Default::default() })

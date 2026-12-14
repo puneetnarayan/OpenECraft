@@ -86,7 +86,7 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
-pub use page_graphics::{PageGraphics, PageGraphicsMut};
+pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
 /// ([`crate::properties::rows`]), 5 a row with a hidden id for each level of a
@@ -107,9 +107,10 @@ pub const STANDARDS_FORMAT: u32 = 9;
 /// of keeping the regions as unknown data and dropping their rows. Nothing else changed: a
 /// project without regions is still written in [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const NEWEST_FORMAT: u32 = 10;
-/// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct IdFloor(pub u64);
+/// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
+/// counter, and the drawn IDs the source of the pages on disk read after the open.
+#[derive(Clone, Debug, Default)]
+pub struct IdFloor(pub u64, pub page_graphics::DrawnIds);
 
 impl PartialEq for IdFloor {
     fn eq(&self, _: &IdFloor) -> bool {
@@ -399,7 +400,7 @@ impl Project {
             property_rows: property_rows.clone(),
             next_id: *next_id,
             client: *client,
-            id_floor: *id_floor,
+            id_floor: id_floor.clone(),
             symbol_cache: symbol_cache.clone(),
             extra: extra.clone(),
         }
@@ -944,8 +945,10 @@ impl<'de> Deserialize<'de> for ReportId {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+// The derived forms are `Page::serialize` and `Page::deserialize`; the traits (`page_graphics`)
+// load the drawn fields of a page on disk before they write it.
+#[serde(default, remote = "Self")]
 pub struct Page {
     pub id: u64,
     /// Page number / name as shown in cross references, e.g. "3".
@@ -1002,7 +1005,7 @@ pub struct Page {
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
-    pub document: Option<document::Document>,
+    document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
     /// What an installation plan page shows.
@@ -1022,14 +1025,14 @@ pub struct Page {
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
     #[serde(skip_serializing_if = "graphics_left_out")]
-    pub shapes: Vec<Shape>,
+    shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub dimensions: Vec<Dimension>,
+    dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub images: Vec<ImageItem>,
+    images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
     #[serde(skip_serializing_if = "graphics_without")]
-    pub ref_drawings: Vec<RefDrawing>,
+    ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1062,6 +1065,10 @@ pub struct Page {
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
+    /// The drawn fields while they are on disk (`page_graphics`): none while the fields above
+    /// hold them.
+    #[serde(skip)]
+    disk: Option<std::sync::Arc<page_graphics::DiskCell>>,
 }
 
 /// An end of a wire that a move left where it was.
@@ -1503,6 +1510,7 @@ impl Page {
             regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
+            disk: None,
         }
     }
 
@@ -1510,9 +1518,8 @@ impl Page {
         self.symbols.is_empty()
             && self.wires.is_empty()
             && self.texts.is_empty()
-            && self.graphics().shapes().is_empty()
-            && self.graphics().dimensions().is_empty()
-            && self.graphics().images().is_empty()
+            && self.drawn_counts()[..3].iter().all(|n| *n == 0)
+            && !self.drawn_unread()
             && self.conn_defs.is_empty()
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
@@ -3510,7 +3517,7 @@ impl Project {
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
     /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0).max(u64::from(self.client == 0));
+        self.next_id = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
         let id = crate::objectid::make(self.client, self.next_id);
         self.next_id += 1;
         id
@@ -3540,7 +3547,7 @@ impl Project {
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
-                serde_json::from_str(text).map_err(|e| {
+                crate::phases::time("parse", || serde_json::from_str(text)).map_err(|e| {
                     let mut de = serde_json::Deserializer::from_str(text);
                     let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
                         Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
@@ -3549,7 +3556,7 @@ impl Project {
                     tr_fmt!("Not a valid project file: {}", error)
                 })
             },
-            Project::resolve_references,
+            |prj: &mut Project| crate::phases::time("resolve", || prj.resolve_references()),
         )
     }
 
@@ -3587,18 +3594,39 @@ impl Project {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
+    /// Prepares a project read from files for editing: what it derives from them (the format,
+    /// the counter of ids, the ids of devices and properties, the pins of symbols, the part
+    /// assignments and rail mounts of older files) is a pure function of the files and the
+    /// build. Its phases are measured ([`crate::phases`]).
     pub fn normalize(&mut self) {
-        self.standards.normalize_names();
-        self.format = self.file_format();
-        self.fix_next_id();
-        if self.clients.get(0).is_none() {
-            self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
-        }
-        self.sync_device_ids();
-        let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
-        self.property_db.assign_ids_above(self.client, floor);
-        // Make sure each symbol has a designation for each pin.
-        let symbols = self.symbol_table();
+        crate::phases::time("normalise", || {
+            self.standards.normalize_names();
+            self.format = self.file_format();
+            crate::phases::time("ids", || {
+                self.fix_next_id();
+                if self.clients.get(0).is_none() {
+                    self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
+                }
+                self.sync_device_ids();
+                let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
+                self.property_db.assign_ids_above(self.client, floor);
+            });
+            let symbols = crate::phases::time("symbol table", || self.symbol_table());
+            crate::phases::time("pins", || self.normalize_pins(&symbols));
+            crate::phases::time("parts", || {
+                self.migrate_part_assignments();
+                self.refresh_rail_mounts();
+            });
+            if self.pages.is_empty() {
+                let id = self.new_id();
+                self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
+            }
+        })
+    }
+
+    /// Gives each placed symbol a designation for each pin of its symbol in `symbols`, and
+    /// migrates what older files held on a symbol.
+    fn normalize_pins(&mut self, symbols: &crate::symlib::Symbols) {
         for pg in &mut self.pages {
             for s in &mut pg.symbols {
                 if let Some(def) = symbols.get(&s.sym) {
@@ -3610,11 +3638,23 @@ impl Project {
                 migrate(s);
             }
         }
-        self.migrate_part_assignments();
-        self.refresh_rail_mounts();
-        if self.pages.is_empty() {
-            let id = self.new_id();
-            self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
+    }
+
+    /// Makes `next_id` larger than the counter of every id of `ids` of this client: ids in use
+    /// that [`Project::fix_next_id`] did not see (the drawn ids of pages put on disk after it).
+    pub fn pass_ids(&mut self, ids: impl IntoIterator<Item = u64>) {
+        let max = ids.into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
+        if let Some(max) = max {
+            self.next_id = self.next_id.max(max + 1);
+        }
+    }
+
+    /// Takes `ids` (those of the source of the pages on disk) as the drawn IDs of [`IdFloor`]:
+    /// the IDs noted in the ones before stay passed.
+    pub fn share_drawn_ids(&mut self, ids: &page_graphics::DrawnIds) {
+        if !self.id_floor.1.is(ids) {
+            self.next_id = self.next_id.max(self.id_floor.1.floor(self.client));
+            self.id_floor.1 = ids.clone();
         }
     }
 

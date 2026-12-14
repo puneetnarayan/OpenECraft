@@ -348,7 +348,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom"]),
     ("symlib", &["geom", "model", "symbols"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "properties", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "objectid", "phases", "properties", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
@@ -484,8 +484,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel"]),
-    ("store", &["archive", "engine", "error_kind", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
+    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases"]),
+    ("store", &["archive", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
@@ -1125,8 +1125,8 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
-/// the last part makes the fields private.
+/// same file (`take_list!(shapes, …)` would expand to `pg.shapes`). The readers moved crate by crate;
+/// the last part made the fields private, so only the accessors themselves name them.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 
 /// Names of the drawn fields of a page.

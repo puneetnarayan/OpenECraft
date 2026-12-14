@@ -5,7 +5,7 @@ use std::time::Instant;
 fn page_with(wires: &[(P, P)], shapes: Vec<Shape>) -> PageIndex {
     let mut prj = Project::default();
     prj.pages[0].wires = wires.iter().enumerate().map(|(i, (a, b))| Wire { id: i as u64 + 1, a: *a, b: *b, ..Default::default() }).collect();
-    prj.pages[0].shapes = shapes;
+    *prj.pages[0].graphics_mut().shapes_mut() = shapes;
     PageIndex::of_page(&prj, 0)
 }
 
@@ -147,7 +147,7 @@ fn hit_tests_and_snaps_on_a_page_of_50000_objects_stay_under_1_ms() {
     for i in 0..10_000u64 {
         let a = p(rnd() * 2000.0, rnd() * 2000.0);
         let kind = if i % 2 == 0 { ShapeKind::Circle } else { ShapeKind::Line };
-        page.shapes.push(Shape { id: 50_000 + i, kind, a, b: a + p(rnd() * 4.0 + 1.0, 0.0), ..Default::default() });
+        page.graphics_mut().shapes_mut().push(Shape { id: 50_000 + i, kind, a, b: a + p(rnd() * 4.0 + 1.0, 0.0), ..Default::default() });
     }
     let ix = PageIndex::of_page(&prj, 0);
     let on = SnapKinds::default().toggled(SnapKind::Endpoint).toggled(SnapKind::Midpoint).toggled(SnapKind::Intersection).toggled(SnapKind::Centre).toggled(SnapKind::Perpendicular).toggled(SnapKind::Tangent);
@@ -169,7 +169,7 @@ fn hit_tests_and_snaps_on_a_page_of_50000_objects_stay_under_1_ms() {
 fn shapes_on_a_hidden_layer_give_no_snaps() {
     let mut prj = Project::default();
     prj.layers.push(crate::graphics::Layer { visible: false, ..crate::graphics::Layer::new("Hidden") });
-    prj.pages[0].shapes = vec![Shape { layer: "Hidden".into(), ..circle(p(20.0, 20.0), 5.0) }];
+    *prj.pages[0].graphics_mut().shapes_mut() = vec![Shape { layer: "Hidden".into(), ..circle(p(20.0, 20.0), 5.0) }];
     let ix = PageIndex::of_page(&prj, 0);
     assert_eq!(ix.snap(p(20.4, 19.7), 2.0, None, only(SnapKind::Centre)), None);
     prj.layers[0].visible = true;
