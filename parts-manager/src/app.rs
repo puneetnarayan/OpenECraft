@@ -400,7 +400,7 @@ impl ManagerApp {
             let refs: Vec<_> = self.session.parts.iter().collect();
             let before = self.session.selected().map(String::from);
             let mut selected = before.clone();
-            pe::part_tree(ui, "parts", &refs, &self.filter, &mut selected);
+            pe::part_tree(ui, "parts", &refs, &self.filter, &Default::default(), &mut selected);
             if selected != before {
                 self.open(selected);
             }

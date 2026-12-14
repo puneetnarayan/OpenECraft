@@ -77,6 +77,7 @@ Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
+Centimetre	Centimetru
 Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
@@ -286,6 +287,7 @@ Illuminance of the walls	Iluminarea pereților
 Image	Imagine
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
+Inch	Țol
 Incomplete	Incomplet
 Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
@@ -382,6 +384,8 @@ Measured at the origin	Măsurat la origine
 Median {} %	Mediană {} %
 Medium	Mediu
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
+Metre	Metru
+Millimetre	Milimetru
 Minimum digits of the counter (leading zeros)	Numărul minim de cifre al contorului (zerouri la început)
 Missing parameter: {}	Parametru lipsă: {}
 Missing value for --{}	Valoare lipsă pentru --{}

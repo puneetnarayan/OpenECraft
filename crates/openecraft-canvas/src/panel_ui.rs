@@ -1057,7 +1057,7 @@ pub(super) fn wire_look(palette: WireColors, code: &str, selected: bool, done: b
         _ => (WIRE_COLOR, None),
     };
     if selected {
-        (WIRE_HIGHLIGHT, None, 3.5)
+        (wire_highlight(), None, 3.5)
     } else if done {
         (if other_selected { WIRE_DONE.gamma_multiply(0.5) } else { WIRE_DONE }, None, 1.5)
     } else if other_selected {
@@ -1173,6 +1173,10 @@ impl Prefs3d {
 }
 /// Selected wire and the devices it connects (same colour as potential highlighting).
 const WIRE_HIGHLIGHT: Color32 = Color32::from_rgb(230, 40, 200);
+/// The highlight colour of the user (`crate::env`), else [`WIRE_HIGHLIGHT`].
+fn wire_highlight() -> Color32 {
+    crate::env::highlight(WIRE_HIGHLIGHT)
+}
 /// Routing paths and reservations.
 const PATH_COLOR: Color32 = Color32::from_rgb(220, 180, 40);
 const RESERVE_COLOR: Color32 = Color32::from_rgb(220, 70, 60);
@@ -3068,10 +3072,10 @@ impl PanelUi {
         ui.label(RichText::new(tr("Wire")).strong());
         egui::Grid::new("pwire").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("From"));
-            ui.label(RichText::new(&w.from).monospace().color(WIRE_HIGHLIGHT));
+            ui.label(RichText::new(&w.from).monospace().color(wire_highlight()));
             ui.end_row();
             ui.label(tr("To"));
-            ui.label(RichText::new(&w.to).monospace().color(WIRE_HIGHLIGHT));
+            ui.label(RichText::new(&w.to).monospace().color(wire_highlight()));
             ui.end_row();
             ui.label(tr("Potential"));
             ui.label(&w.net);
@@ -4779,17 +4783,17 @@ impl PanelUi {
             let w = &an.wiring[i];
             for path in w.paths_in(ei, face) {
                 let pts: Vec<Pos2> = path.iter().map(|q| to_screen(*q)).collect();
-                painter.add(Shape::line(pts.clone(), Stroke::new(3.0, WIRE_HIGHLIGHT)));
+                painter.add(Shape::line(pts.clone(), Stroke::new(3.0, wire_highlight())));
                 for end in [pts.first(), pts.last()].into_iter().flatten() {
-                    painter.circle_filled(*end, 4.5, WIRE_HIGHLIGHT);
+                    painter.circle_filled(*end, 4.5, wire_highlight());
                 }
             }
             // The connected devices on this face
             for id in [w.items.0, w.items.1] {
                 if let Some(it) = e.item(id).filter(|it| it.face == face) {
                     let r = Rect::from_two_pos(to_screen(p(it.x, it.y)), to_screen(p(it.x + it.w, it.y + it.h)));
-                    painter.rect_filled(r, 0.0, WIRE_HIGHLIGHT.gamma_multiply(0.18));
-                    painter.rect_stroke(r.expand(2.0), 2.0, Stroke::new(2.5, WIRE_HIGHLIGHT), egui::StrokeKind::Outside);
+                    painter.rect_filled(r, 0.0, wire_highlight().gamma_multiply(0.18));
+                    painter.rect_stroke(r.expand(2.0), 2.0, Stroke::new(2.5, wire_highlight()), egui::StrokeKind::Outside);
                 }
             }
         }

@@ -139,6 +139,7 @@ Auxiliary function: changeover	Hulpfunctie: wisselcontact
 Auxiliary function: main contact	Hulpfunctie: hoofdcontact
 Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
 Average (lx)	Gemiddeld (lx)
+Axis of imported 3D models that points up	As van geïmporteerde 3D-modellen die omhoog wijst
 B10d	B10d
 Ball valve	Kogelkraan
 Bar	Bar
@@ -167,6 +168,7 @@ Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / PLC-boxen
 Blackout blind	Verduisterende zonwering
 Blinds are lowered at {} of the {} windows to the sky	Zonwering wordt neergelaten bij {} van de {} ramen naar de hemel
+Bodies kept of imported 3D models with several	Behouden lichamen van geïmporteerde 3D-modellen met meerdere
 Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {} verwijst naar het onbekende aansluitpunt {}
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
@@ -253,9 +255,9 @@ Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
+Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
-Centimetre	Centimeter
 Centre horizontally	Horizontaal centreren
 Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
@@ -315,6 +317,9 @@ Coils / Relays	Spoelen / relais
 Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
+Colour of highlighted objects	Kleur van gemarkeerde objecten
+Colour of new objects being placed	Kleur van nieuwe objecten tijdens het plaatsen
+Colour of selected objects	Kleur van geselecteerde objecten
 Column Segment is missing	Kolom Segment ontbreekt
 Column {} cannot be changed	Kolom {} kan niet worden gewijzigd
 Commercial kitchen	Grootkeuken
@@ -461,6 +466,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Daglicht {} lx met zon, {} l
 Daylight {} lx, {} lx at the darkest point	Daglicht {} lx, {} lx in het donkerste punt
 Daylight: no window to the sky	Daglicht: geen raam naar de hemel
 Daylight: the room has no window to the sky, asked for {}	Daglicht: de ruimte heeft geen raam naar de hemel, gevraagd {}
+Default folder of libraries	Standaardmap van bibliotheken
+Default folder of projects	Standaardmap van projecten
+Default folder of templates	Standaardmap van sjablonen
 Default {} ({})	Standaard {} ({})
 Definition	Definitie
 Degree	Graad
@@ -526,6 +534,7 @@ Disconnector 3-pole, lockable	Scheidingsschakelaar 3-polig, afsluitbaar
 Disconnector 4-pole	Scheidingsschakelaar 4-polig
 Disconnector 4-pole, lockable	Scheidingsschakelaar 4-polig, afsluitbaar
 Displacement	Slagvolume
+Distance at which the pointer snaps to a key point	Afstand waarop de aanwijzer naar een sleutelpunt springt
 Distribution board	Verdeelinrichting
 Distribution board (IEC 61439)	Verdeelinrichting (IEC 61439)
 Division by zero in the formula	Deling door nul in de formule
@@ -633,6 +642,7 @@ Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
 Entire project	Volledig project
 Entire project without reports	Volledig project zonder rapporten
+Entries in the list of recent projects	Items in de lijst van recente projecten
 Environment	Omgeving
 Equipment accessible for operation, inspection and maintenance	Materieel toegankelijk voor bediening, inspectie en onderhoud
 Equipment and protective measures suit the external influences	Materieel en beschermingsmaatregelen passen bij de uitwendige invloeden
@@ -837,6 +847,7 @@ Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
+Hide the axis triad of the 3D view	Assenkruis van de 3D-weergave verbergen
 High-risk task area	Hoogrisico-taakgebied
 Higher-level product (-)	Bovenliggend product (-)
 Higher-level product of the page	Bovenliggend product van de pagina
@@ -900,7 +911,6 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
-Inch	Inch
 Incoming supply	Voeding
 Indicator lamp	Signaallamp
 Indicator lamp HL (GB)	Signaallamp HL (GB)
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
+Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
 Kelvin	Kelvin
 Key switch NC	Sleutelschakelaar verbreekcontact
@@ -1131,11 +1142,9 @@ Megawatt-hour	Megawattuur
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
 Meters, current transformers and drives in the main circuit	Meetinstrumenten, stroomtransformatoren en aandrijvingen in de hoofdstroomkring
-Metre	Meter
 Metric horsepower	Paardenkracht (metrisch)
 Milliampere	Milliampère
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
 Minimum ambient temperature	Minimale omgevingstemperatuur
@@ -1226,6 +1235,7 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
 Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
@@ -1322,6 +1332,7 @@ Number of rows of the plot frame	Aantal rijen van het plotkader
 Number of sheets	Aantal bladen
 Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
+Number of undo steps	Aantal stappen ongedaan maken
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
@@ -1880,6 +1891,8 @@ Service unit (filter, regulator, lubricator)	Verzorgingseenheid (filter, regelaa
 Setpoint	Setpoint
 Setting range	Instelbereik
 Setting range of the motor protection switch	Instelbereik van de motorbeveiligingsschakelaar
+Setting {} takes a single value, not a list or an object: its value is left out	Instelling {} neemt één waarde, geen lijst of object: de waarde wordt weggelaten
+Setting {} takes a whole number from {} to {}: {} is read as {}	Instelling {} neemt een geheel getal van {} tot {}: {} wordt gelezen als {}
 Sheath colour	Kleur mantel
 Sheath material	Materiaal mantel
 Shed roof	Lessenaarsdak
@@ -1932,6 +1945,7 @@ Single-pole switching devices in the line conductors	Eenpolige schakelaars in de
 Siren	Sirene
 Site address	Adres van de opstellingsplaats
 Size (mm)	Grootte (mm)
+Size of the grips of a selected item	Grootte van de grepen van een geselecteerd element
 Skipped	Overgeslagen
 Slats	Lamellen
 Slats are above 0 and at most 500 mm wide and apart	Lamellen zijn groter dan 0 en hoogstens 500 mm breed en uit elkaar
@@ -2099,6 +2113,7 @@ Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
+Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
@@ -2264,6 +2279,7 @@ Through-beam transmitter	Eenrichtingslichtsluis zender
 Thyristor	Thyristor
 Tightening torque	Aanhaalmoment
 Tilted on a flat roof	Schuin op een plat dak
+Time a key point stays marked after the pointer left it	Tijd dat een sleutelpunt gemarkeerd blijft nadat de aanwijzer het verliet
 Time function	Tijdfunctie
 Time range	Tijdbereik
 Time relay coil KT (GB)	Spoel tijdrelais KT (GB)
@@ -2346,6 +2362,7 @@ UV resistant	UV-bestendig
 Unbalance {} %	Onbalans {} %
 Undervoltage relay	Onderspanningsrelais
 Unexpected {}	Onverwacht: {}
+Unit of length of imported 3D models that name none	Lengte-eenheid van geïmporteerde 3D-modellen zonder eigen eenheid
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
@@ -2624,7 +2641,9 @@ yellow	geel
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
+{} is a setting of the user: only the settings file of the user holds it	{} is een instelling van de gebruiker: alleen het instellingenbestand van de gebruiker bevat haar
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} is een instelling van deze computer: stel deze in het instellingenvenster of met set_setting_level in
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}
@@ -2686,6 +2705,8 @@ yellow	geel
 {} single part assignments converted to part lists	{} afzonderlijke artikeltoewijzingen omgezet in artikellijsten
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
+{} takes a colour written #rrggbb, not {}	{} neemt een kleur geschreven als #rrggbb, niet {}
+{} takes a whole number from {} to {}	{} neemt een geheel getal van {} tot {}
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}
 {} unused device data records removed	{} ongebruikte apparaatgegevensrecords verwijderd

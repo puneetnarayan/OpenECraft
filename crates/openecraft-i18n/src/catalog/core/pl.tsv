@@ -139,6 +139,7 @@ Auxiliary function: changeover	Funkcja pomocnicza: styk przełączny
 Auxiliary function: main contact	Funkcja pomocnicza: styk główny
 Auxiliary relay coil R (JIS)	Cewka przekaźnika pomocniczego R (JIS)
 Average (lx)	Średnia (lx)
+Axis of imported 3D models that points up	Oś importowanych modeli 3D skierowana do góry
 B10d	B10d
 Ball valve	Zawór kulowy
 Bar	Bar
@@ -168,6 +169,7 @@ Black boxes	Black Box
 Black boxes / PLC boxes	Black Box / skrzynki PLC
 Blackout blind	Roleta zaciemniająca
 Blinds are lowered at {} of the {} windows to the sky	Osłony są opuszczone w {} z {} okien skierowanych na niebo
+Bodies kept of imported 3D models with several	Zachowane bryły importowanych modeli 3D z wieloma bryłami
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
@@ -255,9 +257,9 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
-Centimetre	Centymetr
 Centre horizontally	Wyśrodkuj w poziomie
 Centre vertically	Wyśrodkuj w pionie
 Centrifugal pump	Pompa odśrodkowa
@@ -318,6 +320,9 @@ Coils / Relays	Cewki / przekaźniki
 Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
 Collision	Kolizja
+Colour of highlighted objects	Kolor wyróżnionych obiektów
+Colour of new objects being placed	Kolor nowych obiektów podczas wstawiania
+Colour of selected objects	Kolor zaznaczonych obiektów
 Column Segment is missing	Brak kolumny Segment
 Column {} cannot be changed	Nie można zmienić kolumny {}
 Commercial kitchen	Kuchnia gastronomiczna
@@ -468,6 +473,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Światło dzienne {} lx ze s
 Daylight {} lx, {} lx at the darkest point	Światło dzienne {} lx, {} lx w najciemniejszym punkcie
 Daylight: no window to the sky	Światło dzienne: brak okna skierowanego na niebo
 Daylight: the room has no window to the sky, asked for {}	Światło dzienne: pomieszczenie nie ma okna skierowanego na niebo, wymagane {}
+Default folder of libraries	Domyślny folder bibliotek
+Default folder of projects	Domyślny folder projektów
+Default folder of templates	Domyślny folder szablonów
 Default {} ({})	Domyślnie {} ({})
 Definition	Definicja
 Degree	Stopień
@@ -533,6 +541,7 @@ Disconnector 3-pole, lockable	Odłącznik 3-biegunowy, z możliwością zamknię
 Disconnector 4-pole	Odłącznik 4-biegunowy
 Disconnector 4-pole, lockable	Odłącznik 4-biegunowy, z możliwością zamknięcia na kłódkę
 Displacement	Objętość robocza
+Distance at which the pointer snaps to a key point	Odległość, z której wskaźnik przyciąga się do punktu charakterystycznego
 Distribution board	Rozdzielnica
 Distribution board (IEC 61439)	Rozdzielnica (IEC 61439)
 Division by zero in the formula	Dzielenie przez zero w formule
@@ -640,6 +649,7 @@ Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
 Entire project	Cały projekt
 Entire project without reports	Cały projekt bez raportów
+Entries in the list of recent projects	Pozycje na liście ostatnich projektów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
@@ -845,6 +855,7 @@ Heating element three-phase	Element grzejny trójfazowy
 Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
 Height of the room	Wysokość pomieszczenia
 Hertz	Herc
+Hide the axis triad of the 3D view	Ukryj trójścian osi widoku 3D
 High-risk task area	Stanowisko pracy o szczególnym zagrożeniu
 Higher-level product (-)	Produkt nadrzędny (-)
 Higher-level product of the page	Produkt nadrzędny strony
@@ -910,7 +921,6 @@ In engineering	W opracowaniu
 In production	W produkcji
 In the ceiling, along the walls	W suficie, wzdłuż ścian
 In the floor, along the walls	W podłodze, wzdłuż ścian
-Inch	Cal
 Incoming supply	Zasilanie
 Indicator lamp	Lampka sygnalizacyjna
 Indicator lamp HL (GB)	Lampka sygnalizacyjna HL (GB)
@@ -981,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
 Junction box	Puszka rozgałęźna
+Keep a backup of a project file when it is saved	Zachowaj kopię zapasową pliku projektu przy zapisie
 Keep free	Zachowaj wolne
 Kelvin	Kelwin
 Key switch NC	Przełącznik kluczykowy, rozwierny
@@ -1142,11 +1153,9 @@ Message levels	Poziomy komunikatów
 Metal cable carrier	Metalowy nośnik kabli
 Meter	Miernik
 Meters, current transformers and drives in the main circuit	Mierniki, przekładniki prądowe i napędy w obwodzie głównym
-Metre	Metr
 Metric horsepower	Koń mechaniczny (metryczny)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Miliwolt
 Minimum ambient temperature	Minimalna temperatura otoczenia
@@ -1237,6 +1246,7 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Name written as creator and editor	Nazwa zapisywana jako twórca i edytor
 Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
 Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
@@ -1332,6 +1342,7 @@ Number of rows of the plot frame	Liczba wierszy ramki
 Number of sheets	Liczba arkuszy
 Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
+Number of undo steps	Liczba kroków cofania
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
@@ -1891,6 +1902,8 @@ Service unit (filter, regulator, lubricator)	Zespół przygotowania powietrza (f
 Setpoint	Wartość zadana
 Setting range	Zakres nastawy
 Setting range of the motor protection switch	Zakres nastawy wyłącznika silnikowego
+Setting {} takes a single value, not a list or an object: its value is left out	Ustawienie {} przyjmuje jedną wartość, nie listę ani obiekt: jego wartość jest pomijana
+Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
 Sheath colour	Kolor powłoki
@@ -1945,6 +1958,7 @@ Single-pole switching devices in the line conductors	Łączniki jednobiegunowe w
 Siren	Syrena
 Site address	Adres miejsca instalacji
 Size (mm)	Rozmiar (mm)
+Size of the grips of a selected item	Rozmiar uchwytów zaznaczonego elementu
 Skipped	Pominięto
 Slats	Lamele
 Slats are above 0 and at most 500 mm wide and apart	Lamele mają szerokość i odstęp powyżej 0 i co najwyżej 500 mm
@@ -2113,6 +2127,7 @@ Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
+Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
@@ -2281,6 +2296,7 @@ Through-beam transmitter	Nadajnik bariery jednodrożnej
 Thyristor	Tyrystor
 Tightening torque	Moment dokręcania
 Tilted on a flat roof	Pochylony na dachu płaskim
+Time a key point stays marked after the pointer left it	Czas, przez jaki punkt charakterystyczny pozostaje oznaczony po opuszczeniu go przez wskaźnik
 Time function	Funkcja czasowa
 Time range	Zakres czasowy
 Time relay coil KT (GB)	Cewka przekaźnika czasowego KT (GB)
@@ -2363,6 +2379,7 @@ UV resistant	Odporny na UV
 Unbalance {} %	Asymetria {} %
 Undervoltage relay	Przekaźnik podnapięciowy
 Unexpected {}	Nieoczekiwane: {}
+Unit of length of imported 3D models that name none	Jednostka długości importowanych modeli 3D, które jej nie podają
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
@@ -2641,7 +2658,9 @@ yellow	żółty
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is a colour code of IEC 60757	{} jest kodem koloru wg IEC 60757
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
+{} is a setting of the user: only the settings file of the user holds it	{} jest ustawieniem użytkownika: zawiera je tylko plik ustawień użytkownika
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} to ustawienie tego komputera: ustaw je w Ustawienia › Przy uruchomieniu lub za pomocą set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} jest ustawieniem tego komputera: ustaw je w oknie ustawień lub poleceniem set_setting_level
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}
@@ -2703,6 +2722,8 @@ yellow	żółty
 {} single part assignments converted to part lists	Przekonwertowano pojedyncze przypisania artykułów na listy artykułów: {}
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
+{} takes a colour written #rrggbb, not {}	{} przyjmuje kolor zapisany jako #rrggbb, a nie {}
+{} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}
 {} unused device data records removed	Usunięto nieużywane rekordy danych urządzeń: {}

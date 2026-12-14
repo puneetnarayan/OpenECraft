@@ -455,7 +455,7 @@ impl Plugins {
             Some(body) => {
                 let mut ctx = Ctx::new(prj);
                 let start_next = |p: &mut Project, (pages, date): (&[u64], &str)| {
-                    let author = p.info.creator.clone();
+                    let author = openecraft_core::settings::signer(&[], &p.info.creator);
                     openecraft_core::revision::start_next(p, pages, date, &author).map(|_| ())
                 };
                 // A command that is no typed one (an external plugin's) starts the revision where old files repeat ids too.
@@ -507,7 +507,7 @@ impl Plugins {
             None => {
                 let started = match start {
                     Some((pages, date)) => {
-                        let author = prj.info.creator.clone();
+                        let author = openecraft_core::settings::signer(&[], &prj.info.creator);
                         openecraft_core::revision::start_next(prj, pages, date, &author).map(|_| ())
                     }
                     None => Ok(()),

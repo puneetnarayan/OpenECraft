@@ -139,6 +139,7 @@ Auxiliary function: changeover	Yardımcı fonksiyon: değiştirici kontak
 Auxiliary function: main contact	Yardımcı fonksiyon: ana kontak
 Auxiliary relay coil R (JIS)	Yardımcı röle bobini R (JIS)
 Average (lx)	Ortalama (lx)
+Axis of imported 3D models that points up	İçe aktarılan 3B modellerin yukarı bakan ekseni
 B10d	B10d
 Ball valve	Küresel vana
 Bar	Bar
@@ -167,6 +168,7 @@ Black boxes	Kara kutular
 Black boxes / PLC boxes	Kara kutular / PLC kutuları
 Blackout blind	Karartma storu
 Blinds are lowered at {} of the {} windows to the sky	Güneşlikler gökyüzüne bakan {} pencerenin {} tanesinde indirilmiştir
+Bodies kept of imported 3D models with several	Birden çok gövdeli içe aktarılan 3B modellerde tutulan gövdeler
 Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni {}, bilinmeyen {} kuşaklama noktasına başvuruyor
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
@@ -253,9 +255,9 @@ Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
 Capacitor	Kondansatör
 Capacitor, polarized	Kondansatör, polarize
+Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
-Centimetre	Santimetre
 Centre horizontally	Yatay ortala
 Centre vertically	Dikey ortala
 Centrifugal pump	Santrifüj pompa
@@ -315,6 +317,9 @@ Coils / Relays	Bobinler / Röleler
 Coils and contacts	Bobinler ve kontaklar
 Coils, valves, lamps, heaters and motors	Bobinler, valfler, lambalar, ısıtıcılar ve motorlar
 Collision	Çakışma
+Colour of highlighted objects	Vurgulanan nesnelerin rengi
+Colour of new objects being placed	Yerleştirilen yeni nesnelerin rengi
+Colour of selected objects	Seçili nesnelerin rengi
 Column Segment is missing	Segment sütunu eksik
 Column {} cannot be changed	{} sütunu değiştirilemez
 Commercial kitchen	Ticari mutfak
@@ -461,6 +466,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Gün ışığı güneşli {}
 Daylight {} lx, {} lx at the darkest point	Gün ışığı {} lx, en karanlık noktada {} lx
 Daylight: no window to the sky	Gün ışığı: gökyüzüne bakan pencere yok
 Daylight: the room has no window to the sky, asked for {}	Gün ışığı: odanın gökyüzüne bakan penceresi yok, istenen {}
+Default folder of libraries	Kütüphanelerin varsayılan klasörü
+Default folder of projects	Projelerin varsayılan klasörü
+Default folder of templates	Şablonların varsayılan klasörü
 Default {} ({})	Varsayılan {} ({})
 Definition	Tanım
 Degree	Derece
@@ -526,6 +534,7 @@ Disconnector 3-pole, lockable	Ayırıcı 3 kutuplu, kilitlenebilir
 Disconnector 4-pole	Ayırıcı 4 kutuplu
 Disconnector 4-pole, lockable	Ayırıcı 4 kutuplu, kilitlenebilir
 Displacement	Deplasman hacmi
+Distance at which the pointer snaps to a key point	İşaretçinin bir anahtar noktaya yakalandığı mesafe
 Distribution board	Dağıtım panosu
 Distribution board (IEC 61439)	Dağıtım panosu (IEC 61439)
 Division by zero in the formula	Formülde sıfıra bölme
@@ -633,6 +642,7 @@ Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
 Entire project	Projenin tamamı
 Entire project without reports	Raporlar olmadan projenin tamamı
+Entries in the list of recent projects	Son projeler listesindeki girdiler
 Environment	Ortam
 Equipment accessible for operation, inspection and maintenance	Ekipman işletme, muayene ve bakım için erişilebilir
 Equipment and protective measures suit the external influences	Ekipman ve koruma önlemleri dış etkilere uygun
@@ -837,6 +847,7 @@ Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
 Height of the room	Odanın yüksekliği
 Hertz	Hertz
+Hide the axis triad of the 3D view	3B görünümün eksen üçlüsünü gizle
 High-risk task area	Yüksek riskli görev alanı
 Higher-level product (-)	Üst düzey ürün (-)
 Higher-level product of the page	Sayfanın üst düzey ürünü
@@ -900,7 +911,6 @@ In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
 In the floor, along the walls	Zeminde, duvarlar boyunca
-Inch	İnç
 Incoming supply	Besleme girişi
 Indicator lamp	Sinyal lambası
 Indicator lamp HL (GB)	Sinyal lambası HL (GB)
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
 Junction box	Buat
+Keep a backup of a project file when it is saved	Kaydederken proje dosyasının yedeğini sakla
 Keep free	Boş tut
 Kelvin	Kelvin
 Key switch NC	Anahtarlı şalter NK
@@ -1132,11 +1143,9 @@ Message levels	Mesaj seviyeleri
 Metal cable carrier	Metal kablo taşıyıcı
 Meter	Sayaç
 Meters, current transformers and drives in the main circuit	Ana akım devresindeki ölçü aletleri, akım trafoları ve sürücüler
-Metre	Metre
 Metric horsepower	Beygir gücü (metrik)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetre
 Millisecond	Milisaniye
 Millivolt	Milivolt
 Minimum ambient temperature	Minimum ortam sıcaklığı
@@ -1227,6 +1236,7 @@ NO contact, on-delay KT (GOST)	NA kontak, çekmede gecikmeli KT (GOST)
 NO contact, on-delay TLR (JIS)	NA kontak, çekmede gecikmeli TLR (JIS)
 NO contact, timed closing (NFPA)	NA kontak, gecikmeli kapanan (NFPA)
 Nailboard {}	Çivili tahta {}
+Name written as creator and editor	Oluşturan ve düzenleyen olarak yazılan ad
 Names building level {}, which the files do not have	Dosyalarda olmayan {} katına başvuruyor
 Names enclosure {}, which the files do not have	Dosyalarda olmayan {} panosuna başvuruyor
 Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğesine başvuruyor
@@ -1321,6 +1331,7 @@ Number of rows of the plot frame	Çizim çerçevesinin satır sayısı
 Number of sheets	Pafta sayısı
 Number of switch positions	Şalter konumu sayısı
 Number of symbols	Sembol sayısı
+Number of undo steps	Geri alma adımı sayısı
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
@@ -1879,6 +1890,8 @@ Service unit (filter, regulator, lubricator)	Şartlandırıcı (filtre, regülat
 Setpoint	Ayar değeri
 Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
+Setting {} takes a single value, not a list or an object: its value is left out	{} ayarı tek bir değer alır, liste veya nesne almaz: değeri atlanır
+Setting {} takes a whole number from {} to {}: {} is read as {}	{} ayarı {} ile {} arasında bir tam sayı alır: {}, {} olarak okunur
 Sheath colour	Kılıf rengi
 Sheath material	Kılıf malzemesi
 Shed roof	Tek eğimli çatı
@@ -1931,6 +1944,7 @@ Single-pole switching devices in the line conductors	Faz iletkenlerinde tek kutu
 Siren	Siren
 Site address	Kurulum yeri adresi
 Size (mm)	Boyut (mm)
+Size of the grips of a selected item	Seçili bir öğenin tutamaçlarının boyutu
 Skipped	Atlandı
 Slats	Lameller
 Slats are above 0 and at most 500 mm wide and apart	Lameller 0'ın üzerinde ve en çok 500 mm genişlikte ve aralıktadır
@@ -2097,6 +2111,7 @@ Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
+Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaikleme kalitesi
 Text file	Metin dosyası
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2262,6 +2277,7 @@ Through-beam transmitter	Karşılıklı tip verici
 Thyristor	Tristör
 Tightening torque	Sıkma torku
 Tilted on a flat roof	Düz çatıda eğimli
+Time a key point stays marked after the pointer left it	İşaretçi ayrıldıktan sonra bir anahtar noktanın işaretli kaldığı süre
 Time function	Zaman fonksiyonu
 Time range	Zaman aralığı
 Time relay coil KT (GB)	Zaman rölesi bobini KT (GB)
@@ -2344,6 +2360,7 @@ UV resistant	UV dayanımlı
 Unbalance {} %	Dengesizlik %{}
 Undervoltage relay	Düşük gerilim rölesi
 Unexpected {}	Beklenmeyen: {}
+Unit of length of imported 3D models that name none	Birim belirtmeyen içe aktarılan 3B modellerin uzunluk birimi
 Unit of measurement	Ölçü birimi
 Unit price	Birim fiyat
 Unknown cable {}	Bilinmeyen kablo {}
@@ -2622,7 +2639,9 @@ yellow	sarı
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is a colour code of IEC 60757	{} bir IEC 60757 renk kodudur
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
+{} is a setting of the user: only the settings file of the user holds it	{} bir kullanıcı ayarıdır: yalnızca kullanıcının ayar dosyası onu içerir
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} bu bilgisayarın bir ayarıdır: Ayarlar › Başlangıçta bölümünde veya set_setting_level ile ayarlayın
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} bu bilgisayarın bir ayarıdır: ayarlar penceresinde veya set_setting_level ile belirleyin
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
@@ -2684,6 +2703,8 @@ yellow	sarı
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
+{} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
+{} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı

@@ -56,6 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 desen de referință a pierdut legătura cu fișierul său: legați-l din nou.
 1 window	1 fereastră
 1. File › New creates a project (or open the demo from File › Start).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din Fișier › Start).
+2D and 3D environment	Mediu 2D și 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro-ul 3D {} a fost inserat
 3D macro {} saved	Macro-ul 3D {} a fost salvat
@@ -90,6 +91,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Un fișier local sau un proiect de pe serverul de proiecte
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	O mișcare este ceea ce mișcă circuitul: un cilindru avansează cât timp supapa lui este activată, o piesă se deplasează cât timp motorul merge. Limitatoarele de cursă sunt acționate pe o parte a cursei.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plan de montaj pe distanțiere: faceți clic în vederea 3D pe placa de montaj sau pe un perete al dulapului (sau pe fața afișată) pentru a-l așeza în fața acesteia, apoi glisați mânerele pentru a-l muta
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Un nume pe care serverul de proiecte îl cunoaște (utilizatorul conectat sau un nume de utilizator tastat pentru el) semnează comentariile, marcajele, aprobările și reviziile noi și este numele comparat cu aprobatorii. Fără el se scrie numele de mai sus; fără acesta, numele contului acestui computer sau creatorul proiectului.
 A new enclosure of the same part, bayed at this frame	O carcasă nouă din aceeași piesă, alăturată la acest cadru
 A new enclosure standing in this room	O carcasă nouă în această încăpere
 A new project	Un proiect nou
@@ -192,6 +194,7 @@ Align	Aliniere
 Aligned	Aliniat
 Alignment	Aliniere
 All	Toate
+All bodies	Toate corpurile
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Toate dispozitivele între aceste înălțimi (11.2.1); 0 … 0 dezactivează verificarea
@@ -533,6 +536,7 @@ Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grosieră
 Codes of the classes	Codurile claselor
 Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
@@ -1054,6 +1058,7 @@ Find and replace in the whole project	Găsire și înlocuire în întregul proie
 Find results	Rezultatele căutării
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Găsește elementele Vault ale articolelor proiectului după numărul elementului sau proprietatea Part Number și afișează modificările ID-ului de articol, reviziei și stării ciclului de viață pentru examinare
 Find…	Găsire…
+Fine	Fină
 Finish a wire, polyline, polygon or wall	Terminarea unui fir, unei polilinii, unui poligon sau unui perete
 Finish or cancel the drawing, then back to selecting	Terminarea sau anularea desenului, apoi înapoi la selectare
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Modificările încheiate ale unui proiect deschis de pe serverul de proiecte sunt salvate acolo de la sine; o introducere în curs este salvată după ce se încheie. Blocările se păstrează. Salvare (Ctrl+S) salvează în continuare imediat.
@@ -1276,6 +1281,7 @@ Import favorites…	Import favorite…
 Import into the parts database	Import în baza de date de articole
 Import library…	Import bibliotecă…
 Import macros…	Import macro-uri…
+Import of 3D data	Import de date 3D
 Import page templates…	Import șabloane de pagină…
 Import parts (CSV / JSON)…	Import articole (CSV / JSON)…
 Import parts…	Import articole…
@@ -1385,6 +1391,8 @@ Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
+Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
 Keyboard shortcuts	Comenzi rapide de la tastatură
@@ -1784,6 +1792,7 @@ None – editing a page or the project data locks it.	Niciuna – editarea unei 
 None: it stays dark	Niciuna: rămâne stins
 None: no daylight comes into the room	Niciuna: în încăpere nu intră lumină naturală
 None: the room is calculated empty	Niciunul: încăperea este calculată goală
+Normal	Normală
 Not a page template file: {}	Nu este un fișier de șabloane de pagină: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Nu este un punct: tastați x y, @dx dy, @lungime<unghi sau !x y
 Not a symbol library: {}	Nu este o bibliotecă de simboluri: {}
@@ -1792,6 +1801,7 @@ Not changed: {}	Nemodificat: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
 Not declared	Nedeclarată
+Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
@@ -1838,6 +1848,7 @@ On half of the working plane	Pe jumătate din planul util
 On startup	La pornire
 On the centre line, straight from the luminaires that shine in emergency operation	Pe axă, direct de la corpurile de iluminat care luminează în funcționare de siguranță
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
+One category a line, shown first in this order	O categorie pe linie, afișate primele în această ordine
 One leaf	Un canat
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
@@ -1850,6 +1861,7 @@ Only messages of the current page	Numai mesajele paginii curente
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
+Only the largest body	Doar cel mai mare corp
 Only when filled	Doar dacă este completat
 Only while the messages are of an earlier state and the project as it is now is analysed	Doar cât timp mesajele sunt dintr-o stare anterioară și proiectul așa cum este acum este analizat
 Open a specific project	Deschide un anumit proiect
@@ -2037,6 +2049,7 @@ Paste	Lipire
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
+Paths, categories and backup	Căi, categorii și copie de rezervă
 Pattern	Model de repetare
 Pattern…	Model de repetare…
 Pause	Pauză
@@ -2863,6 +2876,8 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
+The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
@@ -2954,6 +2969,7 @@ The open project already has your version	Proiectul deschis are deja versiunea d
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
+The open project keeps its own number of undo steps: {}	Proiectul deschis are propriul număr de pași de anulare: {}
 The page has changed	Pagina s-a schimbat
 The page keeps this grid size; the other pages use yours	Pagina păstrează această dimensiune a grilei; celelalte pagini o folosesc pe a dumneavoastră
 The page name gets the section number	Numele paginii primește numărul secțiunii
@@ -3334,7 +3350,9 @@ Write the file for the other system; later imports detect conflicts against this
 Writes the program into the project; a running simulation starts at rest with it	Scrie programul în proiect; o simulare în curs pornește din nou din repaus cu el
 Writes the saved workspaces to a file for another computer	Scrie spațiile de lucru salvate într-un fișier pentru alt calculator
 Writing…	Se scrie…
+X axis	Axa X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Axa Y
 YYYY-MM-DD	AAAA-LL-ZZ
 Year	An
 Year of weather of {} read	Anul meteorologic al lui {} citit
@@ -3346,6 +3364,7 @@ Your unsaved changes of it are taken back	Modificările dvs. nesalvate ale acest
 Your version of {}	Versiunea dvs. din {}
 Your version taken over: {}. Save to store it on the project server.	Versiunea dvs. preluată: {}. Salvați pentru a o stoca pe serverul de proiecte.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Versiunile dvs. ale modificărilor înlocuite cu versiunea de pe serverul de proiecte. Rămân aici până le eliminați.
+Z axis	Axa Z
 Zoom	Zoom
 Zoom in in the 3D view (held)	Mărire în vederea 3D (ținut apăsat)
 Zoom out in the 3D view (held)	Micșorare în vederea 3D (ținut apăsat)

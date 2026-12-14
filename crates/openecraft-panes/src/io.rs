@@ -121,6 +121,10 @@ impl FileKind for Purpose {
         self == Purpose::Project
     }
 
+    fn start_folder(self) -> Option<String> {
+        openecraft_core::settings::folder(self.default_folder()?)
+    }
+
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
@@ -165,6 +169,37 @@ impl FileKind for Purpose {
     }
 }
 
+impl Purpose {
+    /// The default folder of the user its dialog starts in (roadmap F27B.9): projects,
+    /// templates or libraries; none for the other files.
+    pub fn default_folder(self) -> Option<&'static str> {
+        use openecraft_core::settings::{LIBRARIES_FOLDER, PROJECTS_FOLDER, TEMPLATES_FOLDER};
+        match self {
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
+            Purpose::ProjectTemplate | Purpose::StructureTemplate | Purpose::PageTemplates | Purpose::Forms => Some(TEMPLATES_FOLDER),
+            Purpose::Parts | Purpose::Macros | Purpose::Symbols | Purpose::RuleSets | Purpose::PropertyLibrary => Some(LIBRARIES_FOLDER),
+            _ => None,
+        }
+    }
+}
+
+/// The default folder of projects of the user (roadmap F27B.9): where Save as starts.
+pub fn projects_folder() -> Option<String> {
+    openecraft_core::settings::folder(openecraft_core::settings::PROJECTS_FOLDER)
+}
+
+/// Keeps the project file at `path` as `<path>.bak` before it is saved over, when the
+/// user asked for a backup (`backup`, roadmap F27B.9: auto backup). Returns the backup
+/// written; none without a file there (a new file, the browser).
+pub fn keep_backup(path: &str, backup: bool) -> Result<Option<std::path::PathBuf>, String> {
+    if !backup || !Path::new(path).is_file() {
+        return Ok(None);
+    }
+    let to = std::path::PathBuf::from(format!("{path}.bak"));
+    std::fs::copy(path, &to).map_err(|e| tr_fmt!("Cannot keep the backup {}: {}", to.display(), e))?;
+    Ok(Some(to))
+}
+
 pub type FileIo = openecraft_ui::io::FileIo<Purpose>;
 pub type Loaded = openecraft_ui::io::Loaded<Purpose>;
 
@@ -203,9 +238,19 @@ pub fn install_computer() {
 /// files of the user, the workstation and the company the command line reads too. The
 /// browser has none: there a setting comes from the project or the program default.
 pub fn install_settings() {
-    for note in openecraft_client::places::install_settings() {
+    let notes = openecraft_client::places::install_settings();
+    for note in &notes {
         log::warn!("{note}");
     }
+    *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()) = notes;
+}
+
+static SETTINGS_NOTES: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+
+/// The notes of reading the settings files at start ([`install_settings`]), once: the
+/// editor shows them as a message.
+pub fn take_settings_notes() -> Vec<String> {
+    std::mem::take(&mut *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 /// Keeps a setting as the user's default for every project: the user's settings file.
@@ -418,6 +463,7 @@ pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Optio
         if let Ok(bytes) = std::fs::read(path) {
             openecraft_core::archive::refuse_newer_file(&bytes)?;
         }
+        keep_backup(path, openecraft_core::settings::auto_backup())?;
         io.save_to(path, &prj.to_json()).map(|_| 0)
     }
 }

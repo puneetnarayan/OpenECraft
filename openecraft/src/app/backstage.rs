@@ -198,7 +198,7 @@ impl App {
             return;
         }
         let (mut open, mut forget, mut pin) = (None, None, None);
-        for r in &self.recent {
+        for r in crate::recent::shown(&self.recent) {
             ui.horizontal(|ui| {
                 let (icon, tip) = if r.pinned { (Icon::StarFilled, tr("Unpin from the top of the list")) } else { (Icon::Star, tr("Pin to the top of the list")) };
                 if icons::button(ui, icon, tip).clicked() {

@@ -4049,6 +4049,7 @@ dependencies = [
  "egui",
  "env_logger",
  "log",
+ "openecraft-client",
  "openecraft-core",
  "openecraft-edz",
  "openecraft-i18n",

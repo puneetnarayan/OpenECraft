@@ -282,6 +282,7 @@ Illuminance of the walls	墙照度
 Image	图像
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
+Inch	英寸
 Incomplete	不完整
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
@@ -377,6 +378,8 @@ Measured at the origin	在电源进线处测量
 Median {} %	中位数 {} %
 Medium	介质
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
+Metre	米
+Millimetre	毫米
 Minimum digits of the counter (leading zeros)	计数器最小位数（前导零）
 Missing parameter: {}	缺少参数：{}
 Missing value for --{}	缺少 --{} 的值

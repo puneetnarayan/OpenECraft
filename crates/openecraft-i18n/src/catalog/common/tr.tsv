@@ -77,6 +77,7 @@ Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" düzeylerini ayırır, ör. Motorlar / Yıldız-üçgen
+Centimetre	Santimetre
 Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
@@ -286,6 +287,7 @@ Illuminance of the walls	Duvarların aydınlık şiddeti
 Image	Görüntü
 Import	İçe aktar
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
+Inch	İnç
 Incomplete	Eksik
 Input	Giriş
 Insert after this page (default: at the end)	Bu sayfadan sonra ekle (varsayılan: sona)
@@ -382,6 +384,8 @@ Measured at the origin	Besleme noktasında ölçüldü
 Median {} %	Medyan {} %
 Medium	Ortam
 Metal carriers meeting at a node are connected	Bir düğümde birleşen metal taşıyıcılar birbirine bağlıdır
+Metre	Metre
+Millimetre	Milimetre
 Minimum digits of the counter (leading zeros)	Sayacın en az basamak sayısı (baştaki sıfırlar)
 Missing parameter: {}	Eksik parametre: {}
 Missing value for --{}	--{} için değer eksik

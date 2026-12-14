@@ -77,6 +77,7 @@ Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
+Centimetre	Centimetr
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -286,6 +287,7 @@ Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
+Inch	Palec
 Incomplete	Neúplné
 Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
@@ -382,6 +384,8 @@ Measured at the origin	Měřeno v předávacím místě
 Median {} %	Medián {} %
 Medium	Médium
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
+Metre	Metr
+Millimetre	Milimetr
 Minimum digits of the counter (leading zeros)	Minimální počet číslic čítače (úvodní nuly)
 Missing parameter: {}	Chybí parametr: {}
 Missing value for --{}	Chybí hodnota pro --{}

@@ -23,7 +23,7 @@ Applies a CSV exported with table_get (and changed in a spreadsheet): the change
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Past een structuursjabloon toe: de aspecten van de pagina's, de aanduidingen ervan en de codes van de pagina-aspecten (documentsoorten)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Keurt een gebruiker goed die zich op de artikelserver heeft geregistreerd, zodat die zich kan aanmelden (alleen beheerders)
 Archive file (.oecz)	Archiefbestand (.oecz)
-Author of comments without one (default: the user name)	Auteur van opmerkingen zonder auteur (standaard: de gebruikersnaam)
+Author of comments without one (default: the setting project.identity, else the user name)	Auteur van opmerkingen zonder auteur (standaard: de instelling project.identity, anders de gebruikersnaam)
 AutomationML file	AutomationML-bestand
 Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Vóór een merge van een projectmap of gesplitst project in git, na git fetch of na een pull die op het clientbestand stopte en werd afgebroken: als de andere kant het clientnummer van deze werkkopie ook nam (twee kopieën die het namen voordat een van beide pushte), neemt deze kopie een nieuw nummer en hernummert haar niet-gepushte objecten (die de mergebasis met de opgegeven revisie niet heeft: objecten die alleen naar een andere branch zijn gepusht, worden ook hernummerd), met alle verwijzingen ernaar; commit de gewijzigde bestanden en merge dan (git pull --no-rebase: een rebase speelt de commits van vóór de hernummering opnieuw af)
 Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, simulation or lighting	Ingebouwde werkruimte: schematic, panel, wiring, mounting, review, preplanning, simulation of lighting
@@ -70,9 +70,9 @@ Deletes a part from the parts server	Verwijdert een artikel van de artikelserver
 Deletes a template of the user from the templates folder (a bundled one of the same name comes back)	Verwijdert een sjabloon van de gebruiker uit de sjablonenmap (een meegeleverde met dezelfde naam komt terug)
 Deletes a user of the parts server (administrators only)	Verwijdert een gebruiker van de artikelserver (alleen beheerders)
 Descending order	Aflopende volgorde
-Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Woordenboekbestand in plaats van dat van het systeemwoordenboek (OPENECRAFT_DICTIONARY of dictionary.csv in de gegevensmap)
 Description (default: the one the workspace has)	Beschrijving (standaard: die van de werkruimte)
 Description of the copy (default: the one of the workspace)	Beschrijving van de kopie (standaard: die van de werkruimte)
+Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Woordenboekbestand in plaats van dat van het systeemwoordenboek (OPENECRAFT_DICTIONARY of dictionary.csv in de gegevensmap)
 Discard unsaved changes of the open project	Niet-opgeslagen wijzigingen van het geopende project negeren
 Downloads a file of a part from the parts server	Downloadt een bestand van een artikel van de artikelserver
 Downloads a file version from the vault	Downloadt een bestandsversie uit de vault

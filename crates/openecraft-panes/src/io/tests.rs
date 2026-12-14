@@ -377,3 +377,51 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
         assert!(cache.is_dir(), "an open to edit writes the open cache");
     });
 }
+
+#[test]
+fn the_auto_backup_keeps_the_older_project_file_when_it_is_saved_over() {
+    use openecraft_core::settings::{with_levels, Levels, AUTO_BACKUP};
+    let dir = temp_dir("io-backup");
+    let io = FileIo::default();
+    let file = dir.join("plant.oec").display().to_string();
+    let backup = format!("{file}.bak");
+    let mut prj = demo_project();
+    assert_eq!(write_project(&io, &file, &prj, &mut None), Ok(0));
+    let first = std::fs::read(&file).unwrap();
+    // Without the setting no backup is kept.
+    prj.info.name = "Second".into();
+    assert_eq!(write_project(&io, &file, &prj, &mut None), Ok(0));
+    assert!(!Path::new(&backup).exists());
+    let second = std::fs::read(&file).unwrap();
+    assert_ne!(first, second);
+    let user = Levels { user: [(AUTO_BACKUP.to_string(), "true".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(user, || {
+        prj.info.name = "Third".into();
+        assert_eq!(write_project(&io, &file, &prj, &mut None), Ok(0));
+        assert_eq!(std::fs::read(&backup).unwrap(), second, "the file before the save");
+        assert_ne!(std::fs::read(&file).unwrap(), second);
+        // A new file has nothing to keep.
+        assert_eq!(keep_backup(&dir.join("new.oec").display().to_string(), true), Ok(None));
+    });
+    assert_eq!(keep_backup(&file, false), Ok(None));
+}
+
+#[test]
+fn the_dialogs_of_projects_templates_and_libraries_start_in_the_default_folders() {
+    use openecraft_core::settings::{with_levels, Levels, LIBRARIES_FOLDER, PROJECTS_FOLDER, TEMPLATES_FOLDER};
+    let projects = temp_dir("io-projects-folder").display().to_string();
+    let templates = temp_dir("io-templates-folder").display().to_string();
+    assert_eq!(Purpose::Project.start_folder(), None);
+    let user = Levels { user: [(PROJECTS_FOLDER, projects.as_str()), (TEMPLATES_FOLDER, templates.as_str())].into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Levels::default() };
+    with_levels(user, || {
+        for purpose in [Purpose::Project, Purpose::ProjectInWindow, Purpose::Compare, Purpose::Subproject] {
+            assert_eq!(purpose.start_folder().as_deref(), Some(projects.as_str()), "{purpose:?}");
+        }
+        assert_eq!(Purpose::ProjectTemplate.start_folder().as_deref(), Some(templates.as_str()));
+        assert_eq!(Purpose::Forms.start_folder().as_deref(), Some(templates.as_str()));
+        assert_eq!(Purpose::Parts.start_folder(), None, "no folder of libraries is set");
+        assert_eq!(Purpose::Image.start_folder(), None, "a picture has no default folder");
+        assert_eq!(projects_folder().as_deref(), Some(projects.as_str()));
+    });
+    assert_eq!(Purpose::Macros.default_folder(), Some(LIBRARIES_FOLDER));
+}

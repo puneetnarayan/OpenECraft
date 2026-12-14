@@ -282,6 +282,7 @@ Illuminance of the walls	벽의 조도
 Image	이미지
 Import	가져오기
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
+Inch	인치
 Incomplete	미완료
 Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
@@ -377,6 +378,8 @@ Measured at the origin	인입점에서 측정
 Median {} %	중앙값 {} %
 Medium	매체
 Metal carriers meeting at a node are connected	노드에서 만나는 금속 케이블 지지대는 서로 연결됨
+Metre	미터
+Millimetre	밀리미터
 Minimum digits of the counter (leading zeros)	카운터의 최소 자릿수(앞에 0 채움)
 Missing parameter: {}	매개 변수 누락: {}
 Missing value for --{}	--{}의 값 누락

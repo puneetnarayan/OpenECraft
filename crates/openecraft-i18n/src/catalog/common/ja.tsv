@@ -75,6 +75,7 @@ Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
+Centimetre	センチメートル
 Centre point	中心
 Centred	中央
 Certificates	証明書
@@ -282,6 +283,7 @@ Illuminance of the walls	壁の照度
 Image	画像
 Import	インポート
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
+Inch	インチ
 Incomplete	未完了
 Input	入力
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
@@ -377,6 +379,8 @@ Measured at the origin	引込口で測定
 Median {} %	中央値 {} %
 Medium	媒体
 Metal carriers meeting at a node are connected	ノードで接する金属製支持材は接続されているとみなす
+Metre	メートル
+Millimetre	ミリメートル
 Minimum digits of the counter (leading zeros)	カウンターの最小桁数 (先頭のゼロ)
 Missing parameter: {}	パラメーターがありません: {}
 Missing value for --{}	--{} の値がありません

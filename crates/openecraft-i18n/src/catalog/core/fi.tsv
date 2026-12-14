@@ -139,6 +139,7 @@ Auxiliary function: changeover	Aputoiminto: vaihtokosketin
 Auxiliary function: main contact	Aputoiminto: pääkosketin
 Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 Average (lx)	Keskiarvo (lx)
+Axis of imported 3D models that points up	Tuotujen 3D-mallien ylöspäin osoittava akseli
 B10d	B10d
 Ball valve	Palloventtiili
 Bar	Baari
@@ -167,6 +168,7 @@ Black boxes	Mustat laatikot
 Black boxes / PLC boxes	Mustat laatikot / PLC-laatikot
 Blackout blind	Pimennyskaihdin
 Blinds are lowered at {} of the {} windows to the sky	Kaihtimet on laskettu {} ikkunasta {}, jotka avautuvat taivaalle
+Bodies kept of imported 3D models with several	Säilytettävät kappaleet tuoduissa monikappaleisissa 3D-malleissa
 Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjohdin {} viittaa tuntemattomaan liitäntäpisteeseen {}
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
@@ -253,9 +255,9 @@ Capacitive sensor, 2-wire	Kapasitiivinen anturi, 2-johtiminen
 Capacitive sensor, 3-wire	Kapasitiivinen anturi, 3-johtiminen
 Capacitor	Kondensaattori
 Capacitor, polarized	Kondensaattori, polarisoitu
+Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
-Centimetre	Senttimetri
 Centre horizontally	Keskitä vaakasuunnassa
 Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
@@ -315,6 +317,9 @@ Coils / Relays	Kelat / releet
 Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
+Colour of highlighted objects	Korostettujen objektien väri
+Colour of new objects being placed	Sijoitettavien uusien objektien väri
+Colour of selected objects	Valittujen objektien väri
 Column Segment is missing	Sarake Segment puuttuu
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
 Commercial kitchen	Suurkeittiö
@@ -461,6 +466,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Päivänvalo {} lx auringon 
 Daylight {} lx, {} lx at the darkest point	Päivänvalo {} lx, {} lx tummimmassa pisteessä
 Daylight: no window to the sky	Päivänvalo: ei ikkunaa taivaalle
 Daylight: the room has no window to the sky, asked for {}	Päivänvalo: tilassa ei ole ikkunaa taivaalle, vaadittu {}
+Default folder of libraries	Kirjastojen oletuskansio
+Default folder of projects	Projektien oletuskansio
+Default folder of templates	Mallien oletuskansio
 Default {} ({})	Oletus {} ({})
 Definition	Määritelmä
 Degree	Aste
@@ -526,6 +534,7 @@ Disconnector 3-pole, lockable	Erotin, 3-napainen, lukittava
 Disconnector 4-pole	Erotin, 4-napainen
 Disconnector 4-pole, lockable	Erotin, 4-napainen, lukittava
 Displacement	Kierrostilavuus
+Distance at which the pointer snaps to a key point	Etäisyys, jolta osoitin tarttuu avainpisteeseen
 Distribution board	Jakokeskus
 Distribution board (IEC 61439)	Jakokeskus (IEC 61439)
 Division by zero in the formula	Jako nollalla kaavassa
@@ -633,6 +642,7 @@ Engineered	Suunnittelu valmis
 Engineering unit	Fysikaalinen yksikkö
 Entire project	Koko projekti
 Entire project without reports	Koko projekti ilman raportteja
+Entries in the list of recent projects	Viimeisimpien projektien luettelon merkinnät
 Environment	Ympäristö
 Equipment accessible for operation, inspection and maintenance	Laitteet käytettävissä käyttöä, tarkastusta ja huoltoa varten
 Equipment and protective measures suit the external influences	Laitteet ja suojaustoimenpiteet sopivat ulkoisiin olosuhteisiin
@@ -837,6 +847,7 @@ Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Height of the room	Tilan korkeus
 Hertz	Hertsi
+Hide the axis triad of the 3D view	Piilota 3D-näkymän akselisto
 High-risk task area	Korkean riskin tehtäväalue
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
@@ -900,7 +911,6 @@ In engineering	Suunnittelussa
 In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
-Inch	Tuuma
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
 Indicator lamp HL (GB)	Merkkivalo HL (GB)
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Sillat
 Junction box	Jakorasia
+Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
 Kelvin	Kelvin
 Key switch NC	Avainkytkin, avautuva
@@ -1132,11 +1143,9 @@ Message levels	Ilmoitustasot
 Metal cable carrier	Metallinen kaapelinkannatin
 Meter	Mittari
 Meters, current transformers and drives in the main circuit	Mittarit, virtamuuntajat ja käytöt pääpiirissä
-Metre	Metri
 Metric horsepower	Hevosvoima (metrinen)
 Milliampere	Milliampeeri
 Millibar	Millibaari
-Millimetre	Millimetri
 Millisecond	Millisekunti
 Millivolt	Millivoltti
 Minimum ambient temperature	Pienin ympäristön lämpötila
@@ -1227,6 +1236,7 @@ NO contact, on-delay KT (GOST)	Sulkeutuva kosketin, vetoviive KT (GOST)
 NO contact, on-delay TLR (JIS)	Sulkeutuva kosketin, vetoviive TLR (JIS)
 NO contact, timed closing (NFPA)	Sulkeutuva kosketin, hidastettu sulkeutuminen (NFPA)
 Nailboard {}	Naulalauta {}
+Name written as creator and editor	Luojana ja muokkaajana kirjoitettava nimi
 Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota tiedostoissa ei ole
 Names enclosure {}, which the files do not have	Viittaa koteloon {}, jota tiedostoissa ei ole
 Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota tiedostoissa ei ole
@@ -1321,6 +1331,7 @@ Number of rows of the plot frame	Piirustuskehyksen rivien määrä
 Number of sheets	Arkkien määrä
 Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
+Number of undo steps	Kumoamisvaiheiden määrä
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektit kopioidaan vain piirikaavio-, yleiskatsaus- tai grafiikkasivulle; sivu {} ei ole mikään niistä
@@ -1879,6 +1890,8 @@ Service unit (filter, regulator, lubricator)	Huoltoyksikkö (suodatin, säädin,
 Setpoint	Asetusarvo
 Setting range	Asettelualue
 Setting range of the motor protection switch	Moottorinsuojakytkimen asettelualue
+Setting {} takes a single value, not a list or an object: its value is left out	Asetus {} ottaa yhden arvon, ei luetteloa eikä objektia: sen arvo jätetään pois
+Setting {} takes a whole number from {} to {}: {} is read as {}	Asetus {} ottaa kokonaisluvun {} ja {} väliltä: {} luetaan arvona {}
 Sheath colour	Vaipan väri
 Sheath material	Vaipan materiaali
 Shed roof	Pulpettikatto
@@ -1931,6 +1944,7 @@ Single-pole switching devices in the line conductors	Yksinapaiset kytkinlaitteet
 Siren	Sireeni
 Site address	Asennuspaikan osoite
 Size (mm)	Koko (mm)
+Size of the grips of a selected item	Valitun kohteen kahvojen koko
 Skipped	Ohitettu
 Slats	Lamellit
 Slats are above 0 and at most 500 mm wide and apart	Lamellit ovat yli 0 ja enintään 500 mm leveitä ja välein
@@ -2098,6 +2112,7 @@ Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
+Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Text file	Tekstitiedosto
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -2265,6 +2280,7 @@ Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
 Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
+Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
 Time range	Aika-alue
 Time relay coil KT (GB)	Aikareleen kela KT (GB)
@@ -2347,6 +2363,7 @@ UV resistant	UV-kestävä
 Unbalance {} %	Epäsymmetria {} %
 Undervoltage relay	Alijänniterele
 Unexpected {}	Odottamaton: {}
+Unit of length of imported 3D models that name none	Tuotujen 3D-mallien pituusyksikkö, kun mallissa ei ole yksikköä
 Unit of measurement	Mittayksikkö
 Unit price	Yksikköhinta
 Unknown cable {}	Tuntematon kaapeli {}
@@ -2625,7 +2642,9 @@ yellow	keltainen
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
+{} is a setting of the user: only the settings file of the user holds it	{} on käyttäjän asetus: vain käyttäjän asetustiedosto sisältää sen
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} on tämän tietokoneen asetus: aseta se kohdassa Asetukset › Käynnistettäessä tai komennolla set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} on tämän tietokoneen asetus: aseta se asetusikkunassa tai komennolla set_setting_level
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}
@@ -2687,6 +2706,8 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
+{} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin

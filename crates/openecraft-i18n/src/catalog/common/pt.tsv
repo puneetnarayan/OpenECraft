@@ -77,6 +77,7 @@ Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
+Centimetre	Centímetro
 Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
@@ -286,6 +287,7 @@ Illuminance of the walls	Iluminância das paredes
 Image	Imagem
 Import	Importação
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
+Inch	Polegada
 Incomplete	Incompleto
 Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
@@ -382,6 +384,8 @@ Measured at the origin	Medido na origem
 Median {} %	Mediana {} %
 Medium	Meio
 Metal carriers meeting at a node are connected	Os suportes metálicos que se encontram em um nó estão conectados
+Metre	Metro
+Millimetre	Milímetro
 Minimum digits of the counter (leading zeros)	Mínimo de dígitos do contador (zeros à esquerda)
 Missing parameter: {}	Parâmetro ausente: {}
 Missing value for --{}	Valor ausente para --{}

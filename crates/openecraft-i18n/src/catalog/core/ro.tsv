@@ -139,6 +139,7 @@ Auxiliary function: changeover	Funcție auxiliară: comutator
 Auxiliary function: main contact	Funcție auxiliară: contact principal
 Auxiliary relay coil R (JIS)	Bobină de releu auxiliar R (JIS)
 Average (lx)	Medie (lx)
+Axis of imported 3D models that points up	Axa modelelor 3D importate orientată în sus
 B10d	B10d
 Ball valve	Robinet cu bilă
 Bar	Bar
@@ -167,6 +168,7 @@ Black boxes	Cutii negre
 Black boxes / PLC boxes	Cutii negre / cutii PLC
 Blackout blind	Jaluzea opacă
 Blinds are lowered at {} of the {} windows to the sky	Jaluzelele sunt coborâte la {} din cele {} ferestre către cer
+Bodies kept of imported 3D models with several	Corpurile păstrate ale modelelor 3D importate cu mai multe corpuri
 Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legătură echipotențială {} face referire la punctul de legătură echipotențială necunoscut {}
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
@@ -253,9 +255,9 @@ Capacitive sensor, 2-wire	Senzor capacitiv, 2 fire
 Capacitive sensor, 3-wire	Senzor capacitiv, 3 fire
 Capacitor	Condensator
 Capacitor, polarized	Condensator, polarizat
+Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
-Centimetre	Centimetru
 Centre horizontally	Centrare pe orizontală
 Centre vertically	Centrare pe verticală
 Centrifugal pump	Pompă centrifugă
@@ -315,6 +317,9 @@ Coils / Relays	Bobine / relee
 Coils and contacts	Bobine și contacte
 Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
 Collision	Coliziune
+Colour of highlighted objects	Culoarea obiectelor evidențiate
+Colour of new objects being placed	Culoarea obiectelor noi în curs de plasare
+Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
 Column {} cannot be changed	Coloana {} nu poate fi modificată
 Commercial kitchen	Bucătărie profesională
@@ -461,6 +466,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Lumină naturală {} lx cu s
 Daylight {} lx, {} lx at the darkest point	Lumină naturală {} lx, {} lx în cel mai întunecat punct
 Daylight: no window to the sky	Lumină naturală: nicio fereastră către cer
 Daylight: the room has no window to the sky, asked for {}	Lumină naturală: încăperea nu are nicio fereastră către cer, cerut {}
+Default folder of libraries	Folderul implicit al bibliotecilor
+Default folder of projects	Folderul implicit al proiectelor
+Default folder of templates	Folderul implicit al șabloanelor
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
 Degree	Grad
@@ -526,6 +534,7 @@ Disconnector 3-pole, lockable	Separator tripolar, blocabil
 Disconnector 4-pole	Separator tetrapolar
 Disconnector 4-pole, lockable	Separator tetrapolar, blocabil
 Displacement	Cilindree
+Distance at which the pointer snaps to a key point	Distanța la care cursorul se prinde de un punct cheie
 Distribution board	Tablou de distribuție
 Distribution board (IEC 61439)	Tablou de distribuție (IEC 61439)
 Division by zero in the formula	Împărțire la zero în formulă
@@ -633,6 +642,7 @@ Engineered	Proiectat
 Engineering unit	Unitate fizică
 Entire project	Întregul proiect
 Entire project without reports	Întregul proiect fără rapoarte
+Entries in the list of recent projects	Intrări în lista proiectelor recente
 Environment	Mediu
 Equipment accessible for operation, inspection and maintenance	Echipamente accesibile pentru exploatare, verificare și întreținere
 Equipment and protective measures suit the external influences	Echipamente și măsuri de protecție potrivite influențelor externe
@@ -837,6 +847,7 @@ Heating element three-phase	Element de încălzire trifazat
 Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
 Height of the room	Înălțimea încăperii
 Hertz	Hertz
+Hide the axis triad of the 3D view	Ascunde triedrul axelor din vizualizarea 3D
 High-risk task area	Zonă de lucru cu risc ridicat
 Higher-level product (-)	Produs de nivel superior (-)
 Higher-level product of the page	Produsul de nivel superior al paginii
@@ -900,7 +911,6 @@ In engineering	În proiectare
 In production	În producție
 In the ceiling, along the walls	În tavan, de-a lungul pereților
 In the floor, along the walls	În pardoseală, de-a lungul pereților
-Inch	Țol
 Incoming supply	Alimentare
 Indicator lamp	Lampă de semnalizare
 Indicator lamp HL (GB)	Lampă de semnalizare HL (GB)
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
+Keep a backup of a project file when it is saved	Păstrează o copie de rezervă a fișierului de proiect la salvare
 Keep free	Păstrare liber
 Kelvin	Kelvin
 Key switch NC	Comutator cu cheie NÎ
@@ -1132,11 +1143,9 @@ Message levels	Niveluri de mesaj
 Metal cable carrier	Suport metalic de cabluri
 Meter	Contor
 Meters, current transformers and drives in the main circuit	Aparate de măsură, transformatoare de curent și acționări în circuitul principal
-Metre	Metru
 Metric horsepower	Cal-putere (metric)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetru
 Millisecond	Milisecundă
 Millivolt	Milivolt
 Minimum ambient temperature	Temperatură ambiantă minimă
@@ -1227,6 +1236,7 @@ NO contact, on-delay KT (GOST)	Contact ND, temporizare la anclanșare KT (GOST)
 NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
+Name written as creator and editor	Nume scris ca autor și editor
 Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
 Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
 Names panel item {}, which the files do not have	Numește elementul de dulap {}, pe care fișierele nu îl au
@@ -1321,6 +1331,7 @@ Number of rows of the plot frame	Numărul de rânduri al chenarului
 Number of sheets	Număr de foi
 Number of switch positions	Număr de poziții de comutare
 Number of symbols	Număr de simboluri
+Number of undo steps	Numărul de pași de anulare
 Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
@@ -1879,6 +1890,8 @@ Service unit (filter, regulator, lubricator)	Unitate de preparare a aerului (fil
 Setpoint	Valoare prescrisă
 Setting range	Domeniu de reglaj
 Setting range of the motor protection switch	Domeniul de reglaj al întrerupătorului de protecție a motorului
+Setting {} takes a single value, not a list or an object: its value is left out	Setarea {} acceptă o singură valoare, nu o listă sau un obiect: valoarea ei este omisă
+Setting {} takes a whole number from {} to {}: {} is read as {}	Setarea {} acceptă un număr întreg de la {} la {}: {} se citește ca {}
 Sheath colour	Culoarea mantalei
 Sheath material	Materialul mantalei
 Shed roof	Acoperiș într-o apă
@@ -1931,6 +1944,7 @@ Single-pole switching devices in the line conductors	Aparate de comutație unipo
 Siren	Sirenă
 Site address	Adresa amplasamentului
 Size (mm)	Dimensiune (mm)
+Size of the grips of a selected item	Dimensiunea mânerelor unui element selectat
 Skipped	Omis
 Slats	Lamele
 Slats are above 0 and at most 500 mm wide and apart	Lamelele au lățimea și distanța dintre ele peste 0 și cel mult 500 mm
@@ -2098,6 +2112,7 @@ Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
+Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
@@ -2263,6 +2278,7 @@ Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
 Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
+Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare
 Time range	Domeniu de timp
 Time relay coil KT (GB)	Bobină de releu de timp KT (GB)
@@ -2345,6 +2361,7 @@ UV resistant	Rezistent la UV
 Unbalance {} %	Dezechilibru {} %
 Undervoltage relay	Releu de subtensiune
 Unexpected {}	Neașteptat: {}
+Unit of length of imported 3D models that name none	Unitatea de lungime a modelelor 3D importate care nu indică niciuna
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}
@@ -2623,7 +2640,9 @@ yellow	galben
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
 {} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
+{} is a setting of the user: only the settings file of the user holds it	{} este o setare a utilizatorului: doar fișierul de setări al utilizatorului o conține
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} este o setare a acestui computer: setați-o în Setări › La pornire sau cu set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} este o setare a acestui calculator: setați-o în fereastra de setări sau cu set_setting_level
 {} is above the last step	{} este peste ultima treaptă
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
@@ -2685,6 +2704,8 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
+{} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate

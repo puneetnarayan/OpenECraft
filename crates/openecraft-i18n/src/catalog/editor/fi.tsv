@@ -56,6 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 viitepiirustus menetti linkin tiedostoonsa: linkitä se uudelleen.
 1 window	1 ikkuna
 1. File › New creates a project (or open the demo from File › Start).	1. Tiedosto › Uusi luo projektin (tai avaa esittely kohdasta Tiedosto › Aloitus).
+2D and 3D environment	2D- ja 3D-ympäristö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -90,6 +91,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Paikallinen tiedosto tai projektipalvelimen projekti
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Liike on se, mitä virtapiiri liikuttaa: sylinteri työntyy ulos, kun sen venttiili on päällä, kappale kulkee, kun moottori käy. Asentokytkimet ovat aktivoituina osalla matkaa.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Asennustaso välitapeilla: napsauta 3D-näkymässä asennuslevyä tai kaapin seinää (tai näytettyä pintaa), niin taso sijoitetaan sen eteen; siirrä sitä sitten vetämällä kahvoista
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Projektipalvelimen tuntema nimi (kirjautunut käyttäjä tai sille kirjoitettu käyttäjänimi) allekirjoittaa kommentit, merkinnät, hyväksynnät ja uudet revisiot, ja sitä verrataan hyväksyjiin. Ilman sitä kirjoitetaan yllä oleva nimi; ilman sitäkin tämän tietokoneen tilin nimi tai projektin luoja.
 A new enclosure of the same part, bayed at this frame	Uusi saman osan kotelo liitettynä tähän kehykseen
 A new enclosure standing in this room	Uusi kotelo tähän tilaan
 A new project	Uusi projekti
@@ -192,6 +194,7 @@ Align	Tasaa
 Aligned	Kohdistettu
 Alignment	Tasaus
 All	Kaikki
+All bodies	Kaikki kappaleet
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
@@ -537,6 +540,7 @@ Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Karkea
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
@@ -1065,6 +1069,7 @@ Find and replace in the whole project	Etsi ja korvaa koko projektissa
 Find results	Hakutulokset
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Etsii projektin osien Vault-nimikkeet nimikenumeron tai ominaisuuden Part Number perusteella ja näyttää nimikkeen ID:n, revision ja elinkaaren tilan muutokset tarkistettaviksi
 Find…	Etsi…
+Fine	Tarkka
 Finish a wire, polyline, polygon or wall	Lopeta johdin, murtoviiva, monikulmio tai seinä
 Finish or cancel the drawing, then back to selecting	Lopeta tai peruuta piirtäminen ja palaa valintaan
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Projektipalvelimelta avatun projektin valmiit muutokset tallentuvat sinne itsestään; kesken oleva syöttö tallennetaan, kun se on valmis. Lukitukset säilyvät. Tallenna (Ctrl+S) tallentaa edelleen heti.
@@ -1287,6 +1292,7 @@ Import favorites…	Tuo suosikit…
 Import into the parts database	Tuo osatietokantaan
 Import library…	Tuo kirjasto…
 Import macros…	Tuo makroja…
+Import of 3D data	3D-tietojen tuonti
 Import page templates…	Tuo sivumalleja…
 Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
@@ -1398,6 +1404,8 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
+Kept in the settings file of the user and used by every project.	Tallennetaan käyttäjän asetustiedostoon ja käytetään jokaisessa projektissa.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Tallennetaan käyttäjän asetustiedostoon. Projekti voi asettaa oman kumoamisvaiheiden määränsä; nimi ja viimeisimmät projektit ovat tämän tietokoneen asetuksia.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
 Keyboard shortcuts	Pikanäppäimet
@@ -1798,6 +1806,7 @@ None – editing a page or the project data locks it.	Ei mitään – sivun tai 
 None: it stays dark	Ei mitään: se pysyy pimeänä
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
+Normal	Normaali
 Not a page template file: {}	Ei sivumallitiedosto: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Ei piste: kirjoita x y, @dx dy, @pituus<kulma tai !x y
 Not a symbol library: {}	Ei symbolikirjasto: {}
@@ -1806,6 +1815,7 @@ Not changed: {}	Ei muutettu: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ei muutettu: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ei vielä liitetty: ei laitetta, ei kaapelia. Valitse sen ryhmän suojalaite.
 Not declared	Ei ilmoitettu
+Not every setting of the settings files of this computer could be read	Kaikkia tämän tietokoneen asetustiedostojen asetuksia ei voitu lukea
 Not found: {}	Ei löytynyt: {}
 Not imported, as a standard of the project has them: {}	Ei tuotu, koska projektin standardissa on ne: {}
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
@@ -1855,6 +1865,7 @@ On half of the working plane	Työtason puolella
 On startup	Käynnistettäessä
 On the centre line, straight from the luminaires that shine in emergency operation	Keskilinjalla, suoraan hätäkäytössä palavista valaisimista
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
+One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
 One leaf	Yksi lehti
 One level down	Taso alemmas
 One level up	Taso ylemmäs
@@ -1867,6 +1878,7 @@ Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
+Only the largest body	Vain suurin kappale
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Open a specific project	Avaa tietty projekti
@@ -2057,6 +2069,7 @@ Paste	Liitä
 Patches of sunlight	Auringonvalolaikut
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Polku kaapeleille, putkille tai johdoille levyn yllä: napsauta kulmia, lopeta kaksoisnapsautuksella tai Enterillä
 Path function text	Polun toimintoteksti
+Paths, categories and backup	Polut, luokat ja varmuuskopio
 Pattern	Kuvio
 Pattern…	Kuvio…
 Pause	Tauko
@@ -2893,6 +2906,8 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
+The browser keeps no settings file: the environment keeps the program default.	Selaimella ei ole asetustiedostoa: ympäristö säilyttää ohjelman oletuksen.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
@@ -2984,6 +2999,7 @@ The open project already has your version	Avoimessa projektissa on jo versiosi
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Avoimessa projektissa on muutoksia, joita ei ole vielä tallennettu projektipalvelimelle. Sinulta kysytään, tallennetaanko ne ensin; kopioon kuuluvat vain tallennetut muutokset.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Avoin projekti on tämän projektin paikallinen palautuskopio. Sen muutokset eivät ole projektipalvelimella eivätkä kuulu kopioon.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Avoin projekti on paikallinen palautuskopio. Sen muutoksia ei ole tallennettu projektipalvelimelle; ennen kuin jaettu projekti avautuu, päätät, tallennetaanko ne paikallisesti vai hylätäänkö ne.
+The open project keeps its own number of undo steps: {}	Avoimella projektilla on oma kumoamisvaiheiden määrä: {}
 The page has changed	Sivu on muuttunut
 The page keeps this grid size; the other pages use yours	Sivu säilyttää tämän ruudukon koon; muut sivut käyttävät sinun kokoasi
 The page name gets the section number	Sivun nimi saa osion numeron
@@ -3377,7 +3393,9 @@ Write the file for the other system; later imports detect conflicts against this
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
 Writing…	Kirjoittaa…
+X axis	X-akseli
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-akseli
 YYYY-MM-DD	VVVV-KK-PP
 Year	Vuosi
 Year of weather of {} read	Säävuosi {} luettu
@@ -3390,6 +3408,7 @@ Your unsaved changes of it are taken back	Siihen tekemäsi tallentamattomat muut
 Your version of {}	Versiosi ajalta {}
 Your version taken over: {}. Save to store it on the project server.	Versiosi otettu käyttöön: {}. Tallenna se projektipalvelimelle.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Versiosi muutoksista, jotka korvattiin projektipalvelimen versiolla. Ne säilyvät täällä, kunnes hylkäät ne.
+Z axis	Z-akseli
 Zoom	Zoomaus
 Zoom in in the 3D view (held)	Lähennä 3D-näkymää (pidä painettuna)
 Zoom out in the 3D view (held)	Loitonna 3D-näkymää (pidä painettuna)

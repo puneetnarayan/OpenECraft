@@ -222,7 +222,7 @@ pub struct Remote {
 impl Default for Remote {
     fn default() -> Self {
         let ProjectEndpoint { url, token } = ProjectEndpoint::default();
-        let user = std::env::var("USERNAME").or_else(|_| std::env::var("USER")).unwrap_or_default();
+        let user = openecraft_core::settings::account_name();
         Remote {
             url,
             token,
@@ -552,6 +552,15 @@ impl Remote {
             "" => self.identity.clone().unwrap_or_default(),
             user => user.to_string(),
         }
+    }
+
+    /// The names the project server or the sign-in knows the user by, in the order they
+    /// sign records (`settings::signer`): the caller the server names (a sign-in with the
+    /// server or with Cloudflare Access in front of it), the signed-in user, the user name
+    /// typed (one other than the account name this computer starts with).
+    pub fn known_names(&self) -> Vec<&str> {
+        let typed = self.user.trim() != openecraft_core::settings::account_name().trim();
+        [self.identity.as_deref(), self.sign_in.signed_in.then_some(self.user.as_str()), typed.then_some(self.user.as_str())].into_iter().flatten().collect()
     }
 
     pub fn open(&mut self, name: &str) {

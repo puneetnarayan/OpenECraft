@@ -244,7 +244,6 @@ Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
-Centimetre	センチメートル
 Centre horizontally	左右中央揃え
 Centre vertically	上下中央揃え
 Centrifugal pump	遠心ポンプ
@@ -301,6 +300,9 @@ Coils / Relays	コイル / リレー
 Coils and contacts	コイルと接点
 Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
 Collision	干渉
+Colour of highlighted objects	強調表示されたオブジェクトの色
+Colour of new objects being placed	配置中の新しいオブジェクトの色
+Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
 Column {} cannot be changed	列 {} は変更できません
 Commercial kitchen	業務用厨房
@@ -512,6 +514,7 @@ Disconnector 3-pole, lockable	断路器 3 極 (施錠可能)
 Disconnector 4-pole	断路器 4 極
 Disconnector 4-pole, lockable	断路器 4 極 (施錠可能)
 Displacement	押しのけ容積
+Distance at which the pointer snaps to a key point	ポインターがキーポイントにスナップする距離
 Distribution board	分電盤
 Distribution board (IEC 61439)	分電盤 (IEC 61439)
 Division by zero in the formula	数式でゼロ除算が発生しました
@@ -619,6 +622,7 @@ Engineered	設計済み
 Engineering unit	工学単位
 Entire project	プロジェクト全体
 Entire project without reports	レポートを除くプロジェクト全体
+Entries in the list of recent projects	最近のプロジェクト一覧の項目数
 Environment	環境
 Equipment accessible for operation, inspection and maintenance	操作、点検、保守のために機器に近づける
 Equipment and protective measures suit the external influences	機器と保護方式は外部の影響に適合
@@ -816,6 +820,7 @@ Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
 Height of the room	部屋の高さ
 Hertz	ヘルツ
+Hide the axis triad of the 3D view	3D ビューの座標軸を隠す
 High-risk task area	高リスク作業領域
 Higher-level product (-)	上位製品 (-)
 Higher-level product of the page	ページの上位製品
@@ -878,7 +883,6 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
-Inch	インチ
 Incoming supply	受電
 Indicator lamp	表示灯
 Indicator lamp HL (GB)	表示灯 HL (GB)
@@ -1105,10 +1109,8 @@ Message levels	メッセージレベル
 Metal cable carrier	金属製ケーブル支持材
 Meter	メーター
 Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
-Metre	メートル
 Milliampere	ミリアンペア
 Millibar	ミリバール
-Millimetre	ミリメートル
 Millisecond	ミリ秒
 Millivolt	ミリボルト
 Minimum ambient temperature	最低周囲温度
@@ -1198,6 +1200,7 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Name written as creator and editor	作成者と編集者として書き込む名前
 Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
 Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
 Names panel item {}, which the files do not have	ファイルにない盤内部品 {} を参照しています
@@ -1285,6 +1288,7 @@ Number of rows of the plot frame	図枠の行数
 Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
+Number of undo steps	元に戻す手順の数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
@@ -1838,6 +1842,8 @@ Service unit (filter, regulator, lubricator)	FRL ユニット (フィルター�
 Setpoint	設定値
 Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
+Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
+Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -1890,6 +1896,7 @@ Single-pole switching devices in the line conductors	相導体の単極開閉器
 Siren	サイレン
 Site address	設置場所の住所
 Size (mm)	サイズ (mm)
+Size of the grips of a selected item	選択した項目のグリップのサイズ
 Skipped	スキップ
 Slats	スラット
 Slats are above 0 and at most 500 mm wide and apart	スラットの幅と間隔は0より大きく500 mm以下です
@@ -2205,6 +2212,7 @@ Through-beam transmitter	透過形投光器
 Thyristor	サイリスター
 Tightening torque	締付トルク
 Tilted on a flat roof	陸屋根に傾斜設置
+Time a key point stays marked after the pointer left it	ポインターが離れた後もキーポイントがマークされたままの時間
 Time function	時間機能
 Time range	時間範囲
 Time relay coil KT (GB)	タイマーリレーコイル KT (GB)
@@ -2561,7 +2569,9 @@ yellow	黄
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
+{} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
@@ -2623,6 +2633,8 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
+{} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
 {} unused device data records removed	未使用のデバイスデータレコード {} 件を削除しました

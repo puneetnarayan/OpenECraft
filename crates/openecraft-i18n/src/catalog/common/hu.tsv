@@ -78,6 +78,7 @@ Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
+Centimetre	Centiméter
 Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
@@ -288,6 +289,7 @@ Illuminance of the walls	A falak megvilágítása
 Image	Kép
 Import	Importálás
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
+Inch	Hüvelyk
 Incomplete	Hiányos
 Input	Bemenet
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
@@ -384,6 +386,8 @@ Measured at the origin	A betáplálási ponton mérve
 Median {} %	Medián {} %
 Medium	Közeg
 Metal carriers meeting at a node are connected	Az egy csomópontban találkozó fém kábeltartók össze vannak kötve
+Metre	Méter
+Millimetre	Milliméter
 Minimum digits of the counter (leading zeros)	A számláló minimális számjegyszáma (vezető nullák)
 Missing parameter: {}	Hiányzó paraméter: {}
 Missing value for --{}	Hiányzó érték: --{}

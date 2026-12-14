@@ -139,6 +139,7 @@ Auxiliary function: changeover	Hjälpfunktion: växlande kontakt
 Auxiliary function: main contact	Hjälpfunktion: huvudkontakt
 Auxiliary relay coil R (JIS)	Hjälpreläspole R (JIS)
 Average (lx)	Medel (lx)
+Axis of imported 3D models that points up	Axel i importerade 3D-modeller som pekar uppåt
 B10d	B10d
 Ball valve	Kulventil
 Bar	Bar
@@ -167,6 +168,7 @@ Black boxes	Black boxar
 Black boxes / PLC boxes	Black boxar / PLC-boxar
 Blackout blind	Mörkläggningsgardin
 Blinds are lowered at {} of the {} windows to the sky	Solskydden är neddragna på {} av de {} fönstren mot himlen
+Bodies kept of imported 3D models with several	Behållna kroppar i importerade 3D-modeller med flera
 Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämningsledare {} hänvisar till den okända anslutningspunkten {}
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
@@ -253,9 +255,9 @@ Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
+Category tree of the part browser	Kategoriträd för artikelbläddraren
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
-Centimetre	Centimeter
 Centre horizontally	Centrera horisontellt
 Centre vertically	Centrera vertikalt
 Centrifugal pump	Centrifugalpump
@@ -315,6 +317,9 @@ Coils / Relays	Spolar / reläer
 Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
+Colour of highlighted objects	Färg på framhävda objekt
+Colour of new objects being placed	Färg på nya objekt som placeras
+Colour of selected objects	Färg på markerade objekt
 Column Segment is missing	Kolumnen Segment saknas
 Column {} cannot be changed	Kolumnen {} kan inte ändras
 Commercial kitchen	Storkök
@@ -461,6 +466,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Dagsljus {} lx med sol, {} l
 Daylight {} lx, {} lx at the darkest point	Dagsljus {} lx, {} lx i den mörkaste punkten
 Daylight: no window to the sky	Dagsljus: inget fönster mot himlen
 Daylight: the room has no window to the sky, asked for {}	Dagsljus: rummet har inget fönster mot himlen, krävs {}
+Default folder of libraries	Standardmapp för bibliotek
+Default folder of projects	Standardmapp för projekt
+Default folder of templates	Standardmapp för mallar
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Degree	Grad
@@ -526,6 +534,7 @@ Disconnector 3-pole, lockable	Frånskiljare 3-polig, låsbar
 Disconnector 4-pole	Frånskiljare 4-polig
 Disconnector 4-pole, lockable	Frånskiljare 4-polig, låsbar
 Displacement	Deplacement
+Distance at which the pointer snaps to a key point	Avstånd där pekaren fäster vid en nyckelpunkt
 Distribution board	Fördelningscentral
 Distribution board (IEC 61439)	Fördelningscentral (IEC 61439)
 Division by zero in the formula	Division med noll i formeln
@@ -633,6 +642,7 @@ Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Entire project	Hela projektet
 Entire project without reports	Hela projektet utan rapporter
+Entries in the list of recent projects	Poster i listan över senaste projekt
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
@@ -837,6 +847,7 @@ Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
 Height of the room	Rummets höjd
 Hertz	Hertz
+Hide the axis triad of the 3D view	Dölj axelkorset i 3D-vyn
 High-risk task area	Högriskområde för synuppgifter
 Higher-level product (-)	Överordnad produkt (-)
 Higher-level product of the page	Sidans överordnade produkt
@@ -900,7 +911,6 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
 In the floor, along the walls	I golvet, längs väggarna
-Inch	Tum
 Incoming supply	Inkommande matning
 Indicator lamp	Signallampa
 Indicator lamp HL (GB)	Signallampa HL (GB)
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
 Junction box	Kopplingsdosa
+Keep a backup of a project file when it is saved	Behåll en säkerhetskopia av projektfilen när den sparas
 Keep free	Håll fritt
 Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande
@@ -1132,11 +1143,9 @@ Message levels	Meddelandenivåer
 Metal cable carrier	Metallisk kabelbärare
 Meter	Mätare
 Meters, current transformers and drives in the main circuit	Mätinstrument, strömtransformatorer och drivenheter i huvudkretsen
-Metre	Meter
 Metric horsepower	Hästkraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum ambient temperature	Lägsta omgivningstemperatur
@@ -1227,6 +1236,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
@@ -1321,6 +1331,7 @@ Number of rows of the plot frame	Antal rader i ritningsramen
 Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
+Number of undo steps	Antal ångra-steg
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -1879,6 +1890,8 @@ Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regula
 Setpoint	Börvärde
 Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
+Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
+Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -1931,6 +1944,7 @@ Single-pole switching devices in the line conductors	Enpoliga kopplingsdon i fas
 Siren	Siren
 Site address	Uppställningsplatsens adress
 Size (mm)	Storlek (mm)
+Size of the grips of a selected item	Storlek på greppen för ett markerat objekt
 Skipped	Överhoppad
 Slats	Lameller
 Slats are above 0 and at most 500 mm wide and apart	Lameller är över 0 och högst 500 mm breda och på avstånd
@@ -2098,6 +2112,7 @@ Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
+Tessellation quality of imported 3D models	Tessellationskvalitet för importerade 3D-modeller
 Text file	Textfil
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -2263,6 +2278,7 @@ Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
 Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
+Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
 Time range	Tidsområde
 Time relay coil KT (GB)	Tidreläspole KT (GB)
@@ -2345,6 +2361,7 @@ UV resistant	UV-beständig
 Unbalance {} %	Obalans {} %
 Undervoltage relay	Underspänningsrelä
 Unexpected {}	Oväntat: {}
+Unit of length of imported 3D models that name none	Längdenhet för importerade 3D-modeller som inte anger någon
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
@@ -2623,7 +2640,9 @@ yellow	gul
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
+{} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
@@ -2685,6 +2704,8 @@ yellow	gul
 {} single part assignments converted to part lists	{} enskilda artikeltilldelningar konverterade till artikellistor
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
+{} takes a colour written #rrggbb, not {}	{} tar en färg skriven #rrggbb, inte {}
+{} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna

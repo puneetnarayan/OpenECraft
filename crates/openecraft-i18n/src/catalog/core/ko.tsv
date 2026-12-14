@@ -301,6 +301,9 @@ Coils / Relays	코일 / 릴레이
 Coils and contacts	코일 및 접점
 Coils, valves, lamps, heaters and motors	코일, 밸브, 램프, 히터 및 모터
 Collision	충돌
+Colour of highlighted objects	강조 표시된 개체의 색
+Colour of new objects being placed	배치 중인 새 개체의 색
+Colour of selected objects	선택한 개체의 색
 Column Segment is missing	Segment 열이 없습니다
 Column {} cannot be changed	열 {}은(는) 변경할 수 없습니다
 Commercial kitchen	업소용 주방
@@ -508,6 +511,7 @@ Disconnector 3-pole, lockable	단로기 3극, 잠금 가능
 Disconnector 4-pole	단로기 4극
 Disconnector 4-pole, lockable	단로기 4극, 잠금 가능
 Displacement	배제 용적
+Distance at which the pointer snaps to a key point	포인터가 키 포인트에 스냅되는 거리
 Distribution board	분전반
 Distribution board (IEC 61439)	분전반(IEC 61439)
 Division by zero in the formula	수식에서 0으로 나누기
@@ -615,6 +619,7 @@ Engineered	설계 완료
 Engineering unit	공학 단위
 Entire project	전체 프로젝트
 Entire project without reports	보고서를 제외한 전체 프로젝트
+Entries in the list of recent projects	최근 프로젝트 목록의 항목 수
 Environment	환경
 Equipment accessible for operation, inspection and maintenance	조작, 점검 및 유지보수를 위해 기기에 접근 가능
 Equipment and protective measures suit the external influences	기기와 보호 조치가 외부 영향에 적합
@@ -812,6 +817,7 @@ Heating element	발열체
 Heating element three-phase	3상 발열체
 Heating, ventilation and air conditioning	난방, 환기 및 공조
 Height of the room	방의 높이
+Hide the axis triad of the 3D view	3D 보기의 좌표축 숨기기
 High-risk task area	고위험 작업 영역
 Higher-level product (-)	상위 제품 (-)
 Higher-level product of the page	페이지의 상위 제품
@@ -875,7 +881,6 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
-Inch	인치
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -1089,11 +1094,9 @@ Message levels	메시지 수준
 Metal cable carrier	금속 케이블 지지대
 Meter	계량기
 Meters, current transformers and drives in the main circuit	주회로의 계측기, 변류기 및 드라이브
-Metre	미터
 Metric horsepower	미터법 마력
 Milliampere	밀리암페어
 Millibar	밀리바
-Millimetre	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
 Minimum ambient temperature	최소 주위 온도
@@ -1183,6 +1186,7 @@ NO contact, on-delay KT (GOST)	a접점, 온 딜레이 KT(GOST)
 NO contact, on-delay TLR (JIS)	a접점, 온 딜레이 TLR(JIS)
 NO contact, timed closing (NFPA)	a접점, 지연 닫힘(NFPA)
 Nailboard {}	네일보드 {}
+Name written as creator and editor	작성자와 편집자로 기록되는 이름
 Names building level {}, which the files do not have	파일에 없는 층 {}을(를) 가리킵니다
 Names enclosure {}, which the files do not have	파일에 없는 외함 {}을(를) 가리킵니다
 Names panel item {}, which the files do not have	파일에 없는 패널 항목 {}을(를) 가리킵니다
@@ -1270,6 +1274,7 @@ Number of rows of the plot frame	플롯 프레임의 행 수
 Number of sheets	시트 수
 Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
+Number of undo steps	실행 취소 단계 수
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
@@ -1821,6 +1826,8 @@ Service unit (filter, regulator, lubricator)	서비스 유닛(필터, 레귤레�
 Setpoint	설정값
 Setting range	설정 범위
 Setting range of the motor protection switch	모터 보호 스위치의 설정 범위
+Setting {} takes a single value, not a list or an object: its value is left out	설정 {}은(는) 목록이나 개체가 아닌 단일 값을 받습니다: 값은 생략됩니다
+Setting {} takes a whole number from {} to {}: {} is read as {}	설정 {}은(는) {}에서 {} 사이의 정수를 받습니다: {}은(는) {}(으)로 읽힙니다
 Sheath colour	시스 색상
 Sheath material	시스 재질
 Shed roof	외쪽지붕
@@ -1873,6 +1880,7 @@ Single-pole switching devices in the line conductors	상도체의 단극 개폐 
 Siren	사이렌
 Site address	설치 장소 주소
 Size (mm)	크기(mm)
+Size of the grips of a selected item	선택한 항목의 그립 크기
 Skipped	건너뜀
 Slats	슬랫
 Slats are above 0 and at most 500 mm wide and apart	슬랫의 너비와 간격은 0 초과 500 mm 이하입니다
@@ -2185,6 +2193,7 @@ Through-beam transmitter	투과형 투광기
 Thyristor	사이리스터
 Tightening torque	조임 토크
 Tilted on a flat roof	평지붕에 기울여 설치
+Time a key point stays marked after the pointer left it	포인터가 벗어난 후 키 포인트가 표시된 채로 남는 시간
 Time function	타이머 기능
 Time range	시간 범위
 Time relay coil KT (GB)	타이머 릴레이 코일 KT(GB)
@@ -2541,7 +2550,9 @@ yellow	노랑
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is a colour code of IEC 60757	{}은(는) IEC 60757의 색상 코드입니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
+{} is a setting of the user: only the settings file of the user holds it	{}은(는) 사용자 설정입니다: 사용자의 설정 파일만 이를 보관합니다
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{}는 이 컴퓨터의 설정입니다: 설정 대화 상자나 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}
@@ -2603,6 +2614,8 @@ yellow	노랑
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
+{} takes a colour written #rrggbb, not {}	{}은(는) #rrggbb 형식의 색을 받습니다. {}이(가) 아닙니다
+{} takes a whole number from {} to {}	{}에는 {}부터 {}까지의 정수가 필요합니다
 {} takes {} values	{}은(는) 값 {}개를 받습니다
 {} texts are not translated into {}	텍스트 {0}개가 {1}(으)로 번역되지 않았습니다
 {} unused device data records removed	사용하지 않는 장치 데이터 레코드 {}개를 제거했습니다

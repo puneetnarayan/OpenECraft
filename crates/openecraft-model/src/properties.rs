@@ -1476,6 +1476,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
         crate::settings::check_project(&d.key, value)?;
     }
     let v = check(&d, value)?;
+    if d.setting {
+        crate::settings::check_range(&d.key, &v)?;
+    }
     if let Object::Function(id)=obj {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {
             crate::model::plc_hw::bindings::set(prj,*id,index,field,&v)?;
@@ -1551,6 +1554,9 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
         crate::settings::check_project(&d.key, value)?;
     }
     let v = d.check(value)?;
+    if d.setting {
+        crate::settings::check_range(&d.key, &v)?;
+    }
     if v.is_empty() {
         prj.property_db.project_defaults.remove(key);
     } else {

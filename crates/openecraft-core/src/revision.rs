@@ -388,7 +388,7 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
 pub fn change_in_next_revision<R>(prj: &mut Project, start: bool, date: &str, mut f: impl FnMut(&mut Project) -> Result<R, String>) -> Result<R, String> {
     use crate::model::released;
     released::clear();
-    let author = prj.info.creator.clone();
+    let author = crate::settings::signer(&[], &prj.info.creator);
     let mut work = prj.clone();
     let error = match f(&mut work) {
         Ok(done) => {

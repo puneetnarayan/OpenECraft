@@ -16,7 +16,7 @@ fn polyline_edges_are_read() {
     );
     assert_ne!(source, CUBOID);
     size(
-        &read(source.as_bytes(), &|_| false).unwrap(),
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap(),
         [10., 20., 30.],
     );
 }
@@ -46,7 +46,7 @@ ENDSEC;
 END-ISO-10303-21;
 "#
     );
-    let mesh = read(source.as_bytes(), &|_| false).unwrap();
+    let mesh = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     size(&mesh, [20., 10., 0.]);
     assert!(mesh.triangles.len() > 12);
 }
@@ -58,7 +58,7 @@ fn inch_conversion_based_units_are_read() {
         "#12 = ( CONVERSION_BASED_UNIT('inch',#990) LENGTH_UNIT() NAMED_UNIT(#992) );\n#990 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(25.4),#991);\n#991 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );\n#992 = DIMENSIONAL_EXPONENTS(1.,0.,0.,0.,0.,0.,0.);",
     );
     size(
-        &read(source.as_bytes(), &|_| false).unwrap(),
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap(),
         [254., 508., 762.],
     );
 }
@@ -82,7 +82,7 @@ fn cyclic_units_are_refused() {
 #[ignore = "requires OPENECRAFT_WAGO_STEP with the manufacturer's model"]
 fn wago_pfc200_elliptical_edges_are_read() {
     let path = std::env::var("OPENECRAFT_WAGO_STEP").unwrap();
-    let mesh = read(&std::fs::read(path).unwrap(), &|_| false).unwrap();
+    let mesh = read(&std::fs::read(path).unwrap(), &|_| false, &ImportOptions::default()).unwrap();
     size(&mesh, [100., 71.9, 78.5]);
     assert!(mesh.triangles.len() > 1000);
     assert_eq!(mesh.colors.len(), mesh.triangles.len());
@@ -103,7 +103,7 @@ fn mapped_representations_keep_the_existing_reader() {
         "#10 = SHAPE_REPRESENTATION('', (#995), #11);\n#990 = AXIS2_PLACEMENT_3D('',#993,#994,#997);\n#991 = REPRESENTATION_MAP(#990,#992);\n#992 = SHAPE_REPRESENTATION('body',(#16),#11);\n#993 = CARTESIAN_POINT('',(0.,0.,0.));\n#994 = DIRECTION('',(0.,0.,1.));\n#995 = MAPPED_ITEM('',#991,#990);\n#997 = DIRECTION('',(1.,0.,0.));",
     );
     size(
-        &read(source.as_bytes(), &|_| false).unwrap(),
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap(),
         [10., 20., 30.],
     );
 }
@@ -161,7 +161,7 @@ fn files_the_native_reader_refuses_fall_back_to_the_existing_reader() {
     assert_ne!(source, CUBOID);
     assert!(read_native(source.as_bytes(), &|_| false).is_err());
     size(
-        &read(source.as_bytes(), &|_| false).unwrap(),
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap(),
         [10., 20., 30.],
     );
 }

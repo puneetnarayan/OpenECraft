@@ -367,6 +367,30 @@ fn a_change_in_the_next_revision_needs_the_yes_and_is_all_or_nothing() {
 }
 
 #[test]
+fn the_override_identity_is_the_author_of_the_next_revision() {
+    use crate::model::released::Refusal;
+    use crate::settings::{with_levels, Levels, IDENTITY};
+    let id = released_demo().pages[1].id;
+    let edit = |prj: &mut Project| {
+        let refusal = Refusal::of(prj, [id]);
+        if !refusal.is_empty() {
+            return Err(refusal.refuse());
+        }
+        prj.info.description = "changed".into();
+        Ok(())
+    };
+    let mut prj = released_demo();
+    prj.info.creator = "Creator".into();
+    let user = Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(user, || change_in_next_revision(&mut prj, true, "2026-12-01", edit)).unwrap();
+    assert_eq!(prj.revisions.last().map(|r| r.author.as_str()), Some("J. Doe"));
+    let mut prj = released_demo();
+    prj.info.creator = "Creator".into();
+    change_in_next_revision(&mut prj, true, "2026-12-01", edit).unwrap();
+    assert_eq!(prj.revisions.last().map(|r| r.author.as_str()), Some("Creator"), "without an identity: the creator");
+}
+
+#[test]
 fn regions_added_moved_and_removed_are_listed_one_by_one() {
     use crate::model::region::Region;
     let square = |x: f32| vec![p(x, 10.0), p(x + 20.0, 10.0), p(x + 20.0, 30.0), p(x, 30.0)];
