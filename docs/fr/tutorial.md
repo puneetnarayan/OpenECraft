@@ -27,8 +27,13 @@ ci-dessous peuvent y être essayées.
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
-  Dans le navigateur, le projet est conservé dans le stockage du navigateur et téléchargé
-  avec *Fichier › Télécharger le projet*.
+  Dans le navigateur, le projet est conservé comme dossier de projet dans le système de
+  fichiers privé du navigateur, écrit fichier par fichier (un projet qu'une version
+  antérieure gardait dans le stockage du navigateur y est déplacé), et téléchargé avec
+  *Fichier › Télécharger le projet*. Un dossier de projet (`.oecproj`) ouvert là est copié
+  dans ce système de fichiers et enregistré à chaque modification (*Fichier › Enregistrer* ne
+  télécharge rien pour lui) ; *Fichier › Ouvrir le
+  projet* le liste.
   Pour la gestion de versions (git), la version de bureau l'enregistre aussi comme projet
   fractionné (*Fichier › Enregistrer comme projet fractionné…*) : un dossier avec l'index
   `<name>.oecp` et un petit fichier par page, appareil et article, de sorte qu'une

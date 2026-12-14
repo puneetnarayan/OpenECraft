@@ -3137,3 +3137,191 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     assert!(s.history.can_redo(), "the batch undone before can still be redone");
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// A project folder on a file system of its own (the browser's private one, here in memory).
+fn folder_on(fs: &openecraft_core::fsys::Fs) -> (Session, std::path::PathBuf) {
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(fs, &manifest, &demo_project()).unwrap();
+    let loaded = ProjectFolderStore::open_in(fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    (s, manifest)
+}
+
+fn name_on(fs: &openecraft_core::fsys::Fs, manifest: &std::path::Path) -> String {
+    ProjectFolderStore::open_in(fs, manifest).unwrap().load().unwrap().project.info.name
+}
+
+#[test]
+fn a_project_folder_on_another_file_system_is_saved_per_operation_there() {
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    assert!(s.saves_per_operation() && !s.dirty());
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert!(!s.dirty() && !s.awaiting_disk(), "a write in memory is done when it returns");
+    assert_eq!(name_on(&fs, &manifest), "Changed");
+    assert!(s.take_save_error().is_none());
+    assert!(!std::path::Path::new("/projects/plant").exists(), "nothing on the computer's disk");
+    // The next project without a file system of its own is on the computer's disk again.
+    s.replace(demo_project(), None, None);
+    assert!(!s.saves_per_operation());
+}
+
+/// The browser's mirror: a write is on the disk once its worker confirmed it. Until then the
+/// project shows as not saved, and the frame never waits for the worker.
+#[test]
+fn a_project_folder_on_the_mirror_is_saved_once_the_worker_confirmed_its_changes() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(openecraft_core::fsys::FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let (mut s, manifest) = folder_on(&fs);
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert_eq!(name_on(&fs, &manifest), "Changed", "written to the mirror at once");
+    assert!(s.dirty() && s.awaiting_disk(), "not on the disk before the worker confirmed it");
+    assert!(!s.poll_disk(), "nothing confirmed yet");
+    let batch = mirror.take();
+    assert!(!batch.changes.is_empty());
+    mirror.confirm(batch.mirror, batch.last());
+    assert!(s.poll_disk());
+    assert!(!s.dirty() && !s.awaiting_disk());
+    // An edit after the save waits again; one the worker could not make is an error and stays unsaved.
+    s.prj.test_edit().info.name = "Again".into();
+    s.commit(true);
+    let batch = mirror.take();
+    mirror.fail(batch.mirror, batch.first, "QuotaExceededError");
+    assert!(s.poll_disk());
+    assert!(s.dirty() && !s.awaiting_disk());
+    assert!(s.take_save_error().is_some_and(|e| e.contains("QuotaExceededError")));
+}
+
+/// The operation journal of the folder on its file system: each committed step a line, an
+/// undo with the command `undo`, and the lines on the mirror durable once the worker confirmed them.
+#[test]
+fn a_journaled_folder_writes_a_line_per_step_on_its_file_system() {
+    use openecraft_core::store::journal;
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.journal(true).unwrap();
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    s.undo();
+    s.commit(true);
+    let dir = manifest.parent().unwrap();
+    let lines: Vec<(u64, String)> = journal::segments(&*fs, dir).unwrap().segments.into_iter().flat_map(|seg| seg.lines).map(|l| (l.seq, l.command)).collect();
+    assert_eq!(lines, vec![(1, String::new()), (2, "undo".to_string())]);
+    assert_eq!(s.journal_status().map(|st| st.durable), Some(2));
+    // A replacement starts a new segment; the numbers go on.
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    assert!(s.journal_status().is_none(), "a new project is journaled when asked again");
+}
+
+/// A folder another tab of the browser edits is shown, never written.
+#[test]
+fn a_detached_folder_is_not_written() {
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.detach_store();
+    assert!(!s.saves_per_operation());
+    assert!(s.journal(true).is_err(), "no journal without the folder's saves");
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert!(s.dirty());
+    assert_ne!(name_on(&fs, &manifest), "Changed");
+}
+
+/// An undo back to the saved state while the write of the edit is not confirmed yet: the folder
+/// holds the edit, so the undo is written too, and the project shows as unsaved until the worker
+/// confirmed it.
+#[test]
+fn an_undo_to_the_saved_state_before_the_worker_confirmed_the_edit_is_written() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(openecraft_core::fsys::FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let (mut s, manifest) = folder_on(&fs);
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    let before = name_on(&fs, &manifest);
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert_eq!(name_on(&fs, &manifest), "Changed");
+    s.undo();
+    s.commit(true);
+    assert_eq!(name_on(&fs, &manifest), before, "the undo is written to the folder");
+    assert!(s.dirty() && s.awaiting_disk(), "unsaved until the worker confirmed the undo");
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    assert!(s.poll_disk());
+    assert!(!s.dirty() && !s.awaiting_disk());
+}
+
+/// A folder of another file system saved as a file elsewhere (a download in the browser): the
+/// session leaves that file system, and its journal takes no more steps.
+#[test]
+fn a_folder_saved_as_a_file_elsewhere_leaves_its_file_system_and_journal() {
+    use openecraft_core::store::journal;
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.journal(true).unwrap();
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    // As App::saved does after a download.
+    s.file_name = Some("Plant.oecp".into());
+    s.work_on_copy();
+    s.mark_saved();
+    s.attach_store();
+    assert!(!s.saves_per_operation() && !s.on_own_file_system() && s.journal_status().is_none());
+    s.prj.test_edit().info.name = "After".into();
+    s.commit(true);
+    let lines = journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.into_iter().map(|seg| seg.lines.len()).sum::<usize>();
+    assert_eq!(lines, 1, "no line for a step the folder never gets");
+    assert_eq!(name_on(&fs, &manifest), "Changed");
+}
+
+/// A write to the folder made before the session is told to wait for an earlier mark (the links
+/// made on opening a folder copied in): the project counts as saved only once the worker
+/// confirmed the later write too.
+#[test]
+fn an_earlier_mark_awaited_after_a_later_write_keeps_waiting_for_the_later_one() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    use openecraft_core::fsys::FileSystem;
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let (mut s, _manifest) = folder_on(&fs);
+    let copied = FileSystem::barrier(&*mirror);
+    s.prj.test_edit().info.name = "Linked".into();
+    s.commit(true);
+    s.await_disk(copied);
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, copied);
+    s.poll_disk();
+    assert!(s.dirty() && s.awaiting_disk(), "the later write is not on the disk yet");
+    mirror.confirm(batch.mirror, batch.last());
+    assert!(s.poll_disk() && !s.dirty());
+}
+
+/// Writes of the folder awaited after the project was marked saved (a copy, a folder opened
+/// again) that never reach the disk: the project is unsaved and the failure is told.
+#[test]
+fn an_awaited_write_that_fails_leaves_the_project_unsaved() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    use openecraft_core::fsys::FileSystem;
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let (mut s, _manifest) = folder_on(&fs);
+    s.await_disk(FileSystem::barrier(&*mirror));
+    assert!(s.dirty() && s.awaiting_disk());
+    let batch = mirror.take();
+    mirror.fail(batch.mirror, batch.first, "QuotaExceededError");
+    assert!(s.poll_disk());
+    assert!(s.dirty() && !s.awaiting_disk(), "the folder lacks the write");
+    assert!(s.take_save_error().is_some_and(|e| e.contains("QuotaExceededError")));
+}
