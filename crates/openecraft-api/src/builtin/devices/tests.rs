@@ -249,6 +249,20 @@ fn renaming_a_cable_moves_its_id_with_one_rename_op() {
 }
 
 #[test]
+fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
+    let mut s = demo_session();
+    let out = run(&mut s, "list_placements", json!({ "tag": "-M1" })).unwrap();
+    let rows = out.as_array().unwrap();
+    assert!(!rows.is_empty());
+    for r in rows {
+        assert_eq!(r["type"], "multi_line");
+        assert!(r["page"].is_string() && r["enclosure"].is_null());
+        assert_eq!(r["main_allowed"], true);
+    }
+    assert!(run(&mut s, "list_placements", json!({ "tag": "-NOPE" })).is_err());
+}
+
+#[test]
 fn new_devices_take_their_tags_by_the_format_of_the_project() {
     let mut s = new_session();
     let set = run(&mut s, "device_tags", json!({ "by_format": true, "format": "{letter}{page:2}.{column}{row}" })).unwrap();
