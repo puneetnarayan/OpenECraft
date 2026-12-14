@@ -295,6 +295,29 @@ part makes the fields private. Everything stays loaded. Tests: the `.oec` and sp
 for byte unchanged, an edit of a shape copies one `Arc`, a `.oecp` save writes no graphics file for an unchanged
 page, the ratchet fails a new direct use.
 
+As built (#615, #666, #730, #736, #761 and the last part): the readers moved crate by crate; the last part moved
+those of `openecraft-model` (`engine/object`: the lists of `page_objects!` are given as a read and a write path, the
+drawn ones `graphics().shapes()` / `graphics_mut().shapes_mut()`; `graphics`: layers of drawn items; `options`:
+`take_list!` and `put` of parked content) and the editor's `app/pages_ui` (a page's document saved), then made the
+five fields private. They stay fields of `Page`, not yet a `Drawn` (PR 8 brings it with the on-disk state), so serde,
+the store form and equality are unchanged: the `.oec` and split files of the demo and every example were compared
+byte for byte before and after (by hand); `storage::graphics`'s `the_drawn_fields_keep_their_file_forms` pins the
+`.oec`, engineering and graphics forms of a page with every drawn field (it passes on the commit before as well), while
+`every_example_writes_the_same_files_through_the_accessors` only shows that the accessors write what the fields hold,
+in one build. Only `model/page_graphics` names them; `graphics_fields.txt` lists it alone. A struct literal of
+`Page` with `..` outside `model` no longer compiles (private fields), so the few that remained (tests, the page
+properties' `PageFields::page`, `routing3d::queries::view`, the check of enclosure models, `revision`) build the page
+with `Page::new` or `Page::default()` and set fields. The engineering comparison of the split files
+(`storage::graphics::engineering_eq`), which names every field of `Page` so that a new one does not compile until it
+has a side, moved into the model as `Page::same_engineering`, where the private fields can be named. The side of
+every field is listed in the model's `page_graphics` test `every_page_field_has_a_side`, which destructures `Page`
+whole (a new field does not compile there until listed), compares the drawn ones with `PageGraphics::FIELDS` and reads
+`same_engineering` to see that it leaves out exactly those and compares every other field. The whole-project writers
+of the model (`graphics::for_each_layer_field`, `options::take`) take `graphics_mut()` of every page, and
+`page_objects!` and the layer lists read `graphics()` of every page; free today, PR 8 has them look before they load
+or copy (a read before the write, or `has_graphics()`), so that a rename of a layer or a parked option does not load
+and rewrite the graphics of every page.
+
 **PR 8 (M). Graphics loaded on demand.** The on-disk and loading states, `GraphicsSource` with its counter, the folder
 open without graphics files, missing and damaged files, foreign changes at load, the LRU, saves that never write
 unloaded graphics and load before removing, the IDs, and the revision marks by hash. Tests: done-when 3 (5,000 pages,
@@ -304,6 +327,53 @@ drawing changes and without, an edit of the engineering of a page on disk writes
 changed after the open is reported, a branch switch that removes a graphics file leaves an empty, editable drawing,
 a damaged graphics file is never written over, an unloaded page deleted, saved, undone, saved and reopened keeps its
 drawing, a new shape never takes the ID of an unloaded one.
+
+As built (PR 8, first part): the on-disk state is not a `Drawn` enum beside empty fields but an optional
+`DiskCell` beside the five fields (`Page::disk`, skipped by serde): loaded pages keep their fields as before, so the
+file forms and the accessors' borrows stay; a page on disk has empty fields and its cell (source, page ID, stamp hash,
+`Summary`, `OnceLock` of the loaded drawing). An edit takes the drawing into the fields (no `Arc` copy on write yet).
+`Page`'s serde is derived as `Page::serialize` / `Page::deserialize` (`remote = "Self"`) and wrapped by the traits,
+which load a page on disk for the call; `PartialEq` is `same_engineering` plus the drawing, by cell when both are the
+same file. Deviations: the open still reads every graphics file once, for its stamp and the `Summary` (the drawn IDs
+that `fix_next_id`, `object_ids`, the check of duplicate IDs and the engine's search take without loading; the
+counter of 3.28 and PR 11's stamps will spare the read), but parses no drawing and reads no embedded file it names;
+`graphics_ready` loads at once (one file; in the background with PR 12); the revision marks load a drawing, for one
+call, where the hashes differ, so that their changes stay item by item (none is loaded for a drawing that is the
+release's); a whole save removes no embedded file while pages are on disk (their files are not in the split). Save as
+into another folder, `.oec`, `.oecp` and archives load every drawing (`graphics_left_on` names the one folder whose
+files stay), as do the layer lists (`layer_names`, `layer_count`) and the other whole-project readers of PR 9; the
+layer renames and parked options read before they take a drawing for the edit. The LRU drops drawings in the project
+and the history's committed copy; the analysis' query inputs keep the clones they hold until their page changes.
+Left for later: a load-time change is reported by `FolderGraphics::take_changed` but no front end shows it yet; the
+loads in the background (`graphics_ready` without waiting); rebinding the pages a save wrote to their new files (an
+edited page stays loaded until the next open).
+
+As built (PR 8, after review): a drawing whose file cannot be read is never written without it: `Serialize` of the
+page fails (`.oec`, archives, a revision snapshot), as does its graphics file in the split files of any save but its
+own folder's (Save as, `.oecp`), naming the page and the file; a file damaged at the open has a `Summary::unread`
+(the page is not empty; its drawn IDs stay unknown until it is repaired). The session lets go only of drawings of
+the folder it saves to (`Session::drawings`) and only while their files hold what the folder last read or wrote
+(`GraphicsSource::holds`): after Save as the pages keep the drawings they loaded instead of a rebind (PR 9), and an
+undo across a save is not replaced by the file. The `Summary` holds the layers of the drawn items, so the layer lists
+load nothing and a rename loads only the pages it changes. The revision marks keep the changes of a drawing that
+differs from the release by the hashes of both sides (`revision::Drawn`): a refresh loads it again only when it
+changed. The load-time changes reach the user as a session note (`Session::take_notes`), once per file; a damaged
+graphics file of a deleted page stays while an undo step holds the page. Equality of two cells of one file is
+symmetric when either load failed.
+
+As built (PR 8, second review): a whole-project reader that meets a damaged graphics file marks the drawing failed
+(`with_graphics`, `try_with_graphics`), as `graphics()` does; every exporter of `Plugins` runs inside
+`page_graphics::drawings_read`, so an export that read such a drawing (PDF, SVG, DXF, …) fails naming the page instead
+of writing it empty, while one that reads no drawing runs; the revision marks mark no drawn change of an unreadable
+drawing and keep nothing of it. The command state of Reload reference drawings asks `ref_drawing::any`
+(`drawn_counts`) instead of reading every drawing each frame; `options::item_ids_mut` (the repair of duplicate IDs,
+renumbering copies) reads the drawn IDs first and takes a drawing only when one of its IDs changes. The LRU also lets
+go of the drawings in the session's copy of the folder (`stored`, which shares the cells), and the pages of second
+views count as shown (`Session::show_also`). The folder sources are held weakly by the process. Left as known: a page
+on disk answers its drawn IDs from the summary of the open, so a graphics file another program changed after the open
+can bring an ID that `new_id` gave meanwhile; the check of duplicate IDs finds it once the page is loaded and the repair
+renumbers it (the counter of 3.28 removes the case). Save as, `.oec`, `.oecp` and archives still load every drawing
+into the shared cells (PR 9); the next page that leaves the 32 shown last drops them again.
 
 **PR 9 (M). Whole-project readers and Save as.** Exports, archives, the project comparison and the data check
 through `with_graphics` on jobs; Save as rebinding. Tests: exporting 5,000 pages keeps at most N graphics loaded, an

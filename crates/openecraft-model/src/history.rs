@@ -212,6 +212,12 @@ impl History {
         self.engine.project()
     }
 
+    /// Drops the loaded drawings of the pages on disk of the committed project for which `keep`
+    /// is false (`Project::unload_graphics`): the pages shown last keep theirs.
+    pub fn unload_graphics(&mut self, of: &std::sync::Arc<dyn crate::model::page_graphics::GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
+        self.engine.unload_graphics(of, keep)
+    }
+
     /// The transactions applied so far (steps, undos, redos and rebases), oldest first.
     pub fn log(&self) -> &Log {
         self.engine.log()

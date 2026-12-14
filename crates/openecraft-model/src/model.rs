@@ -86,7 +86,7 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
-pub use page_graphics::{PageGraphics, PageGraphicsMut};
+pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
 /// ([`crate::properties::rows`]), 5 a row with a hidden id for each level of a
@@ -944,8 +944,10 @@ impl<'de> Deserialize<'de> for ReportId {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+// The derived forms are `Page::serialize` and `Page::deserialize`; the traits (`page_graphics`)
+// load the drawn fields of a page on disk before they write it.
+#[serde(default, remote = "Self")]
 pub struct Page {
     pub id: u64,
     /// Page number / name as shown in cross references, e.g. "3".
@@ -1002,7 +1004,7 @@ pub struct Page {
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
-    pub document: Option<document::Document>,
+    document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
     /// What an installation plan page shows.
@@ -1022,14 +1024,14 @@ pub struct Page {
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
     #[serde(skip_serializing_if = "graphics_left_out")]
-    pub shapes: Vec<Shape>,
+    shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub dimensions: Vec<Dimension>,
+    dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub images: Vec<ImageItem>,
+    images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
     #[serde(skip_serializing_if = "graphics_without")]
-    pub ref_drawings: Vec<RefDrawing>,
+    ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1062,6 +1064,10 @@ pub struct Page {
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
+    /// The drawn fields while they are on disk (`page_graphics`): none while the fields above
+    /// hold them.
+    #[serde(skip)]
+    disk: Option<std::sync::Arc<page_graphics::DiskCell>>,
 }
 
 /// An end of a wire that a move left where it was.
@@ -1503,6 +1509,7 @@ impl Page {
             regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
+            disk: None,
         }
     }
 
@@ -1510,9 +1517,8 @@ impl Page {
         self.symbols.is_empty()
             && self.wires.is_empty()
             && self.texts.is_empty()
-            && self.graphics().shapes().is_empty()
-            && self.graphics().dimensions().is_empty()
-            && self.graphics().images().is_empty()
+            && self.drawn_counts()[..3].iter().all(|n| *n == 0)
+            && !self.drawn_unread()
             && self.conn_defs.is_empty()
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()

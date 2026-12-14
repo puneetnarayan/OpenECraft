@@ -43,7 +43,7 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     let reopened:Project=serde_json::from_str(&saved).unwrap();
     let mut second=Rec::default();draw_frame(&mut second,&reopened,0);
     assert!(second.texts.iter().any(|(_,text,_,_)|text=="Updated caption"));
-    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].shapes.is_empty());
+    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].graphics().shapes().is_empty());
     project.forms.frames[0].visible=false;
     let mut hidden=Rec::default();draw_frame(&mut hidden,&project,0);
     assert!(hidden.line_positions.is_empty() && hidden.texts.is_empty());
