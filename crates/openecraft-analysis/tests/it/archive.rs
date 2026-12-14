@@ -39,7 +39,7 @@ fn the_same_embedded_file_is_archived_once() {
     for _ in 0..3 {
         let id = prj.new_id();
         let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
-        doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+        *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
         prj.pages.push(doc);
     }
     let bytes = archive(&prj, &ArchiveOptions::default());

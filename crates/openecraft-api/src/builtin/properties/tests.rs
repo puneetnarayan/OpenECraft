@@ -38,7 +38,7 @@ fn cable_rename_by_id_reaches_the_second_of_two_cables_that_share_a_tag() {
 fn live_function_references_are_read_only_and_queryable_through_the_registry() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
-    s.project_mut().unwrap().pages.push(openecraft_core::model::Page {name:"2".into(),..Default::default()});
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(0, "2", "", openecraft_core::model::PageKind::Schematic));
     let aux = run(&mut s, "place_symbol", json!({"page":"2","symbol":"no","tag":"-K1","x":80,"y":40})).unwrap();
     let id = aux["id"].as_u64().unwrap();
     let before = run(&mut s, "list_cross_references", json!({"id":id})).unwrap();

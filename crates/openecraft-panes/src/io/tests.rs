@@ -324,7 +324,7 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     use openecraft_core::storage::{graphics, join, split, INDEX};
     let mut prj = demo_project();
     let id = prj.new_id();
-    prj.pages[1].shapes.push(Shape { id, ..Default::default() });
+    prj.pages[1].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
     // The files of layout 3: each page whole in its page file.
     let mut old = split(&prj).unwrap();
     for drawn in old.keys().filter(|name| name.ends_with(graphics::EXT)).cloned().collect::<Vec<_>>() {
@@ -340,7 +340,7 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     assert!(join(&old).unwrap().0 == prj);
     // The drawing of a page deleted and nothing else: the shapes stay gone.
     let mut edited = prj.clone();
-    edited.pages[1].shapes.clear();
+    edited.pages[1].graphics_mut().shapes_mut().clear();
     let new = split(&edited).unwrap();
     let (_, after) = folder_write("", "p.oecp", &old, new.clone());
     assert!(join(&after).unwrap().0 == edited);

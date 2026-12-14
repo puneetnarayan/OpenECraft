@@ -9,11 +9,13 @@
 //! stdin and answers with one JSON object on stdout (protocol: `docs/plugins.md`).
 //! `{"error": "…"}` is an error, `{"error": "…", "code": "not_found"}` one of a kind
 //! ([`crate::ErrorKind`]). Not available in the browser (no processes).
+//! `"graphics": false` (of the manifest, or of an entry of `describe`): the project is sent without
+//! the drawings of its pages, and a command's answer keeps those on disk (`answered_project`).
 
 use crate::params::{Param, Text};
 use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
-use openecraft_core::model::Project;
+use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::Area;
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
@@ -39,6 +41,9 @@ struct Manifest {
     #[serde(default = "api_version")]
     api: u32,
     run: Vec<String>,
+    /// `false`: its entries need no drawings unless one says otherwise (`"graphics"` of an entry).
+    #[serde(default = "yes")]
+    graphics: bool,
 }
 
 fn api_version() -> u32 {
@@ -66,6 +71,9 @@ struct Description {
 #[derive(Deserialize)]
 struct PromptDesc {
     name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
     #[serde(default)]
     title: String,
     #[serde(default)]
@@ -77,6 +85,9 @@ struct PromptDesc {
 #[derive(Deserialize)]
 struct ReportDesc {
     name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
     #[serde(default)]
     title: String,
     #[serde(default)]
@@ -128,6 +139,9 @@ fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
 #[derive(Deserialize)]
 struct CommandDesc {
     name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
     #[serde(default)]
     help: String,
     #[serde(default)]
@@ -147,6 +161,9 @@ fn yes() -> bool {
 #[derive(Deserialize)]
 struct CheckDesc {
     name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
     #[serde(default)]
     title: String,
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
@@ -170,6 +187,9 @@ fn check_issues(mut answer: Value, pages: usize) -> Result<Vec<Issue>, String> {
 #[derive(Deserialize)]
 struct ExporterDesc {
     name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
     #[serde(default)]
     title: String,
     extension: String,
@@ -197,11 +217,13 @@ struct ImporterDesc {
 pub struct External {
     info: Info,
     transport: Transport,
+    /// Whether its entries read drawings unless they say otherwise (`"graphics"` of the manifest).
+    graphics: bool,
 }
 
 impl External {
     pub fn new(info: Info, transport: Transport) -> External {
-        External { info, transport }
+        External { info, transport, graphics: true }
     }
 
     /// The plugin in folder `dir`.
@@ -215,7 +237,7 @@ impl External {
         if m.run.is_empty() {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
-        Ok(External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)))
+        Ok(External { graphics: m.graphics, ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
     }
 }
 
@@ -358,9 +380,11 @@ fn ask(transport: &Transport, mut request: Value) -> Result<Value, String> {
 }
 
 /// The project as plugins get it: the structures in the text form (the defined identifiers,
-/// `entries`), without the hidden ids, which stay with the host.
-fn project_value(prj: &Project) -> Value {
-    let mut v = serde_json::to_value(prj).unwrap_or_default();
+/// `entries`), without the hidden ids, which stay with the host. Without `graphics` every page is
+/// in the engineering form, those of revisions and baselines and those parked by model options
+/// too: without its drawing, so that none on disk is loaded (snapshots share the files of pages).
+fn project_value(prj: &Project, graphics: bool) -> Value {
+    let mut v = if graphics { serde_json::to_value(prj) } else { graphics_apart(|| serde_json::to_value(prj)) }.unwrap_or_default();
     if let Some(map) = v.as_object_mut() {
         if prj.structures.is_default() {
             map.remove("structures");
@@ -373,9 +397,13 @@ fn project_value(prj: &Project) -> Value {
 
 /// The project a command answered with: the hidden ids of the structure identifiers come
 /// from the project that was sent, by aspect and identifier, and it goes on as the
-/// working copy that was sent (`openecraft_core::working_copy`).
-fn answered_project(sent: &Project, text: &str) -> Result<Project, String> {
+/// working copy that was sent (`openecraft_core::working_copy`). Its pages keep the drawings of
+/// those sent (on disk stays on disk, [`Project::keep_drawings_of`]): all of them where the plugin
+/// got the engineering form (without `graphics`), which may answer none, else those the answer
+/// holds unchanged by hash.
+fn answered_project(sent: &Project, text: &str, graphics: bool) -> Result<Project, String> {
     let mut prj = Project::read_json(text).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+    prj.keep_drawings_of(sent, !graphics).map_err(|page| tr_fmt!("The plugin answered with a drawing of page {}, which it was sent without (graphics: false)", page))?;
     prj.structures.carry_ids(&sent.structures);
     prj.fix_next_id();
     prj.go_on_as(&sent.working_copy());
@@ -423,14 +451,15 @@ impl Plugin for External {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         let desc: Description = decode(ask(&self.transport, json!({ "method": "describe" }))?)?;
+        let graphics = |entry: Option<bool>| entry.unwrap_or(self.graphics);
         for c in desc.commands {
-            let (t, name) = (self.transport.clone(), c.name.clone());
+            let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
             reg.command_ctx(c.name.clone(), text(c.help, &c.name), c.params, move |ctx, args| {
-                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project()) }))?;
+                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project(), g) }))?;
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
                     // The project the plugin answers is the typed ops of what differs (set whole where old files repeat ids).
                     crate::host::edit_copy(ctx, |p| {
-                        *p = answered_project(p, &changed.to_string())?;
+                        *p = answered_project(p, &changed.to_string(), g)?;
                         Ok(())
                     })?;
                 }
@@ -442,13 +471,13 @@ impl Plugin for External {
             }
         }
         for c in desc.checks {
-            let (t, name) = (self.transport.clone(), c.name.clone());
-            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+            let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
+            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g) }))?, prj.pages.len()))
                 .scope(c.scope);
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {
-                    let found = check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj), "pages": pages }))?, prj.pages.len())?;
+                    let found = check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g), "pages": pages }))?, prj.pages.len())?;
                     // Only what lies on the pages asked about.
                     Ok(found.into_iter().filter(|i| i.target.is_some_and(|t| pages.contains(&t.0))).collect())
                 });
@@ -458,27 +487,27 @@ impl Plugin for External {
                 let (t, name, declared) = (self.transport.clone(), c.name.clone(), areas.clone());
                 reg.check_reads(&areas, move |rd| {
                     let view = rd.view(&declared);
-                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view, g) }))?, view.pages.len())
                 });
             }
         }
         for r in desc.reports {
-            let (t, name) = (self.transport.clone(), r.name.clone());
-            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+            let (t, name, g) = (self.transport.clone(), r.name.clone(), graphics(r.graphics));
+            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj, g) }))?, prj.pages.len()))
                 .keywords(r.keywords);
             // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
             if let Some(areas) = project_areas(&r.reads) {
                 let (t, name, declared) = (self.transport.clone(), r.name.clone(), areas.clone());
                 reg.reads(&areas, None, move |rd| {
                     let view = rd.view(&declared);
-                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view, g) }))?, view.pages.len())
                 });
             }
         }
         for e in desc.exporters {
-            let (t, name) = (self.transport.clone(), e.name.clone());
+            let (t, name, g) = (self.transport.clone(), e.name.clone(), graphics(e.graphics));
             reg.exporter_with(e.name.clone(), text(e.title, &e.name), e.extension, false, e.params, move |prj, _, args| {
-                let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj) }))?;
+                let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj, g) }))?;
                 let content = answer.get("content").and_then(Value::as_str).map(|s| Export::Text(s.to_string())).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "content"))?;
                 let changed = match answer.get("changed") {
                     None | Some(Value::Null) => Vec::new(),
@@ -534,9 +563,9 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for p in desc.prompts {
-            let (t, name) = (self.transport.clone(), p.name.clone());
+            let (t, name, g) = (self.transport.clone(), p.name.clone(), graphics(p.graphics));
             reg.prompt(p.name.clone(), text(p.title, &p.name), text(p.help, &p.name), p.params, move |prj, args| {
-                let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj) }))?;
+                let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj, g) }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
             });
         }
