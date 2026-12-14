@@ -1,0 +1,292 @@
+use openecraft_core::conndef::{self, Index};
+use openecraft_core::geom::{p, P};
+use openecraft_core::model::*;
+use openecraft_core::netlist::{connections, Connection, NetQueries, Netlist};
+use openecraft_core::routing;
+use std::collections::BTreeSet;
+use openecraft_core::sample::{demo_project, EXAMPLES};
+use openecraft_core::wirenum;
+
+/// The demo and every example project, with an adopted point on the label wire of each
+/// numbered connection that gives its number, applied.
+fn with_points() -> Vec<(&'static str, Project)> {
+    let mut v: Vec<(&str, Project)> = vec![("demo", demo_project())];
+    v.extend(EXAMPLES.iter().map(|e| (e.key, (e.build)())));
+    for (_, prj) in &mut v {
+        let open = Netlist::build(prj, false);
+        let mut placed = Vec::new();
+        for unit in wirenum::units(prj, &open).iter().filter(|u| !u.pins.is_empty()) {
+            let Some(&(pi, _)) = unit.wires.first() else { continue };
+            let Some(w) = wirenum::label_wire(&prj.pages[pi], pi, unit) else { continue };
+            let mut cd = conndef::adopt(prj, &open, pi, w.point_at(0.5));
+            cd.number = wirenum::number_of(prj, unit);
+            placed.push((pi, cd));
+        }
+        for (pi, mut cd) in placed {
+            cd.id = prj.new_id();
+            prj.pages[pi].conn_defs.push(cd);
+        }
+        conndef::apply_all(prj);
+    }
+    v
+}
+
+/// Decision 8 of plan 2.20: once the points are applied, reading them gives what the
+/// wires give; with the numbers taken off the wires the points alone give them.
+#[test]
+fn reading_the_points_equals_reading_the_wires_in_every_sample() {
+    let mut placed = 0;
+    for (key, prj) in with_points() {
+        let mut bare = prj.clone();
+        bare.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        placed += prj.pages.iter().map(|pg| pg.conn_defs.len()).sum::<usize>();
+        assert_eq!(connections(&prj, &nl, &open), connections(&bare, &nl, &open), "{key}: connections");
+        let mut points_only = prj.clone();
+        let index = Index::all(&prj);
+        for unit in wirenum::units(&prj, &open).iter().filter(|u| !conndef::values_of(&conndef::definition_points_of(&index, &u.wires)).number.text.is_empty()) {
+            for &(pi, id) in &unit.wires {
+                let w = points_only.pages[pi].wires.iter_mut().find(|w| w.id == id).unwrap();
+                (w.number, w.number_fixed) = (String::new(), false);
+            }
+        }
+        assert_eq!(connections(&points_only, &nl, &open), connections(&bare, &nl, &open), "{key}: connections from the points alone");
+        for unit in wirenum::units(&prj, &open) {
+            let number = wirenum::number_of(&bare, &unit);
+            assert_eq!(wirenum::number_of(&prj, &unit), number, "{key}: number of {:?}", unit.wires);
+            let given = conndef::values_of(&conndef::definition_points_of(&index, &unit.wires)).number;
+            assert!(given.text.is_empty() || given.text == number, "{key}: point {given:?} on {number}");
+        }
+    }
+    assert!(placed > 100, "{placed} points");
+}
+
+fn sym(prj: &mut Project, key: &str, pos: P) -> u64 {
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: key.into(), pos, ..Default::default() });
+    id
+}
+
+fn pins(prj: &Project, id: u64) -> Vec<P> {
+    let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+    let def = prj.symbol(&s.sym).unwrap();
+    (0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror)).collect()
+}
+
+fn wire(prj: &mut Project, a: P, b: P) -> u64 {
+    let id = prj.new_id();
+    prj.pages[0].wires.push(Wire { id, a, b, ..Default::default() });
+    id
+}
+
+/// A point with `number` only, bound to the wire under `pos`.
+fn point(prj: &mut Project, pos: P, number: &str) -> u64 {
+    let id = prj.new_id();
+    let mut c = ConnDef { id, pos, number: number.into(), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    assert_ne!(c.line, 0, "no wire at {pos:?}");
+    prj.pages[0].conn_defs.push(c);
+    id
+}
+
+fn the_point(prj: &Project, id: u64) -> &ConnDef {
+    prj.pages[0].conn_defs.iter().find(|c| c.id == id).unwrap()
+}
+
+/// The connections through the incremental queries and through a full build, equal; the
+/// connection that carries the point `id` has `number`, read from the point alone.
+fn read(prj: &Project, q: &mut NetQueries, id: u64, number: &str, step: &str) -> Vec<Connection> {
+    let c = the_point(prj, id);
+    assert!(c.on_line(&prj.pages[0].wires), "{step}: {c:?}");
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let full = connections(prj, &nl, &open);
+    q.sync(prj);
+    let (qnl, qopen) = q.netlists(prj);
+    assert_eq!(*q.connections(prj, &qnl, &qopen), full, "{step}: incremental and full build");
+    let carrying: Vec<&Connection> = full.iter().filter(|x| x.wires.contains(&(0, c.line))).collect();
+    assert!(!carrying.is_empty(), "{step}: no connection on line {}", c.line);
+    assert!(carrying.iter().all(|x| x.number == number), "{step}: {carrying:?}");
+    assert!(prj.pages[0].wires.iter().all(|w| w.number.is_empty()), "{step}: a number on a wire");
+    full
+}
+
+/// The done-when test of plan 2.20: a number set on a definition point holds through
+/// edits to the line, with no `conndef::apply` between them.
+#[test]
+fn a_number_on_a_point_survives_edits_to_the_line() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let id = point(&mut prj, p(40.0, 40.0), "W7");
+    let mut q = NetQueries::default();
+    let first = read(&prj, &mut q, id, "W7", "placed");
+    assert_eq!(first.len(), 1);
+
+    routing::move_selection(&mut prj, 0, &BTreeSet::from([top, lamp, line]), p(40.0, 0.0));
+    read(&prj, &mut q, id, "W7", "moved");
+    routing::move_selection(&mut prj, 0, &BTreeSet::from([lamp]), p(0.0, 40.0));
+    read(&prj, &mut q, id, "W7", "stretched");
+    prj.wire_settings.reroute = true;
+    routing::move_selection(&mut prj, 0, &BTreeSet::from([lamp]), p(40.0, 0.0));
+    assert!(prj.pages[0].wires.len() > 1, "a course with corners: {:?}", prj.pages[0].wires);
+    read(&prj, &mut q, id, "W7", "rerouted");
+    routing::move_selection(&mut prj, 0, &BTreeSet::from([lamp]), p(-40.0, 0.0));
+    prj.wire_settings.reroute = false;
+    assert_eq!(prj.pages[0].wires.len(), 1, "straight again: {:?}", prj.pages[0].wires);
+    read(&prj, &mut q, id, "W7", "rerouted back");
+
+    // A symbol put onto the line below the point splits it: the other piece is a new
+    // connection without a number.
+    let (from, to) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let at = p(from.x, (the_point(&prj, id).pos.y + to.y) / 2.0);
+    let sensor = sym(&mut prj, "prox", at);
+    assert_eq!(routing::insert_into_wires(&mut prj, 0, &BTreeSet::from([sensor])), 1);
+    let split = read(&prj, &mut q, id, "W7", "split");
+    assert_eq!(split.len(), 2);
+    let line = the_point(&prj, id).line;
+    assert!(split.iter().filter(|c| !c.wires.contains(&(0, line))).all(|c| c.number.is_empty()), "{split:?}");
+
+    // Deleted again, the gap closed and the pieces joined in line.
+    let gap = pins(&prj, sensor);
+    prj.pages[0].symbols.retain(|s| s.id != sensor);
+    wire(&mut prj, gap[0], gap[1]);
+    assert_eq!(routing::merge_collinear(&prj.symbol_table(), &mut prj.pages[0]), 2);
+    let joined = read(&prj, &mut q, id, "W7", "joined");
+    assert_eq!(joined.len(), 1);
+
+    // The far end reconnected to another lamp: another connection, the same number.
+    let other = sym(&mut prj, "lamp", p(120.0, 140.0));
+    let (end, to) = (pins(&prj, lamp)[0], pins(&prj, other)[0]);
+    let w = prj.pages[0].wires.iter().find(|w| w.a.same(end) || w.b.same(end)).unwrap();
+    let (w, is_a) = (w.id, w.a.same(end));
+    assert!(routing::move_wire_end(&mut prj, 0, w, is_a, to));
+    let moved = read(&prj, &mut q, id, "W7", "reconnected");
+    assert_eq!(moved.len(), 1);
+    assert_ne!(moved[0].key, joined[0].key, "another connection");
+}
+
+/// Decision 6 of plan 2.20: on an untraced net of three connection points the point
+/// numbers every connection of the net.
+#[test]
+fn a_point_numbers_every_connection_of_an_untraced_net() {
+    let mut prj = Project::default();
+    let devices: Vec<u64> = [40.0, 80.0, 120.0].into_iter().map(|x| sym(&mut prj, "no", p(x, 20.0))).collect();
+    wire(&mut prj, p(40.0, 60.0), p(120.0, 60.0));
+    for d in &devices {
+        let q = pins(&prj, *d)[1];
+        wire(&mut prj, q, p(q.x, 60.0));
+    }
+    point(&mut prj, p(80.0, 40.0), "W3");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let conns = connections(&prj, &nl, &open);
+    assert_eq!(conns.len(), 2, "{conns:?}");
+    assert!(conns.iter().all(|c| !c.route_traced && c.number == "W3"), "{conns:?}");
+}
+
+/// Regression: on a traced route the point numbers the part that carries one number, so
+/// that every reader agrees (a route looped from A over B to C is one connection).
+#[test]
+fn a_point_numbers_the_whole_unit_of_a_traced_route() {
+    let mut prj = Project::default();
+    prj.pages[0].values.insert("page.use_drawn_wire_targets".into(), "true".into());
+    let devices: Vec<u64> = [40.0, 80.0, 120.0].into_iter().map(|x| sym(&mut prj, "lamp", p(x, 100.0))).collect();
+    let ends: Vec<P> = devices.iter().map(|d| pins(&prj, *d)[0]).collect();
+    wire(&mut prj, ends[0], p(ends[0].x, 60.0));
+    wire(&mut prj, p(ends[0].x, 60.0), p(ends[1].x, 60.0));
+    wire(&mut prj, p(ends[1].x, 60.0), ends[1]);
+    wire(&mut prj, ends[1], p(ends[1].x + 8.0, ends[1].y));
+    wire(&mut prj, p(ends[1].x + 8.0, ends[1].y), p(ends[1].x + 8.0, 60.0));
+    wire(&mut prj, p(ends[1].x + 8.0, 60.0), p(ends[2].x, 60.0));
+    wire(&mut prj, p(ends[2].x, 60.0), ends[2]);
+    point(&mut prj, p(60.0, 60.0), "W7");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let conns = connections(&prj, &nl, &open);
+    assert_eq!(conns.len(), 2, "{conns:?}");
+    assert!(conns.iter().all(|c| c.route_traced), "{conns:?}");
+    for c in &conns {
+        let unit = wirenum::unit_of_wire(&prj, &open, c.wires[0].1).unwrap();
+        assert_eq!((c.number.as_str(), wirenum::number_of(&prj, &unit).as_str()), ("W7", "W7"), "{c:?}");
+    }
+}
+
+/// A number on a point is set by hand: renumbering keeps it and gives it to no other
+/// connection.
+#[test]
+fn renumbering_keeps_the_number_of_a_point_and_never_repeats_it() {
+    let mut prj = Project::default();
+    let mut lines = Vec::new();
+    for x in [40.0, 120.0] {
+        let top = sym(&mut prj, "no", p(x, 20.0));
+        let lamp = sym(&mut prj, "lamp", p(x, 100.0));
+        let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+        lines.push(wire(&mut prj, a, b));
+    }
+    let number = |prj: &Project, line: u64| {
+        let open = Netlist::build(prj, false);
+        wirenum::number_of(prj, &wirenum::unit_of_wire(prj, &open, line).unwrap())
+    };
+    let renumber = |prj: &mut Project| {
+        let (open, nl) = (Netlist::build(prj, false), Netlist::build(prj, true));
+        wirenum::renumber(prj, &open, &nl, false)
+    };
+    let mut bare = prj.clone();
+    assert_eq!(renumber(&mut bare), 2);
+    let first = number(&bare, lines[0]);
+    assert!(!first.is_empty());
+    // The second connection carries the number the first one got.
+    let id = point(&mut prj, p(120.0, 40.0), &first);
+    assert_eq!(renumber(&mut prj), 1, "the connection of the point is fixed");
+    assert_eq!(number(&prj, lines[1]), first);
+    assert_ne!(number(&prj, lines[0]), first, "used by the point");
+    assert!(!number(&prj, lines[0]).is_empty());
+    assert_eq!(the_point(&prj, id).number, first);
+}
+
+/// A symbol put onto the line above the point: the point moves to the new piece and
+/// its number with it; the kept piece is the new connection without a number.
+#[test]
+fn the_number_follows_a_point_after_the_cut() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 140.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let id = point(&mut prj, p(40.0, 120.0), "W7");
+    let mut q = NetQueries::default();
+    read(&prj, &mut q, id, "W7", "placed");
+    let sensor = sym(&mut prj, "prox", p(40.0, 60.0));
+    assert_eq!(routing::insert_into_wires(&mut prj, 0, &BTreeSet::from([sensor])), 1);
+    let split = read(&prj, &mut q, id, "W7", "split");
+    assert_ne!(the_point(&prj, id).line, line, "on the new piece");
+    assert_eq!(split.len(), 2);
+    assert!(split.iter().filter(|c| c.wires.contains(&(0, line))).all(|c| c.number.is_empty()), "{split:?}");
+}
+
+/// A point stays on its line, and so keeps its number, when a symbol at the end of the
+/// line is rotated, mirrored or aligned and when the line itself is dragged across.
+#[test]
+fn a_point_holds_through_rotating_mirroring_and_dragging_the_line() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let id = point(&mut prj, p(40.0, 60.0), "W7");
+    let mut q = NetQueries::default();
+    read(&prj, &mut q, id, "W7", "placed");
+    routing::rotate(&mut prj, 0, &BTreeSet::from([lamp]));
+    read(&prj, &mut q, id, "W7", "rotated");
+    routing::rotate_back(&mut prj, 0, &BTreeSet::from([lamp]));
+    read(&prj, &mut q, id, "W7", "rotated back");
+    routing::mirror(&mut prj, 0, &BTreeSet::from([top]));
+    read(&prj, &mut q, id, "W7", "mirrored");
+    let beside = sym(&mut prj, "no", p(64.0, 100.0));
+    assert!(openecraft_core::arrange::align(&mut prj, 0, &BTreeSet::from([lamp, beside]), openecraft_core::arrange::Align::Right) > 0);
+    read(&prj, &mut q, id, "W7", "aligned");
+    let held = the_point(&prj, id).line;
+    routing::move_selection(&mut prj, 0, &BTreeSet::from([held]), p(24.0, 0.0));
+    read(&prj, &mut q, id, "W7", "dragged across");
+    assert!(prj.pages[0].wires.iter().any(|w| w.id == line));
+}

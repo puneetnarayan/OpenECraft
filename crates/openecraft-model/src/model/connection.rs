@@ -1,7 +1,10 @@
 //! The key of a point-to-point connection (roadmap 2.20, ADR 0009): derived from the
-//! drawing, never stored with the connection itself.
+//! drawing, never stored with the connection itself; and the values its definition
+//! points give, read through one funnel ([`effective`]).
 
+use super::{ConnDef, Project, Wire, ON_WIRE};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use std::collections::{BTreeSet, HashMap};
 use std::fmt;
 use std::str::FromStr;
 
@@ -57,6 +60,108 @@ impl<'de> Deserialize<'de> for ConnectionKey {
         let text = String::deserialize(d)?;
         text.parse().map_err(|()| serde::de::Error::custom(format!("not a connection key: {text}")))
     }
+}
+
+/// The points bound to their line, by (page, line), built once per query run. A point
+/// whose `line` names a wire it does not lie on is left out (an orphan).
+#[derive(Default)]
+pub struct Index<'a>(HashMap<(usize, u64), Vec<&'a ConnDef>>);
+
+impl<'a> Index<'a> {
+    /// The points of the pages `pages`.
+    pub fn new(prj: &'a Project, pages: impl IntoIterator<Item = usize>) -> Self {
+        let mut map: HashMap<(usize, u64), Vec<&'a ConnDef>> = HashMap::new();
+        for pi in pages.into_iter().collect::<BTreeSet<_>>() {
+            let Some(pg) = prj.pages.get(pi).filter(|pg| !pg.conn_defs.is_empty()) else { continue };
+            let wires: HashMap<u64, &Wire> = pg.wires.iter().map(|w| (w.id, w)).collect();
+            for cd in pg.conn_defs.iter().filter(|c| c.line != 0 && wires.get(&c.line).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE)) {
+                map.entry((pi, cd.line)).or_default().push(cd);
+            }
+        }
+        Index(map)
+    }
+
+    /// The points of the whole project.
+    pub fn all(prj: &'a Project) -> Self {
+        Self::new(prj, 0..prj.pages.len())
+    }
+}
+
+/// The points on the wires `wires` of a connection (page index, wire ID), lowest ID first.
+pub fn definition_points_of<'a>(index: &Index<'a>, wires: &[(usize, u64)]) -> Vec<&'a ConnDef> {
+    let mut v: Vec<&ConnDef> = wires.iter().filter_map(|w| index.0.get(w)).flatten().copied().collect();
+    v.sort_by_key(|c| c.id);
+    v.dedup_by_key(|c| c.id);
+    v
+}
+
+/// Where a value of a connection comes from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Source {
+    #[default]
+    None,
+    /// The definition point of this ID.
+    Point(u64),
+    /// Its wires (and what they inherit: cable, class, potential, project).
+    Wire,
+}
+
+/// A value with its source.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Value {
+    pub text: String,
+    pub source: Source,
+}
+
+/// The values the definition points of a connection give.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Values {
+    pub number: Value,
+    pub color: Value,
+    pub cross_section: Value,
+    pub class: Value,
+    pub cable: Value,
+    pub core: Value,
+}
+
+/// The values of the points `points` ([`definition_points_of`]): each from the first
+/// point that sets it (lowest ID); empty values define nothing.
+pub fn values_of(points: &[&ConnDef]) -> Values {
+    let first = |f: fn(&ConnDef) -> &String| {
+        points.iter().find(|c| !f(c).is_empty()).map(|c| Value { text: f(c).clone(), source: Source::Point(c.id) }).unwrap_or_default()
+    };
+    Values {
+        number: first(|c| &c.number),
+        color: first(|c| &c.color),
+        cross_section: first(|c| &c.cross_section),
+        class: first(|c| &c.class),
+        cable: first(|c| &c.cable),
+        core: first(|c| &c.core),
+    }
+}
+
+/// The value a connection shows: that of its definition point, else the one read from
+/// its wires, `wire` (decision 7 of plan 2.20).
+pub fn effective(point: &Value, wire: String) -> Value {
+    if !point.text.is_empty() {
+        return point.clone();
+    }
+    Value { source: if wire.is_empty() { Source::None } else { Source::Wire }, text: wire }
+}
+
+/// Gives the points on `wires` that set a number the number `number` (empty: none), so
+/// that a number typed for the connection shows. Returns the number of points changed.
+pub fn set_number(prj: &mut Project, wires: &[(usize, u64)], number: &str) -> usize {
+    let mut n = 0;
+    for &(pi, line) in wires {
+        let pg = &mut prj.pages[pi];
+        let on: Vec<u64> = pg.conn_defs.iter().filter(|c| c.line == line && !c.number.is_empty() && c.number != number && c.on_line(&pg.wires)).map(|c| c.id).collect();
+        for c in pg.conn_defs.iter_mut().filter(|c| on.contains(&c.id)) {
+            c.number = number.to_string();
+            n += 1;
+        }
+    }
+    n
 }
 
 #[cfg(test)]
