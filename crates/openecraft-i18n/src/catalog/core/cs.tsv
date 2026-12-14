@@ -633,6 +633,7 @@ Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
 Entire project	Celý projekt
 Entire project without reports	Celý projekt bez výkazů
+Entries in the list of recent projects	Položky v seznamu posledních projektů
 Environment	Prostředí
 Equipment accessible for operation, inspection and maintenance	Zařízení přístupná pro obsluhu, kontrolu a údržbu
 Equipment and protective measures suit the external influences	Zařízení a ochranná opatření odpovídají vnějším vlivům
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Spínací kontakt, zpožděný přítah KT (GOST)
 NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
+Name written as creator and editor	Jméno zapisované jako autor a editor
 Names building level {}, which the files do not have	Odkazuje na podlaží {}, které soubory nemají
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
 Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {}, který soubory nemají
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	Počet řádků rámečku
 Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
+Number of undo steps	Počet kroků zpět
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Úpravná jednotka (filtr, regulát
 Setpoint	Požadovaná hodnota
 Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
+Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
+Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
 Shed roof	Pultová střecha
@@ -2623,7 +2628,9 @@ yellow	žlutá
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is a colour code of IEC 60757	{} je barevný kód podle IEC 60757
 {} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
+{} is a setting of the user: only the settings file of the user holds it	{} je nastavení uživatele: obsahuje ho jen soubor nastavení uživatele
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v Nastavení › Při spuštění nebo pomocí set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v dialogu nastavení nebo pomocí set_setting_level
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}
@@ -2685,6 +2692,7 @@ yellow	žlutá
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
+{} takes a whole number from {} to {}	{} přijímá celé číslo od {} do {}
 {} takes {} values	Počet hodnot, které přijímá {}: {}
 {} texts are not translated into {}	Nepřeložené texty do jazyka {1}: {0}
 {} unused device data records removed	Odebráno {} nepoužitých záznamů dat přístrojů

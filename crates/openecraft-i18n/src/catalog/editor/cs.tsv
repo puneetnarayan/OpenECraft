@@ -90,6 +90,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Místní soubor nebo projekt na serveru projektů
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Pohyb je to, čím obvod pohybuje: válec se vysouvá, dokud je jeho ventil zapnutý, díl se posouvá, dokud běží motor. Polohové spínače jsou aktivovány na části dráhy.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Montážní rovina na distančních sloupcích: klikněte ve 3D pohledu na montážní desku nebo stěnu skříně (nebo na zobrazenou plochu), tím ji umístíte před ni; pak ji přesunete tažením za úchyty
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Jméno, které zná server projektů (přihlášený uživatel nebo pro něj zadané uživatelské jméno), podepisuje komentáře, značky, schválení a nové revize a je jménem porovnávaným se schvalovateli. Bez něj se zapíše jméno výše; bez toho jméno účtu tohoto počítače nebo autor projektu.
 A new enclosure of the same part, bayed at this frame	Nová skříň stejného dílu, připojená u tohoto rámečku
 A new enclosure standing in this room	Nová skříň v této místnosti
 A new project	Nový projekt
@@ -1385,6 +1386,7 @@ Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
 Keyboard shortcuts	Klávesové zkratky
@@ -1792,6 +1794,7 @@ Not changed: {}	Nezměněno: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nezměněno: {}. Vaše verze zůstává v podokně Projektový server.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Zatím nepřipojeno: žádný přístroj, žádný kabel. Zvolte ochranný přístroj jeho obvodu.
 Not declared	Neuvedeno
+Not every setting of the settings files of this computer could be read	Ne všechna nastavení ze souborů nastavení tohoto počítače bylo možné načíst
 Not found: {}	Nenalezeno: {}
 Not imported, as a standard of the project has them: {}	Neimportováno, protože je má norma projektu: {}
 Not in the project parts – synchronize in parts management	Není mezi artikly projektu – synchronizujte ve správě artiklů
@@ -2863,6 +2866,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pás 500 mm kolem oblasti zrakového úkolu, pokud leží v místnosti
 The baselines changed meanwhile	Základní verze se mezitím změnily
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.
 The check warns about cable ducts filled above this level	Kontrola upozorní na kabelové kanály zaplněné nad tuto mez
@@ -2954,6 +2958,7 @@ The open project already has your version	Otevřený projekt již obsahuje vaši
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Otevřený projekt má změny, které ještě nejsou uloženy na projektovém serveru. Budete dotázáni, zda je nejprve uložit; do kopie patří jen uložené změny.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otevřený projekt je místní obnovovací kopie tohoto projektu. Jeho změny nejsou na projektovém serveru a nepatří do kopie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otevřený projekt je místní obnovovací kopie. Jeho změny nejsou uloženy na serveru projektů; než se sdílený projekt otevře, rozhodnete, zda je uložit místně, nebo zahodit.
+The open project keeps its own number of undo steps: {}	Otevřený projekt má vlastní počet kroků zpět: {}
 The page has changed	Stránka se změnila
 The page keeps this grid size; the other pages use yours	Stránka si ponechá tuto velikost mřížky; ostatní stránky používají vaši
 The page name gets the section number	Název stránky dostane číslo oddílu

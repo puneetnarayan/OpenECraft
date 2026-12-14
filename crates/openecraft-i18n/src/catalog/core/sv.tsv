@@ -633,6 +633,7 @@ Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Entire project	Hela projektet
 Entire project without reports	Hela projektet utan rapporter
+Entries in the list of recent projects	Poster i listan över senaste projekt
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	Antal rader i ritningsramen
 Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
+Number of undo steps	Antal ångra-steg
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regula
 Setpoint	Börvärde
 Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
+Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
+Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2623,7 +2628,9 @@ yellow	gul
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
+{} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
@@ -2685,6 +2692,7 @@ yellow	gul
 {} single part assignments converted to part lists	{} enskilda artikeltilldelningar konverterade till artikellistor
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
+{} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna

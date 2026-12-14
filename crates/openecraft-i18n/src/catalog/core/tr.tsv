@@ -633,6 +633,7 @@ Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
 Entire project	Projenin tamamı
 Entire project without reports	Raporlar olmadan projenin tamamı
+Entries in the list of recent projects	Son projeler listesindeki girdiler
 Environment	Ortam
 Equipment accessible for operation, inspection and maintenance	Ekipman işletme, muayene ve bakım için erişilebilir
 Equipment and protective measures suit the external influences	Ekipman ve koruma önlemleri dış etkilere uygun
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	NA kontak, çekmede gecikmeli KT (GOST)
 NO contact, on-delay TLR (JIS)	NA kontak, çekmede gecikmeli TLR (JIS)
 NO contact, timed closing (NFPA)	NA kontak, gecikmeli kapanan (NFPA)
 Nailboard {}	Çivili tahta {}
+Name written as creator and editor	Oluşturan ve düzenleyen olarak yazılan ad
 Names building level {}, which the files do not have	Dosyalarda olmayan {} katına başvuruyor
 Names enclosure {}, which the files do not have	Dosyalarda olmayan {} panosuna başvuruyor
 Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğesine başvuruyor
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	Çizim çerçevesinin satır sayısı
 Number of sheets	Pafta sayısı
 Number of switch positions	Şalter konumu sayısı
 Number of symbols	Sembol sayısı
+Number of undo steps	Geri alma adımı sayısı
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Şartlandırıcı (filtre, regülat
 Setpoint	Ayar değeri
 Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
+Setting {} takes a single value, not a list or an object: its value is left out	{} ayarı tek bir değer alır, liste veya nesne almaz: değeri atlanır
+Setting {} takes a whole number from {} to {}: {} is read as {}	{} ayarı {} ile {} arasında bir tam sayı alır: {}, {} olarak okunur
 Sheath colour	Kılıf rengi
 Sheath material	Kılıf malzemesi
 Shed roof	Tek eğimli çatı
@@ -2622,7 +2627,9 @@ yellow	sarı
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is a colour code of IEC 60757	{} bir IEC 60757 renk kodudur
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
+{} is a setting of the user: only the settings file of the user holds it	{} bir kullanıcı ayarıdır: yalnızca kullanıcının ayar dosyası onu içerir
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} bu bilgisayarın bir ayarıdır: Ayarlar › Başlangıçta bölümünde veya set_setting_level ile ayarlayın
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} bu bilgisayarın bir ayarıdır: ayarlar penceresinde veya set_setting_level ile belirleyin
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
@@ -2684,6 +2691,7 @@ yellow	sarı
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
+{} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı

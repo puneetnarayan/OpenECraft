@@ -633,6 +633,7 @@ Engineered	Projetado
 Engineering unit	Unidade de engenharia
 Entire project	Projeto inteiro
 Entire project without reports	Projeto inteiro sem relatórios
+Entries in the list of recent projects	Entradas na lista de projetos recentes
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Equipamentos acessíveis para operação, inspeção e manutenção
 Equipment and protective measures suit the external influences	Equipamentos e medidas de proteção adequados às influências externas
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Contato NA, retardo na energização KT (GOST)
 NO contact, on-delay TLR (JIS)	Contato NA, retardo na energização TLR (JIS)
 NO contact, timed closing (NFPA)	Contato NA, fechamento temporizado (NFPA)
 Nailboard {}	Gabarito de montagem {}
+Name written as creator and editor	Nome escrito como criador e editor
 Names building level {}, which the files do not have	Nomeia o pavimento {}, que os arquivos não têm
 Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
 Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	Número de linhas da moldura
 Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
+Number of undo steps	Número de passos de desfazer
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Unidade de conservação (filtro, r
 Setpoint	Valor de referência
 Setting range	Faixa de ajuste
 Setting range of the motor protection switch	Faixa de ajuste do disjuntor-motor
+Setting {} takes a single value, not a list or an object: its value is left out	A configuração {} aceita um único valor, não uma lista nem um objeto: o valor é omitido
+Setting {} takes a whole number from {} to {}: {} is read as {}	A configuração {} aceita um número inteiro de {} a {}: {} é lido como {}
 Sheath colour	Cor da capa
 Sheath material	Material da capa
 Shed roof	Telhado de uma água
@@ -2623,7 +2628,9 @@ yellow	amarelo
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
+{} is a setting of the user: only the settings file of the user holds it	{} é uma configuração do usuário: só o arquivo de configurações do usuário a contém
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} é uma configuração deste computador: defina-a em Configurações › Ao iniciar ou com set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}
@@ -2685,6 +2692,7 @@ yellow	amarelo
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
+{} takes a whole number from {} to {}	{} aceita um número inteiro de {} a {}
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}
 {} unused device data records removed	{} registros de dados de dispositivo não usados removidos

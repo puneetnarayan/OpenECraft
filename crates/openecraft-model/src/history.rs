@@ -41,12 +41,19 @@ pub struct History {
     /// The working project holds nothing but the next ops beyond the committed one, apart from
     /// the fields beside its objects ([`History::set_known`]).
     known: bool,
+    /// Most undo steps kept (`settings::UNDO_STEPS`), and where it comes from: read from
+    /// the committed project at every new step when the front end gives it.
+    limit: usize,
+    limit_of: Option<fn(&Project) -> usize>,
+    /// The engine holds one step beyond the limit, the oldest, which undo does not reach:
+    /// kept after a new step so that [`History::join_last`] still finds the step before it.
+    spare: bool,
 }
 
 impl History {
     pub fn new(prj: &Project) -> History {
         History {
-            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS),
+            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS + 1),
             undo: Vec::new(),
             redo: Vec::new(),
             state: 1,
@@ -58,7 +65,57 @@ impl History {
             origin: Origin::default(),
             time_ms: 0,
             known: false,
+            limit: MAX_STEPS,
+            limit_of: None,
+            spare: false,
         }
+    }
+
+    /// The most undo steps kept.
+    pub fn limit(&self) -> usize {
+        self.limit
+    }
+
+    /// Keeps at most `steps` undo steps, the oldest dropped now. Undo and redo never
+    /// drop a step: the redo steps stay until the next change clears them.
+    pub fn set_limit(&mut self, steps: usize) {
+        self.limit_of = None;
+        self.keep(steps);
+    }
+
+    /// Reads the limit from the committed project by `limit_of` (the front ends give
+    /// `settings::undo_steps`) now, at every new step before the oldest is dropped (so the
+    /// step that raises it loses none) and at [`History::follow_limit`].
+    pub fn limit_by(&mut self, limit_of: fn(&Project) -> usize) {
+        self.limit_of = Some(limit_of);
+        self.follow_limit();
+    }
+
+    /// Applies the limit `limit_by` reads again: the setting changed outside the project
+    /// (the settings of this computer), or the project changed without a step (a rebase).
+    pub fn follow_limit(&mut self) {
+        let steps = self.limit_of.map_or(self.limit, |f| f(self.engine.project()));
+        self.keep(steps);
+    }
+
+    fn keep(&mut self, steps: usize) {
+        self.cap_to(steps, 0);
+    }
+
+    /// Keeps the undo steps within the limit after a new step, and one step more in the
+    /// engine for a [`History::join_last`] that follows, also at a limit of one.
+    fn cap(&mut self) {
+        let steps = self.limit_of.map_or(self.limit, |f| f(self.engine.project()));
+        self.cap_to(steps, 1);
+    }
+
+    fn cap_to(&mut self, steps: usize, spare: usize) {
+        self.limit = steps.max(1);
+        self.engine.set_limit(self.limit + 1);
+        let over = self.undo.len().saturating_sub(self.limit);
+        self.undo.drain(..over);
+        self.engine.trim(self.client, self.limit + spare);
+        self.spare = self.engine.undo_steps(self.client) > self.limit;
     }
 
     /// The commands whose steps must not set the pages, device rows or parts whole (see [`Engine::with_typed`]).
@@ -101,10 +158,8 @@ impl History {
         }
         let state = self.new_state();
         self.undo.push(std::mem::replace(&mut self.state, state));
-        if self.undo.len() > MAX_STEPS {
-            self.undo.remove(0);
-        }
         self.redo.clear();
+        self.cap();
         self.rev += 1;
         self.record();
         true
@@ -164,6 +219,8 @@ impl History {
             self.engine.join_last(self.client);
             // The state between the two steps is one no undo reaches any more.
             self.undo.pop();
+            self.engine.trim(self.client, self.limit);
+            self.spare = false;
         }
     }
 
@@ -253,7 +310,7 @@ impl History {
     }
 
     pub fn can_undo(&self) -> bool {
-        self.engine.can_undo(self.client)
+        self.undo_steps() > 0 && self.engine.can_undo(self.client)
     }
 
     pub fn can_redo(&self) -> bool {
@@ -272,7 +329,7 @@ impl History {
 
     /// Steps that can be undone (the undo list of the quick access row).
     pub fn undo_steps(&self) -> usize {
-        self.engine.undo_steps(self.client)
+        self.engine.undo_steps(self.client) - usize::from(self.spare)
     }
 
     pub fn redo_steps(&self) -> usize {
@@ -307,6 +364,9 @@ impl History {
     }
 
     fn step_back(&mut self, prj: &mut Project) -> bool {
+        if !self.can_undo() {
+            return false;
+        }
         // Fails only when the engine's project was changed behind its back: nothing to undo then.
         let Ok(Some(_)) = self.engine.undo(self.client, self.time_ms) else { return false };
         if let Some(id) = self.undo.pop() {

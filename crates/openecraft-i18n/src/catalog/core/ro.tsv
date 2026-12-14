@@ -633,6 +633,7 @@ Engineered	Proiectat
 Engineering unit	Unitate fizică
 Entire project	Întregul proiect
 Entire project without reports	Întregul proiect fără rapoarte
+Entries in the list of recent projects	Intrări în lista proiectelor recente
 Environment	Mediu
 Equipment accessible for operation, inspection and maintenance	Echipamente accesibile pentru exploatare, verificare și întreținere
 Equipment and protective measures suit the external influences	Echipamente și măsuri de protecție potrivite influențelor externe
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Contact ND, temporizare la anclanșare KT (GOST)
 NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
+Name written as creator and editor	Nume scris ca autor și editor
 Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
 Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
 Names panel item {}, which the files do not have	Numește elementul de dulap {}, pe care fișierele nu îl au
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	Numărul de rânduri al chenarului
 Number of sheets	Număr de foi
 Number of switch positions	Număr de poziții de comutare
 Number of symbols	Număr de simboluri
+Number of undo steps	Numărul de pași de anulare
 Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Unitate de preparare a aerului (fil
 Setpoint	Valoare prescrisă
 Setting range	Domeniu de reglaj
 Setting range of the motor protection switch	Domeniul de reglaj al întrerupătorului de protecție a motorului
+Setting {} takes a single value, not a list or an object: its value is left out	Setarea {} acceptă o singură valoare, nu o listă sau un obiect: valoarea ei este omisă
+Setting {} takes a whole number from {} to {}: {} is read as {}	Setarea {} acceptă un număr întreg de la {} la {}: {} se citește ca {}
 Sheath colour	Culoarea mantalei
 Sheath material	Materialul mantalei
 Shed roof	Acoperiș într-o apă
@@ -2623,7 +2628,9 @@ yellow	galben
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
 {} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
+{} is a setting of the user: only the settings file of the user holds it	{} este o setare a utilizatorului: doar fișierul de setări al utilizatorului o conține
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} este o setare a acestui computer: setați-o în Setări › La pornire sau cu set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} este o setare a acestui calculator: setați-o în fereastra de setări sau cu set_setting_level
 {} is above the last step	{} este peste ultima treaptă
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
@@ -2685,6 +2692,7 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate

@@ -619,6 +619,7 @@ Engineered	設計済み
 Engineering unit	工学単位
 Entire project	プロジェクト全体
 Entire project without reports	レポートを除くプロジェクト全体
+Entries in the list of recent projects	最近のプロジェクト一覧の項目数
 Environment	環境
 Equipment accessible for operation, inspection and maintenance	操作、点検、保守のために機器に近づける
 Equipment and protective measures suit the external influences	機器と保護方式は外部の影響に適合
@@ -1198,6 +1199,7 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Name written as creator and editor	作成者と編集者として書き込む名前
 Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
 Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
 Names panel item {}, which the files do not have	ファイルにない盤内部品 {} を参照しています
@@ -1285,6 +1287,7 @@ Number of rows of the plot frame	図枠の行数
 Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
+Number of undo steps	元に戻す手順の数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
@@ -1838,6 +1841,8 @@ Service unit (filter, regulator, lubricator)	FRL ユニット (フィルター�
 Setpoint	設定値
 Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
+Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
+Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -2561,7 +2566,9 @@ yellow	黄
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
+{} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
@@ -2623,6 +2630,7 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
 {} unused device data records removed	未使用のデバイスデータレコード {} 件を削除しました

@@ -640,6 +640,7 @@ Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
 Entire project	Cały projekt
 Entire project without reports	Cały projekt bez raportów
+Entries in the list of recent projects	Pozycje na liście ostatnich projektów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
@@ -1237,6 +1238,7 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Name written as creator and editor	Nazwa zapisywana jako twórca i edytor
 Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
 Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
@@ -1332,6 +1334,7 @@ Number of rows of the plot frame	Liczba wierszy ramki
 Number of sheets	Liczba arkuszy
 Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
+Number of undo steps	Liczba kroków cofania
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
@@ -1891,6 +1894,8 @@ Service unit (filter, regulator, lubricator)	Zespół przygotowania powietrza (f
 Setpoint	Wartość zadana
 Setting range	Zakres nastawy
 Setting range of the motor protection switch	Zakres nastawy wyłącznika silnikowego
+Setting {} takes a single value, not a list or an object: its value is left out	Ustawienie {} przyjmuje jedną wartość, nie listę ani obiekt: jego wartość jest pomijana
+Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
 Sheath colour	Kolor powłoki
@@ -2641,7 +2646,9 @@ yellow	żółty
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is a colour code of IEC 60757	{} jest kodem koloru wg IEC 60757
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
+{} is a setting of the user: only the settings file of the user holds it	{} jest ustawieniem użytkownika: zawiera je tylko plik ustawień użytkownika
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} to ustawienie tego komputera: ustaw je w Ustawienia › Przy uruchomieniu lub za pomocą set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} jest ustawieniem tego komputera: ustaw je w oknie ustawień lub poleceniem set_setting_level
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}
@@ -2703,6 +2710,7 @@ yellow	żółty
 {} single part assignments converted to part lists	Przekonwertowano pojedyncze przypisania artykułów na listy artykułów: {}
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
+{} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}
 {} unused device data records removed	Usunięto nieużywane rekordy danych urządzeń: {}

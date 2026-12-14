@@ -758,6 +758,7 @@ Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
 Entire project	Gesamtes Projekt	Projet entier	Proyecto completo
 Entire project without reports	Gesamtes Projekt ohne Auswertungen	Projet entier sans rapports	Proyecto completo sin informes
+Entries in the list of recent projects	Einträge in der Liste der zuletzt verwendeten Projekte	Entrées de la liste des projets récents	Entradas de la lista de proyectos recientes
 Environment	Umgebung	Environnement	Entorno
 Equipment accessible for operation, inspection and maintenance	Betriebsmittel für Bedienung, Prüfung und Wartung zugänglich	Matériel accessible pour l'exploitation, la vérification et la maintenance	Equipos accesibles para el manejo, la inspección y el mantenimiento
 Equipment and protective measures suit the external influences	Betriebsmittel und Schutzmaßnahmen passend zu den äußeren Einflüssen	Matériel et mesures de protection adaptés aux influences externes	Equipos y medidas de protección adecuados a las influencias externas
@@ -1451,6 +1452,7 @@ NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Conta
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name des Systems, zu dem die IDs der Datei gehören, z. B. erp (Standard: csv)	Nom du système auquel appartiennent les ID du fichier, p. ex. erp (par défaut : csv)	Nombre del sistema al que pertenecen los ID del archivo, p. ej. erp (por defecto: csv)
+Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
@@ -1582,6 +1584,7 @@ Number of rows of the plot frame	Anzahl der Zeilen des Plotrahmens	Nombre de lig
 Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
+Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
@@ -2201,6 +2204,8 @@ Setpoint	Sollwert	Consigne	Consigna
 Setting range	Einstellbereich	Plage de réglage	Rango de ajuste
 Setting range of the motor protection switch	Einstellbereich des Motorschutzschalters	Plage de réglage du disjoncteur moteur	Rango de ajuste del guardamotor
 Setting {} is given twice: its full key counts	Einstellung {} ist doppelt angegeben: ihr voller Schlüssel gilt	Le réglage {} est indiqué deux fois : sa clé complète compte	El ajuste {} se indica dos veces: cuenta su clave completa
+Setting {} takes a single value, not a list or an object: its value is left out	Einstellung {} nimmt einen einzelnen Wert, keine Liste und kein Objekt: ihr Wert wird ausgelassen	Le paramètre {} prend une seule valeur, ni liste ni objet : sa valeur est ignorée	El ajuste {} admite un solo valor, no una lista ni un objeto: su valor se omite
+Setting {} takes a whole number from {} to {}: {} is read as {}	Einstellung {} nimmt eine ganze Zahl von {} bis {}: {} wird als {} gelesen	Le paramètre {} prend un nombre entier de {} à {} : {} est lu comme {}	El ajuste {} admite un número entero de {} a {}: {} se lee como {}
 Several pages are named {}, give the full name: {}	Mehrere Seiten heißen {}, geben Sie den vollständigen Namen an: {}	Plusieurs pages s'appellent {}, indiquez le nom complet : {}	Varias páginas se llaman {}, indique el nombre completo: {}
 Several pages are named {}, rename one of them	Mehrere Seiten heißen {}, benennen Sie eine davon um	Plusieurs pages s'appellent {}, renommez l'une d'elles	Varias páginas se llaman {}, cambie el nombre de una de ellas
 Share of the calculated loop impedance the measured one may reach	Anteil der berechneten Schleifenimpedanz, den die gemessene erreichen darf	Part de l'impédance de boucle calculée que la mesurée peut atteindre	Parte de la impedancia de bucle calculada que puede alcanzar la medida
@@ -3149,7 +3154,9 @@ yellow	gelb	jaune	amarillo
 {} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
+{} is a setting of the user: only the settings file of the user holds it	{} ist eine Einstellung des Benutzers: nur die Einstellungsdatei des Benutzers enthält sie	{} est un paramètre de l'utilisateur : seul le fichier de paramètres de l'utilisateur le contient	{} es un ajuste del usuario: solo el archivo de ajustes del usuario lo contiene
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Beim Start oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Au démarrage ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Al iniciar o con set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie im Einstellungsdialog oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans la boîte de dialogue des paramètres ou avec set_setting_level	{} es un ajuste de este equipo: fíjelo en el cuadro de ajustes o con set_setting_level
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
@@ -3259,6 +3266,7 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
+{} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores
 {} texts are not translated into {}	{} Texte sind nicht in {} übersetzt	{} textes ne sont pas traduits en {}	{} textos no están traducidos al {}

@@ -633,6 +633,7 @@ Engineered	Megtervezve
 Engineering unit	Fizikai egység
 Entire project	Teljes projekt
 Entire project without reports	Teljes projekt kimutatások nélkül
+Entries in the list of recent projects	A legutóbbi projektek listájának bejegyzései
 Environment	Környezet
 Equipment accessible for operation, inspection and maintenance	Berendezések hozzáférhetők kezelésre, ellenőrzésre és karbantartásra
 Equipment and protective measures suit the external influences	Berendezések és védelmi intézkedések megfelelnek a külső hatásoknak
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Záróérintkező, meghúzáskésleltetett KT (GO
 NO contact, on-delay TLR (JIS)	Záróérintkező, meghúzáskésleltetett TLR (JIS)
 NO contact, timed closing (NFPA)	Záróérintkező, késleltetett zárás (NFPA)
 Nailboard {}	Szögestábla: {}
+Name written as creator and editor	Létrehozóként és szerkesztőként írt név
 Names building level {}, which the files do not have	A fájlokban nem szereplő {} szintre hivatkozik
 Names enclosure {}, which the files do not have	A fájlokban nem szereplő {} szekrényre hivatkozik
 Names panel item {}, which the files do not have	A fájlokban nem szereplő {} szekrényelemre hivatkozik
@@ -1321,6 +1323,7 @@ Number of rows of the plot frame	A rajzkeret sorainak száma
 Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
+Number of undo steps	Visszavonási lépések száma
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
@@ -1879,6 +1882,8 @@ Service unit (filter, regulator, lubricator)	Levegő-előkészítő egység (sz�
 Setpoint	Alapjel
 Setting range	Beállítási tartomány
 Setting range of the motor protection switch	A motorvédő kapcsoló beállítási tartománya
+Setting {} takes a single value, not a list or an object: its value is left out	A(z) {} beállítás egyetlen értéket fogad, nem listát vagy objektumot: az értéke kimarad
+Setting {} takes a whole number from {} to {}: {} is read as {}	A(z) {} beállítás {} és {} közötti egész számot fogad: a(z) {} értékből {} lesz
 Sheath colour	Köpeny színe
 Sheath material	Köpeny anyaga
 Shed roof	Félnyeregtető
@@ -2623,7 +2628,9 @@ yellow	sárga
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
+{} is a setting of the user: only the settings file of the user holds it	A(z) {} a felhasználó beállítása: csak a felhasználó beállításfájlja tartalmazza
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: a Beállítások › Indításkor helyen vagy a set_setting_level paranccsal állítható be
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába
 {} is damaged: {}	{} sérült: {}
@@ -2685,6 +2692,7 @@ yellow	sárga
 {} single part assignments converted to part lists	{} egyedi alkatrész-hozzárendelés alkatrészlistává alakítva
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
+{} takes a whole number from {} to {}	A(z) {} egész számot fogad {} és {} között
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}
 {} unused device data records removed	{} nem használt készülékadatrekord eltávolítva

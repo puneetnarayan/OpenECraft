@@ -23,7 +23,7 @@ Applies a CSV exported with table_get (and changed in a spreadsheet): the change
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Použije šablonu struktury: aspekty stránek, její identifikátory a kódy jejích aspektů stránek (druhy dokumentů)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Schválí uživatele registrovaného na serveru artiklů, aby se mohl přihlásit (jen správci)
 Archive file (.oecz)	Soubor archivu (.oecz)
-Author of comments without one (default: the user name)	Autor komentářů bez autora (výchozí: uživatelské jméno)
+Author of comments without one (default: the setting project.identity, else the user name)	Autor komentářů bez autora (výchozí: nastavení project.identity, jinak uživatelské jméno)
 AutomationML file	Soubor AutomationML
 Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Před sloučením složky projektu nebo děleného projektu v gitu, po git fetch nebo po pull, který se zastavil na souboru klienta a byl přerušen: pokud druhá strana vzala také číslo klienta této pracovní kopie (dvě kopie, které je vzaly dřív, než některá odeslala), tato kopie vezme nové číslo a přečísluje své neodeslané objekty (které báze sloučení s danou revizí nemá: objekty odeslané jen do jiné větve se přečíslují také) se všemi odkazy na ně; proveďte commit změněných souborů, pak slučte (git pull --no-rebase: rebase přehraje commity z doby před přečíslováním)
 Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, simulation or lighting	Vestavěný pracovní prostor: schematic, panel, wiring, mounting, review, preplanning, simulation nebo lighting
@@ -70,9 +70,9 @@ Deletes a part from the parts server	Odstraní artikl ze serveru artiklů
 Deletes a template of the user from the templates folder (a bundled one of the same name comes back)	Odstraní šablonu uživatele ze složky šablon (dodávaná šablona stejného názvu se vrátí)
 Deletes a user of the parts server (administrators only)	Odstraní uživatele serveru artiklů (pouze správci)
 Descending order	Sestupné pořadí
-Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Soubor slovníku místo souboru systémového slovníku (OPENECRAFT_DICTIONARY nebo dictionary.csv ve složce dat)
 Description (default: the one the workspace has)	Popis (výchozí: popis pracovního prostoru)
 Description of the copy (default: the one of the workspace)	Popis kopie (výchozí: popis pracovního prostoru)
+Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	Soubor slovníku místo souboru systémového slovníku (OPENECRAFT_DICTIONARY nebo dictionary.csv ve složce dat)
 Discard unsaved changes of the open project	Zahodit neuložené změny otevřeného projektu
 Downloads a file of a part from the parts server	Stáhne soubor artiklu ze serveru artiklů
 Downloads a file version from the vault	Stáhne verzi souboru z trezoru

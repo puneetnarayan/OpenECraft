@@ -482,3 +482,6 @@
 482	function.interruption_direction
 483	function.xref_display
 484	device.xref_display
+485	project.identity
+486	project.undo_steps
+487	project.recent_projects

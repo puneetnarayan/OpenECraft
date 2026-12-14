@@ -613,6 +613,7 @@ Engineered	已设计
 Engineering unit	工程单位
 Entire project	整个项目
 Entire project without reports	不含报表的整个项目
+Entries in the list of recent projects	最近项目列表中的条目数
 Environment	环境
 Equipment accessible for operation, inspection and maintenance	设备便于操作、检查和维护
 Equipment and protective measures suit the external influences	设备和保护措施适合外部影响
@@ -1175,6 +1176,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name written as creator and editor	作为创建者和编辑者写入的名称
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
 Names panel item {}, which the files do not have	引用了文件中不存在的机柜部件 {}
@@ -1262,6 +1264,7 @@ Number of rows of the plot frame	图框的行数
 Number of sheets	图纸张数
 Number of switch positions	开关挡位数
 Number of symbols	符号数
+Number of undo steps	撤销步数
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
@@ -1812,6 +1815,8 @@ Service unit (filter, regulator, lubricator)	气源处理单元（过滤器、�
 Setpoint	设定值
 Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
+Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
+Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2531,7 +2536,9 @@ yellow	黄色
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is a colour code of IEC 60757	{} 是 IEC 60757 的颜色代码
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
+{} is a setting of the user: only the settings file of the user holds it	{} 是用户的设置：只有用户的设置文件包含它
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} 是此计算机的设置：请在 设置 › 启动时 中或用 set_setting_level 设置
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} 是这台计算机的设置：请在设置对话框中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
@@ -2593,6 +2600,7 @@ yellow	黄色
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
+{} takes a whole number from {} to {}	{} 需要从 {} 到 {} 的整数
 {} takes {} values	{} 需要 {} 个值
 {} texts are not translated into {}	{} 个文本未翻译为 {}
 {} unused device data records removed	已删除 {} 条未使用的设备数据记录
