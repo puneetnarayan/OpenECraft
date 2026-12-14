@@ -251,6 +251,8 @@ Archive project…	プロジェクトをアーカイブ…
 Arms	側
 Arrange	配置
 Array	アレイ
+Arrow at the end	終点の矢印
+Arrow at the start	始点の矢印
 As a click on the page: a switch changes over, a push button is pressed for a moment	ページ上でのクリックと同じ: スイッチは切り替わり、押しボタンは一瞬押されます
 As defined by the check	チェックの定義どおり
 As set all year	年間を通して設定どおり
@@ -485,6 +487,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
@@ -524,6 +527,8 @@ Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
 Closed / filled	閉じた図形 / 塗りつぶし
+Closed arrow	閉じた矢印
+Closed curve	閉じた曲線
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the start page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
@@ -1031,6 +1036,7 @@ File › Start: new, recent, demo and example projects and the tutorial	ファ�
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファイル (CSV、JSON, KiCad, FreeCAD)
 Fill	入力
 Filled	塗りつぶし
+Filled arrow	塗りつぶし矢印
 Filter connections…	接続をフィルター…
 Filter…	フィルター…
 Find	検索
@@ -1689,6 +1695,7 @@ Next wire	次の電線
 No PLC cards in the project.	プロジェクトに PLC カードがありません。
 No PLC inputs / outputs placed.	PLC 入力 / 出力が配置されていません。
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	付属品がありません。グランド、コネクター、シールドクランプなどは部品表に含まれ、ケーブルと照合してチェックされます。
+No arrow	矢印なし
 No blind	ブラインドなし
 No blinds	ブラインドなし
 No bus systems.	バスシステムがありません。
@@ -1826,6 +1833,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	特定のプロジェクトを開く
 Open and save shared projects, lock pages	共有プロジェクトを開いて保存し、ページをロックします
 Open archive…	アーカイブを開く…
+Open arrow	開いた矢印
 Open as project	プロジェクトとして開く
 Open cable ducts	配線ダクトを開く
 Open demo project	デモプロジェクトを開く
@@ -2394,6 +2402,7 @@ Run the simulation first	先にシミュレーションを開始してくださ�
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	シミュレーションを開始すると、ページ上の押しボタンやスイッチを操作し、どの電線が通電しているかを確認できます。
 Run the simulation to record its timing diagram.	シミュレーションを開始すると、タイムチャートが記録されます。
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	シミュレーションを開始すると、PLC の入力、出力、変数を監視し、手動で設定できます。
+Runs through {} points	{} 個の点を通過
 SVG drawing	SVG 図面
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 の安全機能: 各サブシステム (入力、ロジック、出力) と、そのチャンネルのデバイス、カテゴリ、診断範囲、年間動作回数。デバイスは部品の PL / PFHd、MTTFd、または B10d で計算されます。
 Save a selection under this name with another variant to add one.	別のバリアントを追加するには、この名前で別のバリアントとして選択範囲を保存してください。
@@ -2647,6 +2656,7 @@ Smallest	最小
 Smallest cross-section of control circuits	制御回路の最小断面積
 Smallest cross-section of power circuits	動力回路の最小断面積
 Smallest room	最小の部屋
+Smooth curve through the clicked points	クリックした点を通る滑らかな曲線
 Socket outlets, data and antenna outlets	コンセント、データおよびアンテナコンセント
 Solid	実線
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	一部の変更はプロジェクトサーバーに取り込まれませんでした。破棄した後も、あなたの版はプロジェクトサーバーのペインに残ります。
@@ -2668,6 +2678,7 @@ Spare terminals	予備端子
 Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
 Speed: {} %	速度: {} %
+Spline	スプライン
 Split down	下に分割
 Split project	分割プロジェクト
 Split right	右に分割

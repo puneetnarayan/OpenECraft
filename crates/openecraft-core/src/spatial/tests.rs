@@ -176,3 +176,16 @@ fn shapes_on_a_hidden_layer_give_no_snaps() {
     let ix = PageIndex::of_page(&prj, 0);
     assert!(ix.snap(p(20.4, 19.7), 2.0, None, only(SnapKind::Centre)).is_some());
 }
+
+#[test]
+fn a_spline_snaps_to_the_points_it_runs_through() {
+    let pts = vec![p(0.0, 0.0), p(10.0, 5.0), p(20.0, 0.0)];
+    let spline = Shape { id: 101, kind: ShapeKind::Polyline, pts, spline: true, ..Default::default() };
+    let ix = page_with(&[], vec![spline]);
+    let end = only(SnapKind::Endpoint);
+    for q in [p(0.0, 0.0), p(10.0, 5.0), p(20.0, 0.0)] {
+        assert!(near(ix.snap(q + p(0.2, 0.2), 1.0, None, end).unwrap().point, q), "{q:?}");
+    }
+    // No middles of the short pieces the curve is drawn with.
+    assert_eq!(ix.snap(p(5.0, 3.4), 1.0, None, only(SnapKind::Midpoint)), None);
+}

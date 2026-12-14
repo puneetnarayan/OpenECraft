@@ -333,6 +333,8 @@ Arms	Arme	Bras	Brazos
 Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
+Arrow at the end	Pfeil am Ende	Flèche à la fin	Flecha al final
+Arrow at the start	Pfeil am Anfang	Flèche au début	Flecha al inicio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
@@ -638,6 +640,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the corners of the walls; click the first corner again, double-click or press Enter to close the room. Backspace removes the last corner, Esc cancels.	Ecken der Wände anklicken; die erste Ecke erneut anklicken, doppelklicken oder Eingabe drücken, um den Raum zu schließen. Rücktaste entfernt die letzte Ecke, Esc bricht ab.	Cliquez sur les coins des murs ; cliquez de nouveau sur le premier coin, double-cliquez ou appuyez sur Entrée pour fermer la salle. Retour arrière supprime le dernier coin, Échap annule.	Haga clic en las esquinas de las paredes; vuelva a hacer clic en la primera esquina, haga doble clic o pulse Intro para cerrar la sala. Retroceso elimina la última esquina, Esc cancela.
 Click the ends of the inner walls in the floor plan	Im Grundriss die Enden der Innenwände anklicken	Cliquez sur les extrémités des murs intérieurs dans le plan	Haga clic en los extremos de las paredes interiores en el plano
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Die Enden der Innenwände anklicken; jeder Klick beginnt die nächste, Enden nahe einer Wand rasten auf ihr ein. Esc, Enter oder Doppelklick beenden die Kette, Esc noch einmal das Werkzeug.	Cliquez sur les extrémités des murs intérieurs ; chaque clic commence le suivant, les extrémités proches d'un mur s'y accrochent. Échap, Entrée ou un double-clic terminent la chaîne, Échap encore une fois l'outil.	Haga clic en los extremos de las paredes interiores; cada clic empieza la siguiente, los extremos cerca de una pared se ajustan a ella. Esc, Intro o un doble clic terminan la cadena, Esc de nuevo la herramienta.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Punkte klicken, durch die die Kurve läuft · Doppelklick, {} oder Rechtsklick schließt den Spline ab · Esc beendet	Cliquer les points par lesquels passe la courbe · double-clic, {} ou clic droit achève la spline · Échap pour terminer	Haga clic en los puntos por los que pasa la curva · doble clic, {} o clic derecho completa la spline · Esc para terminar
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Die beiden zu bemaßenden Punkte klicken, dann die Lage der Maßlinie · Esc oder Rechtsklick beendet	Cliquer les deux points à coter, puis la position de la ligne de cote · Échap ou clic droit pour terminer	Haga clic en los dos puntos a acotar y luego en la posición de la línea de cota · Esc o clic derecho para terminar
 Click to add a node of the route network	Klicken, um einen Knoten des Trassennetzes hinzuzufügen	Cliquer pour ajouter un nœud au réseau de cheminement	Haga clic para añadir un nodo a la red de recorridos
 Click to add to the selected text.	Klicken Sie, um zum gewählten Text hinzuzufügen.	Cliquez pour ajouter au texte sélectionné.	Haz clic para añadir al texto seleccionado.
@@ -688,6 +691,8 @@ Close page tab	Seitenregisterkarte schließen	Fermer l'onglet de page	Cerrar la 
 Close project	Projekt schließen	Fermer le projet	Cerrar el proyecto
 Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Cerrar el proyecto compartido
 Closed / filled	Geschlossen / gefüllt	Fermé / rempli	Cerrado / relleno
+Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
+Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
 Closed {} on the project server	{} auf dem Projektserver geschlossen	{} fermé sur le serveur de projets	{} cerrado en el servidor de proyectos
 Closes OpenECraft, installs the downloaded update and starts it again	Schließt OpenECraft, installiert das heruntergeladene Update und startet es neu	Ferme OpenECraft, installe la mise à jour téléchargée et le redémarre	Cierra OpenECraft, instala la actualización descargada y lo vuelve a iniciar
 Closes the project, asking to save unsaved changes, and shows the start page	Schließt das Projekt, fragt bei ungespeicherten Änderungen nach dem Speichern und zeigt die Startseite	Ferme le projet, propose d'enregistrer les modifications non enregistrées et affiche la page d'accueil	Cierra el proyecto, pregunta si guardar los cambios sin guardar y muestra la página de inicio
@@ -1304,6 +1309,7 @@ File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
 Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Combler les trous des appareils supprimés	Rellenar los huecos de dispositivos borrados
 Filled	Gefüllt	Rempli	Relleno
+Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -2112,6 +2118,7 @@ Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Kein Zubehör: Verschraubungen, Steckverbinder, Schirmklemmen … gehen in die Stückliste ein und werden gegen das Kabel geprüft.	Aucun accessoire : presse-étoupes, connecteurs, colliers de blindage … entrent dans la nomenclature et sont vérifiés par rapport au câble.	Sin accesorios: prensaestopas, conectores, abrazaderas de pantalla … entran en la lista de materiales y se comprueban frente al cable.
+No arrow	Kein Pfeil	Pas de flèche	Sin flecha
 No blind	Ohne Sonnenschutz	Sans store	Sin persiana
 No blinds	Kein Sonnenschutz	Aucun store	Sin persianas
 No building yet: create one with New building, then put rooms on its levels.	Noch kein Gebäude: mit Neues Gebäude anlegen, dann Räume auf seine Ebenen stellen.	Aucun bâtiment : créez-en un avec Nouveau bâtiment, puis placez des pièces sur ses niveaux.	Aún no hay edificios: cree uno con Nuevo edificio y coloque salas en sus niveles.
@@ -2288,6 +2295,7 @@ Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir 
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
+Open arrow	Offener Pfeil	Flèche ouverte	Flecha abierta
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
 Open demo project	Demoprojekt öffnen	Ouvrir le projet de démonstration	Abrir proyecto de demostración
@@ -2969,6 +2977,7 @@ Run the simulation first	Zuerst die Simulation starten	Lancez d'abord la simulat
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Starten Sie die Simulation, um die Taster und Schalter auf der Seite zu betätigen und zu sehen, welche Leitungen Spannung führen.	Lancez la simulation pour actionner les boutons-poussoirs et les interrupteurs sur la page et voir quels fils sont sous tension.	Inicie la simulación para accionar los pulsadores e interruptores en la página y ver qué hilos tienen tensión.
 Run the simulation to record its timing diagram.	Die Simulation starten, um ihr Zeitdiagramm aufzuzeichnen.	Lancez la simulation pour enregistrer son chronogramme.	Inicie la simulación para registrar su cronograma.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Simulation ausführen, um die Ein- und Ausgänge und Variablen der SPS zu beobachten und von Hand zu setzen.	Lancez la simulation pour observer les entrées, sorties et variables de l'automate et les régler à la main.	Ejecute la simulación para observar las entradas, salidas y variables del PLC y fijarlas a mano.
+Runs through {} points	Läuft durch {} Punkte	Passe par {} points	Pasa por {} puntos
 SVG drawing	SVG-Zeichnung	Dessin SVG	Dibujo SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Sicherheitsfunktionen nach ISO 13849-1: jedes Teilsystem (Eingang, Logik, Ausgang) mit den Betriebsmitteln eines Kanals, seiner Kategorie, dem Diagnosedeckungsgrad und den Schaltspielen pro Jahr. Betriebsmittel zählen mit PL / PFHd, MTTFd oder B10d ihrer Artikel.	Fonctions de sécurité de l'ISO 13849-1 : chaque sous-système (entrée, logique, sortie) avec les appareils d'un canal, sa catégorie, sa couverture de diagnostic et ses manœuvres par an. Les appareils comptent avec le PL / PFHd, le MTTFd ou le B10d de leurs articles.	Funciones de seguridad de ISO 13849-1: cada subsistema (entrada, lógica, salida) con los equipos de un canal, su categoría, cobertura de diagnóstico y maniobras por año. Los equipos cuentan con el PL / PFHd, MTTFd o B10d de sus artículos.
 Save a selection under this name with another variant to add one.	Eine Auswahl unter diesem Namen mit einer anderen Variante speichern, um eine hinzuzufügen.	Enregistrer une sélection sous ce nom avec une autre variante pour en ajouter une.	Guardar una selección con este nombre y otra variante para añadir una.
@@ -3276,6 +3285,7 @@ Smallest and largest value as min..max, either side may be left out; a quantity 
 Smallest cross-section of control circuits	Kleinster Querschnitt von Steuerstromkreisen	Section minimale des circuits de commande	Sección mínima de los circuitos de mando
 Smallest cross-section of power circuits	Kleinster Querschnitt von Hauptstromkreisen	Section minimale des circuits de puissance	Sección mínima de los circuitos de potencia
 Smallest room	Kleinster Raum	Plus petite pièce	Sala más pequeña
+Smooth curve through the clicked points	Glatte Kurve durch die angeklickten Punkte	Courbe lisse passant par les points cliqués	Curva suave que pasa por los puntos pulsados
 Snap to the centre of circles, arcs and ellipses	Fängt am Zentrum von Kreisen, Bögen und Ellipsen	S'accroche au centre des cercles, arcs et ellipses	Se ajusta al centro de círculos, arcos y elipses
 Snap to the ends of wires, lines and arcs and to connection points	Fängt an den Enden von Leitungen, Linien und Bögen und an Anschlusspunkten	S'accroche aux extrémités des fils, lignes et arcs et aux points de connexion	Se ajusta a los extremos de cables, líneas y arcos y a los puntos de conexión
 Snap to the middle of wires, lines and arcs	Fängt am Mittelpunkt von Leitungen, Linien und Bögen	S'accroche au milieu des fils, lignes et arcs	Se ajusta al punto medio de cables, líneas y arcos
@@ -3306,6 +3316,7 @@ Spare terminals	Reserveklemmen	Bornes de réserve	Bornes de reserva
 Special text	Sondertext	Texte spécial	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Sondertext: Projekt- und Seiteneigenschaften wie {page} oder {prop:Name} werden beim Zeichnen der Seite eingesetzt	Texte spécial : les propriétés du projet et de la page telles que {page} ou {prop:Name} sont remplies au dessin de la page	Texto especial: las propiedades del proyecto y de la página como {page} o {prop:Name} se rellenan al dibujar la página
 Speed: {} %	Drehzahl: {} %	Vitesse : {} %	Velocidad: {} %
+Spline	Spline	Spline	Spline
 Split down	Unten teilen	Scinder en bas	Dividir hacia abajo
 Split project	Geteiltes Projekt	Projet fractionné	Proyecto dividido
 Split right	Rechts teilen	Scinder à droite	Dividir a la derecha

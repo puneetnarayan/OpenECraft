@@ -485,6 +485,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	点击曲线经过的点 · 双击、{} 或右键结束样条曲线 · Esc 结束
 Click to add a node of the route network	单击以添加布线网络的节点
 Click to add to the selected text.	单击以添加到所选文本。
 Click to insert · Esc cancel	单击以插入 · Esc 取消
@@ -524,6 +525,7 @@ Close page tab	关闭页选项卡
 Close project	关闭项目
 Close shared project	关闭共享项目
 Closed / filled	闭合 / 填充
+Closed curve	闭合曲线
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
 Closes the project, asking to save unsaved changes, and shows the start page	关闭项目，询问是否保存未保存的更改，并显示起始页
@@ -2395,6 +2397,7 @@ Run the simulation first	请先运行仿真
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	运行仿真以操作页上的按钮和开关，并查看哪些导线带电。
 Run the simulation to record its timing diagram.	运行仿真以记录其时序图。
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	运行仿真以监视 PLC 的输入、输出和变量，并手动设置它们。
+Runs through {} points	经过 {} 个点
 SVG drawing	SVG 图纸
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 的安全功能：每个子系统（输入、逻辑、输出）及一个通道的设备、其类别、诊断覆盖率和每年操作次数。设备按其部件的 PL / PFHd、MTTFd 或 B10d 计入。
 Save a selection under this name with another variant to add one.	以此名称和另一个变体保存所选内容即可添加变体。
@@ -2647,6 +2650,7 @@ Smallest	最小值
 Smallest cross-section of control circuits	控制电路的最小截面积
 Smallest cross-section of power circuits	主电路的最小截面积
 Smallest room	最小房间
+Smooth curve through the clicked points	通过所点击点的平滑曲线
 Socket outlets, data and antenna outlets	电源插座、数据和天线插座
 Solid	实线
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	项目服务器未接受你的部分更改。即使丢弃后，你的版本仍保留在项目服务器窗格中。
@@ -2668,6 +2672,7 @@ Spare terminals	备用端子
 Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
 Speed: {} %	转速：{} %
+Spline	样条曲线
 Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分

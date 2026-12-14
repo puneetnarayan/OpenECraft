@@ -253,6 +253,8 @@ Archive project…	Project archiveren…
 Arms	Armen
 Arrange	Rangschikken
 Array	Veld
+Arrow at the end	Pijl aan het eind
+Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
 As set all year	Zoals het hele jaar ingesteld
@@ -490,6 +492,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Klik op de hoeken van een machine of gebouw, dubbelklik om te voltooien
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik op de punten waar de kromme door loopt · dubbelklik, {} of rechtsklik voltooit de spline · Esc om te stoppen
 Click to add a node of the route network	Klik om een knooppunt van het tracénetwerk toe te voegen
 Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voegen.
 Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
@@ -529,6 +532,8 @@ Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
 Closed / filled	Gesloten / gevuld
+Closed arrow	Gesloten pijl
+Closed curve	Gesloten kromme
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
@@ -1044,6 +1049,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Bestand 
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
+Filled arrow	Gevulde pijl
 Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
@@ -1716,6 +1722,7 @@ Next wire	Volgende draad
 No PLC cards in the project.	Geen PLC-kaarten in het project.
 No PLC inputs / outputs placed.	Geen PLC-in- / uitgangen geplaatst.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Geen toebehoren: wartels, connectors, afschermklemmen … komen in de stuklijst en worden gecontroleerd op de kabel.
+No arrow	Geen pijl
 No blind	Geen zonwering
 No blinds	Geen zonwering
 No bus systems.	Geen bussystemen.
@@ -1855,6 +1862,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
+Open arrow	Open pijl
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
 Open demo project	Demoproject openen
@@ -2429,6 +2437,7 @@ Run the simulation first	Start eerst de simulatie
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Start de simulatie om de drukknoppen en schakelaars op de pagina te bedienen en te zien welke draden onder spanning staan.
 Run the simulation to record its timing diagram.	Start de simulatie om het tijddiagram ervan te registreren.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Start de simulatie om de ingangen, uitgangen en variabelen van de PLC te volgen en handmatig in te stellen.
+Runs through {} points	Loopt door {} punten
 SVG drawing	SVG-tekening
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Veiligheidsfuncties volgens ISO 13849-1: elk subsysteem (ingang, logica, uitgang) met de apparaten van een kanaal, de categorie, de diagnostische dekkingsgraad en het aantal schakelcycli per jaar. Apparaten tellen mee met PL / PFHd, MTTFd of B10d van hun artikelen.
 Save a selection under this name with another variant to add one.	Sla een selectie op onder deze naam met een andere variant om er een toe te voegen.
@@ -2689,6 +2698,7 @@ Smallest	Kleinste
 Smallest cross-section of control circuits	Kleinste doorsnede van stuurstroomkringen
 Smallest cross-section of power circuits	Kleinste doorsnede van hoofdstroomkringen
 Smallest room	Kleinste ruimte
+Smooth curve through the clicked points	Vloeiende kromme door de aangeklikte punten
 Socket outlets, data and antenna outlets	Wandcontactdozen, data- en antennedozen
 Solid	Doorgetrokken
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Sommige van je wijzigingen zijn niet door de projectserver overgenomen. Je versie blijft in het deelvenster Projectserver, ook na verwerpen.
@@ -2710,6 +2720,7 @@ Spare terminals	Reserveklemmen
 Special text	Speciale tekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciale tekst: project- en pagina-eigenschappen zoals {page} of {prop:Name} worden ingevuld wanneer de pagina wordt getekend
 Speed: {} %	Toerental: {} %
+Spline	Spline
 Split down	Onder splitsen
 Split project	Gesplitst project
 Split right	Rechts splitsen

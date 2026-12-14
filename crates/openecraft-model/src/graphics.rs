@@ -287,9 +287,31 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
             (v, true)
         }
         ShapeKind::Arc => (arc_pts(s), false),
-        ShapeKind::Polyline => (s.pts.clone(), false),
+        ShapeKind::Polyline | ShapeKind::Polygon if is_spline(s) && s.pts.len() > 1 => {
+            let closed = s.kind == ShapeKind::Polygon;
+            let mut v = crate::geom::cubic_points(&spline_pieces(s));
+            if closed {
+                v.pop();
+            }
+            (v, closed)
+        }
+        ShapeKind::Polyline | ShapeKind::Other(_) => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
     }
+}
+
+/// A spline: the smooth curve through the points of a polyline (open) or a polygon
+/// (closed).
+pub fn is_spline(s: &Shape) -> bool {
+    s.spline && matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon)
+}
+
+/// The Bézier pieces of a spline ([`crate::geom::catmull_rom`]); none for other shapes.
+pub fn spline_pieces(s: &Shape) -> Vec<crate::geom::Cubic> {
+    if !is_spline(s) {
+        return Vec::new();
+    }
+    crate::geom::catmull_rom(&s.pts, s.kind == ShapeKind::Polygon)
 }
 
 /// A sector: an arc closed by its two radii.
@@ -356,6 +378,135 @@ pub fn shape_hit(s: &Shape, q: P, tol: f32) -> bool {
     }) || (s.fill && is_closed && inside(&pts, q))
 }
 
+// ---------------------------------------------------------------- arrow ends
+
+/// An arrow head at an end of an open shape: its tip on the end point, the middle of its
+/// base on the line and the two corners of the base.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ArrowHead {
+    pub end: LineEnd,
+    pub tip: P,
+    pub base: P,
+    pub left: P,
+    pub right: P,
+}
+
+impl ArrowHead {
+    /// The corners of the head from one side of the base over the tip to the other: the
+    /// two strokes of an open head, the triangle of a closed or filled one.
+    pub fn points(&self) -> [P; 3] {
+        [self.left, self.tip, self.right]
+    }
+}
+
+/// Shapes that can end in arrows: lines, arcs, polylines and open splines.
+pub fn takes_arrows(s: &Shape) -> bool {
+    matches!(s.kind, ShapeKind::Line | ShapeKind::Polyline) || (s.kind == ShapeKind::Arc && !s.pie)
+}
+
+/// Length of an arrow head on a line of `width` mm: 2.5 mm on thin lines, ten times the
+/// width on wider ones. Its base is two thirds as wide as it is long.
+pub fn arrow_length(width: f32) -> f32 {
+    (width * 10.0).max(2.5)
+}
+
+/// Where the line through `pts` leaves the circle of radius `len` about its first point:
+/// the index of the first point outside and the point on the circle. None when the line
+/// stays inside.
+fn leaves(pts: &[P], len: f32) -> Option<(usize, P)> {
+    let tip = *pts.first()?;
+    let i = pts.iter().position(|q| q.dist(tip) >= len).filter(|i| *i > 0)?;
+    let (a, b) = (pts[i - 1], pts[i]);
+    let (d, f) = (b - a, a - tip);
+    let qa = d.x * d.x + d.y * d.y;
+    let qb = 2.0 * (f.x * d.x + f.y * d.y);
+    let qc = f.x * f.x + f.y * f.y - len * len;
+    let t = if qa > 0.0 { (-qb + (qb * qb - 4.0 * qa * qc).max(0.0).sqrt()) / (2.0 * qa) } else { 1.0 };
+    Some((i, a + d * t.clamp(0.0, 1.0)))
+}
+
+/// The head `end` at the first point of `pts`, `len` long: its base lies where the line
+/// leaves the circle of that radius about the tip, so that it follows a curve; on a line
+/// shorter than the head it points away from the farthest point.
+fn head(end: LineEnd, pts: &[P], len: f32) -> Option<ArrowHead> {
+    let tip = *pts.first()?;
+    let base = match leaves(pts, len) {
+        Some((_, q)) => q,
+        None => {
+            let far = pts.iter().copied().max_by(|a, b| a.dist(tip).total_cmp(&b.dist(tip)))?;
+            let d = far.dist(tip);
+            if d.is_nan() || d <= 1e-4 {
+                return None;
+            }
+            tip + (far - tip) * (len / d)
+        }
+    };
+    let n = p(base.y - tip.y, tip.x - base.x) * (1.0 / 3.0);
+    Some(ArrowHead { end, tip, base, left: base + n, right: base - n })
+}
+
+/// The arrow heads of a shape drawn with lines of `width` mm, at its start and at its end;
+/// none for closed shapes and for ends without a head or of a later version.
+pub fn arrows(s: &Shape, width: f32) -> Vec<ArrowHead> {
+    let heads = |e: LineEnd| matches!(e, LineEnd::Open | LineEnd::Closed | LineEnd::Filled);
+    if !takes_arrows(s) || !(heads(s.start_arrow) || heads(s.end_arrow)) {
+        return Vec::new();
+    }
+    let (pts, _) = outline(s);
+    let len = arrow_length(width);
+    let mut v = Vec::new();
+    if heads(s.start_arrow) {
+        v.extend(head(s.start_arrow, &pts, len));
+    }
+    if heads(s.end_arrow) {
+        let back: Vec<P> = pts.iter().rev().copied().collect();
+        v.extend(head(s.end_arrow, &back, len));
+    }
+    v
+}
+
+/// The outline of an open shape as it is drawn with lines of `width` mm beside its arrow
+/// heads: it stops at the base of closed and filled heads, so that a wide line does not
+/// stick out of their tip. None when nothing is cut: no such head, or the line is too
+/// short for its heads.
+pub fn arrow_cut(s: &Shape, width: f32) -> Option<Vec<P>> {
+    let cuts = |e: LineEnd| matches!(e, LineEnd::Closed | LineEnd::Filled);
+    if !takes_arrows(s) || !(cuts(s.start_arrow) || cuts(s.end_arrow)) {
+        return None;
+    }
+    let (pts, _) = outline(s);
+    let n = pts.len();
+    if n < 2 {
+        return None;
+    }
+    let len = arrow_length(width);
+    // Each cut as the segment it lies on (from point i to point i + 1) and the point.
+    let (si, sq) = if cuts(s.start_arrow) { leaves(&pts, len).map(|(i, q)| (i - 1, q))? } else { (0, pts[0]) };
+    let (ei, eq) = if cuts(s.end_arrow) {
+        let back: Vec<P> = pts.iter().rev().copied().collect();
+        leaves(&back, len).map(|(j, q)| (n - 1 - j, q))?
+    } else {
+        (n - 2, pts[n - 1])
+    };
+    if si > ei || (si == ei && pts[si].dist(sq) >= pts[si].dist(eq)) {
+        return None;
+    }
+    let mut v = vec![sq];
+    v.extend_from_slice(&pts[si + 1..=ei]);
+    v.push(eq);
+    Some(v)
+}
+
+/// The area a shape covers when drawn with lines of `width` mm: its outline and its arrow
+/// heads.
+pub fn drawn_bounds(s: &Shape, width: f32) -> R {
+    let mut r = shape_bounds(s);
+    for h in arrows(s, width) {
+        h.points().into_iter().for_each(|q| r.extend(q));
+    }
+    r
+}
+
 /// Applies `f` to every point of a shape.
 pub fn map_shape(s: &mut Shape, f: impl Fn(P) -> P) {
     s.a = f(s.a);
@@ -391,7 +542,8 @@ pub fn page_scale(page: &Page) -> f32 {
 }
 
 /// Sizes of a shape in mm on the page: width and height of its outline, the length of
-/// lines and the length of the outline of polylines, polygons, circles, arcs and sectors.
+/// lines and the length of the outline of polylines, polygons, splines, circles, arcs and
+/// sectors.
 pub fn shape_size(s: &Shape) -> (P, f32) {
     let r = shape_bounds(s);
     let (pts, closed) = outline(s);

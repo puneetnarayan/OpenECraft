@@ -253,6 +253,8 @@ Archive project…	Projeyi arşivle…
 Arms	Kollar
 Arrange	Düzenle
 Array	Dizi
+Arrow at the end	Sonda ok
+Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
 As set all year	Yıl boyunca ayarlandığı gibi
@@ -490,6 +492,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Bir makinenin veya binanın köşelerine tıklayın, bitirmek için çift tıklayın
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
@@ -529,6 +532,8 @@ Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
 Closed / filled	Kapalı / dolu
+Closed arrow	Kapalı ok
+Closed curve	Kapalı eğri
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
 Closes the project, asking to save unsaved changes, and shows the start page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
@@ -1044,6 +1049,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Dosya �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
 Filled	Dolu
+Filled arrow	Dolu ok
 Filter connections…	Bağlantıları filtrele…
 Filter…	Filtre…
 Find	Bul
@@ -1716,6 +1722,7 @@ Next wire	Sonraki tel
 No PLC cards in the project.	Projede PLC kartı yok.
 No PLC inputs / outputs placed.	Yerleştirilmiş PLC girişi / çıkışı yok.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Aksesuar yok: rakorlar, konnektörler, ekran kelepçeleri … malzeme listesine girer ve kabloya göre kontrol edilir.
+No arrow	Ok yok
 No blind	Güneşlik yok
 No blinds	Güneşlik yok
 No bus systems.	Bus sistemi yok.
@@ -1855,6 +1862,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Belirli bir proje aç
 Open and save shared projects, lock pages	Paylaşılan projeleri aç ve kaydet, sayfaları kilitle
 Open archive…	Arşiv aç…
+Open arrow	Açık ok
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
 Open demo project	Demo projeyi aç
@@ -2429,6 +2437,7 @@ Run the simulation first	Önce simülasyonu başlatın
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Sayfadaki butonlara ve şalterlere kumanda etmek ve hangi tellerin gerilim altında olduğunu görmek için simülasyonu başlatın.
 Run the simulation to record its timing diagram.	Zaman diyagramını kaydetmek için simülasyonu başlatın.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	PLC'nin girişlerini, çıkışlarını ve değişkenlerini izlemek ve elle ayarlamak için simülasyonu başlatın.
+Runs through {} points	{} noktadan geçer
 SVG drawing	SVG çizimi
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 güvenlik fonksiyonları: bir kanalın cihazları, kategorisi, tanı kapsamı ve yıllık çalışma sayısıyla her alt sistem (giriş, mantık, çıkış). Cihazlar, parçalarının PL / PFHd, MTTFd veya B10d değerleriyle hesaba katılır.
 Save a selection under this name with another variant to add one.	Varyant eklemek için bir seçimi bu adla ve başka bir varyantla kaydedin.
@@ -2689,6 +2698,7 @@ Smallest	En küçük
 Smallest cross-section of control circuits	Kumanda devrelerinin en küçük kesiti
 Smallest cross-section of power circuits	Güç devrelerinin en küçük kesiti
 Smallest room	En küçük oda
+Smooth curve through the clicked points	Tıklanan noktalardan geçen düzgün eğri
 Socket outlets, data and antenna outlets	Prizler, veri ve anten prizleri
 Solid	Düz
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Değişikliklerinizin bir kısmı proje sunucusu tarafından alınmadı. Sürümünüz, attıktan sonra da Proje sunucusu bölmesinde kalır.
@@ -2710,6 +2720,7 @@ Spare terminals	Yedek klemensler
 Special text	Özel metin
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Özel metin: {page} veya {prop:Name} gibi proje ve sayfa özellikleri sayfa çizilirken doldurulur
 Speed: {} %	Hız: {} %
+Spline	Spline
 Split down	Aşağı böl
 Split project	Bölünmüş proje
 Split right	Sağa böl

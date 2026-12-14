@@ -253,6 +253,8 @@ Archive project…	Archivia progetto…
 Arms	Bracci
 Arrange	Disponi
 Array	Campo
+Arrow at the end	Freccia alla fine
+Arrow at the start	Freccia all'inizio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Come un clic sulla pagina: un interruttore commuta, un pulsante viene premuto per un istante
 As defined by the check	Come definito dalla verifica
 As set all year	Come impostate tutto l'anno
@@ -490,6 +492,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Fai clic sugli angoli di una macchina o di un edificio, doppio clic per terminare
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clicca sui vertici del confine del lotto · clicca sul primo, doppio clic o Invio: chiudi · Backspace: indietro · Esc: termina
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Fare clic sui punti per cui passa la curva · doppio clic, {} o clic destro completa la spline · Esc per terminare
 Click to add a node of the route network	Fai clic per aggiungere un nodo della rete dei percorsi cavi
 Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
 Click to insert · Esc cancel	Fai clic per inserire · Esc per annullare
@@ -529,6 +532,8 @@ Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
 Closed / filled	Chiuso / pieno
+Closed arrow	Freccia chiusa
+Closed curve	Curva chiusa
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
 Closes the project, asking to save unsaved changes, and shows the start page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
@@ -1044,6 +1049,7 @@ File › Start: new, recent, demo and example projects and the tutorial	File ›
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Filled	Pieno
+Filled arrow	Freccia piena
 Filter connections…	Filtra collegamenti…
 Filter…	Filtro…
 Find	Trova
@@ -1716,6 +1722,7 @@ Next wire	Conduttore successivo
 No PLC cards in the project.	Nessuna scheda PLC nel progetto.
 No PLC inputs / outputs placed.	Nessun ingresso / uscita PLC posizionato.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nessun accessorio: pressacavi, connettori, morsetti di schermatura … entrano nella distinta base e vengono verificati rispetto al cavo.
+No arrow	Nessuna freccia
 No blind	Senza schermatura solare
 No blinds	Nessuna schermatura solare
 No bus systems.	Nessun sistema bus.
@@ -1855,6 +1862,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Apri un progetto specifico
 Open and save shared projects, lock pages	Apri e salva progetti condivisi, blocca pagine
 Open archive…	Apri archivio…
+Open arrow	Freccia aperta
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
 Open demo project	Apri progetto demo
@@ -2429,6 +2437,7 @@ Run the simulation first	Avvia prima la simulazione
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Avvia la simulazione per azionare i pulsanti e gli interruttori sulla pagina e vedere quali conduttori sono in tensione.
 Run the simulation to record its timing diagram.	Avvia la simulazione per registrarne il diagramma temporale.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Avvia la simulazione per osservare gli ingressi, le uscite e le variabili del PLC e impostarli a mano.
+Runs through {} points	Passa per {} punti
 SVG drawing	Disegno SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funzioni di sicurezza della ISO 13849-1: ogni sottosistema (ingresso, logica, uscita) con i dispositivi di un canale, la sua categoria, la copertura diagnostica e le manovre all'anno. I dispositivi contano con PL / PFHd, MTTFd o B10d dei loro articoli.
 Save a selection under this name with another variant to add one.	Salva una selezione con questo nome e un'altra variante per aggiungerne una.
@@ -2689,6 +2698,7 @@ Smallest	Minimo
 Smallest cross-section of control circuits	Sezione minima dei circuiti di comando
 Smallest cross-section of power circuits	Sezione minima dei circuiti di potenza
 Smallest room	Locale più piccolo
+Smooth curve through the clicked points	Curva morbida attraverso i punti cliccati
 Socket outlets, data and antenna outlets	Prese di corrente, dati e antenna
 Solid	Continuo
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Alcune tue modifiche non sono state accettate dal server di progetto. La tua versione resta nel pannello Server di progetto, anche dopo averle scartate.
@@ -2710,6 +2720,7 @@ Spare terminals	Morsetti di riserva
 Special text	Testo speciale
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Testo speciale: le proprietà di progetto e di pagina come {page} o {prop:Name} vengono compilate quando la pagina viene disegnata
 Speed: {} %	Velocità: {} %
+Spline	Spline
 Split down	Dividi in basso
 Split project	Progetto suddiviso
 Split right	Dividi a destra

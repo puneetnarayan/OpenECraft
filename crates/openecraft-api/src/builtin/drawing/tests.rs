@@ -601,6 +601,27 @@ fn texts_with_style_placeholders_and_links() {
 }
 
 #[test]
+fn arrow_heads_are_set_at_the_ends_of_open_shapes() {
+    let mut s = new_session();
+    let page = &mut s.project_mut().unwrap().pages[0];
+    let line = Shape { id: 9001, b: p(40.0, 0.0), ..Default::default() };
+    let rect = Shape { id: 9002, kind: ShapeKind::Rect, b: p(40.0, 20.0), ..Default::default() };
+    page.graphics_mut().shapes_mut().extend([line, rect]);
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "end": "Filled" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("none"), Some("filled")));
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "open" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("open"), Some("filled")));
+    let shape = |s: &crate::builtin::testing::Session| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == 9001).cloned().unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::Open, LineEnd::Filled));
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "barbed" })).unwrap_err().contains("barbed"));
+    assert_eq!(shape(&s).start_arrow, LineEnd::Open, "a refused call changes nothing");
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9002, "end": "open" })).is_err());
+    assert_eq!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 999, "end": "open" })).unwrap_err(), "No shape with id 999");
+    run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "none" })).unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::None, LineEnd::None));
+}
+
+#[test]
 fn align_distribute_and_copy() {
     let mut s = new_session();
     let ids: Vec<u64> = [(40, 40), (100, 60), (160, 48)]

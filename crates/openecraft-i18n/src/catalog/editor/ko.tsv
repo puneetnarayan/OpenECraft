@@ -251,6 +251,8 @@ Archive project…	프로젝트 아카이브…
 Arms	가지
 Arrange	배치
 Array	어레이
+Arrow at the end	끝 화살표
+Arrow at the start	시작 화살표
 As a click on the page: a switch changes over, a push button is pressed for a moment	페이지에서 클릭한 것과 같음: 스위치는 전환되고 푸시 버튼은 잠시 누른 상태가 됩니다
 As defined by the check	검사에서 정의한 대로
 As set all year	연중 설정대로
@@ -483,6 +485,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	기계 또는 건물의 모서리를 클릭하고 두 번 클릭하여 완료
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	부지 경계의 꼭짓점 클릭 · 첫 번째 클릭, 더블클릭 또는 Enter: 닫기 · Backspace: 뒤로 · Esc: 중지
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	내벽의 끝점을 클릭하십시오. 클릭할 때마다 다음 내벽이 시작되며, 벽 근처의 끝점은 벽에 맞춰집니다. Esc, Enter 또는 두 번 클릭으로 연속 그리기를 끝내고, Esc를 한 번 더 누르면 도구가 끝납니다.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
@@ -522,6 +525,8 @@ Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
 Closed / filled	닫힘 / 채움
+Closed arrow	닫힌 화살표
+Closed curve	닫힌 곡선
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
 Closes the project, asking to save unsaved changes, and shows the start page	프로젝트를 닫고, 저장하지 않은 변경 사항을 저장할지 묻고, 시작 페이지를 표시합니다
@@ -1029,6 +1034,7 @@ File › Start: new, recent, demo and example projects and the tutorial	파일 �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CSV, JSON, KiCad, FreeCAD)
 Fill	채우기
 Filled	채움
+Filled arrow	채운 화살표
 Filter connections…	연결 필터…
 Filter…	필터…
 Find	찾기
@@ -1687,6 +1693,7 @@ Next wire	다음 전선
 No PLC cards in the project.	프로젝트에 PLC 카드가 없습니다.
 No PLC inputs / outputs placed.	배치된 PLC 입력 / 출력이 없습니다.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	부속품이 없습니다. 글랜드, 커넥터, 차폐 클램프 등은 부품 목록에 포함되며 케이블과 대조하여 검사됩니다.
+No arrow	화살표 없음
 No blind	블라인드 없음
 No blinds	블라인드 없음
 No bus systems.	버스 시스템이 없습니다.
@@ -1824,6 +1831,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
 Open archive…	아카이브 열기…
+Open arrow	열린 화살표
 Open as project	프로젝트로 열기
 Open cable ducts	케이블 덕트 열기
 Open demo project	데모 프로젝트 열기
@@ -2391,6 +2399,7 @@ Run the simulation first	먼저 시뮬레이션을 시작하세요
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	시뮬레이션을 시작하면 페이지의 푸시 버튼과 스위치를 조작하고 어떤 전선에 전압이 걸려 있는지 볼 수 있습니다.
 Run the simulation to record its timing diagram.	시뮬레이션을 시작하면 타임 차트가 기록됩니다.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	시뮬레이션을 시작하면 PLC의 입력, 출력 및 변수를 확인하고 수동으로 설정할 수 있습니다.
+Runs through {} points	{}개 점을 지남
 SVG drawing	SVG 도면
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1의 안전 기능: 각 하위 시스템(입력, 로직, 출력)과 채널의 장치, 카테고리, 진단 범위 및 연간 동작 횟수. 장치는 부품의 PL / PFHd, MTTFd 또는 B10d로 계산됩니다.
 Save a selection under this name with another variant to add one.	변형을 추가하려면 선택 항목을 이 이름과 다른 변형으로 저장하세요.
@@ -2644,6 +2653,7 @@ Smallest	최소
 Smallest cross-section of control circuits	제어 회로의 최소 단면적
 Smallest cross-section of power circuits	전력 회로의 최소 단면적
 Smallest room	가장 작은 방
+Smooth curve through the clicked points	클릭한 점을 지나는 매끄러운 곡선
 Socket outlets, data and antenna outlets	전원 콘센트, 데이터 및 안테나 콘센트
 Solid	실선
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	일부 변경 내용이 프로젝트 서버에 반영되지 않았습니다. 버린 후에도 내 버전은 프로젝트 서버 창에 남습니다.
@@ -2665,6 +2675,7 @@ Spare terminals	예비 단자
 Special text	특수 텍스트
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	특수 텍스트: {page} 또는 {prop:Name} 같은 프로젝트 및 페이지 속성은 페이지를 그릴 때 채워집니다
 Speed: {} %	속도: {} %
+Spline	스플라인
 Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할

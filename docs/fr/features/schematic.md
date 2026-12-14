@@ -424,8 +424,11 @@ MCP : `add_text`, `update_text`.
 ## Graphiques de schéma
 
 Lignes, rectangles, cercles, ellipses, arcs, secteurs (*Insertion › Graphiques › Secteur* :
-centre, point de départ et point d'arrivée, fermé par les deux rayons), polylignes et
-polygones (épaisseur, couleur, pointillé, rempli), cotations (alignées / horizontales /
+centre, point de départ et point d'arrivée, fermé par les deux rayons), polylignes,
+polygones, splines (*Insertion › Graphiques › Spline* : une courbe lisse passant par les
+points cliqués, une courbe de Catmull-Rom centripète, ouverte ou fermée par *Courbe fermée*
+dans ses propriétés ; courbes de Bézier dans l'export PDF et SVG, polyligne le long de la
+courbe dans l'export DXF et DWG) (épaisseur, couleur, pointillé, rempli), cotations (alignées / horizontales /
 verticales, échelle, unité), images PNG / JPEG (aussi dans l'export PDF et SVG).
 **Calques** (navigateur › Calques) : visible, verrouillé, imprimé, couleur, type de trait, épaisseur, hauteur de texte,
 gras / italique, transparence et nom du style de tracé ; les nouveaux éléments vont sur le calque par
@@ -435,10 +438,18 @@ l'affichage et ne change pas ce qui est dessiné au-dessus. *Exporter…* et *Im
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
 
+**Extrémités en flèche :** les lignes, arcs, polylignes et splines ouvertes prennent une
+pointe de flèche à leur début et à leur fin (*Flèche au début* et *Flèche à la fin* dans
+leurs propriétés : pas de flèche, flèche ouverte, fermée ou pleine ; ligne de commande /
+MCP : `set_shape_arrows`). La pointe grandit avec l'épaisseur du trait (2,5 mm de long, dix
+fois l'épaisseur des traits plus larges), suit une courbe et se dessine de la même façon à
+l'écran et dans l'export PDF, SVG et DXF / DWG ; le trait s'arrête à la base d'une pointe
+fermée ou pleine.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est
-conservé), les extrémités et sommets des lignes, polylignes, polygones et cotations,
+conservé), les extrémités et sommets des lignes, polylignes, polygones et cotations, les points par lesquels passe une spline,
 quatre points d'un cercle pour son rayon et les deux extrémités d'un arc ou d'un secteur. Une **poignée
 de rotation** ronde au-dessus d'une forme, d'une image ou d'un texte sélectionné le fait
 pivoter autour de son milieu, par pas de 15° (1° avec Alt enfoncé), l'angle s'affichant
