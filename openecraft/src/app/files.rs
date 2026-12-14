@@ -61,7 +61,7 @@ impl App {
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
-            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked).map(|foreign| Some((path.clone(), foreign))),
+            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| Some((path.clone(), foreign))),
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
@@ -214,7 +214,7 @@ impl App {
         } else {
             path
         };
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked).map(|foreign| (path, foreign))
+        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a

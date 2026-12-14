@@ -337,6 +337,7 @@ Length	Длина
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
+Library items	Элементы библиотеки
 Lifecycle	Жизненный цикл
 Light	Светлая
 Light distribution	Светораспределение
@@ -859,6 +860,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
 Unknown node: {}	Неизвестный узел: {}
@@ -931,6 +933,7 @@ page {}	лист {}
 pcs	шт.
 portrait	книжная
 rejected	отклонено
+removed	удалено
 right	вправо
 spare	резерв
 strip {} mm, {}	зачистить {} мм, {}

@@ -577,7 +577,16 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
         // A project folder converted in place is saved over, keeping its project ID.
         layout::EXT if layout::is_manifest(path) && output == path => {
-            ProjectFolderStore::save_to(&output, &prj)?;
+            // A conversion that writes the item files anew records them as revisions.
+            let mut writer = s.new_writer();
+            writer.set_origin(s.origin);
+            writer.command = "convert_project".into();
+            let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));
+            writer.close();
+            for note in writer.take_notes() {
+                s.warn(note.message());
+            }
+            saved?;
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;

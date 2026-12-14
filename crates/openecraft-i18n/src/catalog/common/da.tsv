@@ -337,6 +337,7 @@ Length	Længde
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
 Light distribution	Lysfordeling
@@ -858,6 +859,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks
 Unknown node: {}	Ukendt knude: {}
@@ -930,6 +932,7 @@ page {}	side {}
 pcs	stk.
 portrait	stående
 rejected	afvist
+removed	fjernet
 right	højre
 spare	reserve
 strip {} mm, {}	afisoler {} mm, {}

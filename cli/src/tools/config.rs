@@ -144,10 +144,19 @@ fn export_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "path": path }))
 }
 
-fn set_setting_level(_: &mut Session, a: &Args) -> Result<Value, String> {
+fn set_setting_level(s: &mut Session, a: &Args) -> Result<Value, String> {
     let level = openecraft_core::settings::SettingLevel::parse(a.req("level"))?;
     let path = openecraft_client::places::set_setting_level(level, a.req("key"), a.req("value"))?;
+    level_changed(s, a.req("key"));
     Ok(json!({ "level": level.key(), "path": path.display().to_string() }))
+}
+
+/// What follows a setting of this computer at once: the author of the open project's
+/// revision lines, unless `--author` names one.
+fn level_changed(s: &mut Session, key: &str) {
+    if key == openecraft_core::settings::REVISION_AUTHOR {
+        s.set_author(s.author.clone());
+    }
 }
 
 fn import_settings(s: &mut Session, a: &Args) -> Result<Value, String> {

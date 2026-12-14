@@ -337,6 +337,7 @@ Length	Délka
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
+Library items	Položky knihovny
 Lifecycle	Životní cyklus
 Light	Světlý
 Light distribution	Rozložení svítivosti
@@ -859,6 +860,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra
 Unknown node: {}	Neznámý uzel: {}
@@ -931,6 +933,7 @@ page {}	stránka {}
 pcs	ks
 portrait	na výšku
 rejected	zamítnuto
+removed	odebráno
 right	doprava
 spare	rezerva
 strip {} mm, {}	odizolovat {} mm, {}

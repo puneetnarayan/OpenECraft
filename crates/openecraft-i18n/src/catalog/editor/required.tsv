@@ -720,6 +720,7 @@ Columns × rows	Spalten × Zeilen	Colonnes × lignes	Columnas × filas
 Columns, filter, sort order and rows of the report pages	Spalten, Filter, Sortierung und Zeilen der Auswertungsseiten	Colonnes, filtre, tri et lignes des pages de rapport	Columnas, filtro, orden y filas de las páginas de informe
 Columns: {}	Spalten: {}	Colonnes : {}	Columnas: {}
 Comma	Komma	Virgule	Coma
+Command	Befehl	Commande	Comando
 Command line	Befehlszeile	Ligne de commande	Línea de comandos
 Command…	Befehl…	Commande…	Comando…
 Comment #{} – {} {}	Kommentar #{} – {} {}	Commentaire n° {} – {} {}	Comentario n.º {} – {} {}
@@ -1304,6 +1305,7 @@ File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
 Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Combler les trous des appareils supprimés	Rellenar los huecos de dispositivos borrados
 Filled	Gefüllt	Rempli	Relleno
+Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -1412,6 +1414,7 @@ From the supply	Ab Einspeisung	Depuis l'alimentation	Desde la alimentación
 From the top left corner of the drawing area	Von der linken oberen Ecke des Zeichenbereichs	Depuis le coin supérieur gauche de la zone de dessin	Desde la esquina superior izquierda del área de dibujo
 From – to	Von – bis	De – à	De – a
 From: {}	Aus: {}	Provenance : {}	Procede de: {}
+Front end	Oberfläche	Interface	Interfaz
 Full feed-in over a meter of its own	Volleinspeisung über einen eigenen Zähler	Injection totale par un compteur propre	Inyección total por un contador propio
 Full screen	Vollbild	Plein écran	Pantalla completa
 Fullest stretch	Vollster Abschnitt	Tronçon le plus rempli	Tramo más lleno
@@ -1494,6 +1497,7 @@ Halfway up the front or right slope; move it to its place	Auf halber Höhe der v
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
 Harness {} cannot be told from another one by its tag: rename it	Kabelbaum {} lässt sich an seinem Kennzeichen nicht von einem anderen unterscheiden: benennen Sie ihn um	Le faisceau {} ne se distingue pas d'un autre par son repère : renommez-le	El mazo {} no se distingue de otro por su designación: cámbiele el nombre
 Harness {} has blanks around its tag: remove them	Der Kabelbaum {} hat Leerzeichen um sein Kennzeichen: entfernen Sie sie	Le faisceau {} a des espaces autour de son repère : supprimez-les	El mazo {} tiene espacios alrededor de su designación: quítelos
+Hash	Hash	Hash	Hash
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
 Heat map	Wärmebild	Carte thermique	Mapa térmico
@@ -2174,6 +2178,7 @@ No projects. Add a folder with project files.	Keine Projekte. Fügen Sie einen O
 No protective devices of final circuits in the schematic yet: draw them in the schematic of the distribution board first.	Noch keine Schutzorgane von Endstromkreisen im Schaltplan: zeichnen Sie sie zuerst im Schaltplan der Verteilung.	Pas encore d'appareils de protection de circuits terminaux dans le schéma : dessinez-les d'abord dans le schéma du tableau de distribution.	Todavía no hay dispositivos de protección de circuitos finales en el esquema: dibújelos primero en el esquema del cuadro de distribución.
 No report pages to output	Keine Auswertungsseiten zum Ausgeben	Aucune page de rapport à sortir	No hay páginas de informe para emitir
 No revision yet. Changes are tracked from the first revision on.	Noch keine Revision. Änderungen werden ab der ersten Revision verfolgt.	Aucune révision pour l'instant. Les modifications sont suivies à partir de la première révision.	Aún no hay revisión. Los cambios se registran a partir de la primera revisión.
+No revisions: the item was not changed since the history of the folder began.	Keine Revisionen: Das Element wurde seit Beginn des Verlaufs des Ordners nicht geändert.	Aucune révision : l'élément n'a pas été modifié depuis le début de l'historique du dossier.	Sin revisiones: el elemento no se ha cambiado desde que comenzó el historial de la carpeta.
 No roof yet: a roof lower than the ceilings of the rooms below it slopes their ceilings, also through several levels.	Noch kein Dach: ein Dach unterhalb der Decken der Räume darunter macht deren Decken schräg, auch über mehrere Ebenen.	Pas encore de toit : un toit plus bas que les plafonds des salles en dessous rend leurs plafonds rampants, aussi sur plusieurs niveaux.	Aún no hay cubierta: una cubierta más baja que los techos de las salas inferiores inclina sus techos, también a través de varios niveles.
 No rooms found: check the scale and the area	Keine Räume erkannt: Maßstab und Bereich prüfen	Aucune pièce détectée : vérifiez l'échelle et la zone	No se detectaron salas: compruebe la escala y la zona
 No rooms in the plant yet	Noch keine Räume in der Anlage	Aucune pièce dans l'installation	Aún no hay salas en la instalación
@@ -2615,6 +2620,7 @@ Press a key…	Taste drücken…	Appuyez sur une touche…	Pulse una tecla…
 Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
+Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
 Previous item	Vorheriges Teil	Élément précédent	Elemento anterior
 Previous open pane	Vorheriges offenes Fenster	Panneau ouvert précédent	Panel abierto anterior
 Previous page tab	Vorherige Seitenregisterkarte	Onglet de page précédent	Pestaña de página anterior
@@ -2725,6 +2731,7 @@ Reading the reference drawings	Referenzzeichnungen werden gelesen	Lecture des de
 Reading {}	Lese {}	Lecture de {}	Leyendo {}
 Reads a file of another system, such as a device list, and shows what it would add and change in the open project before anything is imported	Liest eine Datei eines anderen Systems, etwa eine Betriebsmittelliste, und zeigt, was sie im offenen Projekt hinzufügen und ändern würde, bevor etwas importiert wird	Lit un fichier d'un autre système, par exemple une liste d'appareils, et montre ce qu'il ajouterait et modifierait dans le projet ouvert avant toute importation	Lee un archivo de otro sistema, por ejemplo una lista de dispositivos, y muestra lo que añadiría y cambiaría en el proyecto abierto antes de importar nada
 Reads a new revision from another file and links that file	Liest einen neuen Stand aus einer anderen Datei und verknüpft diese Datei	Lit une nouvelle révision depuis un autre fichier et lie ce fichier	Lee una nueva revisión de otro archivo y vincula ese archivo
+Reads the history of the project folder again	Liest den Verlauf des Projektordners erneut	Relit l'historique du dossier de projet	Vuelve a leer el historial de la carpeta de proyecto
 Reads the linked file again: placement and the layers switched stay	Liest die verknüpfte Datei erneut: Platzierung und geschaltete Ebenen bleiben	Relit le fichier lié : le placement et les calques basculés restent	Vuelve a leer el archivo vinculado: la colocación y las capas cambiadas se mantienen
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Liest die verknüpften Dateien der Referenzzeichnungen erneut; Platzierung und geschaltete Ebenen bleiben	Relit les fichiers liés des dessins de référence ; le placement et les calques basculés restent	Vuelve a leer los archivos vinculados de los dibujos de referencia; la colocación y las capas cambiadas se mantienen
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Liest das Wetterjahr eines Ortes aus einer Wetterdatei (EPW): Sonne und Himmel jeder seiner 8760 Stunden	Lit l'année météorologique d'un lieu dans un fichier météo (EPW) : le soleil et le ciel de chacune de ses 8760 heures	Lee el año meteorológico de un lugar de un archivo meteorológico (EPW): el sol y el cielo de cada una de sus 8760 horas
@@ -3557,6 +3564,7 @@ The level of a building the room is on (Layout space › Buildings); it moves wi
 The level whose rooms the lighting view shows, or all levels beside each other	Die Etage, deren Räume die Beleuchtungsansicht zeigt, oder alle Etagen nebeneinander	Le niveau dont la vue d'éclairage affiche les salles, ou tous les niveaux côte à côte	El nivel cuyas salas muestra la vista de iluminación, o todos los niveles uno al lado del otro
 The levels at which a value may be set: for the project, in a function definition, for a single object	Die Ebenen, auf denen ein Wert gesetzt werden darf: für das Projekt, in einer Funktionsdefinition, für ein einzelnes Objekt	Les niveaux auxquels une valeur peut être définie : pour le projet, dans une définition de fonction, pour un objet unique	Los niveles en los que se puede fijar un valor: para el proyecto, en una definición de función, para un objeto individual
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Die Ebenen der nach Struktur gruppierten Seiten: Navigator, PDF-Lesezeichen, Inhaltsverzeichnis und Sortierung. Ohne Ebenen werden die Seiten nach ihrer ganzen Kennzeichnung gruppiert.	Les niveaux des pages groupées par structure : navigateur, signets PDF, table des matières et tri. Sans niveaux, les pages sont groupées par leur désignation entière.	Los niveles de las páginas agrupadas por estructura: navegador, marcadores PDF, índice y ordenación. Sin niveles, las páginas se agrupan por su designación completa.
+The library items of the project with their hashes, changed dates and revisions	Die Bibliothekselemente des Projekts mit Hashes, Änderungsdaten und Revisionen	Les éléments de bibliothèque du projet avec leurs hashs, dates de modification et révisions	Los elementos de biblioteca del proyecto con sus hashes, fechas de cambio y revisiones
 The light distribution of its part	Die Lichtverteilung ihres Artikels	La distribution lumineuse de son article	La distribución luminosa de su artículo
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Das Licht der Räume wird im Hintergrund berechnet; bis dahin zeigt die Beleuchtungsansicht ihre früheren Ergebnisse.	La lumière des salles est calculée en arrière-plan ; d'ici là, la vue d'éclairage affiche leurs résultats précédents.	La luz de las salas se calcula en segundo plano; hasta entonces la vista de iluminación muestra sus resultados anteriores.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Das Licht der Räume wird berechnet, sobald sie sich ändern; während der Berechnung hält dies sie an und startet sie für die ausgelassenen Räume wieder	La lumière des salles est calculée dès qu'elles changent ; pendant le calcul, ceci l'arrête, puis le relance pour les salles laissées de côté	La luz de las salas se calcula cada vez que cambian; durante el cálculo esto lo detiene y lo inicia de nuevo para las salas omitidas
@@ -3584,6 +3592,7 @@ The modifiers that turn the wheel sideways or make it zoom are set under Modifie
 The modules no string takes yet in series, on the first inverter	Die Module, die noch kein String nimmt, in Reihe, am ersten Wechselrichter	Les modules qu'aucune chaîne ne prend encore, en série, sur le premier onduleur	Los módulos que ningún string toma aún, en serie, en el primer inversor
 The name is empty or used by another report block	Der Name ist leer oder wird von einem anderen Auswertungsblock verwendet	Le nom est vide ou utilisé par un autre bloc de rapports	El nombre está vacío o lo usa otro bloque de informes
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Der Name auf dem Server braucht Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen).	Le nom sur le serveur se compose de lettres, de chiffres, d'espaces, de - _ . (64 caractères au plus).	El nombre en el servidor se compone de letras, dígitos, espacios, - _ . (hasta 64 caracteres).
+The name the history of a project folder gives as the author of the changes of library items. Empty: the login name of this computer.	Der Name, den der Verlauf eines Projektordners als Autor der Änderungen von Bibliothekselementen nennt. Leer: der Anmeldename an diesem Computer.	Le nom que l'historique d'un dossier de projet donne comme auteur des modifications des éléments de bibliothèque. Vide : le nom de connexion de cet ordinateur.	El nombre que el historial de una carpeta de proyecto da como autor de los cambios de los elementos de biblioteca. Vacío: el nombre de inicio de sesión de este equipo.
 The name {} is used twice: rename one of them	Der Name {} kommt doppelt vor: einen davon umbenennen	Le nom {} est utilisé deux fois : renommer l'un des deux	El nombre {} se usa dos veces: renombre uno de ellos
 The names of its pages follow	Die Namen seiner Seiten ändern sich mit	Les noms de ses pages suivent	Los nombres de sus páginas cambian con ella
 The names of the pages follow	Die Namen der Seiten ändern sich mit	Les noms des pages suivent	Los nombres de las páginas cambian con ello
@@ -3651,6 +3660,7 @@ The project has no rooms	Das Projekt hat keine Räume	Le projet n'a pas de salle
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Das Projekt wird im Hintergrund analysiert und geprüft; bis das fertig ist, zeigen die Ergebnisse einen früheren Stand. Nach dem Hinzufügen oder Löschen von Seiten, Geräten oder Leitungen bleiben die Ansichten, die die Analyse brauchen, bis dahin leer.	Le projet est analysé et vérifié en arrière-plan ; d'ici là, les résultats affichés sont ceux d'un état antérieur. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les vues qui ont besoin de l'analyse restent vides jusqu'à la fin.	El proyecto se analiza y comprueba en segundo plano; hasta que termine, los resultados mostrados son los de un estado anterior. Tras añadir o eliminar páginas, aparatos o hilos, las vistas que necesitan el análisis permanecen vacías hasta entonces.
 The project is being saved.	Das Projekt wird gespeichert.	Le projet est en cours d'enregistrement.	El proyecto se está guardando.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Das Projekt wird in einem Worker neben der Seite geprüft; die angezeigten Ergebnisse sind die eines früheren Stands, bis die Prüfung endet. Wurden Seiten, Geräte oder Leitungen hinzugefügt oder gelöscht, sind Meldungen, die auf eine Stelle zeigen, bis zur nächsten Prüfung des Projekts ausgeblendet.	Le projet est vérifié dans un worker à côté de la page ; les résultats affichés sont ceux d'un état antérieur jusqu'à la fin de la vérification. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les messages qui désignent un emplacement sont masqués jusqu'à la prochaine vérification du projet.	El proyecto se comprueba en un worker junto a la página; los resultados mostrados son los de un estado anterior hasta que termine. Tras añadir o eliminar páginas, dispositivos o hilos, los mensajes que señalan un lugar se ocultan hasta que el proyecto se vuelva a comprobar.
+The project is not in a project folder: the items show their hashes and no history.	Das Projekt liegt in keinem Projektordner: Die Elemente zeigen ihre Hashes und keinen Verlauf.	Le projet n'est pas dans un dossier de projet : les éléments affichent leurs hashs et aucun historique.	El proyecto no está en una carpeta de proyecto: los elementos muestran sus hashes y ningún historial.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Das Projekt ist wieder auf dem Projektserver geöffnet (eine neue Sitzung). Ihre Änderungen bleiben erhalten und werden bei Bedarf erneut gesperrt.	Le projet est de nouveau ouvert sur le serveur de projets (une nouvelle session). Vos modifications sont conservées et verrouillées à nouveau si nécessaire.	El proyecto vuelve a estar abierto en el servidor de proyectos (una nueva sesión). Sus cambios se conservan y se vuelven a bloquear según sea necesario.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Das Projekt ist wieder auf dem Projektserver geöffnet. Inzwischen von einem anderen Benutzer geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Le projet est de nouveau ouvert sur le serveur de projets. Modifié entre-temps par un autre utilisateur : {}. Votre version est conservée dans le volet Serveur de projets.	El proyecto vuelve a estar abierto en el servidor de proyectos. Modificado mientras tanto por otro usuario: {}. Su versión se conserva en el panel Servidor de proyectos.
 The project of the link could not be opened: {}	Das Projekt des Links konnte nicht geöffnet werden: {}	Le projet du lien n'a pas pu être ouvert : {}	No se pudo abrir el proyecto del enlace: {}
@@ -4098,6 +4108,7 @@ both ends	beide Enden	les deux extrémités	ambos extremos
 built-in	eingebaut	intégrée	integrada
 by hand	von Hand	à la main	a mano
 changed in the library	in der Bibliothek geändert	modifiée dans la bibliothèque	modificada en la biblioteca
+changed outside the history	außerhalb des Verlaufs geändert	modifié hors de l'historique	cambiado fuera del historial
 compared with the documents	mit den Dokumenten abgeglichen	comparées aux documents	comparadas con los documentos
 computed	berechnet	calculé	calculado
 connection point	Anschluss	point de connexion	punto de conexión
@@ -4222,6 +4233,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} (archive)	{} (Archiv)	{} (archive)	{} (archivo comprimido)
 {} (built-in)	{} (eingebaut)	{} (intégré)	{} (integrado)
 {} (class {})	{} (Klasse {})	{} (classe {})	{} (clase {})
+{} (click to copy)	{} (Klicken zum Kopieren)	{} (cliquer pour copier)	{} (clic para copiar)
 {} (copy {})	{} (Kopie {})	{} (copie {})	{} (copia {})
 {} (copy)	{} (Kopie)	{} (copie)	{} (copia)
 {} (default)	{} (Standard)	{} (par défaut)	{} (predeterminado)
@@ -4248,6 +4260,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} / {} mm  (column {})	{} / {} mm  (Spalte {})	{} / {} mm  (colonne {})	{} / {} mm  (columna {})
 {} K at mid-height, {} K at the top	{} K auf halber Höhe, {} K oben	{} K à mi-hauteur, {} K en haut	{} K a media altura, {} K arriba
 {} PLC function texts updated	{} SPS-Funktionstexte aktualisiert	{} textes de fonction API mis à jour	{} textos de función PLC actualizados
+{} UTC	{} UTC	{} UTC	{} UTC
 {} Vault items found for the project parts	{} Vault-Elemente zu den Projektartikeln gefunden	{} éléments Vault trouvés pour les articles du projet	{} elementos de Vault encontrados para los artículos del proyecto
 {} Vault items found: review the changes in the integration window	{} Vault-Elemente gefunden: Änderungen im Integrationsfenster prüfen	{} éléments Vault trouvés : vérifiez les modifications dans la fenêtre d'intégration	{} elementos de Vault encontrados: revise los cambios en la ventana de integración
 {} W at the rated currents; every circuit at 80 % of its rated current	{} W bei den Bemessungsströmen; jeder Stromkreis mit 80 % seines Bemessungsstroms	{} W aux courants assignés ; chaque circuit à 80 % de son courant assigné	{} W con las intensidades asignadas; cada circuito al 80 % de su intensidad asignada

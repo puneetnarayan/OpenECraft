@@ -337,6 +337,7 @@ Length	Comprimento
 Letter-code class	Classe do código de letras
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letras de A a Z, outros códigos aceitos após | (QA|FC); vazio: as letras dos símbolos
 Level	Nível
+Library items	Itens de biblioteca
 Lifecycle	Ciclo de vida
 Light	Claro
 Light distribution	Distribuição luminosa
@@ -859,6 +860,7 @@ Unknown face: {}	Face desconhecida: {}
 Unknown field: {}	Campo desconhecido: {}
 Unknown format: {}	Formato desconhecido: {}
 Unknown function definition: {}	Definição de função desconhecida: {}
+Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown language: {}	Idioma desconhecido: {}
 Unknown macro box	Caixa de macro desconhecida
 Unknown node: {}	Nó desconhecido: {}
@@ -931,6 +933,7 @@ page {}	página {}
 pcs	un.
 portrait	retrato
 rejected	rejeitado
+removed	removido
 right	para a direita
 spare	reserva
 strip {} mm, {}	desencapar {} mm, {}

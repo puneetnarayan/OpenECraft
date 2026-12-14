@@ -167,9 +167,10 @@ before the journal exists. One line per save or commit and origin that changed l
   record that was lost or reset never gives a number twice. The pair (`copy`, `seq`) identifies a line across all
   copies; the reader and the sync de-duplicate by it. `journal/folded.json` gets no field; plan 3.26 then takes its
   writer's number from the same record rather than from `folded.json` (see Order).
-- **Writing under a lock:** `FileSystem` has no append yet (3.26 PR 1 adds it). The writer takes `fsys::Lock` on
-  `journal/history.lock` (ignored by git, as all of `journal/`), raises `seq`, reads the segment, adds the line, writes
-  it with `write_atomic` and drops the lock. Holding the lock also makes the writer the only user of the segment's
+- **Writing under a lock:** the writer takes `fsys::Lock` on `journal/history.lock` (ignored by git, as all of
+  `journal/`), raises `seq`, appends the line with `FileSystem::append` (3.26 PR 1 added it; the memory file system
+  reads and writes the file whole, which the lock keeps from interleaving) and drops the lock. (As built in PR 2:
+  the plan's read, add and `write_atomic` was written before `append` existed.) Holding the lock also makes the writer the only user of the segment's
   `.tmp` file. A lock still held after 2 s is waited for no longer and the line is kept for the next save. A lock file
   older than 30 s (its `Stat::modified`; writing a line takes milliseconds) was left by a killed program: the writer
   removes it, takes the lock again and reports the take-over once (the session's warning, `check`). A line that cannot
@@ -330,6 +331,19 @@ the editor, the session crate and the command line keep one per open project; `c
   `history/` (item, order and record files, `project.json`, the manifest with layout 11) equals that of a save
   without one, so a build before, which already carries `history/`, reads the folder as today.
 
+As built: the editor's session name is 8 random hex digits (two opens of one working copy on one day must not
+share a segment); without a computer record the writer keeps the working copy in a record of its own (one per
+open). The author is the login name; its setting and command line option follow with `check` in PR 3. A lock taken
+over and lines given up are told by the front ends with their other notes (the editor's notes, the warning of a tool's
+answer). The branch is read at every write: a program open across a `git switch` writes to the segment of the new
+branch (the editor to a new session name); a reftable repository, whose `HEAD` file names no branch, writes to `cli`.
+A save that fails after writing item files keeps their line pending for the next save; while lines are pending the
+lock is tried once without waiting. The sequence number is raised from the last lines of the working copy's segments
+of the newest day only. A save that records edits of two origins writes one
+line named after the last step's origin: the editor and the command line write per operation, so a save holds one
+step. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
+behind the segments) and as a record lost (a new working copy, whose numbers never meet the old ones).
+
 **PR 3 (M). Revisions shown.** `store::history::library` (section 4) with the order, gaps and skipped lines; the
 tool `library_history`; the Library items pane, its command and ribbon place, the rows module; texts in four
 languages; `docs/command-line.md` and translations; a row *Master data › Library items* in `docs/user-interface.md`
@@ -340,6 +354,19 @@ behind still lists linked entries in chain order; a time with an offset and one 
 changed by an older build shows "changed outside the history" and the next save links it; a damaged line is skipped
 and counted; the rows module lists every item of the demo with its hash; the shell tests find the command's place
 and the pane's command.
+
+As built: `store::history::library` reads lines copied by a sync (`copied`) already as the lines they copy, so PR 4
+only writes them; revisions linked both ways (a revert on two working copies) are taken by time. `history_json`
+gives `notes` (what `LibraryHistory::check` reports) and `skipped_lines`; there is no folder check in the shared
+`check` tool, which knows no folder: the command line's `check` of a project folder adds the notes as its warning,
+and the pane shows them above the list (the writer's notes of a lock taken over and lines given up are already
+shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved and by
+*Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
+`Listing`, without UI code and unit tested), in a ribbon group *Library* of the *Master data* tab; dates are shown
+in UTC; it does not group revisions by session and day yet (question 7). The author is a setting of this computer,
+`project.revision_author` (refused for the project like the start settings), set in *Settings › Author* or with
+`set_setting_level`; the command line's option `--author` wins over it for a run and gives way to a command's own
+parameter of that name after the command (`import_pdf_comments --author`).
 
 **PR 4 (M). The sync rule, the tools and the editor's host.** `store::library_sync` (section 5) with the tombstone
 rows, the tool `sync_library` with `dry_run` and `take`, the pending notes on the writer, the JSON answers shared by
@@ -355,6 +382,29 @@ line and through `EditorHost`; done-when 2 for the MCP endpoint. Tests:
   back, and the next sync reports the source as older;
 - `EditorHost` lists `library_history` and `sync_library` with a folder and not without, and answers as the
   command line does for the same folder.
+
+As built: the rule is `store::library_sync` (`plan`, `apply`, `sync`, `sync_json`); a side is the library files below
+a folder (`side_of`: a project folder or any folder with `library/`, its items by `library::items_of` of those files)
+with the folder's history, the project's own items taken from the open project. Where each hash is in the other's
+chain the side whose history holds every revision of the other's (by `copy` and `seq`) is the newer one, so that an
+undo of a take, whose source revisions were copied, is "older in the source" as the tests ask; otherwise it is both
+changed. An item without revisions on either side is dated by its file's time only (git's date of the file follows
+with 3.29). A take goes through `storage::library::with_files`: the library kinds of the project (without its pages)
+split into their files, the source's envelope put in place (with the project's ID for an item matched by key) and read
+back with `restore` and `join`, of which only the kinds touched are put into a copy of the project; the front end makes
+it one undo step of typed ops (`engine::diff`: the command line's `edit_typed`, the editor's `edit_copy_as` through
+`Workspace::change`). Every taken item is named in `library_ids`, also by an ID derived from its key, so that the
+front end's `follow_library_ids` keeps the source's ID instead of giving a new key a new one. A row whose key another
+item of the project holds (`held_by`: the source renamed an item to the key of one it removed, or of one the project
+added) is taken by default only when that item's row is, and refused when chosen without it: its file would
+overwrite that item's. The notes are `history::Synced`, left with `Writer::note_sync` before the edit (the editor
+writes its folder within the edit); the copied lines are pending lines of their own, and the take's entry follows the
+source's head too for a decided take (`prev` = [the project's hash, the source's hash]). `take` is a string of
+`<kind>:<key>` names separated by commas (the parameters know no list of texts); an unknown name is refused, and
+`dry_run` lists what would be taken. Name, help and parameters of both tools are `openecraft_api::builtin::library`'s
+`HISTORY` and `SYNC` with the functions both hosts call; the editor's host reaches the folder and the writer through
+`Workspace::folder` and `Workspace::note_sync` rather than fields of `EditorHost`, since the session it works on owns
+both.
 
 **PR 5 (M). Synchronize in the editor.** The command and dialog of section 6 on top of PR 4, desktop only (the
 browser's folders follow 3.30's OPFS); a row *Master data › Synchronize library…* in `docs/user-interface.md` and
