@@ -581,7 +581,6 @@ Length of a shield pigtail in mm	mm cinsinden ekran pigtail uzunluğu
 Letter-code class (list_letter_codes), e.g. relay	Harf kodu sınıfı (list_letter_codes), ör. relay
 Library id or customer rule set name to no longer verify against	Artık doğrulama yapılmayacak kütüphane kimliği veya müşteri kural seti adı
 Library id or customer rule set name to verify against	Doğrulama yapılacak kütüphane kimliği veya müşteri kural seti adı
-Library items	Kütüphane öğeleri
 Library the symbols are listed under (default: KiCad)	Sembollerin altında listelendiği kütüphane (varsayılan: KiCad)
 Light transmittance of the glass, above 0 up to 1	Camın ışık geçirgenliği, 0'ın üzerinde 1'e kadar
 Lighting of rooms: their use and the light it asks for, working plane and reflectances, the luminaires with their light distributions	Odaların aydınlatması: kullanımları ve istediği ışık, çalışma düzlemi ve yansıtma oranları, armatürler ve ışık dağılımları
@@ -867,7 +866,6 @@ Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, ge
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
-Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapı düğümünün sayfaları, ör. =A1, +L1 veya =A1+L1
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
@@ -1460,7 +1458,6 @@ Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
 Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
-Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown kind of library item: {} (one of {})	Bilinmeyen kütüphane öğesi türü: {} ({} içinden biri)
 Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
 Unknown kind: {}	Bilinmeyen tür: {}

@@ -581,7 +581,6 @@ Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
 Letter-code class (list_letter_codes), e.g. relay	Clasa codului de litere (list_letter_codes), de ex. relay
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
-Library items	Elemente de bibliotecă
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
 Light transmittance of the glass, above 0 up to 1	Factorul de transmisie luminoasă al sticlei, peste 0 până la 1
 Lighting of rooms: their use and the light it asks for, working plane and reflectances, the luminaires with their light distributions	Iluminatul încăperilor: utilizarea lor și lumina pe care o cere, planul util și factorii de reflexie, corpurile de iluminat cu distribuțiile lor luminoase
@@ -867,7 +866,6 @@ Only schematic, overview and graphics pages keep a grid size	Doar paginile de sc
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
 Only shows what would change	Afișează numai ce s-ar modifica
 Only the area around the items, in the middle	Doar zona din jurul elementelor, la mijloc
-Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only the items whose number starts with these segments, e.g. 1.10	Doar elementele al căror număr începe cu aceste segmente, de ex. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Doar paginile acestui nod de structură, de ex. =A1, +L1 sau =A1+L1
 Only the pages of this work area (list_structure)	Doar paginile acestei zone de lucru (list_structure)
@@ -1460,7 +1458,6 @@ Unknown jump style: {}	Stil de salt necunoscut: {}
 Unknown jumper kind: {}	Tip de punte necunoscut: {}
 Unknown jumping wire: {}	Fir care sare necunoscut: {}
 Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
-Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown kind of library item: {} (one of {})	Tip necunoscut de element de bibliotecă: {} (unul dintre {})
 Unknown kind of mounting plane: {}	Tip necunoscut de plan de montaj: {}
 Unknown kind: {}	Tip necunoscut: {}

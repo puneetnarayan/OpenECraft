@@ -288,7 +288,17 @@ Layers, bottom up (a module may use its own layer and the layers below):
    line of `engine::journal` to `journal/<client>-<date>-<session>.jsonl`, with its own
    sequence number continued on open (after the segments and `journal/seq.json`; a
    journal whose files cannot all be read is not opened), and keeps the lines it cannot
-   write in memory; one writer per folder, no session feeds it yet),
+   write in memory; one writer per folder, no session feeds it yet); `store/history` writes the
+   revision lines of the library items, roadmap 3.13: a save or commit with a `Writer` (one per open
+   project, kept by the editor's and the command line's sessions) appends the entries of the item files
+   it added, changed, renamed or removed (ID, key, hash, previous hash) to
+   `history/<client>/<date>-<copy>-<session>.jsonl` under `journal/history.lock`, the working copy's
+   ID and number kept in the computer's record (`working_copy::Computer::copies`); `history::library` reads
+   the entries back on demand, each item's in the order of their hash chain, with its changed date and
+   whether it was changed outside the history; `store/library_sync` is the rule of a library sync from another
+   folder, roadmap 3.13 PR 4: the items matched by ID, else by kind and key, compared by the chains of
+   both histories, so that an older copy or an item one side removed is reported, not taken; a take goes
+   through the library files (`storage::library::with_files`) and leaves its notes on the writer),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

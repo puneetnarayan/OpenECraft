@@ -865,7 +865,7 @@ fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
     SEEN.lock().unwrap().remove(&(0, manifest.clone()));
     let mut edited = prj.clone();
     edited.info.name.push_str(" (edited)");
-    let saved = ProjectFolderStore::save_to(&manifest, &edited).unwrap();
+    let saved = ProjectFolderStore::save_to(&manifest, &edited, None).unwrap();
     assert!(saved.foreign >= 2, "{saved:?}");
     assert_eq!(std::fs::read_to_string(&page).unwrap(), merged);
     assert_eq!(std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap(), "{");
@@ -1429,7 +1429,7 @@ fn save_as_gives_a_new_project_id_and_starts_as_client_0() {
     prj.pages.push(Page::new(given, "9", "New", PageKind::Schematic));
     assert_ne!(prj.client, 0);
     let path = dir.join("copy/Plant copy.oecproj");
-    ProjectFolderStore::save_to(&path, &prj).unwrap();
+    ProjectFolderStore::save_to(&path, &prj, None).unwrap();
     let copy = ProjectFolder::open(&path).unwrap();
     assert!(!copy.manifest.id.is_empty());
     assert_ne!(copy.manifest.id, source.manifest.id, "never the ID of the source");

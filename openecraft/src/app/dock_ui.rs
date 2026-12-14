@@ -347,6 +347,7 @@ impl App {
                     self.goto(pi, 0);
                 }
             }
+            T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
             T::ImportPreview => {
                 let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
                 let ctx = ui.ctx().clone();

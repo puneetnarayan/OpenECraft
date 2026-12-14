@@ -13,6 +13,7 @@
 //! shortcut: no journal over several files and no `.lock` yet, the operation journal (roadmap 3.26) takes over the crash safety
 
 use super::cache::{self, Context};
+use super::history::{Touched, Writer};
 use super::integrity::{self, Folded, BACKUP};
 use super::split_folder::{self, Saved};
 use super::parts_index::{self, PartsIndex};
@@ -867,6 +868,34 @@ impl ProjectFolder {
     /// was read stays as it is (counted in `foreign`): the project lacks its changes
     /// until it is read again.
     pub fn save(&self, prj: &Project) -> Result<Saved, String> {
+        self.save_with(prj, None)
+    }
+
+    /// [`ProjectFolder::save`] that gives the library items it added, changed, renamed or
+    /// removed to `writer` as a revision line (`store::history`); none writes no line.
+    /// A save that fails after writing item files still gives their line, kept pending.
+    pub fn save_with(&self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let mut touched = Touched::new(writer.is_some());
+        let result = self.save_touching(prj, &mut touched);
+        if let Some(writer) = writer {
+            writer.client = prj.client;
+            self.give(writer, &touched, result.is_ok());
+        }
+        result
+    }
+
+    /// Gives the library items a save or commit touched to `writer`: written at once after a
+    /// save that `succeeded`, else kept pending for the next one.
+    fn give(&self, writer: &mut Writer, touched: &Touched, succeeded: bool) {
+        let entries = touched.entries();
+        if succeeded {
+            writer.record(&self.fs, self.dir(), &self.manifest.id, entries);
+        } else if !entries.is_empty() {
+            writer.hold(&self.fs, self.dir(), &self.manifest.id, entries);
+        }
+    }
+
+    fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, String> {
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -903,8 +932,8 @@ impl ProjectFolder {
                 continue;
             }
             match index_as_written(name, content, marked, saved.foreign == 0)? {
-                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved)?,
-                None => write_file(fs, dir, name, content, &mut seen, &mut saved)?,
+                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, touched)?,
+                None => write_file(fs, dir, name, content, &mut seen, &mut saved, touched)?,
             }
         }
         // Pages and records the project dropped, and embedded files it replaced: only
@@ -921,13 +950,23 @@ impl ProjectFolder {
                     continue;
                 }
                 if (top == DOCUMENTS || rel.ends_with(".json")) && !files.contains_key(&named) {
+                    let mut old = None;
                     let known = same.contains(&rel)
                         || match seen.stamps.get(&rel) {
                             Some(s) if top == DOCUMENTS => s.hash.is_empty(),
-                            Some(_) => fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)),
+                            Some(_) => {
+                                old = fs.read(&path).ok();
+                                old.as_ref().is_some_and(|old| seen.holds(&rel, old))
+                            }
                             None => false,
                         };
+                    if known && old.is_none() && touched.wants(&rel) {
+                        old = fs.read(&path).ok();
+                    }
                     if known && fs.remove_file(&path).is_ok() {
+                        if top == LIBRARY {
+                            touched.file(&rel, old.as_deref(), None);
+                        }
                         seen.remove(&rel);
                         saved.changed += 1;
                     } else if known {
@@ -980,6 +1019,23 @@ impl ProjectFolder {
     /// through [`ProjectFolder::load`] in this process (otherwise the files are taken as
     /// they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
+        self.commit_with(changes, None)
+    }
+
+    /// [`ProjectFolder::commit`] that gives the library items it added, changed, renamed or
+    /// removed to `writer` as a revision line (`store::history`), under the client number the
+    /// writer has; none writes no line.
+    /// A commit that fails after writing item files still gives their line, kept pending.
+    pub fn commit_with(&self, changes: &Changeset, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let mut touched = Touched::new(writer.is_some());
+        let result = self.commit_touching(changes, &mut touched);
+        if let Some(writer) = writer {
+            self.give(writer, &touched, result.is_ok());
+        }
+        result
+    }
+
+    fn commit_touching(&self, changes: &Changeset, touched: &mut Touched) -> Result<Saved, String> {
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -1022,15 +1078,19 @@ impl ProjectFolder {
                 continue;
             }
             match index_as_written(name, content, marked, complete && saved.foreign == 0)? {
-                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved)?,
-                None => write_file(fs, dir, name, content, &mut seen, &mut saved)?,
+                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, touched)?,
+                None => write_file(fs, dir, name, content, &mut seen, &mut saved, touched)?,
             }
         }
         for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
-            let known = same.contains(&rel) || fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old));
+            // The old content is read for the writer only (a library file).
+            let wanted = touched.wants(&rel);
+            let old = if wanted { fs.read(&path).ok() } else { None };
+            let known = same.contains(&rel) || if wanted { old.as_ref().is_some_and(|old| seen.holds(&rel, old)) } else { fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)) };
             if known && fs.remove_file(&path).is_ok() {
+                touched.file(&rel, old.as_deref(), None);
                 seen.remove(&rel);
                 saved.changed += 1;
             } else if fs.is_file(&path) {
@@ -1431,7 +1491,7 @@ fn gone_link(fs: &dyn FileSystem, path: &Path) -> bool {
 /// Writes one file of the split format into the folder unless it holds the content
 /// already; a file another program changed since it was read is kept and counted, also a
 /// link whose target is gone.
-fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved) -> Result<(), String> {
+fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen: &mut Seen, saved: &mut Saved, touched: &mut Touched) -> Result<(), String> {
     let rel = disk_name(name);
     let path = dir.join(&rel);
     if name.starts_with(EMBEDDED) {
@@ -1462,9 +1522,10 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
             saved.foreign += 1;
             return Ok(());
         }
-        _ => {
+        old => {
             write_atomic(fs, &path, content)?;
             saved.changed += 1;
+            touched.file(&rel, old.ok().as_deref(), Some(content));
             match fs.stat(&path) {
                 Ok(stat) => Stamp::written(&stat, hash),
                 Err(_) => Stamp { hash, ..Stamp::default() },
@@ -1704,12 +1765,39 @@ impl ProjectFolderStore {
 
     /// Saves `prj` as the project of `manifest`: a new folder is created, an existing one
     /// is saved over. Files another program changed are kept and counted in [`Saved::foreign`].
-    pub fn save_to(manifest: &Path, prj: &Project) -> Result<Saved, String> {
+    /// An existing folder gives its library revisions to `writer` (`store::history`); a new
+    /// folder starts without history.
+    pub fn save_to(manifest: &Path, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
         if fsys::Native.is_file(manifest) {
-            ProjectFolderStore::open(manifest)?.save_counted(prj)
+            ProjectFolderStore::open(manifest)?.save_with(prj, writer)
         } else {
             ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
         }
+    }
+
+    /// [`ProjectStore::commit_counted`] that gives the library revisions to `writer`
+    /// ([`ProjectFolder::commit_with`]).
+    pub fn commit_with(&mut self, changes: &Changeset, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let result = self.commit_in(changes, writer);
+        super::counted(result, self.saved())
+    }
+
+    /// [`ProjectStore::save_counted`] that gives the library revisions to `writer`
+    /// ([`ProjectFolder::save_with`]).
+    pub fn save_with(&mut self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        self.last = Saved::default();
+        let result = self.folder.save_with(prj, writer).and_then(|saved| {
+            self.last = saved;
+            self.finished()
+        });
+        super::counted(result, self.saved())
+    }
+
+    fn commit_in(&mut self, changes: &Changeset, writer: Option<&mut Writer>) -> Result<Revision, String> {
+        self.last = Saved::default();
+        self.last = self.folder.commit_with(changes, writer)?;
+        self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
+        self.finished()
     }
 
     /// The project as [`ProjectStore::load`] reads it, without remembering its files for the
@@ -1751,10 +1839,7 @@ impl ProjectStore for ProjectFolderStore {
         self.folder.load()
     }
     fn commit(&mut self, changes: &Changeset) -> Result<Revision, String> {
-        self.last = Saved::default();
-        self.last = self.folder.commit(changes)?;
-        self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
-        self.finished()
+        self.commit_in(changes, None)
     }
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
         self.last = Saved::default();

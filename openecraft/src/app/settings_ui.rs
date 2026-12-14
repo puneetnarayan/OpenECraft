@@ -60,10 +60,34 @@ impl App {
                     Node::Servers => self.server_links(ui),
                     Node::Assistant => self.assistant_settings(ui),
                     Node::Updates => self.update_settings(ui),
+                    Node::Author => self.author_settings(ui),
                 });
             });
         });
         self.settings.open = open;
+    }
+
+    /// The author the revisions of library items name: the user's setting, else the login name.
+    fn author_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings;
+        ui.weak(tr("The name the history of a project folder gives as the author of the changes of library items. Empty: the login name of this computer."));
+        ui.add_space(4.0);
+        let stored = settings::outer(settings::REVISION_AUTHOR).map(|(v, _)| v).unwrap_or_default();
+        let text = self.settings.author.get_or_insert_with(|| stored.clone());
+        let response = ui.add(egui::TextEdit::singleline(text).hint_text(openecraft_core::store::history::login_name()).desired_width(260.0));
+        let done = response.lost_focus() || (response.changed() && ui.input(|i| i.key_pressed(egui::Key::Enter)));
+        if done {
+            let value = self.settings.author.take().unwrap_or_default().trim().to_string();
+            if value != stored {
+                if let Err(e) = crate::io::set_user_setting(settings::REVISION_AUTHOR, &value) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            // The open project's writer names it from its next line on.
+            self.session.writer.author = openecraft_session::session::default_author();
+        } else if !response.has_focus() && !response.changed() {
+            self.settings.author = None;
+        }
     }
 
     fn scheme_settings(&mut self, ui: &mut egui::Ui) {

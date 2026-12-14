@@ -581,7 +581,6 @@ Length of a shield pigtail in mm	Suojavaipan punoksen pituus millimetreinä
 Letter-code class (list_letter_codes), e.g. relay	Kirjaintunnuksen luokka (list_letter_codes), esim. relay
 Library id or customer rule set name to no longer verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten ei enää validoida
 Library id or customer rule set name to verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten validoidaan
-Library items	Kirjaston kohteet
 Library the symbols are listed under (default: KiCad)	Kirjasto, jonka alla symbolit luetellaan (oletus: KiCad)
 Light transmittance of the glass, above 0 up to 1	Lasin valonläpäisykerroin, yli 0 – 1
 Lighting of rooms: their use and the light it asks for, working plane and reflectances, the luminaires with their light distributions	Tilojen valaistus: niiden käyttötarkoitus ja vaadittu valo, työtaso ja heijastuskertoimet, valaisimet valonjakoineen
@@ -867,7 +866,6 @@ Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, 
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
 Only the area around the items, in the middle	Vain kohteita ympäröivä alue, keskellä
-Only the items of this kind, e.g. part, symbol or title_block	Vain tämän lajin kohteet, esim. part, symbol tai title_block
 Only the items whose number starts with these segments, e.g. 1.10	Vain nimikkeet, joiden numero alkaa näillä segmenteillä, esim. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Vain tämän rakennesolmun sivut, esim. =A1, +L1 tai =A1+L1
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)
@@ -1460,7 +1458,6 @@ Unknown jump style: {}	Tuntematon hyppytyyli: {}
 Unknown jumper kind: {}	Tuntematon siltalaji: {}
 Unknown jumping wire: {}	Tuntematon hyppäävä johdin: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
-Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown kind of library item: {} (one of {})	Tuntematon kirjaston kohteen laji: {} (yksi seuraavista: {})
 Unknown kind of mounting plane: {}	Tuntematon asennustason laji: {}
 Unknown kind: {}	Tuntematon laji: {}

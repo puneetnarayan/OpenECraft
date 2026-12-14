@@ -332,6 +332,7 @@ Length	长度
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
+Library items	库条目
 Lifecycle	生命周期
 Light	浅色
 Light distribution	配光
@@ -853,6 +854,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
 Unknown node: {}	未知节点：{}
@@ -924,6 +926,7 @@ page {}	页 {}
 pcs	件
 portrait	纵向
 rejected	已拒绝
+removed	已移除
 right	向右
 spare	备用
 strip {} mm, {}	剥线 {} mm，{}

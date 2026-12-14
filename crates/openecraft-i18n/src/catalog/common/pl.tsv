@@ -341,6 +341,7 @@ Length	Długość
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
+Library items	Elementy biblioteki
 Lifecycle	Cykl życia
 Light	Jasny
 Light distribution	Rozsył światła
@@ -863,6 +864,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra
 Unknown node: {}	Nieznany węzeł: {}
@@ -935,6 +937,7 @@ page {}	strona {}
 pcs	szt.
 portrait	pionowo
 rejected	odrzucona
+removed	usunięto
 right	w prawo
 spare	rezerwa
 strip {} mm, {}	odizolować {} mm, {}
