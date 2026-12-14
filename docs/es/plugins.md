@@ -287,6 +287,8 @@ en el servidor MCP.
 
 Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
 
+El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
+
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
 muestra: `{"Report": "terminal_diagram"}` (un informe por su nombre en `list_reports`,
@@ -554,10 +556,12 @@ el punto en su tramo de la línea; un punto sin línea lo informa la comprobaci�
 actúan. `place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a
 1 o para un hilo que no está en la página); toma los valores de
 `add_connection_definition`.
-El número de una conexión se lee de sus puntos de definición (el ID más bajo primero)
-antes que de sus hilos: colocar o cambiar un punto pone sus otros valores en los hilos
-(`wires_changed` los cuenta) pero no su número, y `update_wire number=` fija también el
-número de los puntos de la conexión del hilo.
+El número de una conexión está en sus puntos de definición (los puntos colocados primero,
+luego el ID más bajo), nunca en sus hilos: colocar o cambiar un punto pone sus otros
+valores en los hilos (`wires_changed` los cuenta) pero no su número. `update_wire number=`
+y la numeración de hilos escriben el número en los puntos de la conexión; una conexión sin
+punto recibe un punto colocado para su número (`hidden: true`, dibujado solo como número de
+hilo). Los números de hilo de un archivo más antiguo pasan a esos puntos al abrirlo.
 Cuando `route_traced` es falso, la lista de hilos es el ámbito de propiedades existente de
 toda la red, no un camino demostrado de punto a punto. Las páginas con nodos de conexión
 explícitos mantienen separados los vértices locales de cada hilo hasta que un extremo, un

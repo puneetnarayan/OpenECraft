@@ -368,18 +368,87 @@ fn project_value(prj: &Project) -> Value {
             map.insert("structures".into(), serde_json::to_value(prj.structures.template()).unwrap_or_default());
         }
     }
+    let numbers = wire_numbers(prj);
+    for (pg, page) in prj.pages.iter().zip(pages_mut(&mut v)) {
+        for w in wires_mut(page) {
+            if let Some((number, fixed)) = w["id"].as_u64().and_then(|id| numbers.get(&(pg.id, id))) {
+                w["number"] = json!(number);
+                if *fixed {
+                    w["number_fixed"] = json!(true);
+                }
+            }
+        }
+    }
     v
+}
+
+/// The number of every numbered wire and whether it is set by hand, by (page ID, wire ID):
+/// plugins read it on `wires[].number` / `number_fixed` as before plan 2.20, a mirror of
+/// the number of its connection (`conn_defs[].number`).
+fn wire_numbers(prj: &Project) -> std::collections::HashMap<(u64, u64), (String, bool)> {
+    use openecraft_core::{conndef, wirenum};
+    let mut out = std::collections::HashMap::new();
+    if !prj.pages.iter().any(|pg| pg.conn_defs.iter().any(|c| !c.number.is_empty()) || pg.wires.iter().any(|w| w.has_legacy_number())) {
+        return out;
+    }
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let index = conndef::Index::new(prj, 0..prj.pages.len());
+    for unit in open.nets.iter().flat_map(|n| wirenum::units_of(prj, n)) {
+        let number = wirenum::number_in(prj, &index, &unit);
+        if !number.is_empty() {
+            let fixed = wirenum::fixed_in(prj, &index, &unit);
+            out.extend(unit.wires.iter().map(|&(pi, id)| ((prj.pages[pi].id, id), (number.clone(), fixed))));
+        }
+    }
+    out
+}
+
+fn pages_mut(v: &mut Value) -> impl Iterator<Item = &mut Value> {
+    v.get_mut("pages").and_then(Value::as_array_mut).into_iter().flatten()
+}
+
+fn wires_mut(page: &mut Value) -> impl Iterator<Item = &mut Value> {
+    page.get_mut("wires").and_then(Value::as_array_mut).into_iter().flatten()
 }
 
 /// The project a command answered with: the hidden ids of the structure identifiers come
 /// from the project that was sent, by aspect and identifier, and it goes on as the
-/// working copy that was sent (`openecraft_core::working_copy`).
-fn answered_project(sent: &Project, text: &str) -> Result<Project, String> {
-    let mut prj = Project::read_json(text).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+/// working copy that was sent (`openecraft_core::working_copy`). A wire number the plugin
+/// changed ([`project_value`]) becomes the number of the wire's connection (of several
+/// wires of one connection, the last); an empty one takes none away.
+fn answered_project(sent: &Project, mut answer: Value) -> Result<Project, String> {
+    let numbers = wire_numbers(sent);
+    // A number a wire of the sent project still carries (a project not normalized) is set again, not stripped away.
+    let legacy: std::collections::HashSet<(u64, u64)> = sent.pages.iter().flat_map(|pg| pg.wires.iter().filter(|w| w.has_legacy_number()).map(move |w| (pg.id, w.id))).collect();
+    let mut changed = Vec::new();
+    for page in pages_mut(&mut answer) {
+        let pid = page["id"].as_u64().unwrap_or_default();
+        for w in wires_mut(page) {
+            let id = w["id"].as_u64().unwrap_or_default();
+            let got = numbers.get(&(pid, id)).map_or(("", false), |(n, f)| (n.as_str(), *f));
+            let given = (w["number"].as_str().unwrap_or_default(), w["number_fixed"].as_bool().unwrap_or_default());
+            if !given.0.is_empty() && (given != got || legacy.contains(&(pid, id))) {
+                changed.push((pid, id, given.0.to_string(), given.1));
+            }
+            if let Some(w) = w.as_object_mut() {
+                w.remove("number");
+                w.remove("number_fixed");
+            }
+        }
+    }
+    let mut prj = Project::read_json(&answer.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
     prj.structures.carry_ids(&sent.structures);
     prj.fix_next_id();
     prj.go_on_as(&sent.working_copy());
     prj.normalize();
+    if !changed.is_empty() {
+        let open = openecraft_core::netlist::Netlist::build(&prj, false);
+        for (pid, id, number, fixed) in changed {
+            let Some(pi) = prj.pages.iter().position(|pg| pg.id == pid) else { continue };
+            let wires = openecraft_core::wirenum::unit_of_wire(&prj, &open, id).map_or_else(|| vec![(pi, id)], |u| u.wires);
+            openecraft_core::conndef::set_number(&mut prj, &wires, &number, fixed);
+        }
+    }
     Ok(prj)
 }
 
@@ -430,7 +499,7 @@ impl Plugin for External {
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
                     // The project the plugin answers is the typed ops of what differs (set whole where old files repeat ids).
                     crate::host::edit_copy(ctx, |p| {
-                        *p = answered_project(p, &changed.to_string())?;
+                        *p = answered_project(p, changed)?;
                         Ok(())
                     })?;
                 }

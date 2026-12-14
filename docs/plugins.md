@@ -293,6 +293,8 @@ and the MCP server.
 
 The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
 
+The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
+
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
 it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_reports`,
@@ -530,10 +532,12 @@ the line; a point on no line is reported by the check `orphan_definition_point`.
 `targets`, `from`, `to` and `fixed` are written but do not act yet.
 `place_definition_point` places a point by `line` and `t` (refused outside 0 to 1 or for a
 wire not on the page); it takes the values of `add_connection_definition`.
-The number of a connection is read from its definition points (the lowest ID first) before
-its wires: placing or changing a point puts its other values onto the wires
-(`wires_changed` counts them) but not its number, and `update_wire number=` sets the number
-of the points of the wire's connection too.
+The number of a connection is on its definition points (placed points first, then the
+lowest ID), never on its wires: placing or changing a point puts its other values onto the
+wires (`wires_changed` counts them) but not its number. `update_wire number=` and wire
+numbering write the number onto the points of the connection; a connection without one gets
+a point placed for its number (`hidden: true`, drawn only as the wire number). The wire
+numbers of an older file move onto such points when it is opened.
 When `route_traced` is false, the wire list is the existing net-wide property scope,
 not a demonstrated point-to-point path. Explicit-junction pages keep wire-local
 vertices separate until a valid endpoint, junction or directional pin contact joins
