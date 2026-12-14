@@ -582,25 +582,20 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        let gfx = Graphics::of(pg);
                         if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
                             files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
                         }
-                        match gfx {
-                            // Graphics on disk stay as their file is (none until pages load on demand).
-                            None => {
-                                kept.pages.insert(drawn);
-                            }
-                            Some(gfx) if was.and_then(|was| Graphics::of(was)).is_some_and(|was| was == gfx) => {
-                                kept.pages.insert(drawn);
-                            }
+                        // Graphics on disk stay as their file is, as do unchanged ones; a drawing on
+                        // disk is read for the file and not kept loaded (`graphics::file_of`).
+                        if pg.graphics_stay() || was.is_some_and(|was| graphics::same_drawing(pg, was).unwrap_or(false)) {
+                            kept.pages.insert(drawn);
+                        } else if pg.has_graphics() || was.is_some() {
                             // A page that had drawn content keeps its file ([`graphics::stay`]).
-                            Some(gfx) if pg.has_graphics() || was.is_some() => {
-                                files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
+                            if let Some(gfx) = graphics::file_of(pg)? {
+                                files.insert(drawn, gfx);
                             }
-                            Some(_) => {}
                         }
                     }
                     index.pages.push(pg.id.to_string());
@@ -1004,7 +999,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     out
 }
 
-fn missing_file(path: &str) -> String {
+pub(crate) fn missing_file(path: &str) -> String {
     tr_fmt!("The project file {} is missing", path)
 }
 
@@ -1490,6 +1485,37 @@ fn join_group(files: &Files, folder: &str) -> Result<Option<Raw>, String> {
     }
     list.extend(by_id.into_values().flatten());
     Ok((!list.is_empty()).then(|| raw(&list)))
+}
+
+/// The drawing of the graphics file `content` of a page on disk (plan 3.27, section 6), its
+/// embedded files taken from `embedded` (`files/<name>`); an error names what is missing or
+/// cannot be read.
+pub(crate) fn read_drawing(content: &[u8], embedded: &Files) -> Result<crate::model::page_graphics::Drawing, String> {
+    let encoded: BTreeMap<String, Shared<String>> = embedded.iter().map(|(path, bytes)| (path.clone(), base64_encode(bytes).into())).collect();
+    let missing = Rc::new(RefCell::new(None::<String>));
+    let noted = missing.clone();
+    let reader = move |stored: &str| {
+        let path = stored.strip_prefix(FILE_REF)?;
+        let data = encoded.get(path).cloned();
+        if data.is_none() {
+            noted.borrow_mut().get_or_insert_with(|| path.to_string());
+        }
+        data
+    };
+    let read = with_reader(Box::new(reader), || serde_json::from_slice::<Graphics>(content)).map_err(|e| e.to_string())?;
+    let missing = missing.borrow_mut().take();
+    match missing {
+        Some(path) => Err(missing_file(&path)),
+        None => Ok(read.into_drawing()),
+    }
+}
+
+/// The graphics file of drawn fields `g` as the split files write it (its embedded files
+/// apart, named by their content): what the hash of a graphics file on disk is compared with.
+pub fn graphics_file(g: crate::model::PageGraphics<'_>) -> Result<Vec<u8>, String> {
+    let sink = Rc::new(RefCell::new(Files::new()));
+    let taken = sink.clone();
+    with_writer(Box::new(move |doc| take_out(doc, &mut taken.borrow_mut())), || structure_refs::pages_scope(|| canonical(&Graphics::from(g))))
 }
 
 /// The pages: each page file joined with its graphics file, if it has one.

@@ -409,6 +409,7 @@ impl Session {
                 self.changed = changed;
             } else {
                 self.written(synced);
+                self.take_drawings(Some(&path));
                 self.changed.clear();
                 self.path = Some(path.clone());
                 self.work_on_copy();
@@ -420,8 +421,9 @@ impl Session {
             if let Ok(bytes) = std::fs::read(&path) {
                 archive::refuse_newer_file(&bytes)?;
             }
-            std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+            std::fs::write(&path, prj.try_to_json()?).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.written(synced);
+            self.take_drawings(None);
             self.path = Some(path.clone());
             // A project file: no folder that could be a copy.
             self.copies.check(Some(&path));
@@ -439,6 +441,7 @@ impl Session {
             None
         };
         self.written(synced);
+        self.take_drawings(None);
         if let Some((names, disk, tracked)) = foreign {
             if let (Some(history), Some(prj)) = (&mut self.history, &mut self.project) {
                 history.rebase(prj, |p| openecraft_core::storage::take_over(p, &disk, &names));
@@ -576,6 +579,24 @@ impl Session {
         self.saved = Some(prj.clone());
         if let Err(e) = self.edit_typed("sync_device_ids", |_| Ok((prj, ()))) {
             self.warnings.push(e);
+        }
+    }
+
+    /// The drawings of the pages after the project was saved to `folder` (plan 3.27, PR 9):
+    /// those on disk of another folder are read from its files from now on; saved to a file
+    /// that holds them all (none), they are loaded, so that the folder they came from may go.
+    /// The folder it was saved to before (`self.path`) counts too: its drawings may be held by
+    /// undo steps alone.
+    fn take_drawings(&mut self, folder: Option<&Path>) {
+        let Some(prj) = &self.project else { return };
+        let from = self.path.as_deref().filter(|p| layout::is_manifest(p) && Some(*p) != folder).and_then(|p| ProjectFolderStore::open(p).ok()).map(|store| store.graphics());
+        let failed = match folder.and_then(|f| ProjectFolderStore::open(f).ok()) {
+            Some(store) => store.graphics().adopt(prj, from.as_ref()).failed,
+            None => layout::hold_drawings(prj, from.as_ref()).failed,
+        };
+        // Drawings of undo steps the folder saved to before could not give: it is still needed.
+        if failed > 0 {
+            self.warnings.push(tr_fmt!("{} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder", failed));
         }
     }
 

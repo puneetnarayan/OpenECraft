@@ -3010,6 +3010,203 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
     }
 }
 
+/// A folder of 40 pages with a line drawn on each, opened in a session (plan 3.27, section 6).
+fn drawn_folder(tag: &str) -> (std::path::PathBuf, std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = demo_project();
+    while prj.pages.len() < 40 {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, &format!("{id}"), "", PageKind::Schematic));
+    }
+    for i in 0..prj.pages.len() {
+        let id = prj.new_id();
+        prj.pages[i].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+    }
+    ProjectFolder::create(&dir.join("a"), &prj).unwrap();
+    let manifest = manifest_in(&dir.join("a"));
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    (dir, manifest, s)
+}
+
+/// Shows the pages `pages` one after the other, as the editor does.
+fn show(s: &mut Session, pages: impl IntoIterator<Item = usize>) {
+    for page in pages {
+        s.page = page;
+        s.prj.pages[page].graphics();
+        s.keep_shown_drawings();
+    }
+}
+
+#[test]
+fn the_pages_shown_last_keep_their_drawings_in_the_project_and_its_history() {
+    let (_dir, _manifest, mut s) = drawn_folder("drawn-recent");
+    assert!(s.prj.pages.iter().all(|pg| pg.graphics_if_loaded().is_none()), "the open loads no drawing");
+    show(&mut s, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    assert!(s.prj.pages[0].graphics_if_loaded().is_none(), "the first page left the list");
+    assert!(s.history.committed().pages[0].graphics_if_loaded().is_none(), "in the history too");
+    assert!(s.prj.pages[1..=openecraft_core::model::RecentPages::DESKTOP].iter().all(|pg| pg.graphics_if_loaded().is_some()));
+    assert!(s.prj.pages[openecraft_core::model::RecentPages::DESKTOP + 1..].iter().all(|pg| pg.graphics_if_loaded().is_none()), "pages not shown stay on disk");
+}
+
+#[test]
+fn drawings_saved_into_another_folder_are_not_read_again_from_the_first() {
+    let (dir, manifest, mut s) = drawn_folder("drawn-save-as");
+    // Save as: the session takes the new folder (`App::saved`).
+    ProjectFolder::create(&dir.join("b"), &s.prj).unwrap();
+    let copy = manifest_in(&dir.join("b"));
+    s.file_name = Some(copy.display().to_string());
+    s.attach_store();
+    show(&mut s, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    // The first folder goes (deleted, or another branch checked out in it).
+    let page = s.prj.pages[0].id;
+    std::fs::remove_file(manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(page))).unwrap();
+    assert_eq!(s.prj.pages[0].graphics().shapes().len(), 1, "the page keeps its drawing");
+}
+
+/// Plan 3.27 / 3.3, PR 9: Save as into a new folder rebinds the pages on disk to its files, so
+/// that deleting the old folder leaves every page and undo step its drawing, and the pages not
+/// shown keep no drawing loaded.
+#[test]
+fn save_as_into_a_new_folder_then_deleting_the_old_one_shows_every_page() {
+    let (dir, _manifest, mut s) = drawn_folder("drawn-rebind");
+    show(&mut s, [0]);
+    // An edit: the undo step holds the drawing before it.
+    let id = s.prj.pages[1].graphics().shapes()[0].id;
+    s.prj.test_edit().pages[1].graphics_mut().shapes_mut()[0].a.x += 10.0;
+    s.commit(true);
+    ProjectFolder::create(&dir.join("b"), &s.prj).unwrap();
+    s.file_name = Some(manifest_in(&dir.join("b")).display().to_string());
+    s.attach_store();
+    let new: Arc<dyn GraphicsSource> = s.drawings.clone().unwrap();
+    assert!(s.prj.pages[2..].iter().all(|pg| pg.graphics_on_disk().is_some_and(|cell| cell.is_of(&new) && !cell.is_loaded())), "read from the new folder, not loaded");
+    assert!(s.prj.pages[1].graphics_on_disk().is_some_and(|cell| cell.is_of(&new)), "the edited page saved goes on disk too");
+    std::fs::remove_dir_all(dir.join("a")).unwrap();
+    assert!(s.prj.pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "every page shows its drawing");
+    s.undo();
+    let moved = s.prj.pages[1].graphics().shapes().iter().find(|sh| sh.id == id).map(|sh| sh.a.x);
+    assert_eq!(moved, Some(0.0), "the undo step keeps the drawing before the edit");
+}
+
+#[test]
+fn save_as_a_project_file_loads_the_drawings_of_the_folder() {
+    let (dir, _manifest, mut s) = drawn_folder("drawn-oec");
+    let file = dir.join("copy.oec");
+    std::fs::write(&file, s.prj.to_json()).unwrap();
+    s.file_name = Some(file.display().to_string());
+    s.attach_store();
+    std::fs::remove_dir_all(dir.join("a")).unwrap();
+    assert!(s.prj.pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "the project file holds every drawing, and so does the session");
+}
+
+fn manifest_in(dir: &std::path::Path) -> std::path::PathBuf {
+    std::fs::read_dir(dir).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()
+}
+
+#[test]
+fn a_drawing_another_program_changed_is_noted_once_its_page_is_shown() {
+    let (_dir, manifest, mut s) = drawn_folder("drawn-changed");
+    let page = s.prj.pages[1].id;
+    let empty = openecraft_core::storage::graphics_file(Page::default().graphics()).unwrap();
+    std::fs::write(manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(page)), empty).unwrap();
+    show(&mut s, [1]);
+    assert!(s.prj.pages[1].graphics().is_empty(), "the page shows the file as it is");
+    let notes = s.take_notes();
+    assert!(notes.len() == 1 && notes[0].contains("drawings of 1 pages"), "{notes:?}");
+    show(&mut s, [2, 1]);
+    assert!(s.take_notes().is_empty(), "noted once");
+}
+
+#[test]
+fn the_copy_of_the_folder_lets_go_of_the_drawings_too() {
+    let (_dir, _manifest, mut s) = drawn_folder("drawn-stored");
+    show(&mut s, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    let stored = s.stored.as_ref().expect("a folder");
+    assert!(stored.pages[0].graphics_if_loaded().is_none(), "the cell it shared with the project is not kept loaded");
+    assert!(stored.pages[1].graphics_if_loaded().is_some(), "a page shown last stays");
+    assert!(stored == &*s.prj, "still the project as the folder holds it");
+}
+
+#[test]
+fn a_page_shown_beside_the_one_worked_in_keeps_its_drawing() {
+    let (_dir, _manifest, mut s) = drawn_folder("drawn-beside");
+    s.show_also(vec![s.prj.pages[0].id]);
+    show(&mut s, 0..=openecraft_core::model::RecentPages::DESKTOP + 3);
+    assert!(s.prj.pages[0].graphics_if_loaded().is_some(), "a second page stays loaded");
+    assert!(s.prj.pages[1].graphics_if_loaded().is_none());
+}
+
+/// Review of PR 9: Save as takes over the drawings of the old folder that only the history holds
+/// (every page of the project in memory), so that deleting the old folder leaves them.
+#[test]
+fn save_as_takes_over_the_drawings_only_the_history_holds() {
+    let (dir, _manifest, mut s) = drawn_folder("drawn-history");
+    let whole = Project::from_json(&s.prj.to_json()).unwrap();
+    s.prj.test_edit().pages = whole.pages;
+    s.commit(true);
+    assert!(s.prj.pages.iter().all(|pg| pg.graphics_on_disk().is_none()));
+    assert!(s.history.committed().pages.iter().all(|pg| pg.graphics_on_disk().is_some_and(|cell| !cell.is_loaded())), "the history keeps the pages on disk");
+    ProjectFolder::create(&dir.join("b"), &s.prj).unwrap();
+    s.file_name = Some(manifest_in(&dir.join("b")).display().to_string());
+    s.attach_store();
+    std::fs::remove_dir_all(dir.join("a")).unwrap();
+    assert!(s.history.committed().pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "the history keeps every drawing");
+}
+
+/// Review of PR 9: a project detached from its folder (an upgrade declined) loads no drawing:
+/// nothing was saved elsewhere, the folder stays.
+#[test]
+fn detaching_from_the_folder_loads_no_drawing() {
+    let (_dir, _manifest, mut s) = drawn_folder("drawn-detach");
+    s.file_name = None;
+    s.attach_store();
+    assert!(s.prj.pages.iter().all(|pg| pg.graphics_on_disk().is_some_and(|cell| !cell.is_loaded())));
+}
+
+/// Review of PR 9: the drawings in memory are compared with the files of the folder when a page
+/// leaves the list only after a write to it, not again at every page that leaves.
+#[test]
+fn pages_leaving_the_list_compare_the_drawings_in_memory_only_after_a_write() {
+    let (_dir, _manifest, mut s) = drawn_folder("drawn-compare");
+    let drawings = s.drawings.clone().unwrap();
+    // Edits not written (a folder that cannot be written): every drawing in memory.
+    for pg in &mut s.prj.test_edit().pages {
+        let id = pg.id;
+        pg.graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id: id + 1_000_000, ..Default::default() });
+    }
+    let before = drawings.compared();
+    show(&mut s, 0..40);
+    show(&mut s, 0..40);
+    assert_eq!(drawings.compared(), before, "nothing was written: no drawing compared");
+    s.commit(true);
+    show(&mut s, 0..40);
+    assert!(drawings.compared() > before, "compared after the write");
+    let compared = drawings.compared();
+    show(&mut s, 0..40);
+    assert_eq!(drawings.compared(), compared, "once");
+}
+
+/// Review of PR 9: Save as notes the drawings of undo steps the old folder could not give, so
+/// that it is kept.
+#[test]
+fn save_as_notes_drawings_of_undo_steps_the_old_folder_cannot_give() {
+    let (dir, manifest, mut s) = drawn_folder("drawn-unread");
+    let page = s.prj.pages[1].id;
+    // An edit the folder did not take (it cannot be written): the history keeps the drawing before
+    // it on disk once the page left the pages shown last.
+    s.prj.test_edit().pages[1].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id: 9_999_999, ..Default::default() });
+    show(&mut s, 0..40);
+    assert!(s.history.committed().pages[1].graphics_on_disk().is_some_and(|cell| !cell.is_loaded()));
+    std::fs::write(manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(page)), b"{\"shapes\": [{\"id\": ").unwrap();
+    ProjectFolder::create(&dir.join("b"), &s.prj).unwrap();
+    s.file_name = Some(manifest_in(&dir.join("b")).display().to_string());
+    s.take_notes();
+    s.attach_store();
+    let notes = s.take_notes();
+    assert!(notes.iter().any(|n| n.contains("keep that folder")), "{notes:?}");
+}
+
 #[test]
 fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() {
     use openecraft_core::engine::{Op, PropRef, TypedOp, Value};

@@ -15,7 +15,7 @@ fn with_document() -> Project {
     let mut prj = demo_project();
     let id = prj.new_id();
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
-    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj
 }
@@ -134,7 +134,7 @@ fn old_files_become_a_folder_with_a_backup() {
     assert!(folder.load().unwrap().project == prj);
     // .oecz of this version and of version 1 (one project file, format 2).
     let oecz = dir.join("new.oecz");
-    std::fs::write(&oecz, archive::archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    std::fs::write(&oecz, archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
     let (folder, conv, _) = ProjectFolder::import(&oecz, &dir.join("from-oecz")).unwrap();
     assert!(!conv.converted() && folder.load().unwrap().project.pages.len() == prj.pages.len());
     let mut zip = ZipWriter::new("2026-01-01");
@@ -212,8 +212,8 @@ fn a_replaced_document_is_removed_and_not_read() {
     let prj = with_document();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let mut mine = folder.load().unwrap().project;
-    let page = mine.pages.iter_mut().find(|p| p.document.is_some()).unwrap();
-    page.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 replaced"));
+    let page = mine.pages.iter_mut().find(|p| p.graphics().document().is_some()).unwrap();
+    *page.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 replaced"));
     assert!(folder.save(&mine).unwrap().changed >= 1);
     let names: Vec<_> = std::fs::read_dir(dir.join("documents")).unwrap().flatten().collect();
     assert_eq!(names.len(), 1, "the old file is gone");
@@ -358,7 +358,7 @@ fn unpacking_skips_directory_entries_and_refuses_a_newer_archive() {
 #[test]
 fn older_archives_are_still_read() {
     let prj = demo_project();
-    let bytes = archive::archive_with(&prj, &ArchiveOptions::default(), Vec::new());
+    let bytes = archive::archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
     assert_eq!(archive::manifest(&bytes).unwrap().version, 2);
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let v1 = zip_of(&[("project.oec", prj.to_json().as_bytes())]);
@@ -1221,7 +1221,7 @@ fn old_files_of_layout_3_are_converted_on_load_and_written_with_graphics_files()
     let dir = temp_dir("layout-3").join("plant");
     let mut prj = with_document();
     let id = prj.new_id();
-    prj.pages[0].shapes.push(crate::model::Shape { id, ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
     let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
     let new = disk(&dir);
     let drawn: Vec<&String> = new.keys().filter(|rel| rel.ends_with(storage::graphics::EXT)).collect();
@@ -1255,7 +1255,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     let dir = temp_dir("layout-3-theirs").join("plant");
     let mut prj = demo_project();
     let id = prj.new_id();
-    prj.pages[1].shapes.push(crate::model::Shape { id, ..Default::default() });
+    prj.pages[1].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
     let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
     let drawn = storage::graphics::path(prj.pages[1].id);
     let old = storage::layout_3_files(&prj);
@@ -1270,7 +1270,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     let stale = store.pages_stale(&base).unwrap();
     // Another program changes the drawing of page 2, in its file of layout 3.
     let mut theirs = base.clone();
-    theirs.pages[1].shapes[0].dashed = true;
+    theirs.pages[1].graphics_mut().shapes_mut()[0].dashed = true;
     let page = format!("pages/{}.json", prj.pages[1].id);
     std::fs::write(dir.join(&page), &storage::layout_3_files(&theirs)[&page]).unwrap();
     let mut edited = base.clone();
@@ -1280,7 +1280,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     assert!(saved.foreign >= 2, "their page file and the graphics file beside it: {saved:?}");
     assert!(!dir.join(&drawn).exists());
     let now = store.load().unwrap().project;
-    assert!(now.pages[1].shapes[0].dashed && now.pages[2].description == "Changed");
+    assert!(now.pages[1].graphics().shapes()[0].dashed && now.pages[2].description == "Changed");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -2526,7 +2526,7 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let manifest = files.keys().find(|rel| rel.ends_with(".oecproj")).unwrap().clone();
     let read = read_files(&manifest, &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
-    assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
+    assert_eq!(read.pages.last().and_then(|p| p.graphics().document()).map(|d| d.name.as_str()), Some("sheet.pdf"));
     // The manifest named as the session has it, whatever its case.
     let upper = manifest.replace(".oecproj", ".OECPROJ");
     let content = files.remove(&manifest).unwrap();
@@ -2541,4 +2541,22 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let read = read_files("plant.oecp", &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Review of PR 9: an archive written beside the window takes the files beside the project as
+/// they were when it started; a save that removes or adds one meanwhile changes nothing of it.
+#[test]
+fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() {
+    let base = temp_dir("archive-beside");
+    let prj = demo_project();
+    let dir = base.join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
+    let beside = folder.beside_project().unwrap();
+    std::fs::remove_file(dir.join("models/part.stl")).unwrap();
+    std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
+    let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();
+    let files = archive::manifest(&bytes).unwrap().files;
+    assert!(files.iter().any(|f| f == "models/part.stl"), "{files:?}");
+    assert!(!files.iter().any(|f| f == "models/new.stl"), "{files:?}");
 }

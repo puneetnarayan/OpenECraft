@@ -66,6 +66,16 @@ impl Engine {
         &self.prj
     }
 
+    /// [`Project::unload_graphics`] of the committed project.
+    pub fn unload_graphics(&mut self, of: &std::sync::Arc<dyn crate::model::page_graphics::GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
+        self.prj.unload_graphics(of, keep)
+    }
+
+    /// [`Project::bind_graphics`] of the committed project.
+    pub fn bind_graphics(&mut self, binder: &crate::model::page_graphics::Binder<'_>) -> usize {
+        self.prj.bind_graphics(binder)
+    }
+
     pub fn log(&self) -> &Log {
         &self.log
     }

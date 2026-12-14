@@ -1316,6 +1316,9 @@ impl App {
     fn refresh_session(&mut self, ctx: &egui::Context, editing: bool) {
         self.route_elsewhere();
         self.check_elsewhere(ctx);
+        // The second pages keep their drawings loaded like the page worked in.
+        let views = if self.current == crate::projects::MAIN { self.views.slots.iter().map(|s| s.page).collect() } else { Vec::new() };
+        self.session.show_also(views);
         self.session.refresh(&self.plugins, editing);
         // The routes searched in the background show as soon as they are ready; checks waiting for the worker are sent.
         if self.session.routing() || (self.session.checks_in_worker() && self.session.checks_asked().is_none()) {
@@ -1932,7 +1935,9 @@ impl eframe::App for App {
             storage.set_string("parts_db", String::new());
         } else {
             if !keep {
-                storage.set_string("project_packed", openecraft_core::archive::pack(&self.session.prj));
+                if let Ok(packed) = openecraft_core::archive::pack(&self.session.prj) {
+                    storage.set_string("project_packed", packed);
+                }
             }
             storage.set_string("parts_db", self.parts_db.to_json());
         }

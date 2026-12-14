@@ -113,24 +113,32 @@ pub struct Opts {
     /// Leave out the cross references: those of tag blocks and fields, of interruption
     /// points and the contact images.
     pub hide_cross_references: bool,
+    /// Leave out the drawing of the page (pictures, shapes, dimensions): a page on disk loads
+    /// none (what a check draws, plan 3.25: no check reads the graphics).
+    pub hide_drawing: bool,
 }
 
-/// Draws a complete page including frame and title block.
+/// Draws a complete page including frame and title block. An export of pages: a drawing on
+/// disk is read for the call and not kept loaded (`Page::with_graphics`, plan 3.27 / 3.3), so
+/// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
     let labels = core_labels_with_index(prj, idx, page_i);
-    draw_page_with_core_labels(d, prj, idx, an, page_i, opts, &labels);
+    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g)));
 }
 
-/// The editor shares one page layout between drawing, hit testing and dragging.
+/// The editor shares one page layout between drawing, hit testing and dragging. The page shown
+/// keeps its drawing loaded (`Page::graphics`).
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    crate::frame::with_column_offsets(prj, || draw_page_in(d, prj, idx, an, page_i, opts, labels));
+    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics()));
 }
 
-/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once.
-fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
+/// drawn fields `g` of the page.
+#[allow(clippy::too_many_arguments)]
+fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel], g: PageGraphics<'_>) {
     let page = &prj.pages[page_i];
     if !opts.hide_ref_drawings {
-        for r in page.graphics().ref_drawings() {
+        for r in g.ref_drawings() {
             ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
         }
     }
@@ -155,10 +163,10 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
-        PageKind::Document => crate::document::draw(d, &frame, page.graphics().document()),
+        PageKind::Document => crate::document::draw(d, &frame, g.document()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
-    draw_sheet(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels);
+    draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
     if !opts.hide_revision_marks {
         draw_revision_marks(d, prj, an, page_i);
     }
@@ -180,8 +188,19 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
 /// The items of a page (pictures, shapes, wires with their numbers, symbols, free texts, …)
 /// without its frame, the content its kind generates, the revision marks and the review;
 /// each item announced with [`Draw::item`] or [`Draw::begin_symbol`]. Needs of the analysis
-/// only the two netlists (`nets`, `open`: wire colours and numbers).
-pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
+/// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
+pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+    if opts.hide_drawing {
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+    }
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)));
+}
+
+/// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
+/// them out.
+#[allow(clippy::too_many_arguments)]
+fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     let shown = |layer: &str| graphics::shown(prj, layer, !opts.screen);
     let item_ink = |id: u64, own: Option<[u8; 3]>, layer: &str, normal: Ink| {
@@ -196,7 +215,7 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             _ => normal,
         }
     };
-    for img in page.graphics().images().iter().filter(|i| shown(&i.layer)) {
+    for img in g.map_or(&[][..], |g| g.images()).iter().filter(|i| shown(&i.layer)) {
         d.layer(Some(&img.layer));
         d.item(Some(img.id));
         if img.angle == 0.0 {
@@ -208,13 +227,13 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             d.poly(&graphics::image_corners(img), true, SYMBOL_W, Ink::Selected, false);
         }
     }
-    for s in page.graphics().shapes().iter().filter(|s| shown(&s.layer)) {
+    for s in g.map_or(&[][..], |g| g.shapes()).iter().filter(|s| shown(&s.layer)) {
         d.layer(Some(&s.layer));
         d.item(Some(s.id));
         let look = graphics::Look::of(prj, &s.layer);
         draw_shape_on_layer(d, s, item_ink(s.id, s.color, &s.layer, Ink::Line), look);
     }
-    for dm in page.graphics().dimensions().iter().filter(|x| shown(&x.layer)) {
+    for dm in g.map_or(&[][..], |g| g.dimensions()).iter().filter(|x| shown(&x.layer)) {
         d.layer(Some(&dm.layer));
         d.item(Some(dm.id));
         let look = graphics::Look::of(prj, &dm.layer);

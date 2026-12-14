@@ -351,7 +351,7 @@ fn with_document(pdfa: bool) -> String {
     let mut prj = demo_project();
     let id = prj.new_id();
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
-    doc.document = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj.baselines.push(Default::default());
     export(&prj, Options { pdfa, layers: false, ..Default::default() })
@@ -527,10 +527,10 @@ fn the_pdf_of_an_archive_has_the_reports_of_the_host() {
     });
     let opts = ArchiveOptions { pdf: Some(document_with), ..Default::default() };
     let pdf = |bytes: Vec<u8>| String::from_utf8(read_zip(&bytes).unwrap().into_iter().find(|f| f.0 == PDF_FILE).unwrap().1).unwrap();
-    let with = pdf(archive_with(&prj, &opts, openecraft_analysis::reports::builtin().into_iter().chain(reg.reports).collect()));
+    let with = pdf(archive_with(&prj, &opts, openecraft_analysis::reports::builtin().into_iter().chain(reg.reports).collect()).unwrap());
     assert!(with.contains("(Pump station) Tj") && with.contains("/Subtype /Link"));
     // Without the plugin the page says that its report is missing.
-    assert!(pdf(archive_with(&prj, &opts, openecraft_analysis::reports::builtin())).contains("is not available"));
+    assert!(pdf(archive_with(&prj, &opts, openecraft_analysis::reports::builtin()).unwrap()).contains("is not available"));
 }
 
 #[test]
