@@ -12,8 +12,10 @@ impl App {
         if !self.settings.open {
             self.recording = None;
             self.settings.recording = None;
+            self.flush_general(ctx, None);
             return;
         }
+        self.flush_general(ctx, Some(self.settings.node));
         // One size for every node: the close button stays where it is.
         let screen = ctx.content_rect();
         let size = egui::vec2(860.0f32.min(screen.width() - 40.0), 560.0f32.min(screen.height() - 120.0));
@@ -60,6 +62,9 @@ impl App {
                     Node::Servers => self.server_links(ui),
                     Node::Assistant => self.assistant_settings(ui),
                     Node::Updates => self.update_settings(ui),
+                    Node::General => self.general_settings(ui),
+                    Node::Environment => self.environment_settings(ui),
+                    Node::Paths => self.paths_settings(ui),
                 });
             });
         });
@@ -208,7 +213,7 @@ impl App {
                     ui.add(egui::TextEdit::singleline(path).desired_width(360.0));
                     let r = ui.add_enabled(!self.recent.is_empty(), egui::Button::new(tr("Recent projects")));
                     egui::Popup::menu(&r).show(|ui| {
-                        for r in &self.recent {
+                        for r in crate::recent::shown(&self.recent) {
                             if ui.button(r.path.as_str()).clicked() {
                                 *path = r.path.clone();
                             }
@@ -759,6 +764,276 @@ impl App {
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
         }
+    }
+}
+
+impl App {
+    /// The settings of the user for every project (roadmap F27B.9): the name written as
+    /// creator and editor, the undo steps and the entries of the recent projects, kept in
+    /// the user's settings file. The browser has none.
+    fn general_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default."));
+        }
+        ui.add_space(4.0);
+        let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
+        let mut write: Vec<(&str, String)> = Vec::new();
+        egui::Grid::new("general_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            ui.label(name(IDENTITY));
+            let mut text = self.settings.identity.clone().unwrap_or_else(|| settings::identity().unwrap_or_default());
+            let r = ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(self.remote.user.clone()));
+            if r.changed() {
+                self.settings.identity = Some(text);
+            }
+            if r.lost_focus() {
+                if let Some(t) = self.settings.identity.take() {
+                    write.push((IDENTITY, t.trim().to_string()));
+                }
+            }
+            let level = outer_level(IDENTITY);
+            ui.weak(origin_text(level));
+            if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                self.settings.identity = None;
+                write.push((IDENTITY, String::new()));
+            }
+            ui.end_row();
+            // The values of this computer: the open project may keep its own undo steps.
+            for (key, value, range) in [(UNDO_STEPS, settings::outer_undo_steps(), 1..=10_000), (RECENT_PROJECTS, settings::recent_projects(), 0..=100)] {
+                ui.label(name(key));
+                // Typing, dragging, the arrow keys and the steps of a screen reader change
+                // the value shown alone; it is applied when the editing ends (the field
+                // loses the focus, the drag stops, the page is left, the dialog closes),
+                // so that no value passed on the way drops undo steps or recent projects.
+                // An arrow key steps by one (a whole number's default speed of 0.25 is
+                // rounded back to the value).
+                let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
+                let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).speed(1.0).clamp_existing_to_range(false).update_while_editing(false));
+                if r.changed() {
+                    self.settings.counting = Some((key, n));
+                }
+                if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                    if let Some((k, n)) = self.settings.counting.take_if(|(k, _)| *k == key) {
+                        write.push((k, n.to_string()));
+                    }
+                }
+                let level = outer_level(key);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    write.push((key, String::new()));
+                }
+                ui.end_row();
+            }
+        });
+        if settings::resolve(&self.session.prj, UNDO_STEPS).1 == SettingLevel::Project {
+            ui.weak(tr_fmt!("The open project keeps its own number of undo steps: {}", settings::undo_steps(&self.session.prj)));
+        }
+        ui.add_space(4.0);
+        ui.weak(tr("A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator."));
+        for (key, value) in write {
+            self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
+    /// The 2D and 3D environment of the user (roadmap F27B.9): the size of the grips, the
+    /// key points of the object snap, the colours of the selection, the highlight and new
+    /// objects, the axis triad of the 3D view; kept in the user's settings file and
+    /// applied to every view at once. The browser has none.
+    fn environment_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, COLORS, HANDLE_SIZE, HIDE_AXIS_TRIAD, KEY_POINT_RADIUS, KEY_POINT_TIME};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user and used by every project."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: the environment keeps the program default."));
+        }
+        ui.add_space(4.0);
+        let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
+        let mut write: Vec<(&str, String)> = Vec::new();
+        egui::Grid::new("environment_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            let counts = [
+                (HANDLE_SIZE, settings::handle_size() as usize, 3..=30, " px"),
+                (KEY_POINT_RADIUS, settings::key_point_radius() as usize, 2..=50, " px"),
+                (KEY_POINT_TIME, (settings::key_point_time() * 1000.0).round() as usize, 0..=10_000, " ms"),
+            ];
+            for (key, value, range, unit) in counts {
+                ui.label(name(key));
+                // Applied when the editing ends, as on the General page.
+                let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
+                let speed = if key == KEY_POINT_TIME { 10.0 } else { 1.0 };
+                let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).speed(speed).suffix(unit).clamp_existing_to_range(false).update_while_editing(false));
+                if r.changed() {
+                    self.settings.counting = Some((key, n));
+                }
+                if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                    if let Some((k, n)) = self.settings.counting.take_if(|(k, _)| *k == key) {
+                        write.push((k, n.to_string()));
+                    }
+                }
+                let level = outer_level(key);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    write.push((key, String::new()));
+                }
+                ui.end_row();
+            }
+            let theme = crate::editor::Palette::theme_colors(ui.visuals().dark_mode);
+            for (key, normal) in COLORS.into_iter().zip(theme) {
+                ui.label(name(key));
+                // Chosen in the picker alone; written when it closes.
+                let mut rgb = self.settings.coloring.filter(|(k, _)| *k == key).map(|(_, c)| c).or_else(|| settings::color(key)).unwrap_or_else(|| { let [r, g, b, _] = normal.to_srgba_unmultiplied(); [r, g, b] });
+                ui.add_enabled_ui(can, |ui| {
+                    if ui.color_edit_button_srgb(&mut rgb).changed() {
+                        self.settings.coloring = Some((key, rgb));
+                    }
+                });
+                if !egui::Popup::is_any_open(ui.ctx()) {
+                    if let Some((k, c)) = self.settings.coloring.take_if(|(k, _)| *k == key) {
+                        write.push((k, settings::color_text(c)));
+                    }
+                }
+                let level = outer_level(key);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    self.settings.coloring.take_if(|(k, _)| *k == key);
+                    write.push((key, String::new()));
+                }
+                ui.end_row();
+            }
+            ui.label(name(HIDE_AXIS_TRIAD));
+            let mut hide = !settings::axis_triad();
+            if ui.add_enabled(can, egui::Checkbox::without_text(&mut hide)).changed() {
+                write.push((HIDE_AXIS_TRIAD, hide.to_string()));
+            }
+            let level = outer_level(HIDE_AXIS_TRIAD);
+            ui.weak(origin_text(level));
+            if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                write.push((HIDE_AXIS_TRIAD, String::new()));
+            }
+            ui.end_row();
+        });
+        ui.add_space(4.0);
+        ui.weak(tr("The grips are those of a selected item in the flat views and the control points of the 3D view; a key point is a point the object snap pulls the pointer onto. The colours paint the page editor, the panel layout and the 3D view; a new object is the preview of what is placed."));
+        for (key, value) in write {
+            self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
+    /// Paths, the category tree and the backup of the user (roadmap F27B.9): the folders
+    /// the dialogs of projects, templates and libraries start in, the categories the part
+    /// browser shows first and whether saving a project file keeps the older one; kept in
+    /// the user's settings file. The browser has none.
+    fn paths_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, AUTO_BACKUP, FOLDERS, PART_CATEGORIES};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user and used by every project."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: the paths, the category tree and the backup keep the program default."));
+        }
+        ui.add_space(4.0);
+        let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
+        // A click on another control takes the focus from a field in the same frame: the
+        // field's text and the click are both written.
+        let mut write: Vec<(&str, String)> = Vec::new();
+        egui::Grid::new("paths_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            for key in FOLDERS.into_iter().chain([PART_CATEGORIES]) {
+                ui.label(name(key));
+                // Applied when the field loses the focus, as the name of the General page.
+                let mut text = self.settings.typing.clone().filter(|(k, _)| *k == key).map_or_else(|| settings::outer(key).map(|(v, _)| v).unwrap_or_default(), |(_, t)| t);
+                ui.horizontal(|ui| {
+                    let r = if key == PART_CATEGORIES {
+                        ui.add_enabled(can, egui::TextEdit::multiline(&mut text).desired_width(320.0).desired_rows(4).hint_text(tr("One category a line, shown first in this order")))
+                    } else {
+                        ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(260.0))
+                    };
+                    if r.changed() {
+                        self.settings.typing = Some((key, text.clone()));
+                    }
+                    if r.lost_focus() {
+                        if let Some((k, t)) = self.settings.typing.take_if(|(k, _)| *k == key) {
+                            write.push((k, t.trim().to_string()));
+                        }
+                    }
+                    if key != PART_CATEGORIES && ui.add_enabled(can, egui::Button::new(tr("Choose"))).clicked() {
+                        if let Some(folder) = openecraft_ui::io::pick_folder() {
+                            self.settings.typing.take_if(|(k, _)| *k == key);
+                            write.push((key, folder));
+                        }
+                    }
+                });
+                let level = outer_level(key);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    self.settings.typing.take_if(|(k, _)| *k == key);
+                    write.push((key, String::new()));
+                }
+                ui.end_row();
+            }
+            ui.label(name(AUTO_BACKUP));
+            let mut backup = settings::auto_backup();
+            if ui.add_enabled(can, egui::Checkbox::without_text(&mut backup)).changed() {
+                write.push((AUTO_BACKUP, backup.to_string()));
+            }
+            let level = outer_level(AUTO_BACKUP);
+            ui.weak(origin_text(level));
+            if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                write.push((AUTO_BACKUP, String::new()));
+            }
+            ui.end_row();
+        });
+        ui.add_space(4.0);
+        ui.weak(tr("Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control."));
+        for (key, value) in write {
+            self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
+    /// Writes a setting of the user's file and applies it at once.
+    fn write_user_setting(&mut self, ctx: &egui::Context, key: &str, value: &str) {
+        match (self.settings.writer)(key, value) {
+            Ok(()) => self.user_settings_changed(),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// A name typed on the General page, a number being dragged, a colour being chosen and a
+    /// folder or the category tree being typed, not
+    /// written yet, are written when their page is left (`shown`: the page shown) or the
+    /// dialog closes (`None`).
+    fn flush_general(&mut self, ctx: &egui::Context, shown: Option<Node>) {
+        use openecraft_core::settings::{ENVIRONMENT, IDENTITY, PATHS, RECENT_PROJECTS, UNDO_STEPS};
+        let on_page = |key: &str| match shown {
+            Some(Node::General) => [IDENTITY, UNDO_STEPS, RECENT_PROJECTS].contains(&key),
+            Some(Node::Environment) => ENVIRONMENT.contains(&key),
+            Some(Node::Paths) => PATHS.contains(&key),
+            _ => false,
+        };
+        if let Some(t) = self.settings.identity.take_if(|_| !on_page(IDENTITY)) {
+            self.write_user_setting(ctx, IDENTITY, t.trim());
+        }
+        if let Some((key, rgb)) = self.settings.coloring.take_if(|(k, _)| !on_page(k)) {
+            self.write_user_setting(ctx, key, &openecraft_core::settings::color_text(rgb));
+        }
+        if let Some((key, t)) = self.settings.typing.take_if(|(k, _)| !on_page(k)) {
+            self.write_user_setting(ctx, key, t.trim());
+        }
+        if let Some((key, n)) = self.settings.counting.take_if(|(k, _)| !on_page(k)) {
+            self.write_user_setting(ctx, key, &n.to_string());
+        }
+    }
+
+    /// The settings of this computer changed: the undo steps of every open project and
+    /// the recent projects take the new values at once.
+    pub(super) fn user_settings_changed(&mut self) {
+        self.session.follow_undo_steps();
+        for p in &mut self.parked {
+            p.session.follow_undo_steps();
+        }
+        crate::recent::keep(&mut self.recent, crate::recent::kept());
     }
 }
 

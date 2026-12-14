@@ -340,6 +340,7 @@ Capacitive sensor, 2-wire	Kapazitiver Sensor, 2-Leiter	Capteur capacitif, 2 fils
 Capacitive sensor, 3-wire	Kapazitiver Sensor, 3-Leiter	Capteur capacitif, 3 fils	Sensor capacitivo, 3 hilos
 Capacitor	Kondensator	Condensateur	Condensador
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
+Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Zelltemperaturen: {} °C (U max), {} °C (U mittel), {} °C (U min)	Températures de cellule : {} °C (U max), {} °C (U moy.), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U media), {} °C (U mín.)
 Cellar sockets	Steckdosen Keller	Prises de la cave	Enchufes del sótano
@@ -413,6 +414,9 @@ Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
+Colour of highlighted objects	Farbe hervorgehobener Objekte	Couleur des objets mis en évidence	Color de los objetos resaltados
+Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur des nouveaux objets en cours de placement	Color de los objetos nuevos al colocarlos
+Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
 Commercial building	Gewerbegebäude	Bâtiment commercial	Edificio comercial
@@ -572,6 +576,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Tageslicht {} lx mit Sonne, 
 Daylight {} lx, {} lx at the darkest point	Tageslicht {} lx, {} lx am dunkelsten Punkt	Lumière du jour {} lx, {} lx au point le plus sombre	Luz diurna {} lx, {} lx en el punto más oscuro
 Daylight: no window to the sky	Tageslicht: kein Fenster zum Himmel	Lumière du jour : aucune fenêtre vers le ciel	Luz diurna: ninguna ventana hacia el cielo
 Daylight: the room has no window to the sky, asked for {}	Tageslicht: der Raum hat kein Fenster zum Himmel, gefordert {}	Lumière du jour : la salle n'a aucune fenêtre vers le ciel, demandé {}	Luz diurna: la sala no tiene ninguna ventana hacia el cielo, requerido {}
+Default folder of libraries	Standardordner der Bibliotheken	Dossier par défaut des bibliothèques	Carpeta predeterminada de las bibliotecas
+Default folder of projects	Standardordner der Projekte	Dossier par défaut des projets	Carpeta predeterminada de los proyectos
+Default folder of templates	Standardordner der Vorlagen	Dossier par défaut des modèles	Carpeta predeterminada de las plantillas
 Default {} ({})	Vorgabe {} ({})	Par défaut {} ({})	Por defecto {} ({})
 Definition	Definition	Définition	Definición
 Degree	Grad	Degré	Grado
@@ -645,6 +652,7 @@ Disconnector 4-pole	Trennschalter 4-polig	Sectionneur 4 pôles	Seccionador 4 pol
 Disconnector 4-pole, lockable	Trennschalter 4-polig, abschließbar	Sectionneur 4 pôles, cadenassable	Seccionador 4 polos, bloqueable
 Dishwasher	Geschirrspüler	Lave-vaisselle	Lavavajillas
 Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
+Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger auf einen Fangpunkt springt	Distance à laquelle le pointeur s'accroche à un point clé	Distancia a la que el puntero se ajusta a un punto clave
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
@@ -758,6 +766,7 @@ Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
 Entire project	Gesamtes Projekt	Projet entier	Proyecto completo
 Entire project without reports	Gesamtes Projekt ohne Auswertungen	Projet entier sans rapports	Proyecto completo sin informes
+Entries in the list of recent projects	Einträge in der Liste der zuletzt verwendeten Projekte	Entrées de la liste des projets récents	Entradas de la lista de proyectos recientes
 Environment	Umgebung	Environnement	Entorno
 Equipment accessible for operation, inspection and maintenance	Betriebsmittel für Bedienung, Prüfung und Wartung zugänglich	Matériel accessible pour l'exploitation, la vérification et la maintenance	Equipos accesibles para el manejo, la inspección y el mantenimiento
 Equipment and protective measures suit the external influences	Betriebsmittel und Schutzmaßnahmen passend zu den äußeren Einflüssen	Matériel et mesures de protection adaptés aux influences externes	Equipos y medidas de protección adecuados a las influencias externas
@@ -1001,6 +1010,7 @@ Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
+Hide the axis triad of the 3D view	Achsenkreuz der 3D-Ansicht ausblenden	Masquer le trièdre des axes de la vue 3D	Ocultar el triedro de ejes de la vista 3D
 High-risk task area	Arbeitsplatz mit besonderer Gefährdung	Zone de travail à haut risque	Área de tarea de alto riesgo
 Higher-level product (-)	Übergeordnetes Produkt (-)	Produit de niveau supérieur (-)	Producto de nivel superior (-)
 Higher-level product of the page	Übergeordnetes Produkt der Seite	Produit de niveau supérieur de la page	Producto de nivel superior de la página
@@ -1162,6 +1172,7 @@ Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Junction box	Abzweigdose	Boîte de dérivation	Caja de derivación
+Keep a backup of a project file when it is saved	Beim Speichern eine Sicherung der Projektdatei behalten	Conserver une sauvegarde du fichier de projet à l'enregistrement	Conservar una copia de seguridad del archivo de proyecto al guardarlo
 Keep free	Freihalten	Garder libre	Mantener libre
 Kelvin	Kelvin	Kelvin	Kelvin
 Key switch NC	Schlüsselschalter Öffner	Commutateur à clé NF	Interruptor de llave NC
@@ -1451,6 +1462,7 @@ NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Conta
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name des Systems, zu dem die IDs der Datei gehören, z. B. erp (Standard: csv)	Nom du système auquel appartiennent les ID du fichier, p. ex. erp (par défaut : csv)	Nombre del sistema al que pertenecen los ID del archivo, p. ej. erp (por defecto: csv)
+Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
@@ -1582,6 +1594,7 @@ Number of rows of the plot frame	Anzahl der Zeilen des Plotrahmens	Nombre de lig
 Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
+Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
@@ -2201,6 +2214,8 @@ Setpoint	Sollwert	Consigne	Consigna
 Setting range	Einstellbereich	Plage de réglage	Rango de ajuste
 Setting range of the motor protection switch	Einstellbereich des Motorschutzschalters	Plage de réglage du disjoncteur moteur	Rango de ajuste del guardamotor
 Setting {} is given twice: its full key counts	Einstellung {} ist doppelt angegeben: ihr voller Schlüssel gilt	Le réglage {} est indiqué deux fois : sa clé complète compte	El ajuste {} se indica dos veces: cuenta su clave completa
+Setting {} takes a single value, not a list or an object: its value is left out	Einstellung {} nimmt einen einzelnen Wert, keine Liste und kein Objekt: ihr Wert wird ausgelassen	Le paramètre {} prend une seule valeur, ni liste ni objet : sa valeur est ignorée	El ajuste {} admite un solo valor, no una lista ni un objeto: su valor se omite
+Setting {} takes a whole number from {} to {}: {} is read as {}	Einstellung {} nimmt eine ganze Zahl von {} bis {}: {} wird als {} gelesen	Le paramètre {} prend un nombre entier de {} à {} : {} est lu comme {}	El ajuste {} admite un número entero de {} a {}: {} se lee como {}
 Several pages are named {}, give the full name: {}	Mehrere Seiten heißen {}, geben Sie den vollständigen Namen an: {}	Plusieurs pages s'appellent {}, indiquez le nom complet : {}	Varias páginas se llaman {}, indique el nombre completo: {}
 Several pages are named {}, rename one of them	Mehrere Seiten heißen {}, benennen Sie eine davon um	Plusieurs pages s'appellent {}, renommez l'une d'elles	Varias páginas se llaman {}, cambie el nombre de una de ellas
 Share of the calculated loop impedance the measured one may reach	Anteil der berechneten Schleifenimpedanz, den die gemessene erreichen darf	Part de l'impédance de boucle calculée que la mesurée peut atteindre	Parte de la impedancia de bucle calculada que puede alcanzar la medida
@@ -2260,6 +2275,7 @@ Single-pole switching devices in the line conductors	Einpolige Schaltgeräte in 
 Siren	Sirene	Sirène	Sirena
 Site address	Adresse des Aufstellorts	Adresse du site	Dirección del emplazamiento
 Size (mm)	Größe (mm)	Taille (mm)	Tamaño (mm)
+Size of the grips of a selected item	Größe der Griffe eines ausgewählten Elements	Taille des poignées d'un élément sélectionné	Tamaño de los tiradores de un elemento seleccionado
 Skipped	Übersprungen	Ignoré	Omitido
 Slats	Lamellen	Lames	Lamas
 Slats are above 0 and at most 500 mm wide and apart	Lamellen sind über 0 und höchstens 500 mm breit und voneinander entfernt	Les lames ont une largeur et un écartement supérieurs à 0 et d'au plus 500 mm	Las lamas tienen una anchura y una separación superiores a 0 y de 500 mm como máximo
@@ -2707,6 +2723,7 @@ Through-beam transmitter	Einweg-Lichtschranke Sender	Émetteur de barrière phot
 Thyristor	Thyristor	Thyristor	Tiristor
 Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Tilted on a flat roof	Aufgeständert auf einem Flachdach	Incliné sur un toit plat	Inclinado en una cubierta plana
+Time a key point stays marked after the pointer left it	Dauer, die ein Fangpunkt markiert bleibt, nachdem der Zeiger ihn verlassen hat	Durée pendant laquelle un point clé reste marqué après le départ du pointeur	Tiempo que un punto clave sigue marcado después de que el puntero lo deja
 Time function	Zeitfunktion	Fonction de temporisation	Función de tiempo
 Time range	Zeitbereich	Plage de temps	Rango de tiempo
 Time relay coil KT (GB)	Spule Zeitrelais KT (GB)	Bobine de relais temporisé KT (GB)	Bobina de relé temporizado KT (GB)
@@ -3149,7 +3166,9 @@ yellow	gelb	jaune	amarillo
 {} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
+{} is a setting of the user: only the settings file of the user holds it	{} ist eine Einstellung des Benutzers: nur die Einstellungsdatei des Benutzers enthält sie	{} est un paramètre de l'utilisateur : seul le fichier de paramètres de l'utilisateur le contient	{} es un ajuste del usuario: solo el archivo de ajustes del usuario lo contiene
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Beim Start oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Au démarrage ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Al iniciar o con set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie im Einstellungsdialog oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans la boîte de dialogue des paramètres ou avec set_setting_level	{} es un ajuste de este equipo: fíjelo en el cuadro de ajustes o con set_setting_level
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
@@ -3259,6 +3278,8 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
+{} takes a colour written #rrggbb, not {}	{} nimmt eine Farbe in der Form #rrggbb, nicht {}	{} prend une couleur écrite #rrggbb, pas {}	{} admite un color escrito #rrggbb, no {}
+{} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores
 {} texts are not translated into {}	{} Texte sind nicht in {} übersetzt	{} textes ne sont pas traduits en {}	{} textos no están traducidos al {}

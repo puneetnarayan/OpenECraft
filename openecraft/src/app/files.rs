@@ -63,7 +63,7 @@ impl App {
         let result = match (&self.session.file_name, save_as) {
             (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked).map(|foreign| Some((path.clone(), foreign))),
             // On the desktop the file name decides: an index file saves a split project.
-            _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(ext), filter) {
+            _ if FileIo::can_save_in_place() => match self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
                 None => Ok(None),
             },
@@ -190,7 +190,7 @@ impl App {
     /// Saves the project as a split project: a folder of small files for version
     /// control (desktop only).
     pub(super) fn save_split(&mut self, ctx: &egui::Context) {
-        let Some(path) = self.io.pick_save(&self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
+        let Some(path) = self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
         let result = self.write_project_as(format!("{}.{}", openecraft_core::projects::without_ext(&path), io::INDEX_EXT));
         self.saved(ctx, result.map(Some));
     }
@@ -311,7 +311,7 @@ impl App {
         if copy {
             let path = if FileIo::can_save_in_place() {
                 let ext = self.with_project(project, |app| app.project_ext());
-                self.io.pick_save(&c.file_name(ext), (tr("OpenECraft project"), ext)).map(|p| io::with_ext(&p, ext))
+                self.io.pick_save_in(io::projects_folder().as_deref(), &c.file_name(ext), (tr("OpenECraft project"), ext)).map(|p| io::with_ext(&p, ext))
             } else {
                 None
             };
@@ -878,7 +878,9 @@ impl App {
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match step(&mut self.session, "import_pdf_comments", |prj| openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &date)) {
+                match step(&mut self.session, "import_pdf_comments", |prj| {
+                    openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
+                }) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);

@@ -253,6 +253,7 @@ Capacitive sensor, 2-wire	Sensor capacitivo, 2 fios
 Capacitive sensor, 3-wire	Sensor capacitivo, 3 fios
 Capacitor	Capacitor
 Capacitor, polarized	Capacitor, polarizado
+Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
 Centimetre	Centímetro
@@ -315,6 +316,9 @@ Coils / Relays	Bobinas / relés
 Coils and contacts	Bobinas e contatos
 Coils, valves, lamps, heaters and motors	Bobinas, válvulas, lâmpadas, aquecedores e motores
 Collision	Colisão
+Colour of highlighted objects	Cor dos objetos realçados
+Colour of new objects being placed	Cor dos novos objetos ao posicioná-los
+Colour of selected objects	Cor dos objetos selecionados
 Column Segment is missing	A coluna Segment está ausente
 Column {} cannot be changed	A coluna {} não pode ser alterada
 Commercial kitchen	Cozinha industrial
@@ -461,6 +465,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Luz do dia {} lx com sol, {}
 Daylight {} lx, {} lx at the darkest point	Luz do dia {} lx, {} lx no ponto mais escuro
 Daylight: no window to the sky	Luz do dia: nenhuma janela para o céu
 Daylight: the room has no window to the sky, asked for {}	Luz do dia: a sala não tem janela para o céu, exigido {}
+Default folder of libraries	Pasta padrão de bibliotecas
+Default folder of projects	Pasta padrão de projetos
+Default folder of templates	Pasta padrão de modelos
 Default {} ({})	Padrão {} ({})
 Definition	Definição
 Degree	Grau
@@ -526,6 +533,7 @@ Disconnector 3-pole, lockable	Seccionador tripolar, com cadeado
 Disconnector 4-pole	Seccionador 4 polos
 Disconnector 4-pole, lockable	Seccionador 4 polos, com cadeado
 Displacement	Volume de deslocamento
+Distance at which the pointer snaps to a key point	Distância em que o ponteiro se prende a um ponto-chave
 Distribution board	Quadro de distribuição
 Distribution board (IEC 61439)	Quadro de distribuição (IEC 61439)
 Division by zero in the formula	Divisão por zero na fórmula
@@ -633,6 +641,7 @@ Engineered	Projetado
 Engineering unit	Unidade de engenharia
 Entire project	Projeto inteiro
 Entire project without reports	Projeto inteiro sem relatórios
+Entries in the list of recent projects	Entradas na lista de projetos recentes
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Equipamentos acessíveis para operação, inspeção e manutenção
 Equipment and protective measures suit the external influences	Equipamentos e medidas de proteção adequados às influências externas
@@ -837,6 +846,7 @@ Heating element three-phase	Elemento de aquecimento trifásico
 Heating, ventilation and air conditioning	Aquecimento, ventilação e ar-condicionado
 Height of the room	Altura da sala
 Hertz	Hertz
+Hide the axis triad of the 3D view	Ocultar o triedro de eixos da vista 3D
 High-risk task area	Área de tarefa de alto risco
 Higher-level product (-)	Produto de nível superior (-)
 Higher-level product of the page	Produto de nível superior da página
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
 Junction box	Caixa de derivação
+Keep a backup of a project file when it is saved	Manter um backup do arquivo de projeto ao salvá-lo
 Keep free	Manter livre
 Kelvin	Kelvin
 Key switch NC	Chave com fechadura NF
@@ -1227,6 +1238,7 @@ NO contact, on-delay KT (GOST)	Contato NA, retardo na energização KT (GOST)
 NO contact, on-delay TLR (JIS)	Contato NA, retardo na energização TLR (JIS)
 NO contact, timed closing (NFPA)	Contato NA, fechamento temporizado (NFPA)
 Nailboard {}	Gabarito de montagem {}
+Name written as creator and editor	Nome escrito como criador e editor
 Names building level {}, which the files do not have	Nomeia o pavimento {}, que os arquivos não têm
 Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
 Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
@@ -1321,6 +1333,7 @@ Number of rows of the plot frame	Número de linhas da moldura
 Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
+Number of undo steps	Número de passos de desfazer
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
@@ -1879,6 +1892,8 @@ Service unit (filter, regulator, lubricator)	Unidade de conservação (filtro, r
 Setpoint	Valor de referência
 Setting range	Faixa de ajuste
 Setting range of the motor protection switch	Faixa de ajuste do disjuntor-motor
+Setting {} takes a single value, not a list or an object: its value is left out	A configuração {} aceita um único valor, não uma lista nem um objeto: o valor é omitido
+Setting {} takes a whole number from {} to {}: {} is read as {}	A configuração {} aceita um número inteiro de {} a {}: {} é lido como {}
 Sheath colour	Cor da capa
 Sheath material	Material da capa
 Shed roof	Telhado de uma água
@@ -1931,6 +1946,7 @@ Single-pole switching devices in the line conductors	Dispositivos de manobra uni
 Siren	Sirene
 Site address	Endereço do local de instalação
 Size (mm)	Tamanho (mm)
+Size of the grips of a selected item	Tamanho das alças de um item selecionado
 Skipped	Ignorado
 Slats	Lamelas
 Slats are above 0 and at most 500 mm wide and apart	As lamelas têm mais de 0 e no máximo 500 mm de largura e de distância
@@ -2263,6 +2279,7 @@ Through-beam transmitter	Emissor de barreira
 Thyristor	Tiristor
 Tightening torque	Torque de aperto
 Tilted on a flat roof	Inclinado em telhado plano
+Time a key point stays marked after the pointer left it	Tempo que um ponto-chave fica marcado depois que o ponteiro o deixa
 Time function	Função de tempo
 Time range	Faixa de tempo
 Time relay coil KT (GB)	Bobina de relé temporizador KT (GB)
@@ -2623,7 +2640,9 @@ yellow	amarelo
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
+{} is a setting of the user: only the settings file of the user holds it	{} é uma configuração do usuário: só o arquivo de configurações do usuário a contém
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} é uma configuração deste computador: defina-a em Configurações › Ao iniciar ou com set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}
@@ -2685,6 +2704,8 @@ yellow	amarelo
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
+{} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
+{} takes a whole number from {} to {}	{} aceita um número inteiro de {} a {}
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}
 {} unused device data records removed	{} registros de dados de dispositivo não usados removidos

@@ -253,6 +253,7 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
 Centimetre	Сантиметр
@@ -315,6 +316,9 @@ Coils / Relays	Котушки / реле
 Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
+Colour of highlighted objects	Колір виділених об'єктів
+Colour of new objects being placed	Колір нових об'єктів під час розміщення
+Colour of selected objects	Колір вибраних об'єктів
 Column Segment is missing	Відсутній стовпець Segment
 Column {} cannot be changed	Стовпець {} не можна змінити
 Commercial kitchen	Професійна кухня
@@ -461,6 +465,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Денне світло {} l
 Daylight {} lx, {} lx at the darkest point	Денне світло {} lx, {} lx у найтемнішій точці
 Daylight: no window to the sky	Денне світло: немає вікна, що виходить на небо
 Daylight: the room has no window to the sky, asked for {}	Денне світло: приміщення не має вікна, що виходить на небо, потрібно {}
+Default folder of libraries	Тека бібліотек за замовчуванням
+Default folder of projects	Тека проєктів за замовчуванням
+Default folder of templates	Тека шаблонів за замовчуванням
 Default {} ({})	Типово {} ({})
 Definition	Визначення
 Degree	Градус
@@ -526,6 +533,7 @@ Disconnector 3-pole, lockable	Роз’єднувач, 3-полюсний, із 
 Disconnector 4-pole	Роз’єднувач, 4-полюсний
 Disconnector 4-pole, lockable	Роз’єднувач, 4-полюсний, із замком
 Displacement	Робочий об’єм
+Distance at which the pointer snaps to a key point	Відстань, на якій вказівник прив'язується до ключової точки
 Distribution board	Розподільчий щит
 Distribution board (IEC 61439)	Розподільчий щит (IEC 61439)
 Division by zero in the formula	Ділення на нуль у формулі
@@ -633,6 +641,7 @@ Engineered	Спроєктовано
 Engineering unit	Фізична одиниця
 Entire project	Увесь проєкт
 Entire project without reports	Увесь проєкт без звітів
+Entries in the list of recent projects	Записи в списку нещодавніх проєктів
 Environment	Навколишнє середовище
 Equipment accessible for operation, inspection and maintenance	Обладнання доступне для керування, перевірки та обслуговування
 Equipment and protective measures suit the external influences	Обладнання та заходи захисту відповідають зовнішнім впливам
@@ -837,6 +846,7 @@ Heating element three-phase	Нагрівальний елемент трифаз
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
 Height of the room	Висота приміщення
 Hertz	Герц
+Hide the axis triad of the 3D view	Приховати осі координат 3D-виду
 High-risk task area	Зона зорової задачі підвищеної небезпеки
 Higher-level product (-)	Виріб вищого рівня (-)
 Higher-level product of the page	Виріб вищого рівня сторінки
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
 Key switch NC	Перемикач із ключем, розмикальний
@@ -1227,6 +1238,7 @@ NO contact, on-delay KT (GOST)	Замикальний контакт, із за�
 NO contact, on-delay TLR (JIS)	Замикальний контакт, із затримкою ввімкнення TLR (JIS)
 NO contact, timed closing (NFPA)	Замикальний контакт із затримкою замикання (NFPA)
 Nailboard {}	Шаблон джгута {}
+Name written as creator and editor	Ім’я, що записується як автор і редактор
 Names building level {}, which the files do not have	Посилається на поверх {}, якого немає у файлах
 Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
 Names panel item {}, which the files do not have	Посилається на елемент шафи {}, якого немає у файлах
@@ -1321,6 +1333,7 @@ Number of rows of the plot frame	Кількість рядків рамки
 Number of sheets	Кількість аркушів
 Number of switch positions	Кількість положень перемикача
 Number of symbols	Кількість символів
+Number of undo steps	Кількість кроків скасування
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
@@ -1879,6 +1892,8 @@ Service unit (filter, regulator, lubricator)	Блок підготовки по�
 Setpoint	Задане значення
 Setting range	Діапазон налаштування
 Setting range of the motor protection switch	Діапазон налаштування автоматичного вимикача захисту двигуна
+Setting {} takes a single value, not a list or an object: its value is left out	Налаштування {} приймає одне значення, а не список чи об’єкт: його значення пропускається
+Setting {} takes a whole number from {} to {}: {} is read as {}	Налаштування {} приймає ціле число від {} до {}: {} читається як {}
 Sheath colour	Колір оболонки
 Sheath material	Матеріал оболонки
 Shed roof	Односхилий дах
@@ -1931,6 +1946,7 @@ Single-pole switching devices in the line conductors	Однополюсні ко
 Siren	Сирена
 Site address	Адреса місця встановлення
 Size (mm)	Розмір (мм)
+Size of the grips of a selected item	Розмір ручок вибраного елемента
 Skipped	Пропущено
 Slats	Ламелі
 Slats are above 0 and at most 500 mm wide and apart	Ламелі мають ширину та відстань понад 0 і не більше 500 mm
@@ -2263,6 +2279,7 @@ Through-beam transmitter	Однопроменевий датчик, переда
 Thyristor	Тиристор
 Tightening torque	Момент затягування
 Tilted on a flat roof	З нахилом на плоскому даху
+Time a key point stays marked after the pointer left it	Час, протягом якого ключова точка залишається позначеною після відходу вказівника
 Time function	Функція часу
 Time range	Діапазон часу
 Time relay coil KT (GB)	Котушка реле часу KT (GB)
@@ -2623,7 +2640,9 @@ yellow	жовтий
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is a colour code of IEC 60757	{} — код кольору за IEC 60757
 {} is a name the file system keeps for a device	{} — це назва, яку файлова система резервує для пристрою
+{} is a setting of the user: only the settings file of the user holds it	{} — налаштування користувача: його містить лише файл налаштувань користувача
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — налаштування цього комп'ютера: задайте його в Параметри › Під час запуску або за допомогою set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} є налаштуванням цього комп’ютера: задайте його у вікні налаштувань або командою set_setting_level
 {} is above the last step	{} вище останнього ступеня
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}
@@ -2685,6 +2704,8 @@ yellow	жовтий
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
+{} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
+{} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
 {} unused device data records removed	Вилучено невикористаних записів даних пристроїв: {}

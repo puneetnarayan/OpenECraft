@@ -110,6 +110,56 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
+  eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
+  und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name
+  vom Projektserver bekannt ist: ein Name, den der Server kennt (der Aufrufer, den ein
+  Server hinter Cloudflare Access nennt, der angemeldete Benutzer, ein für den Server
+  eingegebener Benutzername), zeichnet zuerst, dann `project.identity`, dann der Name des
+  Kontos oder der Ersteller des Projekts. Eine zum Bearbeiten geöffnete Vorlage zeichnet
+  niemand. `project.undo_steps` sind die gehaltenen Rückgängig-Schritte (200 ohne Wert,
+  1 bis 10.000, auch je Projekt): eine neue Grenze gilt bei der nächsten Änderung und
+  wenn die Einstellung geändert wird, Rückgängig und Wiederholen verwerfen keinen
+  Schritt. `project.recent_projects` sind die nicht angehefteten Einträge der Liste der
+  zuletzt verwendeten Projekte (12 ohne Wert, 0 bis 100); solange eine Einstellungsdatei
+  nicht gelesen werden kann, wird die Liste nicht gekürzt. Werte außerhalb des Bereichs
+  werden beim Setzen abgelehnt (auch von `import_settings`); in einer Einstellungsdatei
+  werden sie mit einem Hinweis in den Bereich geholt, und eine als `50.0` geschriebene
+  ganze Zahl wird als `50` gelesen. Es sind Einstellungen der Ebenen unten:
+  `set_setting_level --level user --key identity --value "J. Doe"` hält einen Wert für
+  jedes Projekt, und *Einstellungen › Allgemein* des Editors schreibt dieselbe Datei.
+  `project.identity` und `project.recent_projects` sind Einstellungen dieses Computers:
+  `set_setting` lehnt sie für das Projekt ab und `set_project_defaults` nennt sie unter
+  `skipped` mit dem Grund. `project.identity` wird nur aus der Einstellungsdatei des
+  Benutzers gelesen: eine Firmen- oder Arbeitsplatzdatei, die sie enthält, bekommt einen
+  Hinweis, und `set_setting_level` lehnt sie dort ab. Die Hinweise beim Lesen der
+  Einstellungsdateien zeigt der Editor beim Start.
+- **Umgebung des Benutzers**: `project.handle_size` ist die Größe der Griffe eines
+  ausgewählten Elements in den flachen Ansichten und der Stützpunkte der 3D-Ansicht (7 px
+  ohne Wert, 3 bis 30), `project.key_point_radius` der Abstand, ab dem der Zeiger auf
+  einen Fangpunkt des Objektfangs springt (10 px, 2 bis 50), und `project.key_point_time`
+  die Dauer, die seine Markierung bleibt, nachdem der Zeiger ihn verlassen hat (0 ms, 0
+  bis 10.000). `project.selection_color`, `project.highlight_color` und
+  `project.new_object_color` (geschrieben `#rrggbb`) färben das Ausgewählte, das
+  Hervorgehobene und die Vorschau dessen, was platziert wird, im Seiteneditor, im
+  Schaltschrankaufbau und in der 3D-Ansicht anstelle der Farben des Designs;
+  `project.hide_axis_triad` blendet das Achsenkreuz der 3D-Ansicht aus. Es sind
+  Einstellungen dieses Computers wie `project.recent_projects`: `set_setting_level
+  --level user --key handle_size --value 12` hält einen Wert, und *Einstellungen › 2D-
+  und 3D-Umgebung* des Editors schreibt dieselbe Datei.
+- **Pfade, Kategoriebaum und Sicherung des Benutzers**: `project.projects_folder`,
+  `project.templates_folder` und `project.libraries_folder` sind die Ordner, in denen die
+  Dialoge des Editors beginnen: Projekte (Öffnen, Speichern unter, Vergleichen,
+  Teilprojekte), Vorlagen (Projekt-, Seiten- und Strukturvorlagen, Schriftfelder) und
+  Bibliotheken (Artikel, Makros, Symbole, Regelsätze, Eigenschaftsbibliotheken).
+  `project.part_categories` ist der Kategoriebaum der Artikelauswahl: Hauptgruppen,
+  Hersteller, Lieferanten, Produktgruppen oder Untergruppen, eine pro Zeile oder durch `;`
+  getrennt, die die Artikelbäume zuerst zeigen, in dieser Reihenfolge.
+  `project.auto_backup` behält eine Projektdatei als `<file>.bak`, bevor Speichern sie
+  überschreibt (keine Projektordner oder geteilten Projekte). Es sind Einstellungen dieses
+  Computers: `set_setting_level --level user --key auto_backup --value true` hält einen
+  Wert, und *Einstellungen › Pfade, Kategorien und Sicherung* des Editors schreibt
+  dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
@@ -119,13 +169,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --level user|workstation|company` schreibt eine Datei dieses Computers:
   `settings/user.json` im Datenordner des Benutzers, `settings/workstation.json` in seinem
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
-  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
-  Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden); `project.reopen_last_project` und `project.reopen_last_page`
-  lassen den Editor beim Start das Projekt der letzten Sitzung wieder öffnen, auf der
+  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die
+  Einstellungen sind `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
+  neu zu verbinden), `project.reopen_last_project` und `project.reopen_last_page`, die
+  den Editor beim Start das Projekt der letzten Sitzung wieder öffnen lassen, auf der
   zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
-  Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
-  sollen folgen. Im Browser zählen nur
+  Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
+  oben; weitere des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Arbeitsbereiche**: Die gespeicherten Arbeitsbereiche des Editors kommen mit
   *Ansicht › Arbeitsbereiche › Arbeitsbereiche exportieren…* in eine Datei und auf einem

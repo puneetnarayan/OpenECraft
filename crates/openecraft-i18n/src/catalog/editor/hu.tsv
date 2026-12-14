@@ -56,6 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referenciarajz elvesztette a fájljára mutató hivatkozást: csatolja újra.
 1 window	1 ablak
 1. File › New creates a project (or open the demo from File › Start).	1. A Fájl › Új létrehoz egy projektet (vagy nyissa meg a bemutatót a Fájl › Kezdés helyen).
+2D and 3D environment	2D és 3D környezet
 3D macro	3D-makró
 3D macro {} inserted	A(z) {} 3D-makró beszúrva
 3D macro {} saved	A(z) {} 3D-makró mentve
@@ -90,6 +91,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Helyi fájl vagy projekt a projektkiszolgálón
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	A mozgás az, amit az áramkör mozgat: a henger kijár, amíg a szelepe be van kapcsolva, a munkadarab halad, amíg a motor jár. A helyzetkapcsolók az út egy szakaszán vannak működtetve.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Szerelősík távtartókon: kattintson a 3D nézetben a szerelőlapra vagy a szekrény egyik falára (vagy a megjelenített felületre), hogy elé kerüljön, majd a fogantyúk húzásával mozgassa
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	A projektkiszolgáló által ismert név (a bejelentkezett felhasználó vagy a hozzá beírt felhasználónév) írja alá a megjegyzéseket, jelöléseket, jóváhagyásokat és új revíziókat, és ezt a nevet hasonlítja össze a jóváhagyókkal. Enélkül a fenti név íródik be; anélkül a számítógép fiókneve vagy a projekt létrehozója.
 A new enclosure of the same part, bayed at this frame	Ugyanannak a cikknek egy új szekrénye, ehhez a kerethez sorolva
 A new enclosure standing in this room	Új szekrény ebben a helyiségben
 A new project	Új projekt
@@ -1385,6 +1387,8 @@ Keep the luminaires on the ceiling	Mennyezeten lévő lámpatestek megtartása
 Keep this route when recalculating, as long as it is still possible	Újraszámításkor e nyomvonal megtartása, amíg lehetséges
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Helyben tartja az oldalt: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Kept changes	Megőrzött módosítások
+Kept in the settings file of the user and used by every project.	A felhasználó beállításfájljában tárolva, minden projekt használja.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	A felhasználó beállításfájljában tárolva. Egy projekt saját visszavonási lépésszámot adhat meg; a név és a legutóbbi projektek ennek a számítógépnek a beállításai.
 Key tips of the ribbon	A menüszalag gyorsbillentyűi
 Key: {}	Kulcs: {}
 Keyboard shortcuts	Billentyűparancsok
@@ -1792,6 +1796,7 @@ Not changed: {}	Nem módosult: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nem módosult: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Még nincs bekötve: nincs készülék, nincs kábel. Válassza ki az áramköre védőkészülékét.
 Not declared	Nincs megadva
+Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
 Not imported, as a standard of the project has them: {}	Nincs importálva, mert a projekt egyik szabványában megvannak: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
@@ -1838,6 +1843,7 @@ On half of the working plane	A munkasík felén
 On startup	Indításkor
 On the centre line, straight from the luminaires that shine in emergency operation	A középvonalon, közvetlenül a biztonsági üzemben világító lámpatestekből
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
+One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
 One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
@@ -2037,6 +2043,7 @@ Paste	Beillesztés
 Patches of sunlight	Napfoltok
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Út kábelek, csövek vagy vezetékek számára a lap fölött: kattintson a sarokpontokra, a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Path function text	Áramút-funkciószöveg
+Paths, categories and backup	Elérési utak, kategóriák és biztonsági másolat
 Pattern	Minta
 Pattern…	Minta…
 Pause	Szünet
@@ -2863,6 +2870,8 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Az 500 mm-es sáv a látási feladat területe körül, amennyire a helyiségben fekszik
 The baselines changed meanwhile	Az alapállapotok időközben megváltoztak
+The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
@@ -2954,6 +2963,7 @@ The open project already has your version	A megnyitott projekt már az Ön vált
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	A megnyitott projektben olyan módosítások vannak, amelyek még nincsenek mentve a projektszerverre. A program megkérdezi, hogy előbb mentse-e őket; csak a mentett módosítások részei a másolatnak.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	A megnyitott projekt ennek a projektnek a helyi helyreállítási másolata. Módosításai nincsenek a projektszerveren, és nem részei a másolatnak.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	A megnyitott projekt helyi helyreállítási másolat. A módosításai nincsenek mentve a projektkiszolgálón; mielőtt a megosztott projekt megnyílik, eldöntheti, hogy helyben menti vagy elveti őket.
+The open project keeps its own number of undo steps: {}	A megnyitott projektnek saját visszavonási lépésszáma van: {}
 The page has changed	Az oldal megváltozott
 The page keeps this grid size; the other pages use yours	Az oldal megtartja ezt a rácsméretet; a többi oldal az Önét használja
 The page name gets the section number	Az oldal neve megkapja a szakasz számát

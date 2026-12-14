@@ -253,6 +253,7 @@ Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizovaný
+Category tree of the part browser	Strom kategorií prohlížeče artiklů
 Ceiling	Strop
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Teploty článků: {} °C (U max), {} °C (U stř.), {} °C (U min)
 Centimetre	Centimetr
@@ -315,6 +316,9 @@ Coils / Relays	Cívky / relé
 Coils and contacts	Cívky a kontakty
 Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
 Collision	Kolize
+Colour of highlighted objects	Barva zvýrazněných objektů
+Colour of new objects being placed	Barva nových objektů při umísťování
+Colour of selected objects	Barva vybraných objektů
 Column Segment is missing	Chybí sloupec Segment
 Column {} cannot be changed	Sloupec {} nelze změnit
 Commercial kitchen	Profesionální kuchyně
@@ -461,6 +465,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Denní světlo {} lx se slun
 Daylight {} lx, {} lx at the darkest point	Denní světlo {} lx, {} lx v nejtmavším bodě
 Daylight: no window to the sky	Denní světlo: žádné okno k obloze
 Daylight: the room has no window to the sky, asked for {}	Denní světlo: místnost nemá okno k obloze, požadováno {}
+Default folder of libraries	Výchozí složka knihoven
+Default folder of projects	Výchozí složka projektů
+Default folder of templates	Výchozí složka šablon
 Default {} ({})	Výchozí {} ({})
 Definition	Definice
 Degree	Stupeň
@@ -526,6 +533,7 @@ Disconnector 3-pole, lockable	Odpojovač 3pólový, uzamykatelný
 Disconnector 4-pole	Odpojovač 4pólový
 Disconnector 4-pole, lockable	Odpojovač 4pólový, uzamykatelný
 Displacement	Zdvihový objem
+Distance at which the pointer snaps to a key point	Vzdálenost, na kterou se ukazatel přichytí ke klíčovému bodu
 Distribution board	Rozvodnice
 Distribution board (IEC 61439)	Rozvodnice (IEC 61439)
 Division by zero in the formula	Dělení nulou ve vzorci
@@ -633,6 +641,7 @@ Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
 Entire project	Celý projekt
 Entire project without reports	Celý projekt bez výkazů
+Entries in the list of recent projects	Položky v seznamu posledních projektů
 Environment	Prostředí
 Equipment accessible for operation, inspection and maintenance	Zařízení přístupná pro obsluhu, kontrolu a údržbu
 Equipment and protective measures suit the external influences	Zařízení a ochranná opatření odpovídají vnějším vlivům
@@ -837,6 +846,7 @@ Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
 Height of the room	Výška místnosti
 Hertz	Hertz
+Hide the axis triad of the 3D view	Skrýt osový kříž 3D zobrazení
 High-risk task area	Pracoviště se zvýšeným rizikem
 Higher-level product (-)	Nadřazený produkt (-)
 Higher-level product of the page	Nadřazený produkt stránky
@@ -971,6 +981,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
 Junction box	Odbočná krabice
+Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
 Kelvin	Kelvin
 Key switch NC	Spínač na klíč, rozpínací
@@ -1227,6 +1238,7 @@ NO contact, on-delay KT (GOST)	Spínací kontakt, zpožděný přítah KT (GOST)
 NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
+Name written as creator and editor	Jméno zapisované jako autor a editor
 Names building level {}, which the files do not have	Odkazuje na podlaží {}, které soubory nemají
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
 Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {}, který soubory nemají
@@ -1321,6 +1333,7 @@ Number of rows of the plot frame	Počet řádků rámečku
 Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
+Number of undo steps	Počet kroků zpět
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
@@ -1879,6 +1892,8 @@ Service unit (filter, regulator, lubricator)	Úpravná jednotka (filtr, regulát
 Setpoint	Požadovaná hodnota
 Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
+Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
+Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
 Shed roof	Pultová střecha
@@ -1931,6 +1946,7 @@ Single-pole switching devices in the line conductors	Jednopólové spínače ve 
 Siren	Siréna
 Site address	Adresa místa instalace
 Size (mm)	Velikost (mm)
+Size of the grips of a selected item	Velikost úchytů vybraného prvku
 Skipped	Přeskočeno
 Slats	Lamely
 Slats are above 0 and at most 500 mm wide and apart	Lamely jsou široké a od sebe vzdálené více než 0 a nanejvýš 500 mm
@@ -2263,6 +2279,7 @@ Through-beam transmitter	Vysílač jednocestné závory
 Thyristor	Tyristor
 Tightening torque	Utahovací moment
 Tilted on a flat roof	Skloněně na ploché střeše
+Time a key point stays marked after the pointer left it	Doba, po kterou zůstane klíčový bod označen poté, co jej ukazatel opustil
 Time function	Časová funkce
 Time range	Časový rozsah
 Time relay coil KT (GB)	Cívka časového relé KT (GB)
@@ -2623,7 +2640,9 @@ yellow	žlutá
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is a colour code of IEC 60757	{} je barevný kód podle IEC 60757
 {} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
+{} is a setting of the user: only the settings file of the user holds it	{} je nastavení uživatele: obsahuje ho jen soubor nastavení uživatele
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v Nastavení › Při spuštění nebo pomocí set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v dialogu nastavení nebo pomocí set_setting_level
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}
@@ -2685,6 +2704,8 @@ yellow	žlutá
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
+{} takes a colour written #rrggbb, not {}	{} přijímá barvu zapsanou jako #rrggbb, ne {}
+{} takes a whole number from {} to {}	{} přijímá celé číslo od {} do {}
 {} takes {} values	Počet hodnot, které přijímá {}: {}
 {} texts are not translated into {}	Nepřeložené texty do jazyka {1}: {0}
 {} unused device data records removed	Odebráno {} nepoužitých záznamů dat přístrojů

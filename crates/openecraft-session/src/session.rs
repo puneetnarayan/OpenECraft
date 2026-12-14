@@ -391,7 +391,8 @@ impl Session {
         let working = work(&mut prj, file_name.as_deref());
         let mut copies = CopyNotice::default();
         copies.check(file_name.as_deref().map(std::path::Path::new));
-        let history = History::new(&prj);
+        let mut history = History::new(&prj);
+        history.limit_by(openecraft_core::settings::undo_steps);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
@@ -475,6 +476,7 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.history.replace(&self.prj, "replace_project");
+        self.follow_undo_steps();
         self.committed_writes = self.prj.writes();
         self.mark_saved();
         self.replaced = true;
@@ -596,6 +598,7 @@ impl Session {
     /// must not take back the changes of others. The result counts as saved.
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
         self.rebase(|p| openecraft_core::storage::take_over(p, from, names));
+        self.follow_undo_steps();
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
         self.mark_saved();
@@ -607,6 +610,7 @@ impl Session {
     /// own, so undo never brings back an edit the server refused. An edit still open stays open.
     pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
         self.rebase(f);
+        self.follow_undo_steps();
         self.clamp_page();
     }
 
@@ -1004,6 +1008,13 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.flush_store();
         Ok(changed)
+    }
+
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
+    /// any level): after the settings of this computer changed or a rebase. A new step
+    /// reads it by itself (`History::limit_by`); undo and redo never drop a step.
+    pub fn follow_undo_steps(&mut self) {
+        self.history.follow_limit();
     }
 
     /// Takes the edit still open back: the project as last committed.

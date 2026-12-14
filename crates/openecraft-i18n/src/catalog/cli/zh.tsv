@@ -21,7 +21,7 @@ Applies a CSV exported with table_get (and changed in a spreadsheet): the change
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	应用结构模板：页的方面、其标识符及其页方面的代码（文档类型）
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	批准在部件服务器上注册的用户，使其可以登录（仅限管理员）
 Archive file (.oecz)	归档文件 (.oecz)
-Author of comments without one (default: the user name)	无作者批注的作者（默认：用户名）
+Author of comments without one (default: the setting project.identity, else the user name)	无作者批注的作者（默认：设置 project.identity，否则为用户名）
 AutomationML file	AutomationML 文件
 Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, simulation or lighting	内置工作区：schematic、panel、wiring、mounting、review、preplanning、simulation 或 lighting
 CSV content instead of a file	CSV 内容（代替文件）
@@ -64,9 +64,9 @@ Deletes a part from the parts server	从部件服务器删除部件
 Deletes a template of the user from the templates folder (a bundled one of the same name comes back)	从模板文件夹中删除用户模板（同名的内置模板会恢复）
 Deletes a user of the parts server (administrators only)	删除部件服务器的用户（仅限管理员）
 Descending order	降序
-Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	使用此词典文件而不是系统词典的文件（OPENECRAFT_DICTIONARY 或数据文件夹中的 dictionary.csv）
 Description (default: the one the workspace has)	说明（默认：工作区原有的说明）
 Description of the copy (default: the one of the workspace)	副本说明（默认：工作区的说明）
+Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dictionary.csv in the data folder)	使用此词典文件而不是系统词典的文件（OPENECRAFT_DICTIONARY 或数据文件夹中的 dictionary.csv）
 Discard unsaved changes of the open project	放弃已打开项目中未保存的更改
 Downloads a file of a part from the parts server	从部件服务器下载部件的文件
 Downloads a file version from the vault	从 Vault 下载文件版本

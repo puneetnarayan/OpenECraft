@@ -9,7 +9,7 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    CategoryOrder, Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
@@ -189,34 +189,60 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     });
 }
 
-/// Part tree, grouped as the filter says (product group, manufacturer or supplier).
-/// Returns the part number that was double clicked.
-pub fn part_tree(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, selected: &mut Option<String>) -> Option<String> {
-    part_tree_with(ui, id, parts, filter, selected, false)
+/// The levels of the part tree in the order shown: first level (top group, manufacturer
+/// or supplier), product group, subgroup ("" for none) and the parts below it.
+pub type PartGroups<'a> = Vec<(String, Vec<(String, Vec<(&'a str, Vec<&'a Part>)>)>)>;
+
+/// The parts that pass the filter grouped as it says, the categories of `order` first on
+/// every level (the category tree of the user), the others in their own order: top
+/// groups as [`TopGroup::ALL`], the rest by their shown name; the parts by number.
+pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &CategoryOrder) -> PartGroups<'a> {
+    let (no_group, no_manufacturer, no_supplier) = (tr("(no product group)"), tr("(no manufacturer)"), tr("(no supplier)"));
+    let or = |s: &str, empty: &str| if s.is_empty() { empty } else { s }.to_string();
+    type Subs<'a> = BTreeMap<(usize, &'a str), Vec<&'a Part>>;
+    type Groups<'a> = BTreeMap<(usize, String), Subs<'a>>;
+    let mut tree: BTreeMap<(usize, usize, String), Groups> = BTreeMap::new();
+    for p in parts.iter().copied().filter(|p| filter.matches(p)) {
+        // Sorted as shown: product groups in the user's language.
+        let raw_group = or(&p.group, no_group);
+        let group = crate::portal::group_text(&raw_group);
+        let (first, raw_first, sub) = match filter.grouping {
+            Grouping::ProductGroup => ((p.top_group as usize, tr(p.top_group.title()).to_string()), p.top_group.title(), p.subgroup.as_str()),
+            Grouping::Manufacturer => ((0, or(&p.manufacturer, no_manufacturer)), p.manufacturer.as_str(), ""),
+            Grouping::Supplier => ((0, or(&p.supplier, no_supplier)), p.supplier.as_str(), ""),
+        };
+        let first = (order.rank(&[raw_first, &first.1]), first.0, first.1);
+        let group_key = (order.rank(&[&raw_group, &group]), group);
+        let sub_key = (if sub.is_empty() { 0 } else { order.rank(&[sub, &crate::portal::group_text(sub)]) }, sub);
+        tree.entry(first).or_default().entry(group_key).or_default().entry(sub_key).or_default().push(p);
+    }
+    tree.into_iter()
+        .map(|((_, _, top), groups)| {
+            let groups = groups.into_iter().map(|((_, group), subs)| {
+                let subs = subs.into_iter().map(|((_, sub), mut list)| {
+                    list.sort_by(|a, b| natural_cmp(&a.number, &b.number));
+                    (sub, list)
+                });
+                (group, subs.collect())
+            });
+            (top, groups.collect())
+        })
+        .collect()
+}
+
+/// Part tree, grouped as the filter says (product group, manufacturer or supplier), the
+/// categories of `order` first. Returns the part number that was double clicked.
+pub fn part_tree(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, order: &CategoryOrder, selected: &mut Option<String>) -> Option<String> {
+    part_tree_with(ui, id, parts, filter, order, selected, false)
 }
 
 /// [`part_tree`] whose parts can be dragged out of it as [`PartDrag`] (`drag`).
-pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, selected: &mut Option<String>, drag: bool) -> Option<String> {
-    let (no_group, no_manufacturer, no_supplier) = (tr("(no product group)"), tr("(no manufacturer)"), tr("(no supplier)"));
-    let or = |s: &str, empty: &str| if s.is_empty() { empty } else { s }.to_string();
-    // First level: (sort key, title); product groups keep the top group order.
-    type Groups<'a> = BTreeMap<String, BTreeMap<&'a str, Vec<&'a Part>>>;
-    let mut tree: BTreeMap<(usize, String), Groups> = BTreeMap::new();
-    for p in parts.iter().filter(|p| filter.matches(p)) {
-        // Sorted as shown: product groups in the user's language.
-        let group = crate::portal::group_text(&or(&p.group, no_group));
-        let (first, sub) = match filter.grouping {
-            Grouping::ProductGroup => ((p.top_group as usize, tr(p.top_group.title()).to_string()), p.subgroup.as_str()),
-            Grouping::Manufacturer => ((0, or(&p.manufacturer, no_manufacturer)), ""),
-            Grouping::Supplier => ((0, or(&p.supplier, no_supplier)), ""),
-        };
-        tree.entry(first).or_default().entry(group).or_default().entry(sub).or_default().push(p);
-    }
+pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, order: &CategoryOrder, selected: &mut Option<String>, drag: bool) -> Option<String> {
+    let tree = part_groups(parts, filter, order);
     let open = if filter.is_active() { Some(true) } else { None };
     let mut activated = None;
-    let mut leaf = |ui: &mut egui::Ui, list: &mut Vec<&Part>| {
-        list.sort_by(|a, b| natural_cmp(&a.number, &b.number));
-        for p in list.iter() {
+    let mut leaf = |ui: &mut egui::Ui, list: &[&Part]| {
+        for p in list {
             let is_sel = selected.as_deref() == Some(p.number.as_str());
             let r = ui.horizontal(|ui| {
                 let r = drag_row(ui, drag, &p.number, |ui| ui.selectable_label(is_sel, &p.number)).on_hover_text(&p.description);
@@ -238,16 +264,16 @@ pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &Par
         }
     };
     let grouping = filter.grouping.title();
-    for ((_, top), groups) in tree.iter_mut() {
+    for (top, groups) in &tree {
         let top = top.as_str();
         egui::CollapsingHeader::new(RichText::new(top).strong())
             .id_salt((id, grouping, top))
             .default_open(true)
             .open(open)
             .show(ui, |ui| {
-                for (group, subs) in groups.iter_mut() {
+                for (group, subs) in groups {
                     egui::CollapsingHeader::new(group.as_str()).id_salt((id, grouping, top, group.as_str())).open(open).show(ui, |ui| {
-                        for (sub, list) in subs.iter_mut() {
+                        for (sub, list) in subs {
                             if sub.is_empty() {
                                 leaf(ui, list);
                             } else {

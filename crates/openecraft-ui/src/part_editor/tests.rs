@@ -234,3 +234,48 @@ fn a_long_file_name_is_shortened_in_the_list_of_files() {
     }
     assert!(width <= 401.0, "the list is {width} wide");
 }
+
+#[test]
+fn the_category_tree_changes_the_order_of_the_part_browser() {
+    let part = |number: &str, top_group: TopGroup, group: &str, subgroup: &str| Part { number: number.into(), top_group, group: group.into(), subgroup: subgroup.into(), manufacturer: "ACME".into(), ..Default::default() };
+    let parts = [
+        part("K10", TopGroup::Electrical, "Relays, contactors", "Relay"),
+        part("K2", TopGroup::Electrical, "Relays, contactors", "Power contactor"),
+        part("F1", TopGroup::Electrical, "Safety devices", "Fuse"),
+        part("M1", TopGroup::Mechanics, "Mounting", ""),
+        part("V1", TopGroup::Fluid, "Valves", ""),
+    ];
+    let refs: Vec<&Part> = parts.iter().collect();
+    type Shape = Vec<(String, Vec<(String, Vec<String>)>)>;
+    let shape = |groups: &PartGroups| -> Shape {
+        groups.iter().map(|(top, gs)| (top.clone(), gs.iter().map(|(g, subs)| (g.clone(), subs.iter().map(|(s, list)| format!("{s}:{}", list.iter().map(|p| p.number.as_str()).collect::<Vec<_>>().join(","))).collect())).collect())).collect()
+    };
+    let tops = |groups: &PartGroups| groups.iter().map(|(t, _)| t.clone()).collect::<Vec<_>>();
+    with_lang(Lang::En, || {
+        let filter = PartFilter::default();
+        let normal = part_groups(&refs, &filter, &CategoryOrder::default());
+        assert_eq!(tops(&normal), ["Electrical engineering", "Fluid power", "Mechanics"]);
+        assert_eq!(shape(&normal)[0].1, [
+            ("Relays, contactors".to_string(), vec!["Power contactor:K2".to_string(), "Relay:K10".to_string()]),
+            ("Safety devices".to_string(), vec!["Fuse:F1".to_string()]),
+        ]);
+        // The categories named come first on every level, in the order of the tree.
+        let order = CategoryOrder::parse("Mechanics\nSafety devices; relay");
+        let ordered = part_groups(&refs, &filter, &order);
+        assert_eq!(tops(&ordered), ["Mechanics", "Electrical engineering", "Fluid power"]);
+        assert_eq!(shape(&ordered)[1].1, [
+            ("Safety devices".to_string(), vec!["Fuse:F1".to_string()]),
+            ("Relays, contactors".to_string(), vec!["Relay:K10".to_string(), "Power contactor:K2".to_string()]),
+        ]);
+        // The first level of another grouping too; a filter still filters.
+        let by_maker = PartFilter { grouping: Grouping::Manufacturer, text: "K".into(), ..Default::default() };
+        let made = part_groups(&refs, &by_maker, &order);
+        assert_eq!(tops(&made), ["ACME"]);
+        assert_eq!(made[0].1.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(), ["Relays, contactors"]);
+    });
+    // Shown names count as well as stored ones.
+    with_lang(Lang::De, || {
+        let order = CategoryOrder::parse(tr(TopGroup::Fluid.title()));
+        assert_eq!(part_groups(&refs, &PartFilter::default(), &order)[0].0, tr(TopGroup::Fluid.title()));
+    });
+}
